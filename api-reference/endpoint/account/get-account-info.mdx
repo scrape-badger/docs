@@ -3,5 +3,5 @@ openapi: get /v1/account/me
 ---
 
 <Note>
-  This endpoint is useful for monitoring your credit balance programmatically — e.g., before running a batch job or in a CI pipeline. It returns both PAYG and subscription credit balances, plus full subscription details if you're on a plan. **No credits are deducted.**
+  This endpoint is useful for monitoring your credit balance programmatically — e.g., before running a batch job or in a CI pipeline. It returns both PAYG and subscription credit balances, plus full subscription details if you're on a plan, and your account's [max concurrency](/concurrency) with how many requests are running now. **No credits are deducted.**
 </Note>

@@ -67,7 +67,7 @@ README/commit read is an unbilled error, not an empty success.
 Invalid inputs return 400/422. Missing/deleted/private resources share GitHub's
 public 404 verdict without revealing private existence. Transient challenge,
 throttle or invalid source state returns an unbilled source error. Standard
-authentication/scope/rate-limit errors also apply. Repository search, trending,
+authentication/scope/[concurrency](/concurrency) errors also apply. Repository search, trending,
 private data and paginated child lists are separate from this operation.
 
 See the [endpoint reference](/api-reference/endpoint/github/get-repository) and

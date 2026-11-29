@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "ScrapeBadger Twitter API",
-    "description": "The ScrapeBadger Twitter API provides programmatic access to Twitter/X data through a simple REST interface. Retrieve tweets, user profiles, followers, lists, communities, trends, and geographic data \u2014 all with a single API key.\n\nAll endpoints require authentication via the `x-api-key` header. Each request consumes credits from your account balance. Paginated endpoints return a `next_cursor` field that you can pass to subsequent requests to retrieve additional pages of results.\n\n**Base URL:** `https://scrapebadger.com/v1/twitter`\n\n**Rate Limits:** Requests are rate-limited per API key. If you exceed your limit, you will receive a `429` response. Implement exponential backoff and retry logic for production use.\n\n**Credits:** Each successful API call deducts credits from your balance. If your balance reaches zero, subsequent requests will return `402 Payment Required`.",
+    "description": "The ScrapeBadger Twitter API provides programmatic access to Twitter/X data through a simple REST interface. Retrieve tweets, user profiles, followers, lists, communities, trends, and geographic data \u2014 all with a single API key.\n\nAll endpoints require authentication via the `x-api-key` header. Each request consumes credits from your account balance. Paginated endpoints return a `next_cursor` field that you can pass to subsequent requests to retrieve additional pages of results.\n\n**Base URL:** `https://scrapebadger.com/v1/twitter`\n\n**Concurrency:** every account has a max concurrency: how many requests it can run at the same time, across all of its API keys. A request over the limit gets a `429` response (`concurrency_limit_exceeded`) with `Retry-After: 1`; retry as soon as one of your running requests finishes. Your account's value is on the pricing page and in `GET /v1/account/me` (`max_concurrency`, `concurrent_requests`), and every response carries `X-Concurrency-Limit` and `X-Concurrency-Remaining`.\n\n**Credits:** Each successful API call deducts credits from your balance. If your balance reaches zero, subsequent requests will return `402 Payment Required`.",
     "version": "1.0.0",
     "contact": {
       "name": "ScrapeBadger Support",
@@ -106,7 +106,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -159,7 +159,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -212,7 +212,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -265,7 +265,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -318,7 +318,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -362,7 +362,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -442,7 +442,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -486,7 +486,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -530,7 +530,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -583,7 +583,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -627,7 +627,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -671,7 +671,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -715,7 +715,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -759,7 +759,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -803,7 +803,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -856,7 +856,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -909,7 +909,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -962,7 +962,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -1015,7 +1015,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -1068,7 +1068,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -1121,7 +1121,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -1174,7 +1174,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -1239,7 +1239,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -1292,7 +1292,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -1336,7 +1336,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -1389,7 +1389,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -1452,7 +1452,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -1496,7 +1496,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -1564,7 +1564,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -1617,7 +1617,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -1680,7 +1680,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -1724,7 +1724,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -1790,7 +1790,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -1834,7 +1834,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -1878,7 +1878,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -1922,7 +1922,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -2022,7 +2022,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -2110,7 +2110,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -2153,7 +2153,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -2260,7 +2260,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -2294,7 +2294,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -2359,7 +2359,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -2412,7 +2412,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -2448,7 +2448,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -2527,7 +2527,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -2592,7 +2592,7 @@
             "$ref": "#/components/responses/Unauthorized"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -2678,7 +2678,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -2771,7 +2771,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -2859,7 +2859,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -2902,7 +2902,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -3002,7 +3002,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -3036,7 +3036,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -3106,7 +3106,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -3171,7 +3171,7 @@
             "$ref": "#/components/responses/Unauthorized"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -3219,7 +3219,7 @@
             "$ref": "#/components/responses/PaymentRequired"
           },
           "429": {
-            "$ref": "#/components/responses/RateLimitExceeded"
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
           }
         },
         "x-availability": "active"
@@ -5202,15 +5202,68 @@
           }
         }
       },
-      "RateLimitExceeded": {
-        "description": "Rate limit exceeded. Too many requests in a given time period. Implement exponential backoff and retry.",
+      "ConcurrencyLimitExceeded": {
+        "description": "Too many concurrent requests. Every request of this account (all of its API keys) that is still running holds one of its max concurrency slots, and all of them are in use. Retry as soon as one finishes (`Retry-After: 1`), or upgrade your plan for more: https://scrapebadger.com/pricing",
+        "headers": {
+          "Retry-After": {
+            "description": "Seconds to wait before retrying. Always 1.",
+            "schema": {
+              "type": "integer",
+              "example": 1
+            }
+          },
+          "X-Concurrency-Limit": {
+            "description": "The account's max concurrency.",
+            "schema": {
+              "type": "integer",
+              "example": 5
+            }
+          },
+          "X-Concurrency-Remaining": {
+            "description": "Free slots left. 0 on this response.",
+            "schema": {
+              "type": "integer",
+              "example": 0
+            }
+          }
+        },
         "content": {
           "application/json": {
             "schema": {
-              "$ref": "#/components/schemas/ErrorResponse"
+              "type": "object",
+              "required": [
+                "error",
+                "detail",
+                "max_concurrency",
+                "concurrent_requests"
+              ],
+              "properties": {
+                "error": {
+                  "type": "string",
+                  "enum": [
+                    "concurrency_limit_exceeded"
+                  ],
+                  "description": "Machine-readable error code."
+                },
+                "detail": {
+                  "type": "string",
+                  "description": "Human-readable explanation."
+                },
+                "max_concurrency": {
+                  "type": "integer",
+                  "description": "How many requests this account may run at the same time."
+                },
+                "concurrent_requests": {
+                  "type": "integer",
+                  "description": "How many of its requests were running when this one arrived."
+                }
+              }
             },
             "example": {
-              "error": "Rate limit exceeded. Please retry after a short delay."
+              "error": "concurrency_limit_exceeded",
+              "detail": "Too many concurrent requests: this account allows 5 at a time and 5 are already running. Retry as soon as one finishes, or upgrade your plan for more: https://scrapebadger.com/pricing",
+              "max_concurrency": 5,
+              "concurrent_requests": 5
             }
           }
         }

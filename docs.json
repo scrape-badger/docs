@@ -57,7 +57,7 @@
               "teams",
               "credits-and-pricing",
               "usage-logs",
-              "rate-limits",
+              "concurrency",
               "long-running-requests",
               "ai-agents"
             ]
@@ -1992,6 +1992,11 @@
     {
       "source": "/api-reference/google/google-trends/trending-searches",
       "destination": "/api-reference/google/google-trends/trending",
+      "permanent": true
+    },
+    {
+      "source": "/rate-limits",
+      "destination": "/concurrency",
       "permanent": true
     }
   ]

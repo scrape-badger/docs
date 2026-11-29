@@ -14,4 +14,4 @@ curl -s "https://scrapebadger.com/v1/requests/REQUEST_ID" \
   -H "X-API-Key: $SCRAPEBADGER_API_KEY"
 ```
 
-An async call is billed once, when it completes. See [Async requests and webhooks](/long-running-requests) for webhooks, signatures and the SDK helpers.
+An async call is billed once, when it completes. Until then it holds one of your account's [concurrent requests](/concurrency); polling for it doesn't. See [Async requests and webhooks](/long-running-requests) for webhooks, signatures and the SDK helpers.

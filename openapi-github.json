@@ -216,7 +216,7 @@
             }
           },
           "429": {
-            "description": "Account request limit reached.",
+            "description": "Too many concurrent requests: the account is already running as many requests as its max concurrency allows (`concurrency_limit_exceeded`, `Retry-After: 1`). Not run and not billed; retry as soon as one finishes.",
             "content": {
               "application/json": {
                 "schema": {

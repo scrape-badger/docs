@@ -237,9 +237,10 @@ Things to know before you rely on the count:
   return a few listings the first missed. Merge walks on `item_id`.
 - **The sold history is eBay's.** It covers roughly the last 90 days.
 
-A walk of N pages costs 8 × N credits. Your API key's per-minute limit counts
-every `/v1` call, so space a long walk out; a `429` carries a `Retry-After`
-header with the seconds to wait.
+A walk of N pages costs 8 × N credits. Each page is one `/v1` call and holds
+one of your account's [concurrent requests](/concurrency) while it runs, so
+fetch a long walk's pages a few at a time. A `429` means all of them are in
+use; retry after its `Retry-After` header (1 s).
 
 <Note>
   Each completed/sold request costs **8 credits**. Failed requests are not charged.
