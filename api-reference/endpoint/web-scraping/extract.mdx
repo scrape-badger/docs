@@ -157,7 +157,7 @@ console.log((await res.json()).ai_extraction);
 |--------|-------------|
 | `402` | Insufficient credits |
 | `422` | Invalid request or selector, or the target blocked the request (not billed) |
-| `429` | Rate limit exceeded |
+| `429` | Your account is at its [max concurrency](/concurrency) (`concurrency_limit_exceeded`, not billed) |
 | `502` | The page could not be fetched, or AI-only extraction returned nothing (not billed) |
 
 <ResponseExample>

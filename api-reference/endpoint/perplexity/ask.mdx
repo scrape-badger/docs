@@ -404,8 +404,10 @@ async function submit(jobId: string, prompt: string, attempt = 1): Promise<strin
   **Keep `async_wait` at 0.** A callback already means `async_wait=0` unless
   you set a wait, and the webhook is sent either way. A wait only delays the
   `202`. At volume it costs you an open connection per ask for up to that many
-  seconds, so Perplexity's answer time, not your
-  [rate limit](/rate-limits), sets how fast you can submit.
+  seconds. Each ask holds one of your account's
+  [concurrent requests](/concurrency) until its answer is done, with or
+  without a wait, so your max concurrency and Perplexity's answer time together
+  set how many asks you can finish per minute.
 </Note>
 
 ### Receive

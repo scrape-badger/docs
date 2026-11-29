@@ -424,7 +424,7 @@ curl "https://scrapebadger.com/v1/web/unblock/d1b44a702e16a753" \
 | `kept` | The host already had a configuration; it was re-checked and nothing better was found | Send your request again: the existing configuration does not get through every time |
 | `failed` | Nothing got through | The host goes on `cooldown`; contact support if you need it |
 
-The poll is free and is not rate limited. It answers `404` for a few seconds
+The poll is free and doesn't count toward your [max concurrency](/concurrency). It answers `404` for a few seconds
 after the `422`, until the search has started: keep polling.
 
 ## Response
@@ -856,7 +856,7 @@ Infinite scroll:
 | `400` | Invalid URL (including a hostname confirmed not to exist), cost exceeds `max_cost`, or requested engine not available. Never charged. |
 | `402` | Insufficient credits |
 | `422` | Blocking detected after all retries exhausted (`error: "blocking_page_detected"`, with `block_kind`, `vendor`, `vendors`, `unblock` (plus `unblock_job_id` while a search is running) and, for a CAPTCHA wall, the gating `captcha` at the top level; the scrape result is in `data`). `vendors` lists every protection vendor seen on the page, the block's own first: a site can put two in front of one page, such as a Cloudflare challenge before PerimeterX. A request that runs out of time while retrying (about 165 s) returns this 422 rather than a gateway timeout; the `wait_for` selector never appeared (`error: "wait_for_timeout"`); a `js_scenario` step failed (`error: "js_scenario_failed"`); or the body contained an unknown field (`error: "unknown_request_field"`). Never charged. |
-| `429` | Rate limit exceeded |
+| `429` | Your account is at its [max concurrency](/concurrency) (`concurrency_limit_exceeded`). Never charged. |
 | `500` | Unexpected server error |
 
 ### Hostname does not exist

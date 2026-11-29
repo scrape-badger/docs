@@ -324,7 +324,7 @@
             "additionalProperties": {
               "type": "string"
             },
-            "description": "The call's kept response headers, lower-case (content-type, x-credits-used, x-request-duration-ms, x-api-tier)."
+            "description": "The call's kept response headers, lower-case (content-type, x-credits-used, x-request-duration-ms)."
           },
           "result_url": {
             "type": "string"
@@ -396,7 +396,7 @@
       "get": {
         "operationId": "get-account-info",
         "summary": "Get Account Info",
-        "description": "Check your credit balances, subscription details, plan tier, and rate limits. No credits are deducted for this call.",
+        "description": "Check your credit balances, subscription details and max concurrency: how many requests your account can run at the same time, and how many are running now. No credits are deducted for this call. The call itself counts toward your max concurrency while it runs.",
         "tags": [
           "Account"
         ],
@@ -412,6 +412,13 @@
               "application/json": {
                 "schema": {
                   "type": "object",
+                  "required": [
+                    "credits_balance",
+                    "subscription_credits_balance",
+                    "total_credits_balance",
+                    "max_concurrency",
+                    "concurrent_requests"
+                  ],
                   "properties": {
                     "credits_balance": {
                       "type": "integer",
@@ -425,19 +432,15 @@
                       "type": "integer",
                       "description": "Sum of PAYG + subscription credits"
                     },
-                    "tier": {
-                      "type": "string",
-                      "description": "Account tier (free, basic, pro, enterprise)",
-                      "enum": [
-                        "free",
-                        "basic",
-                        "pro",
-                        "enterprise"
-                      ]
-                    },
-                    "rate_limit_per_minute": {
+                    "max_concurrency": {
                       "type": "integer",
-                      "description": "Maximum API requests allowed per minute"
+                      "minimum": 1,
+                      "description": "Max concurrency: how many requests this account (all of its API keys, and its team members' keys) can have in flight at the same time. A request over it gets 429 concurrency_limit_exceeded."
+                    },
+                    "concurrent_requests": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "description": "How many of this account's requests are in flight right now, not counting this call."
                     },
                     "subscription": {
                       "type": "object",
@@ -518,8 +521,8 @@
                       "credits_balance": 50000,
                       "subscription_credits_balance": 250000,
                       "total_credits_balance": 300000,
-                      "tier": "pro",
-                      "rate_limit_per_minute": 1000,
+                      "max_concurrency": 25,
+                      "concurrent_requests": 3,
                       "subscription": {
                         "plan_code": "growth",
                         "plan_title": "Growth",
@@ -542,8 +545,8 @@
                       "credits_balance": 99171,
                       "subscription_credits_balance": 0,
                       "total_credits_balance": 99171,
-                      "tier": "pro",
-                      "rate_limit_per_minute": 100,
+                      "max_concurrency": 5,
+                      "concurrent_requests": 0,
                       "subscription": null
                     }
                   }

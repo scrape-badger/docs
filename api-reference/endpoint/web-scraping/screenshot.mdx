@@ -117,7 +117,7 @@ await writeFile("page.png", Buffer.from(screenshot, "base64"));
 |--------|-------------|
 | `402` | Insufficient credits |
 | `422` | Invalid request, or the target blocked the request (not billed) |
-| `429` | Rate limit exceeded, or the browser farm is at capacity (not billed) |
+| `429` | Your account is at its [max concurrency](/concurrency) (`concurrency_limit_exceeded`), or the browser farm is at capacity (not billed) |
 | `502` | The page loaded but no screenshot was captured (not billed) |
 
 <ResponseExample>

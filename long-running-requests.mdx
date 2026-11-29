@@ -208,7 +208,7 @@ Each delivery carries these headers:
 - On a timeout, a connection error, `408`, `425`, `429`, `500`, `502`, `503` or `504`, the delivery is retried after **10 s, 60 s and 300 s**: four attempts in total. Any other status is final.
 - Delivery is **at least once**. The same result can arrive more than once, for example when your server handled it but the response didn't reach us in time. Deduplicate on `request_id`.
 - Answer first and do the work after. A slow handler times out, and the result is sent again.
-- Calls refused before they run (invalid key, no credits, rate limit) answer synchronously and send no webhook.
+- Calls refused before they run (invalid key, no credits, over your [max concurrency](/concurrency)) answer synchronously and send no webhook.
 - Deliveries in progress don't survive a restart of our gateway. If a restart interrupts retries, the delivery is reported as `failed` with `last_error: "interrupted (gateway restart)"`. Fetch the result from `result_url` while it is still kept.
 
 ### Verify the signature
@@ -527,13 +527,13 @@ curl -s https://scrapebadger.com/v1/batch \
 ]}
 ```
 
-- Each item is an ordinary async request under your key. It has the same authentication, permissions, credit check, [rate limit](/rate-limits) and price as if you had sent it alone. Submitting the batch is free.
+- Each item is an ordinary async request under your key. It has the same authentication, permissions, credit check, [max concurrency](/concurrency) and price as if you had sent it alone. Submitting the batch is free and doesn't count toward your max concurrency itself.
 - Items are checked against your balance before any of them start, at each endpoint's base price (what `POST /v1/quote` reports). Items whose price no longer fits, after the items before them and your other batch items still running, come back as `402 insufficient_credits` and are not started.
-- An item that can't start (for example `402` as above, `429` over your rate limit, or `404` unknown endpoint) comes back with `"accepted": false`, its `status` and `error`. It is not billed, and you can resubmit just that item later.
+- An item that can't start (for example `402` as above, `429` over your max concurrency, or `404` unknown endpoint) comes back with `"accepted": false`, its `status` and `error`. It is not billed, and you can resubmit just that item later.
 - Poll each `poll_url`, or pass `callback_url` to get one webhook per item, each with `batch_id` set.
-- At most 10 items of one batch run at a time. The others wait their turn and show as `running` when polled.
+- Every accepted item starts at once and holds one of your account's concurrent requests until it finishes. Your max concurrency is what limits how many items of a batch run together: items beyond your free slots are not accepted (see below).
 - A batch over 100 items gets `413 batch_too_large`.
-- Items still waiting for a slot when our gateway restarts are dropped. They are not billed, and polling them returns `404 request_not_found` within about 5 minutes. Resubmit those.
+- Items still waiting for their turn when our gateway restarts are dropped. They are not billed, and polling them returns `404 request_not_found` within about 5 minutes. Resubmit those.
 
 ## Trial keys
 
@@ -541,4 +541,6 @@ Unclaimed trial keys can't batch (`403 trial_not_allowed`) or use webhooks (`tri
 
 ## Concurrency
 
-There is no per-key concurrency limit beyond your plan's [rate limit](/rate-limits). AI asks render a live answer, so latency rises when many run at once. Start around 10 in parallel per engine and scale up while you watch the error rate. A `502` on an AI ask means the engine produced no usable answer on that attempt. It is not billed, and retrying it is safe.
+Async calls and batch items count toward your account's [max concurrency](/concurrency) until they finish, not just until the `202`. A submit over the limit gets `429` with `"error": "concurrency_limit_exceeded"`; in a batch, that item comes back with `"accepted": false`. Neither is billed, so resubmit once earlier calls finish. Polling `GET /v1/requests/{request_id}` doesn't count.
+
+AI asks render a live answer, so latency rises when many run at once. Start around 10 in parallel per engine, within your max concurrency, and scale up while you watch the error rate. A `502` on an AI ask means the engine produced no usable answer on that attempt. It is not billed, and retrying it is safe.

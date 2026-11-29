@@ -53,7 +53,7 @@ A trial key comes with these limits:
 |---|---|
 | Credits | 50 |
 | Expires | 7 days |
-| Rate | 10 requests/min, one call at a time |
+| Concurrency | One call at a time |
 | APIs | Read APIs only: no Web Scraping API, ChatGPT, Perplexity, Gemini, Copilot or stream monitors |
 | Network | Works only from the IP that minted it; not through the hosted MCP server |
 | Availability | One per IP per day; not available from proxy, VPN or Tor networks |
@@ -152,3 +152,7 @@ A result too large for the context window comes back as a preview. To get the re
 ## Out of credits
 
 A `402` response body includes `upgrade_url`, `free_credits_url` and `pricing_url`. For a trial key, it includes `claim_url` instead.
+
+## Too many calls at once
+
+Your account has a [max concurrency](/concurrency): how many calls it can run at the same time, across all of its keys. Free calls such as `quote_call` and `get_account_info` count too. A call over it gets `429` with `"error": "concurrency_limit_exceeded"`, `max_concurrency` and `concurrent_requests`. It isn't run or billed. Wait `Retry-After` (1 s) and send it again, and run fewer calls in parallel. `get_account_info` returns `max_concurrency` and `concurrent_requests`.
