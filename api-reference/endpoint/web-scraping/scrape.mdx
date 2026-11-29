@@ -188,7 +188,22 @@ openapi: POST /v1/web/scrape
 </ParamField>
 
 <ParamField body="session_id" type="string">
-  A unique identifier to persist cookies, fingerprint, and browser storage across multiple requests. Use the same `session_id` to maintain login state or continue a browsing session.
+  Your name for a browsing session. Requests that send the same `session_id`
+  share one session: the same exit IP, the same browser fingerprint, and the
+  cookies, `localStorage` and `sessionStorage` the earlier requests left. Use it
+  to walk several pages of a site as one visitor, for example to reuse a page
+  that got past a site's bot check.
+
+  - A session belongs to your API key. Another account that sends the same
+    string gets its own session.
+  - It lasts 30 minutes after its last successful request. After that, the
+    same `session_id` starts a new session on a new IP.
+  - It has one IP per `proxy_tier` and `country`. If the site blocks that IP,
+    the request moves the session to a new IP, and the session continues there.
+  - A new session starts with no cookies. On a site with a strict bot check,
+    its first request can be blocked where a request without `session_id`
+    gets through: without one, requests reuse the cookies of earlier requests
+    to that site.
 
   ```json
   { "session_id": "my-shopping-session" }
@@ -240,6 +255,22 @@ openapi: POST /v1/web/scrape
   complete. Its return value replaces the page HTML in `content` (objects are
   JSON-serialised). May be an async arrow function. Browser engines only —
   forces the `browser` engine. No extra credits.
+
+  Whether the request was blocked is judged on the page as the script left
+  it, not on what the script returns: a script that ran on an anti-bot
+  challenge page fails the request with `422 blocking_page_detected`, and
+  nothing is charged. A script that waits until the challenge has cleared is
+  judged on the page it waited for.
+  With [`wait_for`](#param-wait-for) set, the script runs only once the
+  selector has appeared; otherwise the request fails with
+  `422 wait_for_timeout` and the script does not run.
+
+  The script gets the time the render has left: 90 s for the whole render, or
+  `wait_timeout` + 45 s when that is longer, minus loading and waiting. A
+  script that has not finished by then fails the request with
+  `422 eval_js_timeout`, and nothing is charged. Give each `fetch` inside it a
+  timeout (an `AbortController`) so that one slow call cannot use up the
+  request. A script that throws returns the page HTML as `content`.
 
   Use it to pull something out of the live page that the HTML does not carry:
 
@@ -855,7 +886,7 @@ Infinite scroll:
 | `200` with `success: false` | `error: "fetch_failed"`: no response from the target at all, including when no proxy exit is available in the requested `country`. Never charged. |
 | `400` | Invalid URL (including a hostname confirmed not to exist), cost exceeds `max_cost`, or requested engine not available. Never charged. |
 | `402` | Insufficient credits |
-| `422` | Blocking detected after all retries exhausted (`error: "blocking_page_detected"`, with `block_kind`, `vendor`, `vendors`, `unblock` (plus `unblock_job_id` while a search is running) and, for a CAPTCHA wall, the gating `captcha` at the top level; the scrape result is in `data`). `vendors` lists every protection vendor seen on the page, the block's own first: a site can put two in front of one page, such as a Cloudflare challenge before PerimeterX. A request that runs out of time while retrying (about 165 s) returns this 422 rather than a gateway timeout; the `wait_for` selector never appeared (`error: "wait_for_timeout"`); a `js_scenario` step failed (`error: "js_scenario_failed"`); or the body contained an unknown field (`error: "unknown_request_field"`). Never charged. |
+| `422` | Blocking detected after all retries exhausted (`error: "blocking_page_detected"`, with `block_kind`, `vendor`, `vendors`, `unblock` (plus `unblock_job_id` while a search is running) and, for a CAPTCHA wall, the gating `captcha` at the top level; the scrape result is in `data`). `vendors` lists every protection vendor seen on the page, the block's own first: a site can put two in front of one page, such as a Cloudflare challenge before PerimeterX. A request that runs out of time while retrying (about 165 s) returns this 422 rather than a gateway timeout; the `wait_for` selector never appeared (`error: "wait_for_timeout"`); a `js_scenario` step failed (`error: "js_scenario_failed"`); `eval_js` did not finish in the time the render had left (`error: "eval_js_timeout"`); or the body contained an unknown field (`error: "unknown_request_field"`). Never charged. |
 | `429` | Your account is at its [max concurrency](/concurrency) (`concurrency_limit_exceeded`). Never charged. |
 | `500` | Unexpected server error |
 
