@@ -531,7 +531,7 @@ curl -s https://scrapebadger.com/v1/batch \
 - Items are checked against your balance before any of them start, at each endpoint's base price (what `POST /v1/quote` reports). Items whose price no longer fits, after the items before them and your other batch items still running, come back as `402 insufficient_credits` and are not started.
 - An item that can't start (for example `402` as above, `429` over your max concurrency, or `404` unknown endpoint) comes back with `"accepted": false`, its `status` and `error`. It is not billed, and you can resubmit just that item later.
 - Poll each `poll_url`, or pass `callback_url` to get one webhook per item, each with `batch_id` set.
-- At most 10 items of one batch run at a time. The others wait their turn and show as `running` when polled. Every accepted item, waiting or running, holds one of your account's concurrent requests.
+- Every accepted item starts at once and holds one of your account's concurrent requests until it finishes. Your max concurrency is what limits how many items of a batch run together: items beyond your free slots are not accepted (see below).
 - A batch over 100 items gets `413 batch_too_large`.
 - Items still waiting for their turn when our gateway restarts are dropped. They are not billed, and polling them returns `404 request_not_found` within about 5 minutes. Resubmit those.
 
