@@ -118,7 +118,7 @@
                   },
                   "session_id": {
                     "type": "string",
-                    "description": "Persist cookies and state across requests."
+                    "description": "Your name for a browsing session: requests with the same session_id share one exit IP, fingerprint, cookies and browser storage. Scoped to your API key; lasts 30 minutes after its last successful request; a blocked IP moves the session to a new one."
                   },
                   "retry_count": {
                     "type": "integer",

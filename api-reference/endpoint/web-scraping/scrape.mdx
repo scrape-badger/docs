@@ -188,7 +188,22 @@ openapi: POST /v1/web/scrape
 </ParamField>
 
 <ParamField body="session_id" type="string">
-  A unique identifier to persist cookies, fingerprint, and browser storage across multiple requests. Use the same `session_id` to maintain login state or continue a browsing session.
+  Your name for a browsing session. Requests that send the same `session_id`
+  share one session: the same exit IP, the same browser fingerprint, and the
+  cookies, `localStorage` and `sessionStorage` the earlier requests left. Use it
+  to walk several pages of a site as one visitor, for example to reuse a page
+  that got past a site's bot check.
+
+  - A session belongs to your API key. Another account that sends the same
+    string gets its own session.
+  - It lasts 30 minutes after its last successful request. After that, the
+    same `session_id` starts a new session on a new IP.
+  - It has one IP per `proxy_tier` and `country`. If the site blocks that IP,
+    the request moves the session to a new IP, and the session continues there.
+  - A new session starts with no cookies. On a site with a strict bot check,
+    its first request can be blocked where a request without `session_id`
+    gets through: without one, requests reuse the cookies of earlier requests
+    to that site.
 
   ```json
   { "session_id": "my-shopping-session" }
