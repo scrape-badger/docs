@@ -256,9 +256,11 @@ openapi: POST /v1/web/scrape
   JSON-serialised). May be an async arrow function. Browser engines only —
   forces the `browser` engine. No extra credits.
 
-  Whether the request was blocked is judged on the page the script ran on,
-  not on what it returns: a script that ran on an anti-bot challenge page
-  fails the request with `422 blocking_page_detected`, and nothing is charged.
+  Whether the request was blocked is judged on the page as the script left
+  it, not on what the script returns: a script that ran on an anti-bot
+  challenge page fails the request with `422 blocking_page_detected`, and
+  nothing is charged. A script that waits until the challenge has cleared is
+  judged on the page it waited for.
   With [`wait_for`](#param-wait-for) set, the script runs only once the
   selector has appeared; otherwise the request fails with
   `422 wait_for_timeout` and the script does not run.
