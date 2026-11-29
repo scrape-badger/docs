@@ -109,6 +109,7 @@ Identical shape to [`/v1/ebay/search`](/api-reference/endpoint/ebay/search), exc
     <ResponseField name="url" type="string">Full URL to the listing.</ResponseField>
     <ResponseField name="image" type="string">Primary image URL.</ResponseField>
     <ResponseField name="price" type="object">Final **sold** price with `value`, `currency`, `symbol`, `raw`. For a listing that sold through an accepted Best Offer, eBay's sold index carries the listed price; [Get Item Detail](/api-reference/endpoint/ebay/get-item-detail#accepted-best-offers) returns the accepted amount.</ResponseField>
+    <ResponseField name="coupon" type="string">The coupon line eBay shows under the price, as rendered, e.g. `£306.00 with coupon`: the price with a coupon the listing offered. eBay's result does not say whether the buyer used the coupon, so `price` stays the sale price. Null when the result shows no coupon.</ResponseField>
     <ResponseField name="condition" type="string">Item condition label.</ResponseField>
     <ResponseField name="buying_format" type="string">`Buy It Now`, `Auction`, or `Best Offer`.</ResponseField>
     <ResponseField name="is_auction" type="boolean">Whether the listing was an auction.</ResponseField>
