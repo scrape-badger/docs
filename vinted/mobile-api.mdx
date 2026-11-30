@@ -1,15 +1,15 @@
 ---
 title: "Vinted mobile data"
-description: "Read listings, seller reviews, sold comparables, prices, categories, shipping references and help data through 76 public operations."
+description: "Read listings, seller reviews, sold comparables, prices, categories, shipping references and help data through 65 public operations."
 ---
 
 The Vinted API now uses mobile JSON requests for search, item details, seller
 profiles, wardrobes, brands, colors and conditions. You do not need a Vinted account.
 The existing endpoints keep their response envelopes and pricing.
 
-For the wider data set, use **76 public read operations**. These include sold
+For the wider data set, use **65 public read operations**. These include sold
 comparables, suggested prices, reviews, followers, related listings, category trees,
-homepage feeds, ISBN metadata, package sizes, and help articles.
+homepage feeds, package sizes, and help articles.
 
 ## Discover operations
 
@@ -225,26 +225,17 @@ Since 17 November 2026 Vinted shows full item details only to signed-in users. `
 | `catalog-filter-search` | `filter_search_code`, `filter_search_text` | `options`, `is_selection_highlighted`, `selected_filters` |
 | `wardrobe-categories` | None | `catalogs` |
 | `seller-filters` | None | `filters` |
-| `upload-categories` | None | `catalogs` |
-| `upload-category-search` | `keyword` | `catalog_ids` |
-| `upload-brands` | `keyword` | `brands`, `disable_custom_brands` |
 | `colors` | None | `colors` |
-| `book-isbn` | `isbn` | `isbn_records`, `attributes` |
-| `book-isbn-validate` | `isbn` | Success acknowledgement |
-| `upload-configuration` | None | `catalog_group_fields`, `max_custom_shipping_price`, `ab_tests`, `upload_session_id`, `currency`, `photo_tip`, `price_range`, `is_first_time_lister`, `category_suggestions_photo_count`, `attribute_suggestions_photo_count`, `suggestions_configuration`, `number_of_images_per_item`, `image_resizing`, `professional_seller_key`, `measurements`, `package_size_defining_item_attribute_codes_abTest` |
-| `upload-models` | `catalog_id`, `brand_id` | `sorting_type`, `models`, `pagination`, `disable_unknown_models` |
-| `upload-model-search` | `catalog_id`, `brand_id`, `search_text` | `models`, `disable_unknown_models` |
 | `authenticity-info` | `catalog_id` | `authenticity_modal` |
 | `photo-tips` | None | `photo_tips` |
-| `upload-banners` | `category_id` | `extra_section_banners` |
 | `countries` | None | `countries` |
 | `country-languages` | `country_id` | `languages`, `primary_language`, `country` |
 | `country-cities` | `country_id` | `cities` |
 | `nationalities` | None | `countries`, `suggested_countries` |
 | `languages` | None | `languages`, `country` |
 | `recommended-locale` | None | `recommended_locale`, `recommended_iso_locale` |
-| `upload-attributes` | `attributes` | `attributes` |
-| `upload-attribute-search` | `code`, `value` | `options` |
+
+Eleven item-upload operations are retired: since 27 November 2026 Vinted serves its item-upload family only to a signed-in seller. They are `upload-categories`, `upload-category-search`, `upload-brands`, `book-isbn`, `book-isbn-validate`, `upload-configuration`, `upload-models`, `upload-model-search`, `upload-banners`, `upload-attributes` and `upload-attribute-search`, and a call to one of them now answers `404` like any unknown operation. For brand search, use `brands`; for the category tree, use `categories`. `colors` and `sold-comparables` are unaffected.
 
 ### Shipping
 
