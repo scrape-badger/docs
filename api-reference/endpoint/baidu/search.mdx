@@ -22,6 +22,8 @@ goods, notes ...) come back separately in [`cards`](#baidus-own-cards).
 
 <ParamField query="query" type="string" required>
   Search keywords, e.g. `咖啡机` or `coffee machine`. URL-encode as UTF-8.
+  Add `site:<host>` to search one site — see
+  [Searching one site](#searching-one-site).
 </ParamField>
 
 <ParamField query="page" type="integer" default="1">
@@ -276,6 +278,32 @@ These are the common ones, not a complete list.
   are Baidu properties that appear as cards, not as organic results.
 </Tip>
 
+## Searching one site
+
+Put `site:<host>` in the query to limit the search to one site:
+
+```bash
+# Pages on zhihu.com about coffee machines
+curl -G "https://scrapebadger.com/v1/baidu/search" \
+  --data-urlencode "query=site:zhihu.com 咖啡机 推荐" \
+  -H "X-API-Key: YOUR_API_KEY"
+```
+
+It combines with `page`, `num`, `language` and the date filters, and it takes a
+subdomain (`site:zhuanlan.zhihu.com` returns that host only).
+
+- **`query` in the response is your text as you sent it.** `url` shows what was
+  fetched: Baidu receives the limit as its own site-search parameters
+  (`si=<host>&ct=2097152`) with your other words in `wd`, because it challenges
+  searches that carry `site:` as text.
+- **`site:<host>` with no other words** returns that site's pages ranked for
+  the host name. `total_results` is Baidu's count for that search, not the size
+  of the site's index.
+- **One plain host per query.** An exclusion (`-site:`), two or more `site:` in
+  one query, and a `site:` with a path, port or wildcard
+  (`site:example.com/blog`) cannot be sent that way. They go to Baidu as text
+  and are usually answered with [`422`](#errors).
+
 ## Pagination
 
 <Warning>
@@ -318,5 +346,5 @@ curl "https://scrapebadger.com/v1/baidu/search?query=%E5%92%96%E5%95%A1%E6%9C%BA
 
 | Status | Meaning |
 | ------ | ------- |
-| `422` | Anti-bot challenge — **not billed**. Retry; it succeeds. |
+| `422` | Baidu answered every attempt with its anti-bot challenge — **not billed**. Retry: for most queries the next call succeeds. A [`site:` form that cannot be sent as parameters](#searching-one-site) is challenged every time. |
 | `502` | Baidu returned a page without the result container. Retry. |
