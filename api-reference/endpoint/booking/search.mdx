@@ -7,7 +7,8 @@ description: "Search Booking.com stays by destination — with dates, occupancy,
 Search Booking.com for stays. Target an area either with free-text `location`
 (geocoded by Booking) **or** with an exact `dest_id` + `dest_type` pair from
 [`/destinations`](/api-reference/endpoint/booking/search-destinations). Page
-through results with `offset` against `total_results`.
+through results with `offset`, up to `1000`: see
+[Pagination and large searches](#pagination-and-large-searches).
 
 ## Query Parameters
 
@@ -16,7 +17,7 @@ through results with `offset` against `total_results`.
   `Trastevere`. Provide either `location` **or** `dest_id` + `dest_type`.
 </ParamField>
 
-<ParamField query="dest_id" type="string">
+<ParamField query="dest_id" type="integer">
   Exact Booking destination id from
   [`/destinations`](/api-reference/endpoint/booking/search-destinations).
   Requires `dest_type`.
@@ -46,7 +47,8 @@ through results with `offset` against `total_results`.
 <ParamField query="rooms" type="integer" default="1">Number of rooms.</ParamField>
 
 <ParamField query="offset" type="integer" default="0">
-  Number of properties to skip.
+  Number of properties to skip, `0`–`1000`. Booking serves the first 1,000
+  results of a search plus one page; a larger offset is rejected with a `400`.
 </ParamField>
 
 <ParamField query="limit" type="integer" default="25">
@@ -61,8 +63,9 @@ through results with `offset` against `total_results`.
 </ParamField>
 
 <ParamField query="filters" type="string">
-  Semicolon-separated Booking filter ids, e.g. `class=5;mealplan=1`. See
-  [Filters](#filters) below.
+  Semicolon-separated Booking filter ids, e.g. `class=5;mealplan=1`. A filter
+  Booking does not apply is rejected with a `400`. See [Filters](#filters)
+  below.
 </ParamField>
 
 <ParamField query="currency" type="string" default="USD">
@@ -85,28 +88,42 @@ properties unfiltered:
 | `class=5;hotelfacility=107` | 5-star with a specific facility | 64 |
 | `price=EUR-50-100-1` | €50–100 per night | 410 |
 | `review_score=80` | Review score 8.0+ | 4,552 |
-| `ht_id=204` | Apartments | 705 |
+| `ht_id=204` | Hotels (`ht_id=201` is apartments) | 705 |
 | `mealplan=1` | Breakfast included | 1,074 |
 | `fc=2` | Free cancellation | 5,370 |
 | `distance=1000` | Within 1 km of the centre | 629 |
 
+The ids are the ones Booking's own results page puts in its `nflt` URL
+parameter, so any filter you can tick there can be sent here.
+
 <Note>
-  An unknown filter id is ignored by Booking rather than rejected — the search
-  succeeds and simply returns the unfiltered count. Check `total_results` to
-  confirm a filter actually applied.
+  Booking ignores a filter id it does not recognise (a typo, a retired id) or
+  one that does not fit the search (`distance` on a region), and would answer
+  with the unfiltered results. The API checks every request against the filters
+  Booking reports as applied and returns a `400` that names the ones it did not
+  apply, so a `200` means every filter in the request was applied. A valid
+  filter with no matches is a `200` with `total_results: 0`.
 </Note>
+
+<Warning>
+  **There is no unrated filter.** `class` takes `1` to `5`. Booking removed its
+  "unrated" option (`class=0`): its own site ignores it now, and this API
+  rejects it with a `400`. Unrated properties are the results whose
+  `star_rating` is `null`.
+</Warning>
 
 ## Response
 
 <ResponseField name="query" type="string">Echo of the requested destination.</ResponseField>
 <ResponseField name="destination" type="object">
-  The destination Booking resolved the search to.
+  The destination that was searched: the `dest_id` + `dest_type` pair you sent,
+  or the one Booking resolved a free-text `location` to.
 
   <Expandable title="destination">
-    <ResponseField name="dest_id" type="string">Booking destination id.</ResponseField>
-    <ResponseField name="dest_type" type="string">e.g. `CITY`.</ResponseField>
+    <ResponseField name="dest_id" type="integer">Booking destination id.</ResponseField>
+    <ResponseField name="dest_type" type="string">e.g. `CITY`, `REGION`.</ResponseField>
     <ResponseField name="name" type="string">e.g. `Rome`.</ResponseField>
-    <ResponseField name="label" type="string">e.g. `Rome, Lazio, Italy`.</ResponseField>
+    <ResponseField name="label" type="string">Booking's "in …" phrase for a city, e.g. `in Rome`; empty for other destination types.</ResponseField>
     <ResponseField name="country_code" type="string">ISO country code, e.g. `it`.</ResponseField>
   </Expandable>
 </ResponseField>
@@ -114,7 +131,9 @@ properties unfiltered:
 <ResponseField name="checkout" type="string">Echo of the check-out date, or `null`.</ResponseField>
 <ResponseField name="currency" type="string">Currency the prices are quoted in.</ResponseField>
 <ResponseField name="total_results" type="integer">
-  Total matching properties across all pages, after `filters`.
+  Booking's count of matching properties, after `filters`. It is an estimate,
+  and it can be larger than what one search can page through (see
+  [Pagination and large searches](#pagination-and-large-searches)).
 </ResponseField>
 <ResponseField name="offset" type="integer">Echo of the requested offset.</ResponseField>
 <ResponseField name="count" type="integer">Properties returned on this page.</ResponseField>
@@ -122,11 +141,11 @@ properties unfiltered:
   Property cards for this page.
 
   <Expandable title="Property">
-    <ResponseField name="property_id" type="string">Booking property id.</ResponseField>
+    <ResponseField name="property_id" type="integer">Booking property id.</ResponseField>
     <ResponseField name="name" type="string">Property name.</ResponseField>
     <ResponseField name="slug" type="string">URL slug — feed to [`/properties/{country_code}/{slug}`](/api-reference/endpoint/booking/get-property).</ResponseField>
     <ResponseField name="url" type="string">Canonical property URL on booking.com.</ResponseField>
-    <ResponseField name="accommodation_type_id" type="integer">Booking accommodation type id, e.g. `204` for apartments.</ResponseField>
+    <ResponseField name="accommodation_type_id" type="integer">Booking accommodation type id, e.g. `204` for a hotel, `201` for an apartment.</ResponseField>
     <ResponseField name="description" type="string">Short property blurb.</ResponseField>
     <ResponseField name="address" type="string" />
     <ResponseField name="city" type="string" />
@@ -143,7 +162,7 @@ properties unfiltered:
     <ResponseField name="review_score" type="number">Review score out of 10.</ResponseField>
     <ResponseField name="review_count" type="integer">Number of reviews.</ResponseField>
     <ResponseField name="review_score_word" type="string">Localized score word, e.g. `Fabulous`.</ResponseField>
-    <ResponseField name="star_rating" type="number">Stars, e.g. `5`.</ResponseField>
+    <ResponseField name="star_rating" type="number">Stars or Booking's own quality rating, e.g. `5`. `null` for an unrated property.</ResponseField>
     <ResponseField name="is_preferred" type="boolean" />
     <ResponseField name="is_preferred_plus" type="boolean" />
     <ResponseField name="is_genius_rate_available" type="boolean" />
@@ -196,7 +215,7 @@ properties unfiltered:
       The bookable rate blocks on the card.
 
       <Expandable title="Block">
-        <ResponseField name="room_id" type="string">Room id — matches `rooms[].room_id` on [`/properties`](/api-reference/endpoint/booking/get-property).</ResponseField>
+        <ResponseField name="room_id" type="integer">Room id — matches `rooms[].room_id` on [`/properties`](/api-reference/endpoint/booking/get-property).</ResponseField>
         <ResponseField name="occupancy" type="integer">Guests the block sleeps.</ResponseField>
         <ResponseField name="meal_plan_id" type="integer" />
         <ResponseField name="meal_plan" type="string">e.g. `Breakfast included`.</ResponseField>
@@ -272,10 +291,10 @@ curl "https://scrapebadger.com/v1/booking/search?location=Rome%2C%20Italy&checki
 {
   "query": "Rome, Italy",
   "destination": {
-    "dest_id": "-126693",
+    "dest_id": -126693,
     "dest_type": "CITY",
     "name": "Rome",
-    "label": "Rome, Lazio, Italy",
+    "label": "in Rome",
     "country_code": "it"
   },
   "checkin": "2026-09-12",
@@ -286,7 +305,7 @@ curl "https://scrapebadger.com/v1/booking/search?location=Rome%2C%20Italy&checki
   "count": 25,
   "properties": [
     {
-      "property_id": "1284937",
+      "property_id": 1284937,
       "name": "Radisson Collection Hotel, Roma Antica",
       "slug": "radisson-collection-roma-antica",
       "url": "https://www.booking.com/hotel/it/radisson-collection-roma-antica.html",
@@ -356,7 +375,7 @@ curl "https://scrapebadger.com/v1/booking/search?location=Rome%2C%20Italy&checki
       },
       "blocks": [
         {
-          "room_id": "128493701",
+          "room_id": 128493701,
           "occupancy": 2,
           "meal_plan_id": 1,
           "meal_plan": "Breakfast included",
@@ -386,14 +405,42 @@ curl "https://scrapebadger.com/v1/booking/search?location=Rome%2C%20Italy&checki
   Each search request costs **8 credits**. Failed requests are not charged.
 </Note>
 
+## Pagination and large searches
+
+Page with `offset` and `limit`, and deduplicate on `property_id`: Booking's
+ranking shifts a little between calls, so neighbouring pages can repeat a
+property.
+
 <Warning>
-  **Two pagination traps.** `total_results` is Booking's own *estimate* — the
-  same query returns a slightly different number between calls (we measured
-  5,974-5,977 for one Rome search), so never use it as a loop bound or a
-  completeness check. And an `offset` past the real end returns a **full page of
-  tail results**, not an empty page — so a naive "loop until empty" never
-  terminates. Page by deduplicating on `property_id` and stop when a page adds
-  nothing new. For sizing a crawl up front, use `property_count` from
-  [`/destinations`](/api-reference/endpoint/booking/search-destinations), which
-  is an exact inventory count.
+  **One search reaches at most its first 1,000 results plus one page.** Booking
+  clamps a larger offset to `1000` and serves that page again, so the API
+  rejects `offset` above `1000` with a `400` instead. `total_results` still
+  reports Booking's full count, so it is not a loop bound: stop at offset
+  `1000`, or when a page adds no new `property_id`. `total_results` is also an
+  estimate and moves by a few between identical calls.
 </Warning>
+
+To collect a search with more than 1,000 results, split it into narrower
+searches and merge the results on `property_id`:
+
+- **Property type** — one search per `ht_id` value (`ht_id=204` hotels,
+  `ht_id=201` apartments, `ht_id=203` hostels, `ht_id=208` bed and breakfasts,
+  `ht_id=216` guesthouses, `ht_id=220` vacation homes, `ht_id=222` homestays
+  and so on).
+- **Star class** — one search per `class=1` … `class=5`. This covers rated
+  properties only: there is no unrated filter.
+- **Smaller destinations** — search the cities or districts of a region
+  (from [`/destinations`](/api-reference/endpoint/booking/search-destinations))
+  instead of the region.
+
+No single split is exact, because Booking's filters overlap and its counts are
+estimates. Measured on one city of about 1,400 properties, as the share of all
+properties found by any method:
+
+| Method | Properties found |
+|--------|------------------|
+| Plain `offset` walk | 70% |
+| One search per star class | 78% (no unrated) |
+| One search per property type | 95% |
+| Star classes + property types | 99% |
+

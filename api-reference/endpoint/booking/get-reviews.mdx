@@ -49,7 +49,7 @@ review language or guest type, sort five ways, and paginate with `limit` and
 
 ## Response
 
-<ResponseField name="property_id" type="string">Booking property id.</ResponseField>
+<ResponseField name="property_id" type="integer">Booking property id.</ResponseField>
 <ResponseField name="total_count" type="integer">
   Total reviews matching the request — reflects `review_language` and
   `guest_type` when they are set.
@@ -87,7 +87,7 @@ review language or guest type, sort five ways, and paginate with `limit` and
     <ResponseField name="guest_country_code" type="string">ISO country code, e.g. `ie`.</ResponseField>
     <ResponseField name="guest_avatar" type="string">Avatar URL, or `null`.</ResponseField>
     <ResponseField name="guest_type" type="string">e.g. `COUPLES`.</ResponseField>
-    <ResponseField name="room_id" type="string">Room the guest stayed in — matches `rooms[].room_id` on [`/properties`](/api-reference/endpoint/booking/get-property).</ResponseField>
+    <ResponseField name="room_id" type="integer">Room the guest stayed in — matches `rooms[].room_id` on [`/properties`](/api-reference/endpoint/booking/get-property).</ResponseField>
     <ResponseField name="room_name" type="string" />
     <ResponseField name="language" type="string">Language the review was written in.</ResponseField>
     <ResponseField name="review_url" type="string">Permalink to the review on booking.com.</ResponseField>
@@ -151,7 +151,7 @@ curl "https://scrapebadger.com/v1/booking/properties/it/radisson-collection-roma
 
 ```json Response
 {
-  "property_id": "1284937",
+  "property_id": 1284937,
   "total_count": 382,
   "score_breakdown": {
     "Staff": 9.2,
@@ -197,7 +197,7 @@ curl "https://scrapebadger.com/v1/booking/properties/it/radisson-collection-roma
       "guest_country_code": "ie",
       "guest_avatar": "https://q-xx.bstatic.com/xdata/images/avatar/1284739201.jpg",
       "guest_type": "FAMILIES",
-      "room_id": "128493705",
+      "room_id": 128493705,
       "room_name": "Junior Suite",
       "language": "en",
       "review_url": "https://www.booking.com/reviews/it/hotel/radisson-collection-roma-antica.html#1284739201",
@@ -226,7 +226,7 @@ curl "https://scrapebadger.com/v1/booking/properties/it/radisson-collection-roma
       "guest_country_code": "fr",
       "guest_avatar": null,
       "guest_type": "FAMILIES",
-      "room_id": "128493701",
+      "room_id": 128493701,
       "room_name": "Deluxe Double Room with Colosseum View",
       "language": "fr",
       "review_url": "https://www.booking.com/reviews/it/hotel/radisson-collection-roma-antica.html#1281002934",

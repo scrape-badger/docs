@@ -32,7 +32,7 @@ target an exact area instead of relying on free-text geocoding.
   Matching destinations, best match first.
 
   <Expandable title="Destination">
-    <ResponseField name="dest_id" type="string">Booking destination id — pass to [`/search`](/api-reference/endpoint/booking/search) with `dest_type`.</ResponseField>
+    <ResponseField name="dest_id" type="integer">Booking destination id — pass to [`/search`](/api-reference/endpoint/booking/search) with `dest_type`.</ResponseField>
     <ResponseField name="dest_type" type="string">One of `CITY`, `DISTRICT`, `AIRPORT`, `LANDMARK`, `REGION`.</ResponseField>
     <ResponseField name="name" type="string">Destination name, e.g. `Amsterdam`.</ResponseField>
     <ResponseField name="label" type="string">Full label, e.g. `Amsterdam, Noord-Holland, Netherlands`.</ResponseField>
@@ -103,7 +103,7 @@ curl "https://scrapebadger.com/v1/booking/destinations?query=amsterd&limit=5" \
   "count": 3,
   "destinations": [
     {
-      "dest_id": "-2140479",
+      "dest_id": -2140479,
       "dest_type": "CITY",
       "name": "Amsterdam",
       "label": "Amsterdam, Noord-Holland, Netherlands",
@@ -116,7 +116,7 @@ curl "https://scrapebadger.com/v1/booking/destinations?query=amsterd&limit=5" \
       "image_url": "https://cf.bstatic.com/xdata/images/city/600x600/688884-amsterdam.jpg"
     },
     {
-      "dest_id": "-2140558",
+      "dest_id": -2140558,
       "dest_type": "AIRPORT",
       "name": "Amsterdam Schiphol Airport",
       "label": "Amsterdam Schiphol Airport, Netherlands",
@@ -129,7 +129,7 @@ curl "https://scrapebadger.com/v1/booking/destinations?query=amsterd&limit=5" \
       "image_url": null
     },
     {
-      "dest_id": "1926",
+      "dest_id": 1926,
       "dest_type": "DISTRICT",
       "name": "Amsterdam City Centre",
       "label": "Amsterdam City Centre, Amsterdam, Netherlands",
