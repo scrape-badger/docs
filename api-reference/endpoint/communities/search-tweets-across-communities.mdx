@@ -2,3 +2,64 @@
 title: Search Tweets Across Communities
 openapi: get /v1/twitter/communities/search_tweets
 ---
+
+## SDKs, CLI and MCP
+
+Python and Node SDK 0.85.0 and later have a typed method. Each tweet is a regular tweet with two more fields, `community_id` and `community_name`.
+
+<CodeGroup>
+
+```python Python
+from scrapebadger import ScrapeBadger
+from scrapebadger.twitter import CommunitySearchTweetType
+
+async with ScrapeBadger(api_key="YOUR_API_KEY") as client:
+    page = await client.twitter.communities.search_tweets_across_communities(
+        "web scraping", tweet_type=CommunitySearchTweetType.LATEST
+    )
+    for tweet in page.data:
+        print(tweet.community_id, tweet.community_name, tweet.text)
+
+    # Next page
+    if page.next_cursor:
+        page2 = await client.twitter.communities.search_tweets_across_communities(
+            "web scraping",
+            tweet_type=CommunitySearchTweetType.LATEST,
+            cursor=page.next_cursor,
+        )
+```
+
+```typescript Node
+import { ScrapeBadger } from "scrapebadger";
+
+const client = new ScrapeBadger({ apiKey: "YOUR_API_KEY" });
+
+const page = await client.twitter.communities.searchTweetsAcrossCommunities("web scraping", {
+  tweetType: "Latest",
+});
+for (const tweet of page.data) {
+  console.log(tweet.community_id, tweet.community_name, tweet.text);
+}
+
+// Next page
+if (page.nextCursor) {
+  const page2 = await client.twitter.communities.searchTweetsAcrossCommunities("web scraping", {
+    tweetType: "Latest",
+    cursor: page.nextCursor,
+  });
+}
+```
+
+```bash CLI
+# scrapebadger-cli 0.36.0 and later
+scrapebadger twitter search-community-tweets "web scraping" --type Latest
+```
+
+</CodeGroup>
+
+`search_tweets_across_communities_all` (Python) and `searchTweetsAcrossCommunitiesAll` (Node) fetch the following pages for you.
+
+| Where | Name |
+|-------|------|
+| Hosted MCP server | `twitter_search_tweets_across_communities` |
+| Local MCP server (`scrapebadger-mcp` 0.11.0 and later) | `search_twitter_community_tweets` |
