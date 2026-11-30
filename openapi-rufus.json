@@ -39,7 +39,9 @@
             "$ref": "#/components/responses/RufusAnswer"
           }
         },
-        "x-availability": "active"
+        "x-availability": "deprecated",
+        "description": "Deprecated. ",
+        "deprecated": true
       },
       "post": {
         "summary": "Ask Amazon Rufus",
@@ -71,7 +73,9 @@
             "$ref": "#/components/responses/RufusAnswer"
           }
         },
-        "x-availability": "active"
+        "x-availability": "deprecated",
+        "description": "Deprecated. ",
+        "deprecated": true
       }
     },
     "/v1/rufus/models": {
@@ -108,7 +112,9 @@
             }
           }
         },
-        "x-availability": "active"
+        "x-availability": "deprecated",
+        "description": "Deprecated. ",
+        "deprecated": true
       }
     }
   },
