@@ -43,7 +43,7 @@ and `slug`.
 
 ## Response
 
-<ResponseField name="property_id" type="string">Booking property id.</ResponseField>
+<ResponseField name="property_id" type="integer">Booking property id.</ResponseField>
 <ResponseField name="name" type="string">Property name.</ResponseField>
 <ResponseField name="slug" type="string">Echo of the requested slug.</ResponseField>
 <ResponseField name="url" type="string">Canonical property URL on booking.com.</ResponseField>
@@ -124,7 +124,7 @@ and `slug`.
   Room types offered.
 
   <Expandable title="Room">
-    <ResponseField name="room_id" type="string">Room id — matches `blocks[].room_id` on [`/search`](/api-reference/endpoint/booking/search).</ResponseField>
+    <ResponseField name="room_id" type="integer">Room id — matches `blocks[].room_id` on [`/search`](/api-reference/endpoint/booking/search).</ResponseField>
     <ResponseField name="room_type_id" type="integer" />
     <ResponseField name="name" type="string">e.g. `Deluxe Double Room`.</ResponseField>
     <ResponseField name="description" type="string" />
@@ -148,7 +148,7 @@ and `slug`.
   Guest Q&A pairs, up to `questions`.
 
   <Expandable title="Question">
-    <ResponseField name="question_id" type="string" />
+    <ResponseField name="question_id" type="integer" />
     <ResponseField name="question" type="string" />
     <ResponseField name="answer" type="string">Property's answer, or `null`.</ResponseField>
     <ResponseField name="asked_at" type="string">ISO 8601 timestamp.</ResponseField>
@@ -195,7 +195,7 @@ curl "https://scrapebadger.com/v1/booking/properties/it/radisson-collection-roma
 
 ```json Response
 {
-  "property_id": "1284937",
+  "property_id": 1284937,
   "name": "Radisson Collection Hotel, Roma Antica",
   "slug": "radisson-collection-roma-antica",
   "url": "https://www.booking.com/hotel/it/radisson-collection-roma-antica.html",
@@ -286,7 +286,7 @@ curl "https://scrapebadger.com/v1/booking/properties/it/radisson-collection-roma
   ],
   "rooms": [
     {
-      "room_id": "128493701",
+      "room_id": 128493701,
       "room_type_id": 8,
       "name": "Deluxe Double Room with Colosseum View",
       "description": "This air-conditioned double room features a seating area, a minibar and a private bathroom with a rain shower. The room looks onto the Colosseum.",
@@ -302,7 +302,7 @@ curl "https://scrapebadger.com/v1/booking/properties/it/radisson-collection-roma
       ]
     },
     {
-      "room_id": "128493705",
+      "room_id": 128493705,
       "room_type_id": 9,
       "name": "Junior Suite",
       "description": "A suite with a separate living area, a terrace and a private bathroom with a bathtub.",
@@ -328,14 +328,14 @@ curl "https://scrapebadger.com/v1/booking/properties/it/radisson-collection-roma
   ],
   "questions": [
     {
-      "question_id": "9182736",
+      "question_id": 9182736,
       "question": "Is the rooftop restaurant open to guests staying on a room-only rate?",
       "answer": "Yes, the rooftop restaurant is open to all in-house guests from 18:00 to 23:00.",
       "asked_at": "2026-06-04T11:22:00Z",
       "answered_at": "2026-06-05T08:14:00Z"
     },
     {
-      "question_id": "9182811",
+      "question_id": 9182811,
       "question": "Do you have connecting rooms for a family of four?",
       "answer": null,
       "asked_at": "2026-08-01T16:40:00Z",

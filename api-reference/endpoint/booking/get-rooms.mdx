@@ -65,7 +65,7 @@ and `slug`.
 
 ## Response
 
-<ResponseField name="property_id" type="string">Booking property id.</ResponseField>
+<ResponseField name="property_id" type="integer">Booking property id.</ResponseField>
 <ResponseField name="name" type="string">Property name.</ResponseField>
 <ResponseField name="slug" type="string">Echo of the requested slug.</ResponseField>
 <ResponseField name="url" type="string">Canonical property URL on booking.com.</ResponseField>
@@ -88,7 +88,7 @@ and `slug`.
   Every room type at the property.
 
   <Expandable title="Room">
-    <ResponseField name="room_id" type="string">Room id — matches `rooms[].room_id` on [`/properties`](/api-reference/endpoint/booking/get-property) and `blocks[].room_id` on [`/search`](/api-reference/endpoint/booking/search).</ResponseField>
+    <ResponseField name="room_id" type="integer">Room id — matches `rooms[].room_id` on [`/properties`](/api-reference/endpoint/booking/get-property) and `blocks[].room_id` on [`/search`](/api-reference/endpoint/booking/search).</ResponseField>
     <ResponseField name="room_type_id" type="integer" />
     <ResponseField name="name" type="string">e.g. `Deluxe Double Room`.</ResponseField>
     <ResponseField name="description" type="string" />
@@ -135,7 +135,7 @@ and `slug`.
 
       <Expandable title="Rate">
         <ResponseField name="block_id" type="string">Booking's rate identifier, `<room_id>_<rate_id>_<occupancy>_<meal_plan_index>_0` — already split into the four fields below.</ResponseField>
-        <ResponseField name="room_id" type="string">Room this rate belongs to.</ResponseField>
+        <ResponseField name="room_id" type="integer">Room this rate belongs to.</ResponseField>
         <ResponseField name="rate_id" type="integer" />
         <ResponseField name="occupancy" type="integer">Guests the rate is priced for.</ResponseField>
         <ResponseField name="meal_plan_index" type="integer">Index into `meal_plans[]`.</ResponseField>
@@ -282,7 +282,7 @@ Trimmed to 2 of 7 rooms and 3 of 30 rates:
 
 ```json Response
 {
-  "property_id": "1284937",
+  "property_id": 1284937,
   "name": "Radisson Collection Hotel, Roma Antica",
   "slug": "radisson-collection-roma-antica",
   "url": "https://www.booking.com/hotel/it/radisson-collection-roma-antica.html",
@@ -297,7 +297,7 @@ Trimmed to 2 of 7 rooms and 3 of 30 rates:
   "rate_count": 30,
   "rooms": [
     {
-      "room_id": "128493701",
+      "room_id": 128493701,
       "room_type_id": 8,
       "name": "Deluxe Double Room with Colosseum View",
       "description": "This air-conditioned double room features a seating area, a minibar and a private bathroom with a rain shower. The room looks onto the Colosseum.",
@@ -342,7 +342,7 @@ Trimmed to 2 of 7 rooms and 3 of 30 rates:
       "rates": [
         {
           "block_id": "128493701_412880094_2_0_0",
-          "room_id": "128493701",
+          "room_id": 128493701,
           "rate_id": 412880094,
           "occupancy": 2,
           "meal_plan_index": 0,
@@ -379,7 +379,7 @@ Trimmed to 2 of 7 rooms and 3 of 30 rates:
         },
         {
           "block_id": "128493701_412880094_2_1_0",
-          "room_id": "128493701",
+          "room_id": 128493701,
           "rate_id": 412880094,
           "occupancy": 2,
           "meal_plan_index": 1,
@@ -403,7 +403,7 @@ Trimmed to 2 of 7 rooms and 3 of 30 rates:
         },
         {
           "block_id": "128493701_412880102_3_0_0",
-          "room_id": "128493701",
+          "room_id": 128493701,
           "rate_id": 412880102,
           "occupancy": 3,
           "meal_plan_index": 0,
@@ -428,7 +428,7 @@ Trimmed to 2 of 7 rooms and 3 of 30 rates:
       ]
     },
     {
-      "room_id": "128493709",
+      "room_id": 128493709,
       "room_type_id": 12,
       "name": "Classic Single Room",
       "description": "A compact air-conditioned single room with a private bathroom and a courtyard outlook.",
