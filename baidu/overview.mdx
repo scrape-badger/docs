@@ -63,6 +63,11 @@ anywhere.
 - **Web search** — organic results with `title`, real `url`, `snippet`,
   `source` (the site name Baidu shows), `date`/`date_at`, `thumbnail` and
   Baidu's own `tpl` template id. Up to **50 results per page**.
+- **Baidu's own cards** — the Baike entry, AI answer, image grid, goods, notes
+  and other cards Baidu mixes into the page come back in `cards`, each with its
+  place on the page, Baidu's template name, heading, real `url` and summary.
+  For a popular term they can fill page 1, so read both lists. See
+  [Baidu's own cards](/api-reference/endpoint/baidu/search#baidus-own-cards).
 - **Language filter** — restrict to simplified (`zh-cn`) or traditional
   (`zh-tw`) Chinese, or leave it open with `all`.
 - **Publish-date window** — `time_from` / `time_to` as Unix timestamps, mapped
