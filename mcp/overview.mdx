@@ -15,7 +15,7 @@ ScrapeBadger provides a hosted MCP (Model Context Protocol) server at `mcp.scrap
 
 <CardGroup cols={3}>
   <Card title="545 MCP tools" icon="wrench">
-    Every ScrapeBadger API endpoint is available as a typed MCP tool with structured parameters, annotations, and output schemas.
+    Every ScrapeBadger API endpoint is available as a typed MCP tool with structured parameters, annotations, and structured JSON results.
   </Card>
   <Card title="Zero Setup" icon="bolt">
     Hosted at mcp.scrapebadger.com — connect Claude with one click, or add one config snippet to any other AI tool.
@@ -180,7 +180,7 @@ Clients that support MCP OAuth can connect without any key handling: add the ser
 The server tracks the latest MCP specification (revision **2026-07-28**):
 
 - **Protocol versions** — speaks the stateless 2026-07-28 revision (per-request versioning, `server/discover`) and serves every earlier revision (2025-11-25, 2025-06-18, …) from the same endpoint, so older clients keep working. Streamable HTTP transport only; the deprecated HTTP+SSE transport is not offered.
-- **Tool metadata** — every tool carries a human-readable `title`, `readOnlyHint`/`destructiveHint`/`openWorldHint` annotations, and an output schema. Tool results are size-capped to stay within client limits, and the tool list is served with cache hints (`ttlMs`/`cacheScope`) for faster clients.
+- **Tool metadata** — every tool carries a human-readable `title` and `readOnlyHint`/`destructiveHint`/`openWorldHint` annotations. A result that is a JSON object comes back as `structuredContent` as well as text. Tool results are size-capped to stay within client limits, and the tool list is served with cache hints (`ttlMs`/`cacheScope`) for faster clients.
 - **OAuth 2.1** — authorization code + PKCE (S256), refresh-token rotation, RFC 8414 authorization-server metadata, RFC 9728 protected-resource metadata, RFC 8707 resource indicators, RFC 9207 `iss` authorization responses, and Client ID Metadata Documents (HTTPS-URL client ids, the 2026-07-28 successor to Dynamic Client Registration — which remains supported for older clients). Loopback redirect URIs match on any port (RFC 8252 §7.3), so native clients that pick a port at sign-in time work, and DCR clients that ask for `client_secret_basic` / `client_secret_post` receive a client secret.
 
 ## MCP Endpoint
@@ -193,19 +193,20 @@ Health check: `https://mcp.scrapebadger.com/health`
 
 ## Tool discovery and toolsets
 
-Listing every tool up front would put ~115k tokens of tool schemas into your agent's context before it reads your message. Some clients also cap the number of tools they pass on (Cursor reportedly at 40). So by default the endpoint lists only eight small helper tools. Your agent reaches every endpoint through them:
+Listing every tool up front would put ~115k tokens of tool schemas into your agent's context before it reads your message. Some clients also cap the number of tools they pass on (Cursor reportedly at 40). So by default the endpoint lists only nine small helper tools. Your agent reaches every endpoint through them:
 
 1. `search_endpoints("google maps reviews")` finds the tool.
-2. `describe_endpoint("google_maps_reviews")` returns its parameters, credit cost and latency.
+2. `describe_endpoint("google_maps_reviews")` returns its parameters, the response shape (keys and types of a real response), credit cost and latency.
 3. `call_endpoint("google_maps_reviews", {...})` runs it. Use `jq`, `fields` or `max_items` to trim the response.
+4. `call_endpoints([...])` runs up to 50 calls in one tool call, in parallel.
 
-The other helpers are `quote_call`, `get_request`, `get_account_info`, `report_bug` and `send_feedback`. All are free.
+The other helpers are `quote_call`, `get_request`, `get_account_info`, `report_bug` and `send_feedback`. The helpers are free; `call_endpoint` and `call_endpoints` bill the calls they run.
 
 To have specific APIs' tools listed directly, add `apis` to the URL:
 
 | URL | Tools listed | Approx. context |
 |-----|--------------|-----------------|
-| `https://mcp.scrapebadger.com/mcp` | 8 helpers (default) | ~2k tokens |
+| `https://mcp.scrapebadger.com/mcp` | 9 helpers (default) | ~2k tokens |
 | `https://mcp.scrapebadger.com/mcp?apis=google,amazon` | helpers + Google and Amazon tools | ~17k tokens |
 | `https://mcp.scrapebadger.com/mcp?apis=github` | helpers + `github_get_profile` and `github_get_repository` | Two additional tool schemas |
 | `https://mcp.scrapebadger.com/mcp?apis=all` | every tool | ~115k tokens |
@@ -216,12 +217,21 @@ Use the API names `search_endpoints` returns (`google`, `google-play`, `amazon`,
 
 `https://mcp.scrapebadger.com/mcp/lean` serves only the helper tools, for clients that load every tool definition into context:
 - `search_endpoints` and `describe_endpoint`
-- `quote_call` and `call_endpoint`
+- `quote_call`, `call_endpoint` and `call_endpoints`
 - `get_request`
 - `report_bug` and `send_feedback`
 - `get_account_info`
 
 It reaches every endpoint through `call_endpoint`. Both endpoints return oversized results as a preview; call again with `jq`, `fields` or `max_items` to get the part you need (the new call is billed, because results are not stored). Long calls return a `request_id`. See [AI Agents](/ai-agents).
+
+### Code Mode and many calls at once
+
+Some clients have the model write code that calls MCP tools instead of calling them one at a time: Cloudflare Code Mode, Claude's programmatic tool calling, Codex code mode. ScrapeBadger works with them as is:
+
+- **Structured results.** A tool result that is a JSON object comes back as `structuredContent`, so code gets the object itself, not a string to parse. Tools declare no output schema; `describe_endpoint` shows the shape instead.
+- **Response shapes.** `describe_endpoint` returns `response_shape`, the keys and types of a real response with no values, so code can name fields before the first billed call.
+- **Batches.** `call_endpoints` takes up to 50 `{name, params, jq, fields, max_items}` calls and runs as many at once as your account's [max concurrency](/concurrency) allows (at most 10). `jq`, `fields` and `max_items` given at the top apply to every call that sets none. Each call is billed as if made alone. The answer fits in about 25k tokens, split evenly across the calls, so trim each result. A call still running after about 45 seconds comes back with its `request_id` for `get_request`; calls not started by then come back `not_started` and are not billed.
+- **Bursts.** When a script sends more calls at once than your max concurrency allows, the server waits up to 30 seconds for a free slot before it returns the `429`. Those waits are not billed.
 
 
 ## Vinted mobile reads
