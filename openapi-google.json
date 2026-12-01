@@ -4655,151 +4655,6 @@
         "x-availability": "active"
       }
     },
-    "/v1/google/local/search": {
-      "get": {
-        "tags": [
-          "Google Local"
-        ],
-        "summary": "Google Local Pack search",
-        "description": "Return Google Local Pack listings for a query.\n\nUnlike ``/v1/google/maps/search`` (which targets the Maps Protobuf API and\nis keyed by ``data_id``), this endpoint follows the Web SERP ``tbm=lcl``\nmode \u2014 the same data that populates the \"Places\" block inside regular\nsearch results. Use it when you care about ranking relative to a SERP\nquery (e.g. SEO/local-SEO research), not when you need full place\nmetadata.",
-        "operationId": "local_search_api_v1_local_search_get",
-        "parameters": [
-          {
-            "name": "q",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "description": "Search query (e.g. 'pizza in New York')",
-              "title": "Q"
-            },
-            "description": "Search query (e.g. 'pizza in New York')"
-          },
-          {
-            "name": "gl",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "description": "Country code",
-              "default": "us",
-              "title": "Gl"
-            },
-            "description": "Country code"
-          },
-          {
-            "name": "hl",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "description": "Language code",
-              "default": "en",
-              "title": "Hl"
-            },
-            "description": "Language code"
-          },
-          {
-            "name": "domain",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "description": "Google domain",
-              "default": "google.com",
-              "title": "Domain"
-            },
-            "description": "Google domain"
-          },
-          {
-            "name": "location",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "City-level geo-targeting (e.g. 'New York, USA')",
-              "title": "Location"
-            },
-            "description": "City-level geo-targeting (e.g. 'New York, USA')"
-          },
-          {
-            "name": "uule",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "UULE encoded location",
-              "title": "Uule"
-            },
-            "description": "UULE encoded location"
-          },
-          {
-            "name": "num",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "maximum": 100,
-              "minimum": 1,
-              "description": "Results per page",
-              "default": 20,
-              "title": "Num"
-            },
-            "description": "Results per page"
-          },
-          {
-            "name": "start",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "minimum": 0,
-              "description": "Pagination offset",
-              "default": 0,
-              "title": "Start"
-            },
-            "description": "Pagination offset"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GoogleLocalResponse"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        },
-        "x-availability": "active"
-      }
-    },
     "/v1/google/products/detail": {
       "get": {
         "tags": [
@@ -7736,26 +7591,6 @@
         "title": "GoogleFlightsResponse",
         "description": "Response for GET /api/v1/flights/search."
       },
-      "GoogleLocalResponse": {
-        "properties": {
-          "search_information": {
-            "$ref": "#/components/schemas/SearchInformation"
-          },
-          "local_results": {
-            "items": {
-              "$ref": "#/components/schemas/LocalResult"
-            },
-            "type": "array",
-            "title": "Local Results"
-          }
-        },
-        "type": "object",
-        "required": [
-          "search_information"
-        ],
-        "title": "GoogleLocalResponse",
-        "description": "Response for GET /api/v1/local/search."
-      },
       "GoogleSearchResponse": {
         "properties": {
           "search_information": {
@@ -9160,10 +8995,35 @@
         "description": "A price expressed both as the raw display string and a numeric value."
       },
       "LocalResult": {
+        "description": "One business in the Local Pack, the places Google shows for a query\nwith local intent, in the order shown. Pass ``data_id`` to the Maps\nplace and reviews endpoints for the full listing.",
         "properties": {
+          "rank": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Rank"
+          },
+          "position": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Position"
+          },
           "title": {
-            "type": "string",
-            "title": "Title"
+            "title": "Title",
+            "type": "string"
           },
           "place_id": {
             "anyOf": [
@@ -9174,7 +9034,35 @@
                 "type": "null"
               }
             ],
+            "default": null,
+            "description": "Google CID (ludocid) of the place, as a decimal string.",
             "title": "Place Id"
+          },
+          "place_id_search": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Google Maps URL of the place (https://maps.google.com/?cid=<place_id>).",
+            "title": "Place Id Search"
+          },
+          "data_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Google Maps feature id of the place (0x\u2026:0x\u2026), the data_id that /v1/google/maps/place and /v1/google/maps/reviews take.",
+            "title": "Data Id"
           },
           "rating": {
             "anyOf": [
@@ -9185,6 +9073,7 @@
                 "type": "null"
               }
             ],
+            "default": null,
             "title": "Rating"
           },
           "reviews": {
@@ -9196,7 +9085,33 @@
                 "type": "null"
               }
             ],
+            "default": null,
             "title": "Reviews"
+          },
+          "price": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Price tier painted on the card (\"$\", \"$$\", \"$10\u201320\", \u2026).",
+            "title": "Price"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
           },
           "address": {
             "anyOf": [
@@ -9207,6 +9122,7 @@
                 "type": "null"
               }
             ],
+            "default": null,
             "title": "Address"
           },
           "phone": {
@@ -9218,7 +9134,20 @@
                 "type": "null"
               }
             ],
+            "default": null,
             "title": "Phone"
+          },
+          "website": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Website"
           },
           "type": {
             "anyOf": [
@@ -9229,7 +9158,58 @@
                 "type": "null"
               }
             ],
+            "default": null,
             "title": "Type"
+          },
+          "thumbnail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Thumbnail"
+          },
+          "hours": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Hours"
+          },
+          "open_state": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Human-readable open/closed chip (\"Open \u00b7 Closes 6 PM\").",
+            "title": "Open State"
+          },
+          "service_options": {
+            "description": "\"Dine-in\", \"Takeout\", \"Delivery\" chips beneath each card.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Service Options",
+            "type": "array"
+          },
+          "sponsored": {
+            "default": false,
+            "title": "Sponsored",
+            "type": "boolean"
           },
           "gps_coordinates": {
             "anyOf": [
@@ -9239,15 +9219,15 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "default": null
           }
         },
-        "type": "object",
         "required": [
           "title"
         ],
         "title": "LocalResult",
-        "description": "Local pack result."
+        "type": "object"
       },
       "MapsLocationDetails": {
         "properties": {
