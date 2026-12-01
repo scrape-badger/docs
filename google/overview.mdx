@@ -7,7 +7,7 @@ import AsyncRequests from "/snippets/async-requests.mdx";
 
 ## Scraper API for Google
 
-Programmatic access to **16 Google product APIs** with structured JSON responses. The ScrapeBadger Google Scraper handles SearchGuard, proxy rotation, cookie warmup, and IP rotation on 429 automatically — you just call the endpoint.
+Programmatic access to **16 Google product APIs** with structured JSON responses. Blocks, rate limits and retries are handled for you — you just call the endpoint.
 
 <CardGroup cols={3}>
   <Card title="Google SERP API on GitHub" icon="github" href="https://github.com/scrape-badger/google-serp-api">
@@ -103,14 +103,9 @@ retained. See
   </Card>
 </CardGroup>
 
-## Anti-Bot Handling
+## Reliability
 
-Google deployed **SearchGuard** in January 2025 — a JS challenge that blocks raw HTTP. The ScrapeBadger Google Scraper bypasses it with a cookie-warmup pattern:
-
-1. First request attempts a **fast HTTP fetch** with cached cookies (~0.2s fast path)
-2. If a SearchGuard challenge is detected, a **browser warmup** solves it
-3. Subsequent requests reuse the warm cookies over HTTP for speed
-4. On **429 or CAPTCHA**, the cached residential proxy session is invalidated to rotate the exit IP, then the retry loop continues (up to 3 IP rotations per request)
+Blocks, CAPTCHAs and rate limits are handled for you: there are no proxies, cookies or browsers to manage on your side, and failed requests are not billed.
 
 ## 185 Google Domains
 
@@ -256,7 +251,7 @@ A full Search query that contains a `site:` operator, such as `"Jane Doe" "Acme"
   <Tab title="Other">
     | Endpoint | Description |
     |---|---|
-    | `GET /v1/google/hotels/search` | Hotel search w/ dates (modes: `ds0` default richest, `rpc`, `fast`, `render` fallback) |
+    | `GET /v1/google/hotels/search` | Hotel search with dates |
     | `GET /v1/google/hotels/details` | Detailed property info |
     | `GET /v1/google/trends/search` | Unified Trends — `data_type` picks TIMESERIES, GEO_MAP, GEO_MAP_0, RELATED_TOPICS, or RELATED_QUERIES |
     | `GET /v1/google/trends/trending-now` | Current trending searches (search_volume + deltas) |

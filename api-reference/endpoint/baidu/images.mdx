@@ -4,8 +4,7 @@ api: "GET https://scrapebadger.com/v1/baidu/images"
 description: "Search Baidu images — full-size image URLs, Baidu-hosted thumbnail copies, pixel dimensions, format and the source page each image came from."
 ---
 
-Search Baidu images. Each result carries the **full-size image URL** (Baidu's
-decoded `objURL`), three Baidu-hosted copies at different sizes, the real pixel
+Search Baidu images. Each result carries the **full-size image URL**, three Baidu-hosted copies at different sizes, the real pixel
 dimensions, the file format, and the page the image was found on.
 
 **Credits:** 5
@@ -147,5 +146,5 @@ data = res.json()
 
 | Status | Meaning |
 | ------ | ------- |
-| `422` | Anti-bot challenge — **not billed**. Retry; it succeeds. |
-| `502` | Baidu's image JSON API returned an unparseable payload. Retry. |
+| `422` | Baidu refused the request this time — **not billed**. Retry; it succeeds. |
+| `502` | Baidu returned image results that could not be read. Retry. |

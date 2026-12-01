@@ -17,8 +17,8 @@ places, top, reels, music, autocomplete).
 <Info>
   All endpoints are `GET`, live under `https://scrapebadger.com/v1/instagram/*`,
   and authenticate with the `X-API-Key` header. **No Instagram account or
-  upstream API key is required** — ScrapeBadger handles authentication, rate
-  limiting, TLS fingerprinting and proxy rotation transparently. Credits are
+  API key is required** — ScrapeBadger handles blocks, retries and rate
+  limits for you. Credits are
   charged per request (see the table below) and reported on the
   `X-Credits-Used` response header.
 </Info>
@@ -91,8 +91,8 @@ places, top, reels, music, autocomplete).
   (opaque next-page token). Every list response is wrapped in
   `{ items, count, next_cursor, has_more }` —
   pass `next_cursor` back as `cursor` to walk forward until `has_more` is
-  `false`. Pass it back **unchanged**: it identifies the session that served the
-  page, because Instagram's own cursors only continue on that session.
+  `false`. Pass it back **unchanged**: the next page can only be fetched with
+  the cursor exactly as it was returned.
 - **Page sizes.** `amount` is a target. Hashtag feeds and `/videos` return
   whole Instagram pages, so a page can hold a few more items than `amount`;
   nothing is skipped between pages.

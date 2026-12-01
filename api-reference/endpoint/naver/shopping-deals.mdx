@@ -17,7 +17,7 @@ Fetch Naver Shopping's **curated deal products** (the `bestdeal` vertical). The 
 ## Query Parameters
 
 <ParamField query="gender" type="string" required>
-  `M` or `F`. A blank gender returns an empty list upstream.
+  `M` or `F`. A blank gender returns an empty list.
 </ParamField>
 
 ## Response
@@ -110,5 +110,5 @@ data = res.json()
 
 | Status | Meaning |
 | ------ | ------- |
-| `422` | Naver served a challenge instead of content — **not billed**. Retry; it succeeds. |
-| `502` | Unexpected upstream failure — **not billed**. |
+| `422` | Naver refused this request — **not billed**. Retry; it usually succeeds. |
+| `502` | Naver returned an unexpected response — **not billed**. Retry shortly. |

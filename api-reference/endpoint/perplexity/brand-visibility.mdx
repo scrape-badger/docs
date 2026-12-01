@@ -14,8 +14,8 @@ Accepts `GET` (query params) or `POST` (JSON body).
 **Credits:** 25
 
 <Warning>
-  A call can take up to about 75 s while exits are tried, so set your client
-  timeout to at least 90 s. Every call renders a fresh answer: nothing is
+  A call can take up to about 75 s, so set your client
+  timeout to at least 90 s. Every call gets a fresh answer: nothing is
   cached, so the same prompt sent again gets a new answer and is billed again.
 </Warning>
 
@@ -52,18 +52,18 @@ Accepts `GET` (query params) or `POST` (JSON body).
 </ParamField>
 
 <ParamField query="country" type="string">
-  ISO-3166 alpha-2 market, e.g. `US`, `DE`, `JP`. Sets the ask's language and
-  timezone (e.g. `DE`: `de-DE`, `Europe/Berlin`). Omit it and the market whose
-  exits answer best right now is used.
+  ISO-3166 alpha-2 country to ask from, e.g. `US`, `DE`, `JP`. Sets the ask's
+  language and timezone (e.g. `DE`: `de-DE`, `Europe/Berlin`). Omit it and the
+  market that is answering best right now is used.
 
-  The egress is **best-effort**: when that market has no exit left, another one
+  The country is **best-effort**: when that market is unavailable, another one
   carries the ask and the response `country` says which. Set `strict_country`
   to forbid that.
 </ParamField>
 
 <ParamField query="strict_country" type="boolean" default="false">
-  Answer only from an exit in `country`, never another one. When no exit there
-  answers in time the call fails with **`503`** and
+  Answer only from `country`, never from another country. When that country is
+  unavailable right now the call fails with **`503`** and
   `detail.code = "country_unavailable"`. It is **not billed** (only `2xx`
   responses are). Requires `country` — `400` otherwise. A JSON `boolean` on
   `POST`.
@@ -72,8 +72,8 @@ Accepts `GET` (query params) or `POST` (JSON body).
 <ParamField query="location" type="string">
   Where the asker is. Perplexity answers a local question (`best dentist`,
   `popular cafes`, `moving companies`) for this place. Without it, that place
-  is the exit's city, which changes from call to call (a `JP` exit can be in
-  Hamamatsu one call and Atsugi the next). Set it when you track a local
+  can change from call to call (a `JP` ask can be answered for Hamamatsu one
+  call and Atsugi the next). Set it when you track a local
   prompt, so every sample is about the same place.
 
   A city from the list below, or `lat,lng` in decimal degrees (up to 8 decimal
@@ -82,8 +82,8 @@ Accepts `GET` (query params) or `POST` (JSON body).
   `new-york`. Any other value is a **`400`**, not billed. A JSON `string` on
   `POST`.
 
-  It does not change the egress. `country` still picks the exit and the answer
-  language, so pair the two: `country=JP&location=tokyo`. Questions that are
+  It does not change the country the question is asked from: `country` still
+  picks that and the answer language, so pair the two: `country=JP&location=tokyo`. Questions that are
   not local are unaffected.
 
   <Expandable title="Cities">
@@ -168,8 +168,8 @@ print(data["country"], data["mentioned"], data["share_of_voice_pct"])
 
 ## Strict country
 
-By default `country` is best-effort, so a market that is short of exits still
-gets an answer, from another market. Check the response `country` to see which
+By default `country` is best-effort, so when a market is unavailable the ask
+still gets an answer, from another market. Check the response `country` to see which
 one answered. When the market matters more than the answer (local rankings,
 per-country visibility tracking), set `strict_country=true`:
 
@@ -183,14 +183,14 @@ curl -G "https://scrapebadger.com/v1/perplexity/brand-visibility" \
   --max-time 120
 ```
 
-If no exit in that market answers in time you get a `503`, which is not billed.
+If that market is unavailable right now you get a `503`, which is not billed.
 Retry later rather than dropping `strict_country`:
 
 ```json 503 Response
 {
   "detail": {
     "code": "country_unavailable",
-    "message": "no DE exit answered in 16 attempts {...}; strict_country never falls back to another country"
+    "message": "..."
   }
 }
 ```
@@ -198,8 +198,8 @@ Retry later rather than dropping `strict_country`:
 ## Location
 
 A local prompt, such as `best dentist`, gets an answer for the asker's city.
-Without `location`, that is the exit's city, so the brands named change with
-it between calls. Set `location` to track one place:
+Without `location`, that city can change between calls, and the brands named
+change with it. Set `location` to track one place:
 
 ```bash
 curl -G "https://scrapebadger.com/v1/perplexity/brand-visibility" \

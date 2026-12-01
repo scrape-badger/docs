@@ -56,7 +56,7 @@ Accepts `GET` (query params) or `POST` (JSON body).
 </ParamField>
 
 <ParamField query="country" type="string" default="US">
-  ISO-3166 alpha-2 egress country. Visibility often differs by market.
+  ISO-3166 alpha-2 country to ask from. Visibility often differs by market.
 </ParamField>
 
 <ParamField query="web_search" type="string" default="force">
@@ -123,7 +123,7 @@ Accepts `GET` (query params) or `POST` (JSON body).
 
 <ResponseField name="web_search_triggered" type="boolean">Whether ChatGPT actually browsed the web.</ResponseField>
 <ResponseField name="model" type="string | null">Which model answered, e.g. `gpt-5-5`.</ResponseField>
-<ResponseField name="country" type="string">Echo of the egress country used.</ResponseField>
+<ResponseField name="country" type="string">Echo of the country the question was asked from.</ResponseField>
 <ResponseField name="latency_ms" type="integer">End-to-end time in milliseconds.</ResponseField>
 <ResponseField name="created_utc" type="number | null">Answer creation time as a Unix timestamp.</ResponseField>
 <ResponseField name="created_at" type="string | null">Answer creation time as an ISO-8601 UTC string.</ResponseField>

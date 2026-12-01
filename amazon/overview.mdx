@@ -7,7 +7,7 @@ import AsyncRequests from "/snippets/async-requests.mdx";
 
 ## Scraper API for Amazon
 
-Search products, fetch full product detail, list offers and reviews, pull bestsellers, new releases, and deals, and retrieve seller storefronts from Amazon — the world's largest online marketplace. The API handles authentication, anti-bot bypass, and marketplace routing automatically.
+Search products, fetch full product detail, list offers and reviews, pull bestsellers, new releases, and deals, and retrieve seller storefronts from Amazon — the world's largest online marketplace. The API handles blocks, retries, and marketplace localisation for you.
 
 <Card title="Code examples on GitHub" icon="github" href="https://github.com/scrape-badger/amazon-scraper-api">
   Runnable Python, Node.js and cURL examples for the Amazon endpoints, with real output samples, in scrape-badger/amazon-scraper-api.
@@ -19,8 +19,8 @@ Search products, fetch full product detail, list offers and reviews, pull bestse
   <Card title="20 Marketplaces" icon="earth-americas">
     Access all major Amazon marketplaces including US, UK, DE, FR, IT, ES, JP, CA, IN, AU, and more.
   </Card>
-  <Card title="Anti-Bot Bypass" icon="shield-halved">
-    Automatic AWS WAF bypass via Chrome TLS impersonation, fresh residential sessions, and origin warmup.
+  <Card title="Reliable Access" icon="shield-halved">
+    Blocks, retries, and rate limits are handled for you; failed requests are not billed.
   </Card>
   <Card title="Rich Product Data" icon="box">
     Variants, badges, buybox, best-seller ranks, A+ content, specs, and frequently-bought-together.
@@ -28,8 +28,8 @@ Search products, fetch full product detail, list offers and reviews, pull bestse
   <Card title="Structured Data" icon="database">
     Clean JSON responses with normalized prices, ratings, reviews, offers, and seller feedback.
   </Card>
-  <Card title="Country Proxies" icon="globe">
-    Requests are routed through residential proxies matching the target marketplace for accurate pricing.
+  <Card title="Local Results" icon="globe">
+    Each request is answered for the marketplace's own country, so prices and availability match what local shoppers see.
   </Card>
   <Card title="SDK Support" icon="code">
     First-class support via the ScrapeBadger Node.js and Python SDKs.
@@ -144,12 +144,12 @@ curl "https://scrapebadger.com/v1/amazon/search?query=laptop" \
   -H "X-API-Key: YOUR_API_KEY"
 ```
 
-## Anti-Bot Handling
+## Reliability
 
-Amazon protects its catalog with AWS WAF, IP-reputation scoring, and TLS/HTTP-2 fingerprinting. ScrapeBadger clears these automatically using Chrome TLS impersonation on fresh **residential** sessions matched to the target marketplace, plus an origin-warmup step that seeds a clean WAF-passing session before guarded endpoints (offers, autocomplete) are fetched. You never need to manage proxies, sessions, or CAPTCHAs.
+Blocks and retries are handled for you, and failed requests are not billed. There are no proxies, CAPTCHAs, or Amazon credentials to manage on your side.
 
 <Note>
-  For accurate pricing and availability, requests are routed through residential proxies in the marketplace's country. This is handled automatically based on the `domain` parameter.
+  For accurate pricing and availability, each request is made from the marketplace's country. This is handled automatically based on the `domain` parameter.
 </Note>
 
 ## Run this asynchronously

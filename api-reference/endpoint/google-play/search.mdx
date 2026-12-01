@@ -122,10 +122,8 @@ apps = res.json()["apps"]
 ## Result depth
 
 <Warning>
-  Play server-renders about **30 results** per query and exposes no page
-  number — its infinite-scroll continuation is a cluster RPC Google no longer
-  accepts from outside its own client, so there is deliberately no `page`
-  parameter. Widen a result set with
+  Play returns about **30 results** per query and has no further pages, so
+  there is deliberately no `page` parameter. Widen a result set with
   [`/apps/{id}/similar`](/api-reference/endpoint/google-play/get-similar) and
   [`/developers/{id}`](/api-reference/endpoint/google-play/get-developer).
 </Warning>

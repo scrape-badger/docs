@@ -20,7 +20,7 @@ layover itineraries, so for price monitoring pass **`sort_by=price`** to get the
 cheapest first, plus a richer `price_insights` — Google's own `lowest_price`,
 `typical_price_range`, and `price_history`.
 
-`sort_by=price` runs a heavier render, so it is slower than the default and, if
+`sort_by=price` is slower than the default and, if
 Google is slow to respond, falls back to the `top` set for that call. It applies
 to the round-trip / one-way initial search (not the `departure_token` return-leg
 step). A few extreme self-transfer fares Google labels "price unavailable" are

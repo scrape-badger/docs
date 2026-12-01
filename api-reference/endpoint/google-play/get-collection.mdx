@@ -1,7 +1,7 @@
 ---
 title: "Top Charts"
 api: "GET https://scrapebadger.com/v1/google-play/collections/{collection}"
-description: "Google Play top charts — currently unavailable, because Play renders the ranking client-side. Returns 422 (not billed)."
+description: "Google Play top charts — currently unavailable. Returns 422 (not billed)."
 ---
 
 Top charts for a category and country.
@@ -10,12 +10,10 @@ Top charts for a category and country.
   **This endpoint currently returns `422` for every request, and `422` is not
   billed.**
 
-  Google Play no longer server-renders the top-chart ranking. The category page
-  carries the chart *tabs* — their ids and labels are in the payload — but the
-  item list is empty and filled in client-side. That was confirmed across
-  `GAME`/US, `COMMUNICATION`/US and `GAME`/DE, so it is Play's rendering model
-  and not a per-page fluke. The legacy `/store/apps/collection/{id}` URLs still
-  answer `200` but serve an empty shell.
+  Google Play no longer exposes the top-chart ranking to this API: the chart
+  *tabs* are there — their ids and labels are in the payload — but the ranked
+  item list comes back empty. That was confirmed across `GAME`/US,
+  `COMMUNICATION`/US and `GAME`/DE, so it is not a per-page fluke.
 
   Use
   [`/categories/{category_id}`](/api-reference/endpoint/google-play/browse-category)
@@ -100,7 +98,7 @@ res = requests.get(
 
 ```json Response (current behaviour)
 {
-  "detail": "Google Play renders the topselling_free chart client-side; no server-side ranking is available for category GAME. Use /categories/GAME for that category's apps."
+  "detail": "... Use /categories/GAME for that category's apps."
 }
 ```
 
@@ -110,4 +108,4 @@ res = requests.get(
 | ------ | ------- |
 | `400` | Unknown collection id. |
 | `422` | Play renders this chart client-side — **not billed**. Retrying will not help; use `/categories/{id}`. |
-| `502` | Unexpected upstream failure — **not billed**. |
+| `502` | Google Play could not be read this time — **not billed**. Retry. |

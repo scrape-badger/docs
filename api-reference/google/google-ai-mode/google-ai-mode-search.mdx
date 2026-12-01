@@ -7,10 +7,7 @@ openapi: "GET /v1/google/ai-mode/search"
 ## Country and language
 
 `gl` and `hl` are passed to Google as its country (market) and language
-parameters. They shape the answer Google writes. They do **not** choose where
-the request exits from: AI Mode is answered from a pool of pre-warmed Google
-sessions whose exits are in a fixed set of countries, so do not expect the exit
-IP to be in the `gl` country.
+parameters. They shape the answer Google writes.
 
 To answer as if the user were in a particular city or district, use
 [location targeting](#location-targeting).
@@ -18,8 +15,7 @@ To answer as if the user were in a particular city or district, use
 ## Location targeting
 
 AI Mode answers "near me" and other local questions for the place you give it,
-down to the city or district, whatever country the request exits from. Pass
-**one** of these:
+down to the city or district. Pass **one** of these:
 
 | Parameter | Value |
 |---|---|
@@ -153,8 +149,8 @@ A `lat` or `lon` outside its range fails standard parameter validation, also
 with `422`.
 
 A located request that cannot be answered right now returns `503`. Located
-requests have no fallback to a browser render, so they can return `503` where
-the same question without a location would have been answered. They are not
+requests can return `503` where the same question without a location would
+have been answered. They are not
 billed; retry as described below.
 
 ## Temporary unavailability

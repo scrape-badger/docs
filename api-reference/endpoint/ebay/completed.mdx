@@ -121,7 +121,7 @@ Identical shape to [`/v1/ebay/search`](/api-reference/endpoint/ebay/search), exc
     <ResponseField name="sold_date_at" type="string">ISO date of eBay's "Sold" label, e.g. `2026-08-19`: a day the item sold, on the marketplace's calendar. On a multi-quantity listing eBay labels an earlier sale, months before `ended_at` at times. On non-English marketplaces it is the day `ended_at` falls on in Europe/Berlin.</ResponseField>
     <ResponseField name="ended_at" type="string">When eBay last closed this listing out, in UTC to the minute, e.g. `2026-08-19T14:31:00Z`: the listing's end, or the latest sale on a multi-quantity listing that is still live. Results are ordered by it, newest first.</ResponseField>
     <ResponseField name="seller_name" type="string">Seller username (nullable).</ResponseField>
-    <ResponseField name="is_sponsored" type="boolean">Always `null`. eBay renders its "Sponsored" badge into every card as anti-scraping bait, so promoted placements cannot be distinguished from organic results.</ResponseField>
+    <ResponseField name="is_sponsored" type="boolean">Always `null`. eBay's result cards do not reliably mark sponsored placements, so promoted placements cannot be distinguished from organic results.</ResponseField>
   </Expandable>
 </ResponseField>
 <ResponseField name="facets" type="object">Available filter facets keyed by name.</ResponseField>
@@ -181,7 +181,7 @@ curl --get 'https://scrapebadger.com/v1/ebay/completed' \
 
 Every result is one of that seller's sales, and `seller_name` says so. Add
 `query`, `category_id`, `condition` or a price range to narrow it down. eBay
-handles the request; no eBay account or cookies are needed on your side. How
+handles the request; no eBay account is needed on your side. How
 far back it reaches is eBay's own sold history for that marketplace.
 
 ## Fetching every sold listing

@@ -9,7 +9,7 @@ import AsyncRequests from "/snippets/async-requests.mdx";
 
 The ScrapeBadger **Meta AI API** sends a prompt to the real **Meta AI** assistant at `meta.ai` (the Muse Spark model family) and returns its answer as structured JSON. This is the consumer assistant people use on meta.ai, not Meta's developer model API.
 
-Requests are **anonymous**: you need no Meta account, Meta app, or cookies. You authenticate only with your ScrapeBadger API key. ScrapeBadger runs the live meta.ai session, the residential exit, and the answer capture.
+Requests are **anonymous**: you need no Meta account or Meta app. You authenticate only with your ScrapeBadger API key, and ScrapeBadger handles the rest.
 
 <Info>
   All endpoints live under `https://scrapebadger.com/v1/meta-ai/*` and authenticate with the `X-API-Key` header. `/ask` accepts `GET` with query parameters or `POST` with the same fields in a JSON body. Successful responses report the credits charged on the `X-Credits-Used` response header.
@@ -27,9 +27,9 @@ Requests are **anonymous**: you need no Meta account, Meta app, or cookies. You 
 
 - **Real Meta AI answers** come from the meta.ai assistant itself, not a generic model imitating it.
 - **Web-grounded answers with citations**: for current questions, Meta AI searches the web, and the answer cites its sources as inline Markdown links, such as `[1](https://…)`.
-- **Country targeting**: `country` picks the country the question is asked from, so local questions get local answers. US, GB, and CA are served. Meta AI does not serve its assistant on every country's exits; see the caveat below.
-- **Traceable responses**: `conversation_id` identifies each exchange. `used_dom_fallback` shows how the answer was recovered.
-- **No Meta account**: access is anonymous on the upstream side.
+- **Country targeting**: `country` picks the country the question is asked from, so local questions get local answers. US, GB, and CA are served. Meta AI does not serve its assistant in every country; see the caveat below.
+- **Traceable responses**: `conversation_id` identifies each exchange.
+- **No Meta account**: you never sign in to Meta or register a Meta app.
 
 ## Honesty caveat
 
@@ -38,7 +38,7 @@ Requests are **anonymous**: you need no Meta account, Meta app, or cookies. You 
 
   `answer` is Markdown-style text. Meta AI decides when to search the web, and source links appear inline in the text. The API does not return a separate structured citation list.
 
-  Meta AI is not served everywhere. In our testing, German (`DE`) and French (`FR`) exits did not show the assistant, and those asks fail with an unbilled `502`.
+  Meta AI is not served everywhere. In our testing, Meta AI did not answer questions asked from Germany (`DE`) or France (`FR`), and those asks fail with an unbilled `502`.
 
   Meta AI is non-deterministic. The same prompt asked twice can produce different wording.
 </Warning>

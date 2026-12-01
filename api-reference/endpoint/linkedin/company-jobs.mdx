@@ -9,7 +9,7 @@ List a company's public LinkedIn job openings by its numeric `company_id`
 [`/geo/suggest`](/api-reference/endpoint/linkedin/geo-suggest) using
 `type=company`). Returns the same `JobCard` shape as
 [`/jobs/search`](/api-reference/endpoint/linkedin/search-jobs), paginated in
-blocks of 25 via `start`.
+pages of 10 via `start`.
 
 **Credits:** 5
 
@@ -28,7 +28,7 @@ blocks of 25 via `start`.
 ## Query Parameters
 
 <ParamField query="start" type="integer" default="0">
-  Pagination offset — `0`, `25`, `50`, … (page size is 25).
+  Pagination offset. LinkedIn returns pages of 10: the next page is `start` + `meta.result_count`, while `meta.has_more` is `true`.
 </ParamField>
 <ParamField query="country" type="string" default="us">
   Country/locale for the request.

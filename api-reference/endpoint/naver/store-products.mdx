@@ -186,5 +186,5 @@ data = res.json()
 | Status | Meaning |
 | ------ | ------- |
 | `404` | The requested resource does not exist or has been removed. |
-| `422` | Naver served a challenge instead of content — **not billed**. Retry; it succeeds. |
-| `502` | Unexpected upstream failure — **not billed**. |
+| `422` | Naver refused this request — **not billed**. Retry; it usually succeeds. |
+| `502` | Naver returned an unexpected response — **not billed**. Retry shortly. |

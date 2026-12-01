@@ -8,7 +8,7 @@ Search Facebook Marketplace by keyword in one location. Returns structured
 listings with price and currency, photos, place, condition subtitles, delivery
 types, sold/pending state and the seller actor.
 
-This endpoint reads Facebook's public, logged-out Marketplace feed. No Facebook account is needed.
+This endpoint reads Facebook's public Marketplace feed. No Facebook account is needed.
 
 **Credits:** 10
 
@@ -65,7 +65,7 @@ This endpoint reads Facebook's public, logged-out Marketplace feed. No Facebook 
 <ParamField query="strict_filters" type="boolean" default="false">
   Enforce radius, age and explicit price bounds locally. Requests with a radius fetch
   listing details; candidates without verifiable coordinates are excluded. Continuations
-  use overlapping price ranges instead of Facebook's empty logged-out cursor pages.
+  use overlapping price ranges instead of Facebook's empty cursor pages.
 </ParamField>
 
 <ParamField query="include_details" type="boolean" default="false">
@@ -143,9 +143,9 @@ are approximate; this verifies distance from the reported point, not an exact ad
 ## Location targeting
 
 Facebook does not error on an unknown `{location}` — it silently searches a
-**different place** and returns HTTP 200. Which place depends on the exit the
-request went out on, so the same bad input can come back as San Francisco,
-Maryland or Delaware inventory. This endpoint compares the location Facebook
+**different place** and returns HTTP 200. The place varies between requests,
+so the same bad input can come back as San Francisco, Maryland or Delaware
+inventory. This endpoint compares the location Facebook
 echoes back against the one you asked for and returns a `400 invalid_location`
 whenever they differ, so you are never billed for wrong-country inventory:
 
@@ -156,7 +156,7 @@ whenever they differ, so you are never billed for wrong-country inventory:
 }
 ```
 
-Only places Facebook itself has minted a slug for resolve: `london` and
+Only places Facebook itself has created a slug for resolve: `london` and
 `newcastleupontyne` do, `durham` and `sunderland` do not. To cover a town with
 no slug, search a nearby location that does have one and read `city_page_id`
 off the listings — those numeric place ids are valid `location` values:

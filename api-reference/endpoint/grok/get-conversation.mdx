@@ -14,18 +14,18 @@ Retrieve normalized messages from a Grok conversation created by `/ask`.
 
 ## Path Parameters
 
-<ParamField path="conversation_id" type="string" required>The complete opaque ID returned by `/ask`, for example `187055:2121372254449864788`.</ParamField>
+<ParamField path="conversation_id" type="string" required>The `conversation_id` returned by `/ask`, for example `2121372254449864788`.</ParamField>
 
 ## Response
 
 <ResponseField name="conversation_id" type="string">The requested conversation ID.</ResponseField>
 <ResponseField name="messages" type="Message[]">Chronological messages with `id`, `role`, `content`, `file_attachments`, `created_utc` (Unix seconds), and `created_at` (ISO-8601 UTC).</ResponseField>
 <ResponseField name="count" type="integer">Number of returned messages.</ResponseField>
-<ResponseField name="next_cursor" type="string | null">Upstream pagination cursor.</ResponseField>
+<ResponseField name="next_cursor" type="string | null">Grok's pagination cursor.</ResponseField>
 
 ```json Response
 {
-  "conversation_id": "187055:2121372254449864788",
+  "conversation_id": "2121372254449864788",
   "messages": [
     {
       "id": "2121372258530926592",

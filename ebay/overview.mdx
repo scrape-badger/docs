@@ -7,7 +7,7 @@ import AsyncRequests from "/snippets/async-requests.mdx";
 
 ## Scraper API for eBay
 
-Search active listings by keyword or by image, fetch full item detail, list reviews, and retrieve seller profiles, storefronts, and feedback from eBay — one of the world's largest online marketplaces. The API handles authentication, anti-bot bypass, and marketplace routing automatically.
+Search active listings by keyword or by image, fetch full item detail, list reviews, and retrieve seller profiles, storefronts, and feedback from eBay — one of the world's largest online marketplaces. The API handles blocks, retries, and marketplace localisation for you.
 
 <Card title="Code examples on GitHub" icon="github" href="https://github.com/scrape-badger/ebay-scraper">
   Runnable Python, Node.js and cURL examples for the eBay endpoints, with real output samples, in scrape-badger/ebay-scraper.
@@ -23,8 +23,8 @@ Search active listings by keyword or by image, fetch full item detail, list revi
     Search, item detail, reviews and seller data resolve across every supported
     marketplace from a single `domain` parameter.
   </Card>
-  <Card title="Anti-Bot Bypass" icon="shield-halved">
-    Automatic session management, Chrome TLS impersonation, and fingerprint rotation to avoid blocks.
+  <Card title="Reliable Access" icon="shield-halved">
+    Blocks, retries, and rate limits are handled for you; failed requests are not billed.
   </Card>
   <Card title="Rich Item Data" icon="box">
     Prices, conditions, item specifics, shipping options, returns, seller info, ratings, and sold counts.
@@ -32,8 +32,8 @@ Search active listings by keyword or by image, fetch full item detail, list revi
   <Card title="Auction Data" icon="gavel">
     Live auction fields — bid count, time remaining, current high bid, absolute end time, and Buy It Now price — on search cards and item detail.
   </Card>
-  <Card title="Country Proxies" icon="globe">
-    Requests are routed through proxies matching the target marketplace for accurate pricing and availability.
+  <Card title="Local Results" icon="globe">
+    Each request is answered for the marketplace's own country, so prices and availability match what local shoppers see.
   </Card>
   <Card title="SDK Support" icon="code">
     First-class support via the ScrapeBadger Node.js and Python SDKs.
@@ -147,12 +147,12 @@ curl "https://scrapebadger.com/v1/ebay/search?query=laptop" \
   -H "X-API-Key: YOUR_API_KEY"
 ```
 
-## Anti-Bot Handling
+## Reliability
 
-eBay protects its catalog with IP-reputation scoring, TLS/HTTP-2 fingerprinting, and per-domain server-side rendering. ScrapeBadger clears these automatically using Chrome TLS impersonation on sessions matched to the target marketplace. You never need to manage proxies, sessions, or CAPTCHAs.
+Blocks and retries are handled for you, and failed requests are not billed. There are no proxies, CAPTCHAs, or eBay credentials to manage on your side.
 
 <Note>
-  For accurate pricing and availability, requests are routed through proxies in the marketplace's country. This is handled automatically based on the `domain` parameter.
+  For accurate pricing and availability, each request is made from the marketplace's country. This is handled automatically based on the `domain` parameter.
 </Note>
 
 ## Auction Data

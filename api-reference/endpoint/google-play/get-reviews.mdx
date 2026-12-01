@@ -4,7 +4,7 @@ api: "GET https://scrapebadger.com/v1/google-play/apps/{app_id}/reviews"
 description: "Paginated Google Play user reviews with developer replies, sorted by newest, rating or helpfulness."
 ---
 
-Paginated user reviews from Play's own review RPC — up to 150 per page, with
+Paginated user reviews from Google Play — up to 150 per page, with
 developer replies where they exist. Play paginates by continuation token, not
 by page number: pass the previous response's `next_page_token` as `page_token`.
 

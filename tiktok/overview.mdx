@@ -7,7 +7,7 @@ import AsyncRequests from "/snippets/async-requests.mdx";
 
 ## Scraper API for TikTok
 
-Fetch full user profiles, posted videos, comments and replies, video transcripts, hashtag and music detail, run keyword search across videos/users/hashtags, pull trending videos/hashtags/songs, read TikTok Shop's best sellers, categories, product search and product detail, and query TikTok's EU Commercial Content (ad transparency) library. The API handles request signing, anti-bot bypass, and regional proxy routing automatically.
+Fetch full user profiles, posted videos, comments and replies, video transcripts, hashtag and music detail, run keyword search across videos/users/hashtags, pull trending videos/hashtags/songs, read TikTok Shop's best sellers, categories, product search and product detail, and query TikTok's EU Commercial Content (ad transparency) library. The API handles blocks, retries, and regional results for you.
 
 <Card title="Code examples on GitHub" icon="github" href="https://github.com/scrape-badger/tiktok-scraper">
   Runnable Python, Node.js and cURL examples for the TikTok endpoints, with real output samples, in scrape-badger/tiktok-scraper.
@@ -26,7 +26,7 @@ Fetch full user profiles, posted videos, comments and replies, video transcripts
     Keyword search across videos, users, and hashtags, plus a general Top-feed search.
   </Card>
   <Card title="Trending" icon="arrow-trend-up">
-    US mobile discovery videos, hashtags and songs. Historical windows and rank-change deltas are unavailable.
+    US discovery videos, hashtags and songs. Historical windows and rank-change deltas are unavailable.
   </Card>
   <Card title="Ad Transparency" icon="bullhorn">
     Search TikTok's EU Commercial Content Library by keyword or advertiser id.
@@ -38,7 +38,7 @@ Fetch full user profiles, posted videos, comments and replies, video transcripts
 
 ## Supported Regions
 
-TikTok content is region-aware. Use the `region` query parameter (ISO 3166-1 alpha-2) on any endpoint to route the request through a proxy and signer for that locale. It defaults to `US`.
+TikTok content is region-aware. Use the `region` query parameter (ISO 3166-1 alpha-2) on any endpoint to get results for that locale. It defaults to `US`.
 
 <Tip>
   Use the [`/v1/tiktok/regions`](/api-reference/endpoint/tiktok/list-regions) endpoint to get the full list of supported regions (with locale and country code) programmatically.
@@ -121,7 +121,7 @@ curl "https://scrapebadger.com/v1/tiktok/users/charlidamelio?region=US" \
 <Note>
   **TikTok Shop market coverage** — `US`, `GB` and `ID` (Tokopedia) are served for product
   detail, categories, search and best-sellers. The Southeast Asian markets `SG`, `MY`, `PH`,
-  `TH`, `VN` and `JP` are supported via native in-region signing for search, best-sellers and
+  `TH`, `VN` and `JP` are supported for search, best-sellers and
   product detail, each in its local currency. **Taiwan (`region=TW`)** returns HTTP 200 with
   `availability: "not_operated"` and empty results on every Shop endpoint — TikTok operates no
   Shop marketplace there.
@@ -176,16 +176,16 @@ curl "https://scrapebadger.com/v1/tiktok/users/charlidamelio" \
   -H "x-api-key: YOUR_API_KEY"
 ```
 
-## Anti-Bot Handling & Notes
+## Reliability & Notes
 
-TikTok protects its mobile and web APIs with request signing (X-Argus / X-Ladon / X-Gorgon / X-Khronos), device trust, and per-IP reputation scoring. ScrapeBadger clears these automatically — you never need to manage signatures, device registration, proxies, or sessions. Requests are routed through proxies matched to the `region` you request.
+Blocks and retries are handled for you, and failed requests are not billed. There are no proxies or TikTok accounts to manage on your side, and results match the `region` you request.
 
 <Note>
-  **Trending hashtags and trending songs** (`/v1/tiktok/trending/hashtags`, `/v1/tiktok/trending/songs`) are served via an **mobile signer path**. They are ranked by real usage (view counts, distinct-creator counts) rather than the deprecated Creative Center trend lists.
+  **Trending hashtags and trending songs** (`/v1/tiktok/trending/hashtags`, `/v1/tiktok/trending/songs`) are ranked by real usage (view counts, distinct-creator counts) rather than the deprecated Creative Center trend lists.
 </Note>
 
 <Warning>
-  Public followers, following and liked lists use account-free guest requests. TikTok can expose only a subset; hidden/private data returns 403 and temporary upstream failures return 503.
+  Public followers, following and liked lists need no TikTok account. TikTok exposes only a subset; hidden/private data returns 403 and temporary failures return 503.
 </Warning>
 
 ## Run this asynchronously
@@ -208,23 +208,23 @@ TikTok protects its mobile and web APIs with request signing (X-Argus / X-Ladon 
 *ScrapeBadger is an independent tool and is not affiliated with, endorsed by, or sponsored by TikTok. "TikTok" is a trademark of TikTok Ltd. (a ByteDance company), used here only to describe the platform this scraper is designed to work with.*
 
 
-## Guest access and pagination
+## Public access and pagination
 
-Public content uses guest web and mobile providers; you do not need a TikTok
-account. Public followers/following and reposts support pagination. Liked lists
-are available only when the profile exposes them publicly. Hidden/private data
-returns 403, temporarily unavailable data returns 503, and an expired continuation
-cursor returns 410. Pass cursors unchanged with the same resource and region;
-guest continuation state lasts up to 15 minutes and expires when its guest session
-is replaced or the service restarts. Social lists reflect the subset TikTok exposes
-to that guest; they are not a guaranteed complete follower export.
+Public content needs no TikTok account. Public followers/following and reposts
+support pagination. Liked lists are available only when the profile exposes them
+publicly. Hidden/private data returns 403, temporarily unavailable data returns
+503, and an expired continuation cursor returns 410. Pass cursors unchanged with
+the same resource and region; a cursor stays valid for up to 15 minutes and can
+expire sooner. Social lists reflect the subset TikTok exposes to signed-out
+visitors; they are not a guaranteed complete follower export.
 
-Web and mobile responses share the documented models, but optional native-only
-fields may be null. A populated metadata response does not guarantee that a media
-URL is downloadable: TikTok may reject even a fresh CDN URL with 403. Media links
-are upstream references, not a guaranteed download service. Mobile hashtag/song recommendations are not
-historical Creative Center rankings: omit `period`; only US is currently verified.
+All responses share the documented models, but some optional fields may be null.
+A populated metadata response does not guarantee that a media URL is
+downloadable: TikTok may reject even a fresh CDN URL with 403. Media links point
+to TikTok's own CDN; they are not a guaranteed download service. Trending
+hashtag/song rankings are not historical Creative Center rankings: omit `period`;
+only US is currently verified.
 
 For video downloads, fetch video detail and use its matching `video.video.media_headers`
-with `play_addr` or `download_addr`. These anonymous CDN headers are optional: null
-means usable media authorization was not obtained. Refresh detail when links expire.
+with `play_addr` or `download_addr`. These headers are optional: null means no
+usable download authorization came with the video. Refresh detail when links expire.

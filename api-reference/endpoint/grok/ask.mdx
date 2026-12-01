@@ -17,17 +17,17 @@ Ask the real Grok assistant and receive structured JSON with web and X grounding
 ## Parameters
 
 <ParamField query="prompt" type="string" required>The prompt to send. Maximum 4,000 characters.</ParamField>
-<ParamField query="conversation_id" type="string">The complete ID from a previous response. Includes prior-turn context and pins the follow-up to the owning X account.</ParamField>
-<ParamField query="mode" type="string" default="auto">Assistant mode: `auto`, `fast`, or `expert`.</ParamField>
+<ParamField query="conversation_id" type="string">The `conversation_id` of a previous answer. The follow-up continues that conversation with its earlier context.</ParamField>
+<ParamField query="mode" type="string" default="auto">Assistant mode: `auto` (answers in fast mode), `fast`, or `expert`. `expert` can answer `503` (not billed) asking you to retry with `mode=fast`.</ParamField>
 <ParamField query="web_search" type="string" default="auto">`auto` lets Grok decide, `force` requests web and X research, and `off` disables those tools.</ParamField>
 
 ## Response
 
 <ResponseField name="answer" type="string">The answer without thinking text, tool-card markup, or inline citation tags.</ResponseField>
 <ResponseField name="answer_markdown" type="string">The answer with inline citations rendered as Markdown links.</ResponseField>
-<ResponseField name="conversation_id" type="string">Opaque identifier used for follow-ups and conversation history. Preserve the complete value.</ResponseField>
+<ResponseField name="conversation_id" type="string">Grok's conversation id (digits), used for follow-ups and conversation history.</ResponseField>
 <ResponseField name="response_id" type="string | null">Identifier of the assistant response.</ResponseField>
-<ResponseField name="model" type="string">The upstream model option used.</ResponseField>
+<ResponseField name="model" type="string">The Grok model option used.</ResponseField>
 <ResponseField name="mode" type="string">The requested assistant mode.</ResponseField>
 <ResponseField name="citations" type="Citation[]">Inline citation cards with `card_id`, `url`, `domain`, `citation_index`, `start_index`, and `end_index`. X citations can also include `post_id` and `username`.</ResponseField>
 <ResponseField name="search_results" type="SearchResult[]">Web results with `url`, `title`, `snippet`, and `domain`.</ResponseField>
@@ -37,7 +37,7 @@ Ask the real Grok assistant and receive structured JSON with web and X grounding
 <ResponseField name="tool_usages" type="ToolUsage[]">Tool calls with `card_id`, `tool_name`, and parsed `tool_args`.</ResponseField>
 <ResponseField name="web_search_triggered" type="boolean">Whether Grok invoked web search.</ResponseField>
 <ResponseField name="x_search_triggered" type="boolean">Whether Grok invoked X keyword or semantic search.</ResponseField>
-<ResponseField name="truncated" type="boolean">Whether the upstream stream lacked its normal completion marker.</ResponseField>
+<ResponseField name="truncated" type="boolean">Whether Grok's answer ended without its normal completion marker.</ResponseField>
 <ResponseField name="elapsed_ms" type="integer">End-to-end time in milliseconds.</ResponseField>
 
 ## Example
@@ -82,7 +82,7 @@ print(res.json()["answer"])
 {
   "answer": "The capital of Lithuania is Vilnius.",
   "answer_markdown": "The capital of Lithuania is Vilnius.",
-  "conversation_id": "187055:2121372254449864788",
+  "conversation_id": "2121372254449864788",
   "response_id": "2121372258530926593",
   "model": "grok-3-latest",
   "mode": "fast",

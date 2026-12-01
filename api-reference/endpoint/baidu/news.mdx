@@ -28,7 +28,7 @@ a `baidu.com` redirect.
 </ParamField>
 
 <ParamField query="sort" type="string" default="relevance">
-  Result ordering. `relevance` (Baidu's default ranking) or `time` (most recent
+  Result ordering. `relevance` (Baidu's order, the default) or `time` (newest
   first).
 </ParamField>
 
@@ -140,5 +140,5 @@ Chinese outlets syndicate the same headline across many domains, and on
 
 | Status | Meaning |
 | ------ | ------- |
-| `422` | Anti-bot challenge — **not billed**. Retry; it succeeds. |
+| `422` | Baidu refused the request this time — **not billed**. Retry; it succeeds. |
 | `502` | Baidu returned a page without the result container. Retry. |

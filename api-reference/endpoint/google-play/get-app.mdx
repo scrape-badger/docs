@@ -47,7 +47,7 @@ declaration, the permission tree and the similar-apps rail.
 
   <Expandable title="Developer">
     <ResponseField name="name" type="string">e.g. `WhatsApp LLC`.</ResponseField>
-    <ResponseField name="developer_id" type="string">Numeric id, for [`/developers/{id}`](/api-reference/endpoint/google-play/get-developer).</ResponseField>
+    <ResponseField name="developer_id" type="string">The id from the app's developer link: numeric only where Play has a custom developer page, otherwise the developer name (e.g. `WhatsApp LLC`). Pass it as-is to [`/developers/{id}`](/api-reference/endpoint/google-play/get-developer).</ResponseField>
     <ResponseField name="url" type="string" />
     <ResponseField name="email" type="string" />
     <ResponseField name="website" type="string" />
@@ -97,9 +97,9 @@ declaration, the permission tree and the similar-apps rail.
 <ResponseField name="released_at" type="string">ISO 8601 UTC.</ResponseField>
 <ResponseField name="updated_utc" type="number" />
 <ResponseField name="updated_at" type="string" />
-<ResponseField name="version" type="string" />
-<ResponseField name="android_version" type="string" />
-<ResponseField name="android_version_text" type="string" />
+<ResponseField name="version" type="string">App version, e.g. `2.26.16.72`. Can be the string `Varies with device`.</ResponseField>
+<ResponseField name="android_version" type="string | null">Minimum Android version, e.g. `5.0`. `null` when the requirement is `Varies with device`.</ResponseField>
+<ResponseField name="android_version_text" type="string">Minimum Android version as Play shows it, e.g. `5.0 and up`. Can be the string `Varies with device`, and then `android_version` is `null`.</ResponseField>
 <ResponseField name="recent_changes" type="string">What's new in this version.</ResponseField>
 
 <ResponseField name="privacy_policy" type="string" />
@@ -154,8 +154,8 @@ app = res.json()
   "description": "WhatsApp from Meta is a FREE messaging and video calling app...",
   "developer": {
     "name": "WhatsApp LLC",
-    "developer_id": "5700313618786177705",
-    "url": "https://play.google.com/store/apps/dev?id=5700313618786177705",
+    "developer_id": "WhatsApp LLC",
+    "url": "https://play.google.com/store/apps/developer?id=WhatsApp+LLC",
     "email": "androidsupport@support.whatsapp.com",
     "website": "https://www.whatsapp.com/",
     "address": "1601 Willow Road Menlo Park, CA 94025 United States",

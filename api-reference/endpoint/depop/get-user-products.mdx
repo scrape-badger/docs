@@ -24,6 +24,10 @@ description: "List the items a Depop seller has listed for sale."
   Page number for paginated results (page-based pagination).
 </ParamField>
 
+<ParamField query="cursor" type="string">
+  `meta.next_cursor` of the previous page, to get the next one. An expired or invalid cursor returns `422`; start again without it.
+</ParamField>
+
 ## Response
 
 <ResponseField name="username" type="string">The seller's username.</ResponseField>
@@ -50,6 +54,7 @@ description: "List the items a Depop seller has listed for sale."
     <ResponseField name="result_count" type="integer">Number of items returned on this page.</ResponseField>
     <ResponseField name="page" type="integer">Current page number.</ResponseField>
     <ResponseField name="has_more" type="boolean">Whether more pages are available.</ResponseField>
+    <ResponseField name="next_cursor" type="string">Pass as `cursor` to get the next page; null on the last page.</ResponseField>
   </Expandable>
 </ResponseField>
 <ResponseField name="market" type="string">The market the items were rendered in.</ResponseField>
@@ -76,7 +81,8 @@ description: "List the items a Depop seller has listed for sale."
   "meta": {
     "result_count": 24,
     "page": 1,
-    "has_more": true
+    "has_more": true,
+    "next_cursor": "MnwyNHwxNzY0NjM1MjAw"
   },
   "market": "us"
 }

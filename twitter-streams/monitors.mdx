@@ -35,13 +35,14 @@ curl -X POST "https://scrapebadger.com/v1/twitter/stream/monitors" \
 
 | Tier | Accounts | Credits / account / day |
 |------|----------|------------------------|
-| Starter | 1--10 | 1,667 |
-| Growth | 11--50 | 1,333 |
-| Scale | 51--100 | 1,000 |
-| Enterprise | 101+ | 833 |
+| Starter | 1--6 | 1,111 |
+| Growth | 7--20 | 889 |
+| Professional | 21--50 | 667 |
+| Enterprise | 51--500 | 444 |
+| Enterprise Plus | 501+ | 222 |
 
 <Note>
-Pricing tiers are applied per-monitor based on the number of usernames.
+Pricing tiers are applied per-monitor based on the number of usernames. A monitor holds up to 100 usernames, so one monitor reaches at most the Enterprise rate. The [Twitter Streaming API page](https://scrapebadger.com/twitter-streaming-api) always shows the current rates.
 </Note>
 
 ## Monitor lifecycle
@@ -52,7 +53,7 @@ Pricing tiers are applied per-monitor based on the number of usernames.
 
 ## Shadow account warning
 
-Newly registered or long-dormant Twitter accounts may be shadow-banned, causing searches to return no results. Before adding a username to a monitor, verify it is not shadow-banned:
+Newly registered or long-dormant Twitter accounts may be shadow-banned, and X then hides their posts from search, so a monitor may not deliver them. Before adding a username to a monitor, verify it is not shadow-banned:
 
 Visit `https://x.com/search?q=from:USERNAME&src=typed_query&f=live` -- if it returns no results for an active poster, the account is likely shadow-banned.
 

@@ -58,8 +58,8 @@ curl "https://scrapebadger.com/v1/google/ads/search?advertiser_id=AR016140143500
 ## Regions
 
 `region` is an ISO 3166-1 alpha-2 code (`US`, `DE`, `GB`, …) naming the region
-the ad was served in, or `anywhere` for no region filter. Google filters by its
-own numeric geo-target criteria ids internally; the mapping is handled for you.
+the ad was served in, or `anywhere` for no region filter. The mapping to
+Google's own region ids is handled for you.
 
 <Note>
   Spend disclosure is **region-scoped**: `anywhere` returns nothing on
@@ -68,16 +68,16 @@ own numeric geo-target criteria ids internally; the mapping is handled for you.
 
 ## Filter honesty
 
-Not every filter can be pushed upstream, and this API tells you which ones were
-applied instead of pretending. `/ads/search` returns a `filters_applied` object:
+Not every filter is applied by Google itself, and this API tells you which ones
+were applied instead of pretending. `/ads/search` returns a `filters_applied` object:
 
 | Filter | Where it is applied |
 | ------ | ------------------- |
-| `region`, `advertiser_id`, `query` | Pushed into Google's RPC. |
-| `format`, `start_date`/`end_date` | Applied here, over the returned page — Google answers an unknown request field with `200` and an empty body, and a wrong guess would look like "this advertiser has no ads". |
+| `region`, `advertiser_id`, `query` | Applied by Google, across all results. |
+| `format`, `start_date`/`end_date` | Applied here, over each returned page. |
 | `platform`, `political` | **Not applied at all.** Validated, then reported as `false` in `filters_applied`. |
 
-Because `format` and the date window are applied after the fetch,
+Because `format` and the date window are applied to each returned page,
 `returned_results` can be smaller than `num` while `next_page_token` is still
 set. Keep paging.
 

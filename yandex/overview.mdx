@@ -34,7 +34,7 @@ full-resolution URLs and dimensions, and **reverse image search** by URL
   `thumbnail`, the page the image lives on (`source_url`) and `suggested_searches[]`.
 - **Reverse image search** — pass a public image URL and get the pages that
   host it (`sites[]`), visually `similar_images[]`, detected `tags[]` and the
-  same image at `other_sizes[]`, via Yandex's two-step CBIR flow.
+  same image at `other_sizes[]`.
 
 ## Markets
 
@@ -42,8 +42,8 @@ Yandex localises by **domain (TLD)**, not a query parameter. The `domain`
 parameter selects one of `tr` (yandex.com.tr), `com`, `ru`, `by`, `kz` or `uz`.
 
 <Warning>
-  The default is **`tr` (yandex.com.tr)** — measured to reliably clear Yandex's
-  anti-bot. `com` and `ru` serve SmartCaptcha far more often and have a lower
+  The default is **`tr` (yandex.com.tr)** — measured to have the highest
+  success rate. `com` and `ru` refuse requests far more often and have a lower
   success rate; prefer `tr` unless you specifically need another region's index.
 </Warning>
 
@@ -94,26 +94,27 @@ print(data["result_count"], "organic results")
 
 ## Other notes
 
-- **The domain is the anti-bot lever.** `yandex.com.tr` clears reliably;
-  `yandex.com`/`.ru` frequently serve SmartCaptcha. The scraper defaults to
-  `tr` and recovers blocks by re-rolling a fresh Turkish residential exit.
+- **The domain decides the success rate.** `yandex.com.tr` succeeds reliably;
+  `yandex.com`/`.ru` frequently refuse requests. The API defaults to `tr`, and
+  blocked requests are retried for you.
 - **Organic `url` values are final destinations.** Yandex wraps results in a
   `/r?u=` tracking redirect; the API unwraps it so you get the real URL.
-- **Reverse image search is a two-step flow.** The API uploads/derives a
-  `cbir_id` for your image, then reads the hosting pages, similar images, tags
-  and other sizes. An image with no matches returns `is_empty: true`.
+- **Reverse image search** returns the hosting pages, similar images, tags
+  and other sizes for your image, plus Yandex's `cbir_id` for the image query.
+  An image with no matches returns `is_empty: true`; an image Yandex can't
+  download returns `422` (not billed).
 
 ## Errors
 
 | Status | Meaning |
 | ------ | ------- |
-| `422` | Yandex served SmartCaptcha instead of content — **not billed**. Retry; a fresh exit usually clears it. |
-| `502` | Unexpected upstream failure — **not billed**. |
+| `422` | Yandex refused this request — **not billed**. Retry; it usually succeeds. |
+| `502` | Yandex could not be reached — **not billed**. Retry shortly. |
 
 <Tip>
-  Keep `domain=tr` for the highest success rate. Only switch domains when you
-  specifically need another country's ranking, and expect a lower clear rate on
-  `com`/`ru`.
+  `domain=tr` is the default. For web search, `com`, `ru`, `by`, `kz` and `uz`
+  return that market's results from yandex.com.tr. Image search on the other
+  domains succeeds less often than on `tr`.
 </Tip>
 
 ## Run this asynchronously

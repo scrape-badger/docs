@@ -226,7 +226,7 @@
             }
           },
           "502": {
-            "description": "Upstream transport, challenge or parser failure; unbilled.",
+            "description": "GitHub could not be read right now; not billed, retry.",
             "content": {
               "application/json": {
                 "schema": {
@@ -236,7 +236,7 @@
             }
           },
           "503": {
-            "description": "Source unavailable or transport not configured; unbilled.",
+            "description": "Temporarily unavailable; not billed.",
             "content": {
               "application/json": {
                 "schema": {
@@ -859,6 +859,20 @@
           "link": {
             "title": "Link",
             "type": "string"
+          },
+          "repository_count": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Star lists only: how many repositories the list holds.",
+            "title": "Repository Count"
           }
         },
         "required": [

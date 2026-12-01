@@ -7,7 +7,7 @@ import AsyncRequests from "/snippets/async-requests.mdx";
 
 ## Scraper API for Apartments.com
 
-Search **US rental listings** and pull **unit-level inventory** — not just a property's advertised range, but every individual rentable unit with its own rent, beds, baths, square footage and availability date. Authentication and anti-bot bypass are handled automatically.
+Search **US rental listings** and pull **unit-level inventory** — not just a property's advertised range, but every individual rentable unit with its own rent, beds, baths, square footage and availability date. Blocks and retries are handled for you.
 
 <Card title="Code examples on GitHub" icon="github" href="https://github.com/scrape-badger/apartments-scraper">
   Runnable Python, Node.js and cURL examples for the Apartments.com endpoints, with real output samples, in scrape-badger/apartments-scraper.
@@ -28,14 +28,14 @@ Search **US rental listings** and pull **unit-level inventory** — not just a p
   <Card title="Property Detail" icon="building">
     Name, full address with city/state/ZIP, geo coordinates, phone, amenities, office hours and photo gallery.
   </Card>
-  <Card title="No JS Rendering" icon="bolt">
-    apartments.com is fully server-rendered, so responses come back in **~2 seconds** with no browser in the path.
+  <Card title="Fast Responses" icon="bolt">
+    Responses typically come back in **~2 seconds**.
   </Card>
   <Card title="School Data" icon="graduation-cap">
     GreatSchools ratings, grade ranges, enrollment and whether the property is in each school's **attendance zone**.
   </Card>
-  <Card title="Anti-Bot Bypass" icon="shield-halved">
-    apartments.com sits behind Akamai Bot Manager. ScrapeBadger clears it automatically — no proxies or CAPTCHAs to manage.
+  <Card title="Reliable Access" icon="shield-halved">
+    Blocks and retries are handled for you. If the site can't be read right now you get an unbilled `503` `temporarily_unavailable`; retry later.
   </Card>
 </CardGroup>
 

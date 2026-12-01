@@ -61,10 +61,13 @@ description: "Search a realtor.com (US) or realtor.ca (CA) market for property l
   | Value | Description |
   |-------|-------------|
   | `relevant` | Best match (default) |
-  | `newest` | Most recently listed |
+  | `newest` | Most recently listed (for `status=sold`: most recently sold) |
   | `price_low` | Cheapest first |
   | `price_high` | Most expensive first |
   | `photo_count` | Most photos first |
+  | `open_house` | Soonest open house first |
+
+  US `status=sold` searches default to most recently sold first.
 </ParamField>
 
 <ParamField query="page" type="integer" default={1}>

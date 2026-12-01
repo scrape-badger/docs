@@ -7,7 +7,7 @@ import AsyncRequests from "/snippets/async-requests.mdx";
 
 ## Scraper API for Idealista
 
-Resolve free-text places into **Idealista location codes**, search sale and rent listings with price, size, and room filters, pull a location's **full inventory** past Idealista's result cap, fetch full property detail and engagement stats, and look up agencies by microsite slug or phone number across **Spain, Italy, and Portugal**. ScrapeBadger handles authentication, request signing, and market routing server-side — no upstream API key, no proxy setup.
+Resolve free-text places into **Idealista location codes**, search sale and rent listings with price, size, and room filters, pull a location's **full inventory** past Idealista's result cap, fetch full property detail and engagement stats, and look up agencies by microsite slug or phone number across **Spain, Italy, and Portugal**. ScrapeBadger handles blocks, retries, and market localisation for you — no Idealista API key, no proxy setup.
 
 <Card title="Code examples on GitHub" icon="github" href="https://github.com/scrape-badger/idealista-scraper">
   Runnable Python, Node.js and cURL examples for the Idealista endpoints, with real output samples, in scrape-badger/idealista-scraper.
@@ -29,7 +29,7 @@ Resolve free-text places into **Idealista location codes**, search sale and rent
     Price, price per m², characteristics, features, parking, energy certification, geolocation, all media (images, videos, 3D tours), and advertiser contact.
   </Card>
   <Card title="Engagement Stats" icon="chart-simple">
-    Per-listing views, contact mails, shares, and favorites from [`/properties/{property_code}/stats`](#property-stats).
+    Per-listing views, contact mails, shares, and favorites from [`/properties/{property_code}/stats`](#property-stats), where Idealista makes them public (normally only the listing's advertiser sees them).
   </Card>
   <Card title="Agency Lookups" icon="address-book">
     Agency microsite profiles with a page of their listings, plus a reverse lookup of the agency behind a listing's contact phone.
@@ -148,7 +148,7 @@ curl "https://scrapebadger.com/v1/idealista/search/all?location=0-EU-ES-28-07-00
 ```
 
 <Warning>
-  `/search/all` is billed **per page fetched**, not per call. A larger `max_results` fetches more pages and costs more credits. Check the `X-Credits-Used` response header for the actual charge.
+  `/search/all` is billed **per page fetched**, not per call, and at most 10 pages are billed per call. A larger `max_results` fetches more pages and costs more credits. Check the `X-Credits-Used` response header for the actual charge.
 </Warning>
 
 ### Property detail
@@ -172,7 +172,7 @@ curl "https://scrapebadger.com/v1/idealista/properties/104928374?market=es" \
 
 `GET /v1/idealista/properties/{property_code}/stats`
 
-Listing engagement stats — views, contact mails, shares, and favorites.
+Listing engagement stats — views, contact mails, shares, and favorites. Idealista shows these counters only to the listing's own advertiser, so for other listings the answer is an unbilled `404`.
 
 | Parameter | Type | Required | Default | Description |
 |-----------|------|----------|---------|-------------|
@@ -263,9 +263,9 @@ curl "https://scrapebadger.com/v1/idealista/suggest?query=madrid" \
 
 Credits are charged per successful request (see the table above) and reported on the `X-Credits-Used` response header.
 
-## Anti-Bot & Authentication Handling
+## Reliability
 
-ScrapeBadger handles Idealista's authentication and request signing server-side and routes each request with the correct domain and locale for its market. You never configure proxies, manage tokens, or handle anti-bot challenges, and you never need an upstream API key.
+Blocks and retries are handled for you, and each request is answered with the correct domain and locale for its market. There are no proxies, tokens, or Idealista API keys to manage on your side, and only successful requests are billed. When Idealista can't be read right now, the API answers `503` `temporarily_unavailable` (not billed); retry later.
 
 ## Rich Datapoints
 

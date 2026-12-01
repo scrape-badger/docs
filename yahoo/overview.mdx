@@ -123,7 +123,7 @@ simply return everything available.
 - **News timestamps are relative only.** Yahoo News renders ages like
   `"26 minutes ago"` and no absolute date anywhere on the page, so `published`
   is that display string. There is no `published_at` or `published_utc` field
-  — unlike the Bing news endpoint, which reads an RSS feed. Compute absolute
+  — unlike the Bing news endpoint. Compute absolute
   times from your own request time if you need them.
 - **Images and videos are US-hosted.** Those verticals only exist in this form
   on `images.search.yahoo.com` / `video.search.yahoo.com`, so they are fetched

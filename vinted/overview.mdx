@@ -24,7 +24,7 @@ market routing. You need a ScrapeBadger API key; no Vinted account is required.
 ## Explore the same sections as the playground
 
 The [Vinted playground](https://scrapebadger.com/dashboard/vinted-scraper?utm_source=docs&utm_medium=referral) groups
-endpoints by what they do. All Vinted requests use the mobile transport.
+endpoints by what they do.
 
 | Section | Entries | What you can do |
 | --- | ---: | --- |
@@ -35,10 +35,10 @@ endpoints by what they do. All Vinted requests use the mobile transport.
 | Discovery | 9 | Explore catalog results, navigation and discovery feeds |
 | Shipping | 3 | Read shipping reference information |
 | Help | 5 | Read help content and articles |
-| Configuration | 12 | Read public application and market configuration |
+| Configuration | 11 | Read public application and market configuration |
 | Pricing | 2 | Query sold comparables and suggested prices |
 
-The 74 entries include the normalized endpoints and 65 discoverable read
+The 73 entries include the normalized endpoints and 64 discoverable read
 operations. [Get the operation catalog](/api-reference/endpoint/vinted/mobile-operations)
 for current names, required parameters and runnable examples. Image search is a
 separate endpoint, not one of those 64 read operations.
@@ -88,7 +88,7 @@ from sellers across borders. Prices retain the market currency; ScrapeBadger doe
 not perform currency conversion.
 
 Text search also supports `seller_country` to filter by seller location after
-retrieval. Its pagination totals describe the upstream results before that filter,
+retrieval. Its pagination totals describe Vinted's results before that filter,
 so a returned page may contain fewer items than requested.
 
 ## Filters and pagination
@@ -106,12 +106,13 @@ by item ID because listings can change while you paginate.
 ## Response formats and field availability
 
 - Normalized search returns `items`, `pagination` and `market`.
-- Read operations return `operation`, `market` and upstream JSON under `data`.
+- Read operations return `operation`, `market` and Vinted's own JSON under `data`.
 - Listing summaries include prices, URLs, photos, display labels and available
   size/condition information. Labels may be localized.
 - `brand_title` can be null when Vinted omits structured brand data. `display_title`
   is a display label; do not treat it as a reliable brand ID.
-- Image search supplies no similarity or confidence score.
+- Image search items carry a `similarity_score` when Vinted ranks the call, and null
+  when it does not; see [Image search](/vinted/image-search).
 - Sold comparables are a sample of sold listings, not exhaustive history. Their
   displayed prices are not guaranteed final negotiated sale prices.
 

@@ -31,7 +31,7 @@ Customer reviews for an app — 50 per page, pages 1 to 10, per storefront.
 
 <ParamField query="page" type="integer" default="1">
   Page number, `1`–`10`. Apple hard-rejects page 11+, so the ceiling is
-  enforced here with a clear error instead of an upstream failure.
+  enforced here with a clear error.
 </ParamField>
 
 <ParamField query="sort" type="string" default="mostRecent">

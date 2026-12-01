@@ -12,7 +12,7 @@
           "Google Search"
         ],
         "summary": "Google web search",
-        "description": "Search Google and get structured results.\n\nTwo response modes:\n\n- **full** (default): complete SERP with organic, ads,\n  knowledge graph, People Also Ask, AI Overview, local pack, news,\n  related searches, inline videos, etc. ~1.5-2s cold, ~1.5ms warm.\n- **fast** (~40% faster): lite endpoint (`gbv=1`) returning\n  only organic results + related searches. Rich blocks (KG, local,\n  AI Overview, news) are **not** returned \u2014 request ``mode=full`` for\n  those. Auto-upgrades to full if ``ai_overview=true`` is set.\n\nFirst request in either mode triggers a browser warmup (~15s) to\nsolve SearchGuard. Subsequent requests reuse the sticky session.",
+        "description": "Search Google and get structured results.\n\nTwo response modes:\n\n- **full** (default): complete SERP with organic, ads,\n  knowledge graph, People Also Ask, AI Overview, local pack, news,\n  related searches, inline videos, etc. ~1.5-2s.\n- **fast** (~40% faster): returns\n  only organic results + related searches. Rich blocks (KG, local,\n  AI Overview, news) are **not** returned \u2014 request ``mode=full`` for\n  those. Auto-upgrades to full if ``ai_overview=true`` is set.",
         "operationId": "google_search_api_v1_search_get",
         "parameters": [
           {
@@ -150,11 +150,11 @@
               "type": "integer",
               "maximum": 3,
               "minimum": 1,
-              "description": "Consecutive result pages to fetch in one Google session (same exit IP and cookies), starting at start. Requires output=html. With pages above 1 the response is JSON: pages[] with each page's html, plus search_metadata.session_fingerprint. Each page is billed as one Search request; a request that cannot deliver every page fails with 502 and is not billed.",
+              "description": "Consecutive result pages to fetch together as one consistent set of pages, starting at start. Requires output=html. With pages above 1 the response is JSON: pages[] with each page's html, plus search_metadata.session_fingerprint. Each page is billed as one Search request; a request that cannot deliver every page fails with 502 and is not billed.",
               "default": 1,
               "title": "Pages"
             },
-            "description": "Consecutive result pages to fetch in one Google session (same exit IP and cookies), starting at start. Requires output=html. With pages above 1 the response is JSON: pages[] with each page's html, plus search_metadata.session_fingerprint. Each page is billed as one Search request; a request that cannot deliver every page fails with 502 and is not billed."
+            "description": "Consecutive result pages to fetch together as one consistent set of pages, starting at start. Requires output=html. With pages above 1 the response is JSON: pages[] with each page's html, plus search_metadata.session_fingerprint. Each page is billed as one Search request; a request that cannot deliver every page fails with 502 and is not billed."
           },
           {
             "name": "location",
@@ -400,11 +400,11 @@
             "required": false,
             "schema": {
               "type": "boolean",
-              "description": "Load Google's deferred AI Overview. JSON: merged into ai_overview. output=html: the overview is loaded in the same Google session and written into the page, so the page never shows the \"Thinking\" placeholder. Adds ~1-3s when the SERP defers the overview; the request price is unchanged.",
+              "description": "Load Google's deferred AI Overview. JSON: merged into ai_overview. output=html: the overview is loaded together with the page and written into it, so the page never shows the \"Thinking\" placeholder. Adds ~1-3s when the SERP defers the overview; the request price is unchanged.",
               "default": false,
               "title": "Ai Overview"
             },
-            "description": "Load Google's deferred AI Overview. JSON: merged into ai_overview. output=html: the overview is loaded in the same Google session and written into the page, so the page never shows the \"Thinking\" placeholder. Adds ~1-3s when the SERP defers the overview; the request price is unchanged."
+            "description": "Load Google's deferred AI Overview. JSON: merged into ai_overview. output=html: the overview is loaded together with the page and written into it, so the page never shows the \"Thinking\" placeholder. Adds ~1-3s when the SERP defers the overview; the request price is unchanged."
           },
           {
             "name": "mode",
@@ -1078,7 +1078,7 @@
           "Google Maps"
         ],
         "summary": "Get place reviews",
-        "description": "Get reviews for a Google Maps place via the protobuf API.\n\nThe ``data_id`` is the hex pair from ``/maps/search`` results\n(e.g. ``0x89c259617ae5b78b:0xe919ce17bb09920e``). Supports both\noffset-based and token-based pagination.",
+        "description": "Get reviews for a Google Maps place.\n\nThe ``data_id`` is the hex pair from ``/maps/search`` results\n(e.g. ``0x89c259617ae5b78b:0xe919ce17bb09920e``). Supports both\noffset-based and token-based pagination.",
         "operationId": "maps_reviews_api_v1_maps_reviews_get",
         "parameters": [
           {
@@ -1211,7 +1211,7 @@
           "Google Maps"
         ],
         "summary": "Get place photos",
-        "description": "Get photos for a Google Maps place.\n\nReturns the photos Google exposes to signed-out clients, usually the\nfirst 8 of the place's gallery, as ``thumbnail`` (400x300) and ``image``\n(1200x900) URLs. ``pagination.total_results`` is the place's total photo\ncount on Google, not the number returned. There is no further page:\n``total_pages`` is 1 and ``next`` is null.\n\nPhoto URLs are Google CDN URLs\n(``https://lh3.googleusercontent.com/<path>/<token>=w{w}-h{h}-k-no``). To\nget another size, replace the ``=w..-h..-k-no`` suffix. The path\n(``gps-cs-s``, ``grass-cs``, ``p``) is part of the token and must be kept.",
+        "description": "Get photos for a Google Maps place.\n\nReturns the photos Google shows publicly for the place, usually the\nfirst 8 of the place's gallery, as ``thumbnail`` (400x300) and ``image``\n(1200x900) URLs. ``pagination.total_results`` is the place's total photo\ncount on Google, not the number returned. There is no further page:\n``total_pages`` is 1 and ``next`` is null.\n\nPhoto URLs are Google CDN URLs\n(``https://lh3.googleusercontent.com/<path>/<token>=w{w}-h{h}-k-no``). To\nget another size, replace the ``=w..-h..-k-no`` suffix. The path\n(``gps-cs-s``, ``grass-cs``, ``p``) is part of the token and must be kept.",
         "operationId": "maps_photos_api_v1_maps_photos_get",
         "parameters": [
           {
@@ -1281,7 +1281,7 @@
           "Google Maps"
         ],
         "summary": "Get business posts",
-        "description": "Get Google Business posts / updates for a Maps place.\n\n**Approach**: searches the Google SERP for the business by ``ludocid``\n(derived from the ``data_id``'s low hex part) and parses the knowledge\npanel's ``data-attrid=\"kc:/local:any posts\"`` and\n``kc:/local:merchant_description`` sections. This is the same data\nsurface and other SERP-based scrapers use.\n\nThe Maps protobuf endpoints (``localposts``, ``batchexecute Qt4aBe``)\nreturn empty for virtually all businesses even when they have posts\nin the knowledge panel \u2014 Google deprecated those endpoints in favor\nof the SERP knowledge panel.\n\nRequires ``data_id`` (``0x...:0x...``), available from ``/maps/search``\nresults.",
+        "description": "Get Google Business posts / updates for a Maps place: the posts and the merchant\ndescription Google shows in the business's knowledge panel.\n\nRequires ``data_id`` (``0x...:0x...``), available from ``/maps/search``\nresults.",
         "operationId": "maps_posts_api_v1_maps_posts_get",
         "parameters": [
           {
@@ -1369,7 +1369,7 @@
           "Google News"
         ],
         "summary": "Search Google News",
-        "description": "Search Google News articles via RSS feed.",
+        "description": "Search Google News articles.",
         "operationId": "search_news_api_v1_news_search_get",
         "parameters": [
           {
@@ -1453,7 +1453,7 @@
           "Google News"
         ],
         "summary": "News by topic",
-        "description": "Get Google News articles by topic category via RSS.",
+        "description": "Get Google News articles by topic category.",
         "operationId": "news_by_topic_api_v1_news_topics_get",
         "parameters": [
           {
@@ -1544,7 +1544,7 @@
           "Google News"
         ],
         "summary": "Trending news",
-        "description": "Get trending Google News stories via RSS.",
+        "description": "Get trending Google News stories.",
         "operationId": "trending_news_api_v1_news_trending_get",
         "parameters": [
           {
@@ -1615,7 +1615,7 @@
           "Google Hotels"
         ],
         "summary": "Search Google Hotels",
-        "description": "Search Google Hotels with dates and pricing.\n\nUses browser rendering to access Google Travel Hotels.",
+        "description": "Search Google Hotels with dates and pricing. When Google suggests other dates, the response carries them as `suggested_stay`.",
         "operationId": "hotels_search_api_v1_hotels_search_get",
         "parameters": [
           {
@@ -1663,7 +1663,7 @@
               "default": 2,
               "title": "Adults"
             },
-            "description": "Number of adults"
+            "description": "Number of adults (1\u201310)"
           },
           {
             "name": "children",
@@ -1731,7 +1731,7 @@
               "description": "Sort: price_low, rating_high, most_reviewed",
               "title": "Sort By"
             },
-            "description": "Sort: price_low, rating_high, most_reviewed"
+            "description": "Accepted but ignored: results keep Google's order."
           },
           {
             "name": "min_price",
@@ -1749,7 +1749,7 @@
               "description": "Minimum price",
               "title": "Min Price"
             },
-            "description": "Minimum price"
+            "description": "Minimum price. Accepted but not applied: results are not filtered by it."
           },
           {
             "name": "max_price",
@@ -1767,7 +1767,7 @@
               "description": "Maximum price",
               "title": "Max Price"
             },
-            "description": "Maximum price"
+            "description": "Maximum price. Accepted but not applied: results are not filtered by it."
           },
           {
             "name": "hotel_class",
@@ -1787,7 +1787,7 @@
               "description": "Star rating",
               "title": "Hotel Class"
             },
-            "description": "Star rating"
+            "description": "Star rating. Accepted but not applied: results are not filtered by it."
           },
           {
             "name": "next_page_token",
@@ -1893,7 +1893,8 @@
               "type": "string",
               "default": "USD",
               "title": "Currency"
-            }
+            },
+            "description": "Accepted; rates are returned as Google shows them (no currency conversion)."
           },
           {
             "name": "gl",
@@ -1947,7 +1948,7 @@
           "Google Trends"
         ],
         "summary": "Interest over time",
-        "description": "Get interest over time for search terms via Google Trends internal API.",
+        "description": "Get interest over time for search terms from Google Trends.",
         "operationId": "trends_interest_api_v1_trends_interest_get",
         "parameters": [
           {
@@ -2128,7 +2129,7 @@
           "Google Trends"
         ],
         "summary": "Related topics & queries",
-        "description": "Get related topics and queries for a search term.",
+        "description": "Get related queries for a search term. Related topics are not available.",
         "operationId": "trends_related_api_v1_trends_related_get",
         "parameters": [
           {
@@ -2194,7 +2195,7 @@
           "Google Trends"
         ],
         "summary": "Trending searches",
-        "description": "Get trending searches with related queries via Google's TrendsUi.\n\nPrimary path: ``POST /_/TrendsUi/data/batchexecute?rpcids=i0OFE``,\nGoogle's internal RPC backend for the ``/trending`` page. This\nendpoint is **not** protected by SearchGuard / BotGuard \u2014 no\ncookies or anti-abuse token required \u2014 and returns the trending\nlist **with related queries embedded per trend** (10-25 queries\neach), the same data that powers the trending UI's expanded view.\n\nFallback: ``GET /trending/rss?geo=US`` \u2014 also cookieless but\nreturns only title + approximate traffic, no related queries.\n\nVerified working 2026-05-08 (research from a parallel investigation\nconfirmed 30 rapid bursts from one IP all returned 200, payloads\n145 KB - 1 MB).",
+        "description": "Get trending searches with related queries.\n\nEach trend carries the related queries Google shows for it on its\ntrending page (10-25 queries each). When those are unavailable, the\ntrends come back with title and approximate traffic only, without\nrelated queries.",
         "operationId": "trends_trending_api_v1_trends_trending_get",
         "parameters": [
           {
@@ -2362,11 +2363,11 @@
                 "RELATED_QUERIES"
               ],
               "type": "string",
-              "description": "Dispatch on: TIMESERIES (interest over time), GEO_MAP (compared breakdown, multi-query), GEO_MAP_0 (interest by region, single query), RELATED_TOPICS (top + rising topics), RELATED_QUERIES (top + rising queries).",
+              "description": "Dispatch on: TIMESERIES (interest over time), GEO_MAP (compared breakdown, multi-query), GEO_MAP_0 (interest by region, single query), RELATED_TOPICS (top + rising topics; currently not available), RELATED_QUERIES (top + rising queries).",
               "default": "TIMESERIES",
               "title": "Data Type"
             },
-            "description": "Dispatch on: TIMESERIES (interest over time), GEO_MAP (compared breakdown, multi-query), GEO_MAP_0 (interest by region, single query), RELATED_TOPICS (top + rising topics), RELATED_QUERIES (top + rising queries)."
+            "description": "Dispatch on: TIMESERIES (interest over time), GEO_MAP (compared breakdown, multi-query), GEO_MAP_0 (interest by region, single query), RELATED_TOPICS (top + rising topics; currently not available), RELATED_QUERIES (top + rising queries)."
           },
           {
             "name": "geo",
@@ -2496,7 +2497,7 @@
           "Google Trends"
         ],
         "summary": "Google Trends \u2014 current trending searches",
-        "description": "Current trending searches with the full Google Trends UI filters.\n\n``geo`` honored by the upstream feed. ``category`` is passed through\nas ``cat=<letter>``; when the feed ignores it we still return the\nbase result set so callers get *something* useful. ``status`` and\n``sort`` are applied client-side against the parsed result list.",
+        "description": "Current trending searches with the full Google Trends UI filters.\n\n``geo`` is honoured. ``category`` is passed through\nas ``cat=<letter>``; when Google ignores it we still return the\nbase result set so callers get *something* useful. ``status`` and\n``sort`` are applied client-side against the parsed result list.",
         "operationId": "trends_trending_now_api_v1_trends_trending_now_get",
         "parameters": [
           {
@@ -2517,11 +2518,11 @@
             "required": false,
             "schema": {
               "type": "integer",
-              "description": "Look-back window in hours. Google's UI supports 4, 24, 48, 168. Passed through to the upstream feed; the public RSS currently ignores this filter.",
+              "description": "Look-back window in hours. Google's UI supports 4, 24, 48, 168. Passed to Google, which currently ignores this filter.",
               "default": 24,
               "title": "Hours"
             },
-            "description": "Look-back window in hours. Google's UI supports 4, 24, 48, 168. Passed through to the upstream feed; the public RSS currently ignores this filter."
+            "description": "Look-back window in hours. Google's UI supports 4, 24, 48, 168. Passed to Google, which currently ignores this filter."
           },
           {
             "name": "category",
@@ -2613,7 +2614,7 @@
           "Google Jobs"
         ],
         "summary": "Search Google Jobs",
-        "description": "Search Google Jobs.\n\nTwo data sources are available via ``mode``:\n\n- ``mode=rpc`` (default) \u2014 Google's own Careers SPA RPC. Very fast\n  (~300 ms), richly structured (title, apply URL, company,\n  locations, responsibilities, qualifications, posted-at,\n  experience levels). Scope limited to Google's openings.\n- ``mode=serp`` \u2014 public Google Jobs SERP (aggregator).\n\nSERP descriptions contain the full text Google supplies for each listing, including the part hidden behind Show more. There is no separate public Jobs detail endpoint. Use apply_links or apply_options[].link for original postings; url is the Google listing URL. Missing links receive bounded, same-job detail recovery within the 45-second retrieval deadline, without an additional customer credit charge. A Jobs search costs 20 credits per request, not per job. Unrecoverable application destinations remain empty.",
+        "description": "Search Google Jobs. Page with `next_page_token` until `pagination.next` is null.\n\nTwo data sources are available via ``mode``:\n\n- ``mode=serp`` (default) \u2014 Google Jobs: the listings from across the web that\n  Google Search shows for the query and location.\n- ``mode=rpc`` \u2014 only job openings at Google itself (Google Careers).\n  Very fast (~300 ms), richly structured (title, apply URL, company,\n  locations, responsibilities, qualifications, posted-at,\n  experience levels).\n\nSERP descriptions contain the full text Google supplies for each listing, including the part hidden behind Show more. There is no separate public Jobs detail endpoint. Use apply_links or apply_options[].link for original postings; url is the Google listing URL. When a listing comes without application links, the API looks them up for the same job within the 45-second request deadline, at no extra charge. A Jobs search costs 20 credits per request, not per job. Destinations Google does not supply remain empty.",
         "operationId": "jobs_search_api_v1_jobs_search_get",
         "parameters": [
           {
@@ -2820,10 +2821,10 @@
                   "type": "null"
                 }
               ],
-              "description": "Opaque Google filter token harvested from a prior Jobs search URL.",
+              "description": "Opaque Google filter token from a `filters` entry of a previous Jobs response (send it with that entry's `q`).",
               "title": "Uds"
             },
-            "description": "Opaque Google filter token harvested from a prior Jobs search URL."
+            "description": "Opaque Google filter token from a `filters` entry of a previous Jobs response (send it with that entry's `q`)."
           },
           {
             "name": "uule",
@@ -2889,11 +2890,11 @@
                 "serp"
               ],
               "type": "string",
-              "description": "Data source. ``rpc`` (default, ~300 ms) replays Google's own ``r06xKb`` batchexecute RPC on the Google Careers portal \u2014 clean JSON, 20 roles per page, scope = Google's internal openings. ``serp`` uses the public Jobs search vertical (``udm=8``, SERP-embedded, 3rd-party aggregator) and uses HTTP retrieval with browser fallback inside a 45-second budget. Descriptions contain the full text Google supplies; apply_links point to the original listings.",
-              "default": "rpc",
+              "description": "rpc: job openings at Google itself (Google Careers), with Google Jobs results when it finds none. serp: Google Jobs, the listings from across the web that Google Search shows for the query and location. Descriptions contain the full text Google supplies; apply_links point to the original listings.",
+              "default": "serp",
               "title": "Mode"
             },
-            "description": "Data source. ``rpc`` (default, ~300 ms) replays Google's own ``r06xKb`` batchexecute RPC on the Google Careers portal \u2014 clean JSON, 20 roles per page, scope = Google's internal openings. ``serp`` uses the public Jobs search vertical (``udm=8``, SERP-embedded, 3rd-party aggregator) and uses HTTP retrieval with browser fallback inside a 45-second budget. Descriptions contain the full text Google supplies; apply_links point to the original listings."
+            "description": "serp (default): Google Jobs, the listings from across the web that Google Search shows for the query and location. rpc: only job openings at Google itself (Google Careers)."
           }
         ],
         "responses": {
@@ -2927,7 +2928,7 @@
           "Google Shopping"
         ],
         "summary": "Search Google Shopping",
-        "description": "Search Google Shopping for products.\n\nRequires browser rendering due to dynamic JS-loaded content.",
+        "description": "Search Google Shopping for products.",
         "operationId": "shopping_search_api_v1_shopping_search_get",
         "parameters": [
           {
@@ -2999,7 +3000,7 @@
               "description": "Maximum price",
               "title": "Max Price"
             },
-            "description": "Maximum price"
+            "description": "Maximum price. A `max_price` below `min_price` is a 422."
           },
           {
             "name": "sort_by",
@@ -3017,7 +3018,7 @@
               "description": "Sort: price_low, price_high, rating, reviews",
               "title": "Sort By"
             },
-            "description": "Sort: price_low, price_high, rating, reviews"
+            "description": "Sort: price_low, price_high or rating."
           },
           {
             "name": "free_shipping",
@@ -3088,7 +3089,7 @@
           "Google Shopping"
         ],
         "summary": "Seller offers by barcode or catalog ID",
-        "description": "Get the seller offers Google Shopping lists for one product: one entry per merchant, each with its own price and link.\n\nIdentify the product with exactly one of `catalog_id` or `barcode`:\n\n- `catalog_id` is Google's Shopping catalog identifier: the `catalog_id` field on a Shopping search result, or `prds=catalogid:<id>` in a Google Shopping product URL. The sellers are read from Google's product page, every page of sellers fetched in parallel, so up to 60 offers come back.\n- `barcode` is a GTIN-8, UPC-A, EAN-13 or GTIN-14. Google Shopping does not match raw barcodes, so the barcode is first resolved to a product through a Google web search (`resolved_query`), and the offers come from a Shopping search for that product.\n\nCredits: 25 per call, whichever identifier you pass.",
+        "description": "Get the seller offers Google Shopping lists for one product: one entry per merchant, each with its own price and link.\n\nIdentify the product with exactly one of `catalog_id` or `barcode`:\n\n- `catalog_id` is Google's Shopping catalog identifier: the `catalog_id` field on a Shopping search result, or `prds=catalogid:<id>` in a Google Shopping product URL. The sellers are read from Google's product page, every page of sellers fetched in parallel, so up to 60 offers come back.\n- `barcode` is a GTIN-8, UPC-A, EAN-13 or GTIN-14. Google Shopping does not match raw barcodes, so the barcode is first resolved to a product through a Google web search (`resolved_query`), and the offers come from a Shopping search for that product.\n\nCredits: 25 per call, whichever identifier you pass.\n\nA `barcode` that matches no product is a 404.",
         "operationId": "shopping_offers_api_v1_shopping_offers_get",
         "parameters": [
           {
@@ -3209,7 +3210,7 @@
           "Google Patents"
         ],
         "summary": "Search Google Patents",
-        "description": "Search Google Patents using the XHR API.",
+        "description": "Search Google Patents.",
         "operationId": "search_patents_api_v1_patents_search_get",
         "parameters": [
           {
@@ -3288,7 +3289,7 @@
               "description": "Inventor name(s)",
               "title": "Inventor"
             },
-            "description": "Inventor name(s)"
+            "description": "Inventor name(s), comma-separated for several."
           },
           {
             "name": "assignee",
@@ -3306,7 +3307,7 @@
               "description": "Assignee name(s)",
               "title": "Assignee"
             },
-            "description": "Assignee name(s)"
+            "description": "Assignee name(s), comma-separated for several."
           },
           {
             "name": "country",
@@ -3324,7 +3325,7 @@
               "description": "Country code(s)",
               "title": "Country"
             },
-            "description": "Country code(s)"
+            "description": "Country code(s), comma-separated for several."
           },
           {
             "name": "language",
@@ -3409,7 +3410,7 @@
               "description": "Before date (YYYYMMDD)",
               "title": "Before"
             },
-            "description": "Before date (YYYYMMDD)"
+            "description": "Before date: YYYYMMDD (the priority date), or prefixed with `priority:`, `filing:` or `publication:`, e.g. `publication:20200101`. A malformed date is a 422."
           },
           {
             "name": "after",
@@ -3427,7 +3428,7 @@
               "description": "After date (YYYYMMDD)",
               "title": "After"
             },
-            "description": "After date (YYYYMMDD)"
+            "description": "After date: YYYYMMDD (the priority date), or prefixed with `priority:`, `filing:` or `publication:`, e.g. `publication:20200101`. A malformed date is a 422."
           }
         ],
         "responses": {
@@ -3640,7 +3641,7 @@
           "Google Scholar"
         ],
         "summary": "Search Google Scholar author profiles",
-        "description": "Search Google Scholar for author profiles by name.\n\nGoogle auth-gates the direct ``view_op=search_authors`` endpoint for\nunauthenticated clients, so this handler falls back to a regular\n``/scholar?q=<name>`` search and harvests unique\n``/citations?user=<id>`` links from each result's author byline\n(``gs_a`` div). The response schema is unchanged \u2014 each\n``ScholarProfile`` carries ``author_id``, ``name``, and ``link``.\nAffiliation, email domain, cited-by count, interests, and thumbnail\nare intentionally left ``None`` because a search page doesn't carry\nthat metadata; callers who want them should pipe each ``author_id``\nthrough ``/v1/google/scholar/author`` for the full profile.\n\n``after_author`` / ``before_author`` pagination tokens are accepted\nfor API compatibility but ignored, since the fallback uses the main\nScholar search (which paginates via ``page=N``) rather than the\ngated author-search view.",
+        "description": "Search Google Scholar for author profiles by name.\n\nReturns the profiled authors that a Scholar search for the name turns\nup. Each ``ScholarProfile`` carries ``author_id``, ``name``, and\n``link``. Affiliation, email domain, cited-by count, interests, and\nthumbnail are left ``None`` because a search page doesn't carry that\nmetadata; pipe each ``author_id`` through\n``/v1/google/scholar/author`` for the full profile.\n\n``after_author`` / ``before_author`` pagination tokens are accepted\nfor API compatibility but ignored.\n\nNo matching profile is a 404.",
         "operationId": "scholar_profiles_api_v1_scholar_profiles_get",
         "parameters": [
           {
@@ -3682,7 +3683,7 @@
               "description": "Pagination token for the next page",
               "title": "After Author"
             },
-            "description": "Pagination token for the next page"
+            "description": "Next-page token from a previous response."
           },
           {
             "name": "before_author",
@@ -3700,7 +3701,7 @@
               "description": "Pagination token for the previous page",
               "title": "Before Author"
             },
-            "description": "Pagination token for the previous page"
+            "description": "Previous-page token from a previous response."
           }
         ],
         "responses": {
@@ -3877,7 +3878,7 @@
           "Google Scholar"
         ],
         "summary": "Get citation formats for a Scholar paper",
-        "description": "Return MLA, APA, Chicago, Harvard, and Vancouver citation formats.\n\n**Currently returns HTTP 501.** Google's cite-dialog endpoint\n(``/scholar?q=info:<cluster>:scholar.google.com/&output=cite``)\nreturns ``HTTP 403 Forbidden`` for every unauthenticated client as of\nlate 2026 \u2014 the dialog is only served to browsers that have an\nactive Scholar JS session established via a prior `/scholar` page\nload. Working around that requires a stateful browser session which\nis not cost-effective for a single citation lookup.\n\n**Recommended workaround:** call ``/v1/google/scholar/search`` for\nthe paper and build a citation string client-side from the fields\nit already returns: ``title``, ``authors`` (list), ``publication_info``\n(which contains journal + year), and ``link``. That's enough to\nassemble MLA / APA / Chicago / Harvard / Vancouver formats without\nmaking a second HTTP hop.\n\nTracked in scrape-badger/scrapebadger#135 follow-up work; this\nendpoint will be re-enabled when we add a browser-session-backed\nfetch path.",
+        "description": "Return MLA, APA, Chicago, Harvard, and Vancouver citation formats for a paper.\n\n``q`` is the ``id`` of a ``/v1/google/scholar/search`` result. Free text\nis rejected with 422; an id Google has no citation for returns 404.",
         "operationId": "scholar_cite_api_v1_scholar_cite_get",
         "parameters": [
           {
@@ -3886,10 +3887,10 @@
             "required": true,
             "schema": {
               "type": "string",
-              "description": "Cluster ID from a search result (e.g. '5Gohgn6QFikJ')",
+              "description": "The `id` of a `/scholar/search` result, e.g. 'QEhbjTxy5DIJ' (not `inline_links.versions.cluster_id`)",
               "title": "Q"
             },
-            "description": "Cluster ID from a search result (e.g. '5Gohgn6QFikJ')"
+            "description": "The `id` of a `/scholar/search` result, e.g. 'QEhbjTxy5DIJ' (not `inline_links.versions.cluster_id`)"
           },
           {
             "name": "hl",
@@ -4343,7 +4344,7 @@
           "Google AI Mode"
         ],
         "summary": "Google AI Mode search",
-        "description": "Get AI-generated search results from Google AI Mode.\n\nReturns the structured `text_blocks` (paragraphs, headings, comparison\n`table` blocks and lists), a flat `references` source list, a compact\n`markdown` rendering of the whole answer and \u2014 unless `include_html`\nis false \u2014 the raw `answer_html` body.\n\n`location`, `uule` or `lat`/`lon` localise the answer (\"near me\", local\nresults) to that place, down to the city or district, wherever the\nrequest exits from. Located answers echo a `location` object.",
+        "description": "Get AI-generated search results from Google AI Mode.\n\nReturns the structured `text_blocks` (paragraphs, headings, comparison\n`table` blocks and lists), a flat `references` source list, a compact\n`markdown` rendering of the whole answer and \u2014 unless `include_html`\nis false \u2014 the raw `answer_html` body.\n\n`location`, `uule` or `lat`/`lon` localise the answer (\"near me\", local\nresults) to that place, down to the city or district. Located answers\necho a `location` object.",
         "operationId": "search_ai_mode_api_v1_ai_mode_search_get",
         "parameters": [
           {
@@ -4363,11 +4364,11 @@
             "required": false,
             "schema": {
               "type": "string",
-              "description": "Google country (market) code. It shapes the answer; it does not pick the exit IP's country. Defaults to the `location`'s country when `location` is set.",
+              "description": "Google country (market) code. It shapes the answer. Defaults to the `location`'s country when `location` is set.",
               "default": "us",
               "title": "Gl"
             },
-            "description": "Google country (market) code. It shapes the answer; it does not pick the exit IP's country. Defaults to the `location`'s country when `location` is set."
+            "description": "Google country (market) code. It shapes the answer. Defaults to the `location`'s country when `location` is set."
           },
           {
             "name": "hl",
@@ -4387,11 +4388,11 @@
             "required": false,
             "schema": {
               "type": "boolean",
-              "description": "Include the raw `answer_html` (full answer body HTML) in the response for maximum parity. It can be 100s of KB \u2014 set false when you only need the structured `text_blocks` + `markdown`.",
+              "description": "Include the raw `answer_html` (full answer body HTML) in the response. It can be 100s of KB \u2014 set false when you only need the structured `text_blocks` + `markdown`.",
               "default": true,
               "title": "Include Html"
             },
-            "description": "Include the raw `answer_html` (full answer body HTML) in the response for maximum parity. It can be 100s of KB \u2014 set false when you only need the structured `text_blocks` + `markdown`."
+            "description": "Include the raw `answer_html` (full answer body HTML) in the response. It can be 100s of KB \u2014 set false when you only need the structured `text_blocks` + `markdown`."
           },
           {
             "name": "location",
@@ -4501,7 +4502,7 @@
           "Google Lens"
         ],
         "summary": "Google Lens visual search",
-        "description": "Google Lens visual search.\n\nResponse carries ``lens_results`` (Scrapingdog parity alias) with\n``title`` / ``source`` / ``source_favicon`` / ``thumbnail`` /\n``original_thumbnail`` / ``rating`` / ``reviews`` / ``in_stock``, plus\n``price`` (``{value, currency, extracted}``) and the raw ``tag`` chip it\nis parsed from, on shoppable matches. ``related_searches`` chips come\nalongside. Legacy ``results`` alias kept for backwards compat.\n\n``query`` refines the grid with text. ``exact_matches=true`` returns just\nthe pages hosting the image, each flagged ``exact_match: true``, instead\nof the broad grid \u2014 available for most images (8 of 10 in sampling) and\nfalling back to the grid otherwise. ``product=true`` narrows the grid to\nthe tiles Google marked buyable. ``visual_matches=false`` cannot be\nhonoured: visual matches are the only grid served. Anything that could not\nbe applied \u2014 including an exact-match lookup that came back empty \u2014 is\nnamed in the ``warnings`` array rather than silently dropped (SCR-177,\nSCR-180).\n\nWhen Google has no matches for an image \u2014 it filters explicit images and\nmatches removed under DMCA \u2014 the response is ``404`` with\n``error: lens_no_visual_matches``. That is Google's final answer for the\nimage: it is not charged, and retrying will not change it (SCR-325).",
+        "description": "Google Lens visual search.\n\nResponse carries ``lens_results`` with\n``title`` / ``source`` / ``source_favicon`` / ``thumbnail`` /\n``original_thumbnail`` / ``rating`` / ``reviews`` / ``in_stock``, plus\n``price`` (``{value, currency, extracted}``) and the raw ``tag`` chip it\nis parsed from, on shoppable matches. ``related_searches`` chips come\nalongside. Legacy ``results`` alias kept for backwards compat.\n\n``query`` refines the grid with text. ``exact_matches=true`` returns just\nthe pages hosting the image, each flagged ``exact_match: true``, instead\nof the broad grid \u2014 available for most images (8 of 10 in sampling) and\nfalling back to the grid otherwise. ``product=true`` narrows the grid to\nthe tiles Google marked buyable. ``visual_matches=false`` cannot be\nhonoured: visual matches are the only grid served. Anything that could not\nbe applied \u2014 including an exact-match lookup that came back empty \u2014 is\nnamed in the ``warnings`` array rather than silently dropped.\n\nWhen Google has no matches for an image \u2014 it filters explicit images and\nmatches removed under DMCA \u2014 the response is ``404`` with\n``error: lens_no_visual_matches``. That is Google's final answer for the\nimage: it is not charged, and retrying will not change it.",
         "operationId": "search_lens_api_v1_lens_search_get",
         "parameters": [
           {
@@ -4661,30 +4662,62 @@
           "Google Products"
         ],
         "summary": "Google immersive product detail",
-        "description": "Get deep product details from Google's immersive product page.\n\nTwo-step fetch: render the Shopping SERP for ``q`` to extract\nsession-bound tokens, then call ``/async/oapv`` with them. Returns\n404 when the product isn't on the SERP \u2014 the caller's query has to\nsurface the tile because the tokens are session-scoped.\n\nResponse time: ~3 s warm (cached SERP), ~6 s cold (SERP + RPC).\nCredits: 5 per call (matches the Shopping product-detail cost).",
+        "description": "Get deep product details from Google's immersive product page.\n\nPass the ``page_token`` of a ``/shopping/search`` result, or ``product_id``\ntogether with the ``q`` that surfaced it. With ``product_id``, the product\nmust appear in the Shopping results for ``q``: the response is 404 when\nit doesn't.\n\nResponse time: ~3-6 s.\nCredits: 5 per call (matches the Shopping product-detail cost).",
         "operationId": "get_product_detail_api_v1_products_detail_get",
         "parameters": [
           {
+            "name": "page_token",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The ``page_token`` of a ``/shopping/search`` result (also in its ``scrapebadger_product_detail_link``). Carries the product, query and market, so ``product_id`` and ``q`` are not needed with it.",
+              "title": "Page Token"
+            },
+            "description": "The ``page_token`` of a ``/shopping/search`` result (also in its ``scrapebadger_product_detail_link``). Carries the product, query and market, so ``product_id`` and ``q`` are not needed with it."
+          },
+          {
             "name": "product_id",
             "in": "query",
-            "required": true,
+            "required": false,
             "schema": {
-              "type": "string",
-              "description": "Google Shopping product identifier (``gpcid``). Returned as ``product_id``/``gpcid`` on ``/shopping/search`` tiles.",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Google Shopping product identifier (``gpcid``). Returned as ``product_id``/``gpcid`` on ``/shopping/search`` tiles. Required unless ``page_token`` is given.",
               "title": "Product Id"
             },
-            "description": "Google Shopping product identifier (``gpcid``). Returned as ``product_id``/``gpcid`` on ``/shopping/search`` tiles."
+            "description": "Google Shopping product identifier (``gpcid``). Returned as ``product_id``/``gpcid`` on ``/shopping/search`` tiles. Required unless ``page_token`` is given."
           },
           {
             "name": "q",
             "in": "query",
-            "required": true,
+            "required": false,
             "schema": {
-              "type": "string",
-              "description": "Original search query that surfaced the product. Required by Google's ``/async/oapv`` RPC \u2014 the page-level ``ei``/``xsrf`` and per-tile ``oapvfc`` tokens are extracted from the SERP Google renders for this exact query, so the product must be discoverable via this query.",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Original search query that surfaced the product. Required with ``product_id``: the product must appear in the Shopping results for this exact query.",
               "title": "Q"
             },
-            "description": "Original search query that surfaced the product. Required by Google's ``/async/oapv`` RPC \u2014 the page-level ``ei``/``xsrf`` and per-tile ``oapvfc`` tokens are extracted from the SERP Google renders for this exact query, so the product must be discoverable via this query."
+            "description": "Original search query that surfaced the product. Required with ``product_id``: the product must appear in the Shopping results for this exact query."
           },
           {
             "name": "gl",
@@ -4722,11 +4755,11 @@
             "required": false,
             "schema": {
               "type": "string",
-              "description": "Google domain (\"google.com\" / \"google.co.uk\" / \u2026) \u2014 used to localise the SERP render that produces the session tokens.",
+              "description": "Google domain (\"google.com\" / \"google.co.uk\" / \u2026) to look the product up on.",
               "default": "google.com",
               "title": "Domain"
             },
-            "description": "Google domain (\"google.com\" / \"google.co.uk\" / \u2026) \u2014 used to localise the SERP render that produces the session tokens."
+            "description": "Google domain (\"google.com\" / \"google.co.uk\" / \u2026) to look the product up on."
           },
           {
             "name": "include_offers",
@@ -4734,11 +4767,11 @@
             "required": false,
             "schema": {
               "type": "boolean",
-              "description": "When true, return the full merchant-offer list with deep product URLs for every merchant Google ships an offer-block for. Offers come from the primary oapv response (top ~5 panel merchants: DICK'S, Kohl's, Zappos, etc.) plus a parallel paginated fan-out of ``/async/oapv`` with ``async_context=MORE_STORES`` at offsets sori=5..60 \u2014 which surfaces an additional ~50 sellers including GOAT, eBay sub-sellers, Macy's, StockX, Poshmark, Flight Club, etc. (+5 parallel RPCs, ~1 s wall-clock).",
+              "description": "When true, return the full merchant-offer list with deep product URLs for every merchant Google shows an offer for: the top ~5 panel merchants (DICK'S, Kohl's, Zappos, etc.) plus an additional ~50 sellers including GOAT, eBay sub-sellers, Macy's, StockX, Poshmark, Flight Club, etc. Adds ~1 s.",
               "default": false,
               "title": "Include Offers"
             },
-            "description": "When true, return the full merchant-offer list with deep product URLs for every merchant Google ships an offer-block for. Offers come from the primary oapv response (top ~5 panel merchants: DICK'S, Kohl's, Zappos, etc.) plus a parallel paginated fan-out of ``/async/oapv`` with ``async_context=MORE_STORES`` at offsets sori=5..60 \u2014 which surfaces an additional ~50 sellers including GOAT, eBay sub-sellers, Macy's, StockX, Poshmark, Flight Club, etc. (+5 parallel RPCs, ~1 s wall-clock)."
+            "description": "When true, return the full merchant-offer list with deep product URLs for every merchant Google shows an offer for: the top ~5 panel merchants (DICK'S, Kohl's, Zappos, etc.) plus an additional ~50 sellers including GOAT, eBay sub-sellers, Macy's, StockX, Poshmark, Flight Club, etc. Adds ~1 s."
           },
           {
             "name": "include_variants",
@@ -4746,11 +4779,11 @@
             "required": false,
             "schema": {
               "type": "boolean",
-              "description": "When true, also fetch size/colour variants via ``/async/toy_v`` (+1 secondary RPC, ~1 s).",
+              "description": "When true, also return size/colour variants. Adds ~1 s.",
               "default": false,
               "title": "Include Variants"
             },
-            "description": "When true, also fetch size/colour variants via ``/async/toy_v`` (+1 secondary RPC, ~1 s)."
+            "description": "When true, also return size/colour variants. Adds ~1 s."
           },
           {
             "name": "resolve_deep_urls",
@@ -4758,11 +4791,11 @@
             "required": false,
             "schema": {
               "type": "boolean",
-              "description": "When true (only meaningful with ``include_offers=true``), browser-render the Shopping SERP so additional merchant deep URLs surface from the rendered HTML. Best-effort: catalog-feed retailers (DSW / Famous Footwear / Shoe Carnival / Myer / rebel) get deep URLs; paid-Shopping-Ads merchants (Zappos, GOAT, Academy, etc.) still get their homepage because their click-through URLs are signed by Google's aclk redirect and can't be reproduced server-side. Adds ~5\u20138 s latency.",
+              "description": "When true (only meaningful with ``include_offers=true``), look up deep product URLs for more merchants. Best-effort: catalog-feed retailers (DSW / Famous Footwear / Shoe Carnival / Myer / rebel) get deep URLs; paid-Shopping-Ads merchants (Zappos, GOAT, Academy, etc.) still get their homepage because Google only links to them through its ad redirect. Adds ~5\u20138 s latency.",
               "default": false,
               "title": "Resolve Deep Urls"
             },
-            "description": "When true (only meaningful with ``include_offers=true``), browser-render the Shopping SERP so additional merchant deep URLs surface from the rendered HTML. Best-effort: catalog-feed retailers (DSW / Famous Footwear / Shoe Carnival / Myer / rebel) get deep URLs; paid-Shopping-Ads merchants (Zappos, GOAT, Academy, etc.) still get their homepage because their click-through URLs are signed by Google's aclk redirect and can't be reproduced server-side. Adds ~5\u20138 s latency."
+            "description": "When true (only meaningful with ``include_offers=true``), look up deep product URLs for more merchants. Best-effort: catalog-feed retailers (DSW / Famous Footwear / Shoe Carnival / Myer / rebel) get deep URLs; paid-Shopping-Ads merchants (Zappos, GOAT, Academy, etc.) still get their homepage because Google only links to them through its ad redirect. Adds ~5\u20138 s latency."
           }
         ],
         "responses": {
@@ -4905,7 +4938,7 @@
           "Google Flights"
         ],
         "summary": "Google Flights search",
-        "description": "Search Google Flights.\n\nReturns ``best_flights`` (Google's top 4 picks) and ``other_flights``\n(the rest of the SSR-rendered result set), plus ``price_insights``\nwhen Google flags a typical-price range. Each offer carries a\n``booking_url`` deep link (built from the ``tfs`` token) that pre-selects\nthat flight, and the response carries a ``search_url`` for the whole\nsearch.\n\nFor round-trips, follow an outbound offer's ``departure_token`` back into\nthis endpoint to list the **return-leg** flights; each returned offer then\ncarries a fully-selected ``selection_token`` / ``booking_url`` for the\ncomplete itinerary.\n\nNote: Google Flights renders a \"best picks\" preview in SSR (~6-8\nflights per direction for round-trips, 3-4 for one-way).",
+        "description": "Search Google Flights.\n\nReturns ``best_flights`` (Google's top 4 picks) and ``other_flights``\n(the rest of the result set), plus ``price_insights``\nwhen Google flags a typical-price range. Each offer carries a\n``booking_url`` deep link (built from the ``tfs`` token) that pre-selects\nthat flight, and the response carries a ``search_url`` for the whole\nsearch.\n\nFor round-trips, follow an outbound offer's ``departure_token`` back into\nthis endpoint to list the **return-leg** flights; each returned offer then\ncarries a fully-selected ``selection_token`` / ``booking_url`` for the\ncomplete itinerary.\n\nNote: by default Google Flights returns a \"best picks\" preview (~6-8\nflights per direction for round-trips, 3-4 for one-way); see ``sort_by``.",
         "operationId": "googleFlightsSearch",
         "parameters": [
           {
@@ -5129,11 +5162,11 @@
                 "price"
               ],
               "type": "string",
-              "description": "`top` (default) returns Google's ~6-8 'best' picks \u2014 fast. `price` returns the full price-sorted inventory (every carrier, the cheap long-layover fares) plus Google's own price floor / typical range / history. `price` is slower (a heavier render) and falls back to the 'top' set under load. Round-trip initial search only.",
+              "description": "`top` (default) returns Google's ~6-8 'best' picks \u2014 fast. `price` returns the full price-sorted inventory (every carrier, the cheap long-layover fares) plus Google's own price floor / typical range / history. `price` is slower and falls back to the 'top' set under load. Round-trip initial search only.",
               "default": "top",
               "title": "Sort By"
             },
-            "description": "`top` (default) returns Google's ~6-8 'best' picks \u2014 fast. `price` returns the full price-sorted inventory (every carrier, the cheap long-layover fares) plus Google's own price floor / typical range / history. `price` is slower (a heavier render) and falls back to the 'top' set under load. Round-trip initial search only."
+            "description": "`top` (default) returns Google's ~6-8 'best' picks \u2014 fast. `price` returns the full price-sorted inventory (every carrier, the cheap long-layover fares) plus Google's own price floor / typical range / history. `price` is slower and falls back to the 'top' set under load. Round-trip initial search only."
           },
           {
             "name": "departure_token",
@@ -5220,7 +5253,7 @@
           "Google Flights"
         ],
         "summary": "Google Flights booking options for a selected itinerary",
-        "description": "Return the provider booking list (airline + OTAs) for a selected flight.\n\nThe provider list is rendered client-side, so this does a JS render of the\nGoogle Flights ``/booking`` page (slower/pricier than search). Each option\nhas the provider name and price; the actual per-provider booking links open\nfrom the returned ``booking_url`` (Google exposes them only as JS actions,\nnot stable URLs).\n\nReturns an empty ``booking_options`` for an incomplete round-trip selection\n(one that has not chosen a return leg) \u2014 follow that offer's ``booking_url``\nto pick a return first.",
+        "description": "Return the provider booking list (airline + OTAs) for a selected flight.\n\nSlower and pricier than search. Each option\nhas the provider name and price; the actual per-provider booking links open\nfrom the returned ``booking_url`` (Google exposes them only as JS actions,\nnot stable URLs).\n\nReturns an empty ``booking_options`` for an incomplete round-trip selection\n(one that has not chosen a return leg) \u2014 follow that offer's ``booking_url``\nto pick a return first.",
         "operationId": "googleFlightsBookingOptions",
         "parameters": [
           {
@@ -6447,7 +6480,7 @@
         },
         "type": "object",
         "title": "AiOverview",
-        "description": "Google AI Overview (AI-generated summary).\n\nGoogle increasingly serves the AI Overview as a **deferred** block \u2014 the\ninitial SERP HTML contains only a placeholder plus a `page_token` that\nthe client has to POST back to retrieve the actual content. When that\nhappens, the SERP parser populates `page_token` and leaves\n`text_blocks`/`references` empty. Callers of `/v1/google/search` can pass\n`ai_overview=true` to have the scraper chase the token automatically and\nmerge the result back into this object."
+        "description": "Google AI Overview (AI-generated summary).\n\nGoogle increasingly serves the AI Overview as a **deferred** block \u2014 the\ninitial SERP HTML contains only a placeholder plus a `page_token` that\nthe client has to POST back to retrieve the actual content. When that\nhappens, the SERP parser populates `page_token` and leaves\n`text_blocks`/`references` empty. Callers of `/v1/google/search` can pass\n`ai_overview=true` to have the deferred overview loaded automatically and\nmerged back into this object."
       },
       "AiOverviewListItem": {
         "properties": {

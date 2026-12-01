@@ -5,10 +5,10 @@ description: "A Facebook Page or profile timeline — posts with attachments, re
 ---
 
 Fetch the timeline of a Page or profile. Both endpoints return the same post
-feed envelope and paginate with the same Relay cursor.
+feed envelope and paginate with the same cursor.
 
 Facebook decides the page size and currently serves about **3 posts per page**
-to a logged-out client, regardless of how many are asked for. To collect a date
+publicly, regardless of how many are asked for. To collect a date
 range, follow `end_cursor` while `has_next_page` is true and stop when
 `created_at` passes your cut-off — the feed is returned newest-first.
 

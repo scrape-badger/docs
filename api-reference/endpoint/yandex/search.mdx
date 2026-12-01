@@ -23,8 +23,9 @@ snippet, favicon and sitelinks.
 </ParamField>
 
 <ParamField query="domain" type="string" default="tr">
-  Yandex domain: `tr` (yandex.com.tr, the default — reliably clears anti-bot),
-  `com`, `ru`, `by`, `kz`, `uz`. `com`/`ru` have a lower success rate. See
+  Yandex market: `tr` (yandex.com.tr, the default), `com`, `ru`, `by`, `kz`,
+  `uz`. `com`, `ru`, `by`, `kz` and `uz` return that market's results from
+  yandex.com.tr, so the response `domain` says `yandex.com.tr`. See
   [`/markets`](/api-reference/endpoint/yandex/list-markets).
 </ParamField>
 
@@ -38,7 +39,9 @@ snippet, favicon and sitelinks.
 </ParamField>
 
 <ParamField query="lang" type="string">
-  UI language: `ru`, `en`, `tr`, `be`, `kk`, `uk`.
+  Only results in this language: `ru`, `en`, `tr`, `be`, `kk`, `uk`. It is
+  Yandex's result-language filter, not a UI language. Omit it (the default) for
+  results in any language.
 </ParamField>
 
 ## Response
@@ -46,9 +49,9 @@ snippet, favicon and sitelinks.
 <ResponseField name="query" type="string">Echo of the requested query.</ResponseField>
 <ResponseField name="domain" type="string">The domain the results were fetched from.</ResponseField>
 <ResponseField name="region_lr" type="integer">The Yandex region id used.</ResponseField>
-<ResponseField name="lang" type="string">The UI language used.</ResponseField>
+<ResponseField name="lang" type="string">The result-language filter you set, or `null`.</ResponseField>
 <ResponseField name="page" type="integer">The page returned.</ResponseField>
-<ResponseField name="search_url" type="string">The Yandex URL that was scraped.</ResponseField>
+<ResponseField name="search_url" type="string">The Yandex results page for this search.</ResponseField>
 <ResponseField name="total_results" type="integer">Yandex's reported total match count (approximate).</ResponseField>
 <ResponseField name="spellcheck" type="string">Yandex's "did you mean" suggestion, when present.</ResponseField>
 <ResponseField name="result_count" type="integer">Organic results returned in this response.</ResponseField>
@@ -59,6 +62,7 @@ snippet, favicon and sitelinks.
     <ResponseField name="position" type="integer">1-based rank within this page.</ResponseField>
     <ResponseField name="title" type="string" />
     <ResponseField name="url" type="string">Destination URL — the `/r?u=` redirect is resolved.</ResponseField>
+    <ResponseField name="site_name" type="string">The site's name as Yandex shows it above the result.</ResponseField>
     <ResponseField name="displayed_url" type="string">Human-readable URL shown by Yandex.</ResponseField>
     <ResponseField name="domain" type="string" />
     <ResponseField name="snippet" type="string" />
@@ -115,7 +119,7 @@ data = res.json()
   "query": "coffee machine",
   "domain": "tr",
   "region_lr": 11508,
-  "lang": "tr",
+  "lang": null,
   "page": 1,
   "search_url": "https://yandex.com.tr/search/?text=coffee+machine",
   "total_results": 14000000,
@@ -142,10 +146,9 @@ data = res.json()
 }
 ```
 
-## Anti-bot
+## Reliability
 
 <Warning>
-  Keep `domain=tr`. `yandex.com` and `yandex.ru` serve SmartCaptcha far more
-  often and return `422` (not billed). The scraper retries on a fresh exit, but
-  the `tr` domain clears most reliably.
+  When Yandex refuses a request the answer is `422` (not billed); retry
+  shortly, it usually succeeds.
 </Warning>

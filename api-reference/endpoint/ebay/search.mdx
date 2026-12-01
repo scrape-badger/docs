@@ -142,7 +142,7 @@ description: "Search an eBay marketplace for active listings."
     <ResponseField name="seller_feedback_percent" type="number">Seller positive-feedback percent (nullable).</ResponseField>
     <ResponseField name="seller_feedback_score" type="integer">Seller feedback score (nullable).</ResponseField>
     <ResponseField name="program_badge" type="string">Program badge, e.g. `eBay Refurbished` (nullable).</ResponseField>
-    <ResponseField name="is_sponsored" type="boolean">Always `null`. eBay renders its "Sponsored" badge into every card as anti-scraping bait, so promoted placements cannot be distinguished from organic results.</ResponseField>
+    <ResponseField name="is_sponsored" type="boolean">Always `null`. eBay's result cards do not reliably mark sponsored placements, so promoted placements cannot be distinguished from organic results.</ResponseField>
   </Expandable>
 </ResponseField>
 <ResponseField name="facets" type="object">Available filter facets keyed by name, each a list of string values.</ResponseField>

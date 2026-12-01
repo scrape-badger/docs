@@ -23,9 +23,8 @@ a `422`.
 <ParamField body="image_url" type="string">
   Public http(s) URL of the image to search with. We download it for you.
 
-  The URL is fetched through the same egress-isolated path that serves the Web
-  Scraping API, so private addresses, cloud metadata endpoints and non-HTTP
-  schemes are refused.
+  Private addresses, cloud metadata endpoints and non-HTTP schemes are
+  refused.
 </ParamField>
 
 <ParamField body="image_base64" type="string">
@@ -121,7 +120,7 @@ upload is always distinguishable from a genuine no-match.
 | `400` `invalid_image` | The bytes are not a readable image, the image is over 10 MB, `image_url` did not return an image, or the URL was refused. |
 | `422` | Both `image_url` and `image_base64` were sent, or neither was. |
 | `422` `blocking_page_detected` | eBay refused the request. Retry. |
-| `503` `upstream_unavailable` | Our own fetch layer timed out before eBay answered. Retry; you are not charged. |
+| `503` `upstream_unavailable` | eBay did not answer in time. Retry; you are not charged. |
 
 ## Examples
 

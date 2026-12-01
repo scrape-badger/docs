@@ -18,7 +18,7 @@ and related searches. No `mode` parameter is required on the Light endpoint.
 Legacy `/search?mode=fast` requests remain compatible at the regular route's
 20-credit price. Move to `/light/search` for the 10-credit rate.
 
-## Raw HTML and same-session pages
+## Raw HTML and multi-page fetches
 
 Pass `output=html` to receive the Google page itself instead of parsed JSON.
 Full Search returns it only when the page is complete. Google's basic
@@ -27,12 +27,12 @@ loaded (with `ai_overview=true`) fail with **502** and are **not billed**, so
 a retry is free.
 
 With `ai_overview=true`, an overview that Google loads after the page is
-fetched in the same Google session and written into the page, in the place
-where a browser shows "Thinking".
+loaded together with the page and written into it, in the place where a
+browser shows "Thinking".
 
 To page through results the way one visitor does, pass `pages=2` (up to 3)
-with `output=html`. All pages come from one Google session (same exit IP and
-cookies), starting at `start`. The response is JSON:
+with `output=html`. The pages are fetched together as one consistent set of
+pages, starting at `start`. The response is JSON:
 
 ```json
 {
@@ -45,9 +45,10 @@ cookies), starting at `start`. The response is JSON:
 ```
 
 Each page is billed as one Search request (`pages=2` costs 40 credits). If any
-page cannot be served from that session, the whole request is retried on a
-fresh one and otherwise fails with 502, unbilled. Separate requests with
-`start=0` and `start=10` are independent sessions.
+page of the set cannot be delivered, the whole request fails with 502, unbilled.
+Separate requests with `start=0` and `start=10` are fetched independently.
+`session_fingerprint` is an opaque id: equal values mean the pages were fetched
+together.
 
 ## Google redirect links
 
@@ -103,9 +104,8 @@ Each answered question in `related_questions` then carries:
 - `references`: the answer's sources, with `title`, `link`, `snippet` and
   `source`. A block's `reference_indexes` are positions in this list.
 
-The answers are fetched during the same search, because Google answers a question
-only for the session that loaded the page. There is no token to expand a question
-later. A question whose answer did not come back keeps `text_blocks` and
+The answers are fetched during the same search. There is no token to expand a
+question later. A question whose answer did not come back keeps `text_blocks` and
 `references` as `null`; retry the search to get it. The search adds about a
 second per opened question, and the parameter implies `mode=full`.
 
@@ -119,7 +119,7 @@ curl "https://scrapebadger.com/v1/google/search?q=are+noise+cancelling+headphone
 
 ## Fast search timeout
 
-With `mode=fast`, search has a 12-second processing budget shared by fetching, retries, fallback and parsing. If no result is ready within that budget, the API returns `503` with `Retry-After: 60`. Wait at least 60 seconds before retrying. Network transit and gateway processing can add to the time you observe.
+With `mode=fast`, search has a 12-second processing budget. If no result is ready within that budget, the API returns `503` with `Retry-After: 60`. Wait at least 60 seconds before retrying. Network transit and gateway processing can add to the time you observe.
 
 This budget also applies to `/v1/google/light/search`. The dedicated Light endpoint cannot enable rich SERP features through `mode=full` or `ai_overview=true`. The budget does not apply to regular full Search.
 
@@ -142,7 +142,7 @@ results. The range is 1–199 meters for desktop and 1–1,000 for other devices
 For a location without an unambiguous center, supply `lat` and `lon` instead.
 
 `gl` sets the country preference; `hl` sets the interface language. Neither is a
-city location or a guarantee of the proxy exit country. If `gl` is omitted, a
+city location. If `gl` is omitted, a
 resolved location supplies the country, then the `domain` country hint, then `us`.
 `google_domain` is an alias for `domain`. Requests use `www.google.com` with the
 resolved country preference; the response shows the actual request URL.
@@ -175,16 +175,15 @@ curl --get 'https://scrapebadger.com/v1/google/search' \
 request URL. A resolved location means it was encoded and sent; it does not prove
 Google used that location.
 
-`search_metadata` includes the fetch source and an opaque `session_fingerprint`
-when the upstream session is known. Unknown observed location and exit country
-remain `null`. No cookies, proxy credentials, slot IDs, or IPs are exposed.
+`search_metadata` includes the fetch source and, when available, an opaque
+`session_fingerprint`: equal values mean the pages were fetched together.
 If organic results came from a second fallback page, `organic_results_url`
 and `mixed_sources` identify that situation.
 
 Matching query, location, language, country, device, and time reduces differences
-between runs. Google can still vary rankings between sessions. Every request is
-fetched fresh; a fingerprint is a correlation hint and cannot be used to select
-or replay a session.
+between runs. Google can still vary rankings between runs. Every request is
+fetched fresh; a fingerprint is a correlation hint and cannot be used to request
+the same results again.
 
 ## Google request fields
 
@@ -202,4 +201,4 @@ Search sends `oq=q`, `sourceid=chrome`, and `ie=UTF-8` by default. Override them
   Google input encoding hint. Defaults to UTF-8; an empty string omits it.
 </ParamField>
 
-The `udm=web` alias is accepted and sent to Google as `udm=14`. Inspect `search_parameters.google_parameters` to see the actual request. Matching these fields does not guarantee identical rankings across separate sessions.
+The `udm=web` alias is accepted and sent to Google as `udm=14`. Inspect `search_parameters.google_parameters` to see the actual request. Matching these fields does not guarantee identical rankings across separate requests.

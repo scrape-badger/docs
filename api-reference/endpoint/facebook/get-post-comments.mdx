@@ -4,8 +4,8 @@ api: "GET https://scrapebadger.com/v1/facebook/posts/{post_id}/comments"
 description: "The comment thread on a Facebook post — author, message, reactions and reply counts, cursor-paginated."
 ---
 
-Fetch the comment thread on a post. Every page — the first included — replays
-Facebook's own comment-list GraphQL query, which is why this endpoint costs
+Fetch the comment thread on a post. Every page — the first included — is a
+separate comment-list request to Facebook, which is why this endpoint costs
 double. Facebook serves **10 comments per page**; follow `end_cursor` while
 `has_next_page` is true to walk the whole thread.
 

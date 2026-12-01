@@ -31,7 +31,7 @@ category browse.
   plus `offers_iap` and `iap_range`, `contains_ads`, genre, content rating,
   media, `version`, `android_version`, `recent_changes` (what's new), the
   `data_safety` declaration, the `permissions` tree and the similar-apps rail.
-- **Reviews** — Play's own review RPC, up to 150 per page, sorted by
+- **Reviews** — up to 150 per page, sorted by
   `newest`, `rating` or `helpfulness`, with developer replies and both
   timestamp forms.
 - **Permissions** — every Android permission the app declares, grouped as Play
@@ -105,12 +105,10 @@ print(app["title"], app["score"], app["installs"])
 ## Top charts
 
 <Warning>
-  **`/collections/{collection}` returns `422`.** Google no longer
-  server-renders the top-chart ranking — the category page carries the chart
-  *tabs* but their item list is filled in client-side, so no server-side
-  ranking exists to read. The endpoint answers `422` (which is **not billed**)
-  with a message saying so, rather than quietly returning the page's editorial
-  rails as if they were a chart.
+  **`/collections/{collection}` returns `422`.** Google Play no longer
+  publishes a top-chart ranking the API can read. The endpoint answers `422`
+  (which is **not billed**) with a message saying so, rather than quietly
+  returning the page's editorial rails as if they were a chart.
 
   Use
   [`/categories/{category_id}`](/api-reference/endpoint/google-play/browse-category)
@@ -119,10 +117,10 @@ print(app["title"], app["score"], app["installs"])
 
 ## Result depth
 
-- **`/search`** returns the ~30 results Play renders server-side. There is no
-  `page` parameter: Play's search has no page number, and its infinite-scroll
-  continuation is a cluster RPC Google no longer accepts from outside its own
-  client. Widen a result set with `/apps/{id}/similar` and `/developers/{id}`.
+- **`/search`** returns the ~30 results Play shows for a query. There is no
+  `page` parameter: Play's search has no page number, and results past the
+  first ~30 can't be fetched. Widen a result set with `/apps/{id}/similar` and
+  `/developers/{id}`.
 - **`/developers/{developer}`** returns the first rail Play renders — around
   10 apps for a publisher with dozens.
 - **`/categories/{category_id}`** returns every app across all of the category
@@ -137,7 +135,7 @@ print(app["title"], app["score"], app["installs"])
 | ------ | ------- |
 | `400` | Unknown collection id. |
 | `404` | The app, developer or category does not exist in that storefront. |
-| `422` | Play returned no usable data (challenge, or a client-rendered chart) — **not billed**. |
+| `422` | Play returned no usable data (a refused request, or a top chart) — **not billed**. |
 | `502` | Unexpected upstream failure — **not billed**. |
 
 <Tip>

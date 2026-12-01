@@ -12,8 +12,7 @@ prices, photos, and the map coordinates.
 **Credits:** 8
 
 <Note>
-  This endpoint is **browser-rendered** — the richest and slowest call in this
-  API, hence 11 credits. Take a `place_id` from a
+  This is the richest and slowest call in this API, hence 11 credits. Take a `place_id` from a
   [`/local`](/api-reference/endpoint/naver/local) result or from the web SERP's
   `place_results[]`.
 </Note>
@@ -56,7 +55,7 @@ prices, photos, and the map coordinates.
 <ResponseField name="latitude" type="number" />
 <ResponseField name="longitude" type="number" />
 <ResponseField name="url" type="string">Naver Place page URL.</ResponseField>
-<ResponseField name="source_url" type="string">The underlying page the detail was rendered from.</ResponseField>
+<ResponseField name="source_url" type="string">The public Naver Place page for this place.</ResponseField>
 
 ## Example
 
@@ -119,4 +118,4 @@ place = res.json()
 | Status | Meaning |
 | ------ | ------- |
 | `404` | The place does not exist or has been removed. |
-| `422` | Naver served a challenge instead of content — **not billed**. Retry; it succeeds. |
+| `422` | Naver refused this request — **not billed**. Retry; it usually succeeds. |

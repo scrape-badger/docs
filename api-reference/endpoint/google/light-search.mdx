@@ -46,8 +46,7 @@ result keeps its position. When you track rankings, do not count `google.com`
 as the ranking website of a result whose `link` is a Google redirect. Resolve
 the link first.
 
-Light has a 12-second processing budget, including fetching, fallback and
-parsing. If the budget expires, the response is `503` with `Retry-After`.
+Light has a 12-second processing budget. If the budget expires, the response is `503` with `Retry-After`.
 
 The CLI command is `scrapebadger google light-search "vinted api"`. The MCP tool
 is `google_light_search`, with `start` for pagination.
@@ -82,4 +81,4 @@ Search sends `oq=q`, `sourceid=chrome`, and `ie=UTF-8` by default. Override them
   Google input encoding hint. Defaults to UTF-8; an empty string omits it.
 </ParamField>
 
-The `udm=web` alias is accepted and sent to Google as `udm=14`. Inspect `search_parameters.google_parameters` to see the actual request. Matching these fields does not guarantee identical rankings across separate sessions.
+The `udm=web` alias is accepted and sent to Google as `udm=14`. Inspect `search_parameters.google_parameters` to see the actual request. Matching these fields does not guarantee identical rankings across separate requests.

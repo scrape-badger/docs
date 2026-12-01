@@ -573,7 +573,7 @@
           "AutoScout24"
         ],
         "summary": "Get listing",
-        "description": "Full public vehicle specifications, equipment, photos, price and seller data.\n\nExactly one of url or listing_id is required. Supported markets match\n/markets. Successful detail costs 10 credits; removed or missing listings\nreturn an unbilled 404. Invalid inputs return 422 and source failures 503.",
+        "description": "Full public vehicle specifications, equipment, photos, price and seller data.\n\nExactly one of url or listing_id is required. Supported markets match\n/markets. Successful detail costs 10 credits; removed, sold or missing\nlistings return an unbilled 404. Invalid inputs return 422 and source failures 503.",
         "operationId": "autoscout24_get_listing",
         "parameters": [
           {
@@ -590,10 +590,10 @@
                   "type": "null"
                 }
               ],
-              "description": "Full HTTPS listing URL from search results. Supply url or listing_id, not both.",
+              "description": "Full HTTPS listing URL from search results, including online-purchase `/smyle/details/<uuid>/` URLs. Supply url or listing_id, not both.",
               "title": "Url"
             },
-            "description": "Full HTTPS listing URL from search results. Supply url or listing_id, not both."
+            "description": "Full HTTPS listing URL from search results, including online-purchase `/smyle/details/<uuid>/` URLs. Supply url or listing_id, not both."
           },
           {
             "name": "listing_id",
@@ -2175,10 +2175,12 @@
             "title": "Financing Flags"
           },
           "financing_and_insurance": {
-            "title": "Financing And Insurance"
+            "title": "Financing And Insurance",
+            "description": "Summary of the financing, insurance and leasing offers shown on the listing (no tracking links)."
           },
           "online_purchase": {
-            "title": "Online Purchase"
+            "title": "Online Purchase",
+            "description": "Online-purchase (smyle) details; null for ordinary dealer listings."
           },
           "seals": {
             "items": {},

@@ -7,7 +7,7 @@ import AsyncRequests from "/snippets/async-requests.mdx";
 
 ## Scraper API for Airbnb
 
-Search stays by place name or map bounding box, pull a listing's full detail, read a 12-month availability and pricing calendar, page through guest reviews, and search Airbnb **Experiences** — all from **Airbnb** worldwide. ScrapeBadger handles authentication, rotating proxies, anti-bot evasion, and parsing automatically — no upstream API key required.
+Search stays by place name or map bounding box, pull a listing's full detail, read a 12-month availability and pricing calendar, page through guest reviews, and search Airbnb **Experiences** — all from **Airbnb** worldwide. ScrapeBadger handles blocks, retries, and parsing for you — no Airbnb API key required.
 
 <Card title="Code examples on GitHub" icon="github" href="https://github.com/scrape-badger/airbnb-scraper">
   Runnable Python, Node.js and cURL examples for the Airbnb endpoints, with real output samples, in scrape-badger/airbnb-scraper.
@@ -134,9 +134,9 @@ curl "https://scrapebadger.com/v1/airbnb/search?location=Paris%2C%20France" \
 
 Credits are charged per request (see the table above) and reported on the `X-Credits-Used` response header.
 
-## Anti-Bot & Proxies
+## Reliability
 
-Airbnb protects its inventory with IP-reputation scoring, TLS/HTTP fingerprinting, and session-bound API tokens. ScrapeBadger clears these automatically using rotating proxies, browser fingerprint rotation, and freshly minted sessions. You never manage proxies, sessions, or CAPTCHAs, and you never need an upstream API key.
+Blocks and retries are handled for you, and failed requests are not billed. There are no proxies, CAPTCHAs, or Airbnb API keys to manage on your side.
 
 ## Run this asynchronously
 

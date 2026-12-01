@@ -5,7 +5,7 @@ description: "Full metadata for a single TikTok video or photo slideshow."
 ---
 
 <Tip>
-  Pass the author's `username` to skip the internal oEmbed author lookup for a faster, cheaper fetch.
+  Pass the author's `username` to skip an extra author lookup for a faster, cheaper fetch.
 </Tip>
 
 <Note>
@@ -15,9 +15,9 @@ description: "Full metadata for a single TikTok video or photo slideshow."
 ## Downloading video media
 
 Fetch video detail immediately before downloading. When available,
-`video.video.media_headers` contains the anonymous CDN headers that must accompany
+`video.video.media_headers` contains the CDN headers that must accompany
 **that same response's** `play_addr` or `download_addr`. Do not mix a URL from a list
-response with headers from video detail. No TikTok account or login cookie is needed.
+response with headers from video detail. No TikTok account is needed.
 
 ```python
 media = response["video"]["video"]
@@ -27,11 +27,11 @@ if headers:
     download.raise_for_status()
 ```
 
-The headers contain a short-lived guest media cookie, not your ScrapeBadger API key.
+The headers are short-lived TikTok media headers, not your ScrapeBadger API key.
 Send them only to the returned TikTok media URL. Do not send your ScrapeBadger key
 to the CDN. Refresh video detail if the link expires. If `media_headers` is null,
-metadata is available but authorized media resolution was not obtained; do not treat
+metadata is available but a playable media link could not be confirmed; do not treat
 this as a verified downloadable link. Photo slideshows may have no video media.
 
-Social-list requests accept count up to 50, but TikTok permits at most 30 per
-upstream page. A response may contain fewer rows; follow its returned cursor.
+Social-list requests accept count up to 50, but TikTok returns at most 30 per
+page. A response may contain fewer rows; follow its returned cursor.
