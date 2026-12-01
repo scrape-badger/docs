@@ -148,7 +148,7 @@ The hosted MCP server has two endpoints:
   - `report_bug` and `send_feedback`
   - `get_account_info`
 
-`describe_endpoint` also returns `response_shape`, the keys and types of a real response, and a JSON-object result comes back as `structuredContent` too, for clients that have the model write code against the tools ([Code Mode](/mcp/overview#code-mode-and-many-calls-at-once)).
+`describe_endpoint` also returns `response_shape`, the keys and types of a real response, and `call_endpoint` and `call_endpoints` return a JSON-object result as `structuredContent` too, for clients that have the model write code against the tools ([Code Mode](/mcp/overview#code-mode-and-many-calls-at-once)).
 
 A result too large for the context window comes back as a preview. To get the rest, call again with `jq`, `fields` or `max_items` to narrow it; the new call is billed. A call still running after about 45 seconds returns a `request_id`; use `get_request` to fetch the result. See [MCP](/mcp/overview).
 
