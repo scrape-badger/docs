@@ -20,13 +20,11 @@ curl "https://scrapebadger.com/v1/google/shopping/offers?catalog_id=762120719996
 
 ## Offer fields
 
-{/* TODO(SCR-764): the `offers[].link` row below is provisional wording. What offers[].link contains is being changed; finalize it (and the `link` description in openapi-google.json, ShoppingOffer.link) before merging. */}
-
 | Field | Description |
 |---|---|
 | `offers[].source` | The merchant name, for example `Walmart` or `Best Buy`. |
 | `offers[].price` | `value`, `currency` and `extracted` (the price as Google shows it). |
-| `offers[].link` | The merchant's product page URL. |
+| `offers[].link` | The merchant's product page URL, resolved from Google's redirect. If Google does not release the destination in time, it is Google's redirect (`https://www.google.com/goto?url=…`), which still opens the merchant page in a browser. |
 | `offers[].delivery` | Shipping line as Google shows it. |
 | `offers[].extensions` | Availability, shipping and returns lines. |
 

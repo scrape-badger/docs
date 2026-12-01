@@ -12722,8 +12722,7 @@
               }
             ],
             "title": "Link",
-            "description": "The merchant's product page URL.",
-            "x-todo": "TODO(SCR-764): provisional wording. What offers[].link contains is being changed; finalize this description before merging."
+            "description": "The merchant's product page URL, resolved from Google's redirect. If Google does not release the destination in time, Google's redirect URL (https://www.google.com/goto?url=...), which still opens the merchant page in a browser."
           },
           "delivery": {
             "anyOf": [
