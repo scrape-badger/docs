@@ -1,0 +1,9 @@
+User-agent: *
+Content-Signal: ai-train=yes, search=yes, ai-input=yes
+Disallow: /cdn-cgi/
+Allow: /_next/image
+Disallow: /_next/
+# API paths quoted in code samples (GET /v1/...) are not docs pages; Google
+# crawled 69 of them into 404s (Search Console, 2026-12-01).
+Disallow: /v1/
+Sitemap: https://docs.scrapebadger.com/sitemap.xml
