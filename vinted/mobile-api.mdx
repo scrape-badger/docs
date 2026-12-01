@@ -1,13 +1,13 @@
 ---
 title: "Vinted mobile data"
-description: "Read listings, seller reviews, sold comparables, prices, categories, shipping references and help data through 65 public operations."
+description: "Read listings, seller reviews, sold comparables, prices, categories, shipping references and help data through 64 public operations."
 ---
 
 The Vinted API now uses mobile JSON requests for search, item details, seller
 profiles, wardrobes, brands, colors and conditions. You do not need a Vinted account.
 The existing endpoints keep their response envelopes and pricing.
 
-For the wider data set, use **65 public read operations**. These include sold
+For the wider data set, use **64 public read operations**. These include sold
 comparables, suggested prices, reviews, followers, related listings, category trees,
 homepage feeds, package sizes, and help articles.
 
@@ -237,6 +237,8 @@ Since 17 November 2026 Vinted shows full item details only to signed-in users. `
 
 Eleven item-upload operations are retired: since 27 November 2026 Vinted serves its item-upload family only to a signed-in seller. They are `upload-categories`, `upload-category-search`, `upload-brands`, `book-isbn`, `book-isbn-validate`, `upload-configuration`, `upload-models`, `upload-model-search`, `upload-banners`, `upload-attributes` and `upload-attribute-search`, and a call to one of them now answers `404` like any unknown operation. For brand search, use `brands`; for the category tree, use `categories`. `colors` and `sold-comparables` are unaffected.
 
+`catalog-banners` is retired too: on 1 December 2026 Vinted removed the path behind it, and it had returned no banners before that. A call to it now answers `404` like any unknown operation. Use `banners` or `info-banners`.
+
 ### Shipping
 
 | Operation | Required parameters | Result |
@@ -270,7 +272,6 @@ Eleven item-upload operations are retired: since 27 November 2026 Vinted serves 
 | `consent-configuration-core` | None | `language_iso`, `cookie_consent_version` |
 | `banners` | None | `banners` |
 | `info-banners` | None | `info_banners` |
-| `catalog-banners` | None | Success acknowledgement |
 
 ### Pricing
 
