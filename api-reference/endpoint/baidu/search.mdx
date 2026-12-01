@@ -289,20 +289,26 @@ curl -G "https://scrapebadger.com/v1/baidu/search" \
   -H "X-API-Key: YOUR_API_KEY"
 ```
 
-It combines with `page`, `num`, `language` and the date filters, and it takes a
-subdomain (`site:zhuanlan.zhihu.com` returns that host only).
+It combines with `page`, `num` and the date filters, and it takes a subdomain
+(`site:zhuanlan.zhihu.com` returns that host only).
+
+<Warning>
+  Together with `language` (`zh-cn` or `zh-tw`), Baidu often does not apply
+  the site limit: the results can come from other sites, or there are none.
+  Leave `language` at `all` when you search one site.
+</Warning>
 
 - **`query` in the response is your text as you sent it.** `url` shows what was
   fetched: Baidu receives the limit as its own site-search parameters
-  (`si=<host>&ct=2097152`) with your other words in `wd`, because it challenges
-  searches that carry `site:` as text.
+  (`si=<host>&ct=2097152`), with your other words as the query.
 - **`site:<host>` with no other words** returns that site's pages ranked for
   the host name. `total_results` is Baidu's count for that search, not the size
   of the site's index.
-- **One plain host per query.** An exclusion (`-site:`), two or more `site:` in
-  one query, and a `site:` with a path, port or wildcard
-  (`site:example.com/blog`) cannot be sent that way. They go to Baidu as text
-  and are usually answered with [`422`](#errors).
+- **One plain host per query is applied reliably.** An exclusion (`-site:`),
+  two or more `site:` in one query, and a `site:` with a path, port or wildcard
+  (`site:example.com/blog`) are sent to Baidu as text, and Baidu applies them
+  its own way: a path is ignored (no organic results come back), and an
+  exclusion is applied only in part.
 
 ## Pagination
 
@@ -346,5 +352,5 @@ curl "https://scrapebadger.com/v1/baidu/search?query=%E5%92%96%E5%95%A1%E6%9C%BA
 
 | Status | Meaning |
 | ------ | ------- |
-| `422` | Baidu answered every attempt with its anti-bot challenge — **not billed**. Retry: for most queries the next call succeeds. A [`site:` form that cannot be sent as parameters](#searching-one-site) is challenged every time. |
+| `422` | Baidu answered every attempt with its anti-bot challenge — **not billed**. Retry: the next call usually succeeds. |
 | `502` | Baidu returned a page without the result container. Retry. |
