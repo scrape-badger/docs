@@ -8995,10 +8995,35 @@
         "description": "A price expressed both as the raw display string and a numeric value."
       },
       "LocalResult": {
+        "description": "One business in the Local Pack, the places Google shows for a query\nwith local intent, in the order shown. Pass ``data_id`` to the Maps\nplace and reviews endpoints for the full listing.",
         "properties": {
+          "rank": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Rank"
+          },
+          "position": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Position"
+          },
           "title": {
-            "type": "string",
-            "title": "Title"
+            "title": "Title",
+            "type": "string"
           },
           "place_id": {
             "anyOf": [
@@ -9009,7 +9034,35 @@
                 "type": "null"
               }
             ],
+            "default": null,
+            "description": "Google CID (ludocid) of the place, as a decimal string.",
             "title": "Place Id"
+          },
+          "place_id_search": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Google Maps URL of the place (https://maps.google.com/?cid=<place_id>).",
+            "title": "Place Id Search"
+          },
+          "data_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Google Maps feature id of the place (0x\u2026:0x\u2026), the data_id that /v1/google/maps/place and /v1/google/maps/reviews take.",
+            "title": "Data Id"
           },
           "rating": {
             "anyOf": [
@@ -9020,6 +9073,7 @@
                 "type": "null"
               }
             ],
+            "default": null,
             "title": "Rating"
           },
           "reviews": {
@@ -9031,7 +9085,33 @@
                 "type": "null"
               }
             ],
+            "default": null,
             "title": "Reviews"
+          },
+          "price": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Price tier painted on the card (\"$\", \"$$\", \"$10\u201320\", \u2026).",
+            "title": "Price"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
           },
           "address": {
             "anyOf": [
@@ -9042,6 +9122,7 @@
                 "type": "null"
               }
             ],
+            "default": null,
             "title": "Address"
           },
           "phone": {
@@ -9053,7 +9134,20 @@
                 "type": "null"
               }
             ],
+            "default": null,
             "title": "Phone"
+          },
+          "website": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Website"
           },
           "type": {
             "anyOf": [
@@ -9064,7 +9158,58 @@
                 "type": "null"
               }
             ],
+            "default": null,
             "title": "Type"
+          },
+          "thumbnail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Thumbnail"
+          },
+          "hours": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Hours"
+          },
+          "open_state": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Human-readable open/closed chip (\"Open \u00b7 Closes 6 PM\").",
+            "title": "Open State"
+          },
+          "service_options": {
+            "description": "\"Dine-in\", \"Takeout\", \"Delivery\" chips beneath each card.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Service Options",
+            "type": "array"
+          },
+          "sponsored": {
+            "default": false,
+            "title": "Sponsored",
+            "type": "boolean"
           },
           "gps_coordinates": {
             "anyOf": [
@@ -9074,15 +9219,15 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "default": null
           }
         },
-        "type": "object",
         "required": [
           "title"
         ],
         "title": "LocalResult",
-        "description": "Local pack result."
+        "type": "object"
       },
       "MapsLocationDetails": {
         "properties": {
