@@ -1,0 +1,31 @@
+---
+title: "Seller offers"
+description: "Get the seller offers Google Shopping lists for one product, by catalog ID or barcode."
+openapi: "GET /v1/google/shopping/offers"
+---
+
+Returns the sellers Google Shopping lists for one product: one entry per merchant `source`, each with its own `price` and `link`. Pass exactly one of `catalog_id` or `barcode`.
+
+A call costs **25 credits**, whichever identifier you pass.
+
+## Identifying the product
+
+- **`catalog_id`**: Google's Shopping catalog identifier. A [Shopping search](/api-reference/google/google-shopping/search-products) result carries it as `catalog_id` when Google ships it on that page, and a Google Shopping product URL carries it as `prds=catalogid:<id>`. The sellers are read from Google's product page, so there is no lookup step and no doubt about which product you get. Up to 60 offers come back, and `total_offers` says how many sellers Google lists.
+- **`barcode`**: a GTIN-8, UPC-A, EAN-13 or GTIN-14. Google Shopping does not match raw barcodes, so the barcode is first resolved to a product through a Google web search. The match is returned as `resolved_query`, and the offers come from a Shopping search for it.
+
+```bash cURL
+curl "https://scrapebadger.com/v1/google/shopping/offers?catalog_id=762120719996356571&gl=de&hl=de" \
+  -H "x-api-key: YOUR_API_KEY"
+```
+
+## Offer fields
+
+| Field | Description |
+|---|---|
+| `offers[].source` | The merchant name, for example `Walmart` or `Best Buy`. |
+| `offers[].price` | `value`, `currency` and `extracted` (the price as Google shows it). |
+| `offers[].link` | The merchant's product page URL, resolved from Google's redirect. If Google does not release the destination in time, it is Google's redirect (`https://www.google.com/goto?url=…`), which still opens the merchant page in a browser. |
+| `offers[].delivery` | Shipping line as Google shows it. |
+| `offers[].extensions` | Availability, shipping and returns lines. |
+
+For a product's full detail (description, specs, images, variants) together with its merchant offers, use [Immersive product detail](/api-reference/google/google-products/immersive-product-detail) with `include_offers=true`. The [Shopping offers guide](/google/shopping-offers) has more examples.

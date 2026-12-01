@@ -55,7 +55,7 @@ retained. See
     Job listings aggregated across the web with filters for type, date, and location.
   </Card>
   <Card title="Shopping" icon="cart-shopping">
-    Product listings with prices, ratings, filters — plus per-product merchant URL enrichment.
+    Product listings with prices, ratings, filters — plus seller offers by catalog ID or barcode.
   </Card>
   <Card title="Patents" icon="file-signature">
     Patent document search and full-detail retrieval by patent number.
@@ -119,14 +119,14 @@ for (const r of serp.organic_results) {
   console.log(r.title, r.link);
 }
 
-// Shopping search + per-product merchant URL enrichment
+// Shopping search + product detail with merchant offers
 const products = await client.google.shopping.search({ q: "laptop" });
 const first = products.results[0];
-const enriched = await client.google.shopping.click({
-  title: first.title,
-  source: first.source,
+const detail = await client.google.products.detail({
+  product_id: first.gpcid,
+  q: "laptop",
+  include_offers: true,
 });
-console.log("Merchant URL:", enriched.merchant_url);
 ```
 
 ```python Python
@@ -141,14 +141,12 @@ async with ScrapeBadger(api_key="YOUR_API_KEY") as client:
     # Maps search
     places = await client.google.maps.search("coffee shops in san francisco")
 
-    # Shopping search + click enrichment
+    # Shopping search + product detail with merchant offers
     products = await client.google.shopping.search("laptop")
     first = products["results"][0]
-    enriched = await client.google.shopping.click(
-        title=first["title"],
-        source=first["source"],
+    detail = await client.google.products.detail(
+        first["gpcid"], q="laptop", include_offers=True
     )
-    print("Merchant URL:", enriched["merchant_url"])
 ```
 
 ```bash cURL
@@ -160,8 +158,8 @@ curl "https://scrapebadger.com/v1/google/search?q=python+3.13&gl=us&hl=en" \
 curl "https://scrapebadger.com/v1/google/shopping/search?q=laptop" \
   -H "x-api-key: YOUR_API_KEY"
 
-# Per-product merchant URL enrichment
-curl "https://scrapebadger.com/v1/google/shopping/product/click?title=Lenovo+IdeaPad+5&source=Walmart" \
+# Seller offers for a product by catalog ID
+curl "https://scrapebadger.com/v1/google/shopping/offers?catalog_id=762120719996356571&gl=de&hl=de" \
   -H "x-api-key: YOUR_API_KEY"
 ```
 
@@ -226,8 +224,7 @@ A full Search query that contains a `site:` operator, such as `"Jane Doe" "Acme"
     | Endpoint | Description |
     |---|---|
     | `GET /v1/google/shopping/search` | Product search with filters + ads |
-    | `GET /v1/google/shopping/product` | Product detail with seller list |
-    | `GET /v1/google/shopping/product/click` | Resolve merchant URL per product (lightweight HTTP lookup) |
+    | `GET /v1/google/shopping/offers` | Seller offers for one product by `catalog_id` or `barcode` |
   </Tab>
   <Tab title="News & Content">
     | Endpoint | Description |

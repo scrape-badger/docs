@@ -3082,28 +3082,17 @@
         "x-availability": "active"
       }
     },
-    "/v1/google/shopping/product/click": {
+    "/v1/google/shopping/offers": {
       "get": {
         "tags": [
           "Google Shopping"
         ],
-        "summary": "Resolve merchant URL for a Google Shopping product",
-        "description": "Resolve the real merchant URL for a product from Google Shopping.\n\nGoogle has removed direct merchant links from organic Shopping HTML,\nso the public /shopping/search response can only return the product\ntitle + price + source. This endpoint takes a product title (and\noptionally the source merchant) and uses Google's \"I'm Feeling Lucky\"\nredirect (`btnI=1`) to materialize the top merchant URL, mirroring\nthe per-product enrichment pattern exposes via\n`immersive product link`.\n\nWhen `source` is passed, the query is scoped with `site:{domain}`\nso the resolved URL lands on the exact merchant whose price was\nshown in the card (rather than a generic top organic match).\n\nTypical usage:\n    1. Call GET /shopping/search?q=laptop\n    2. Pick a product from the results\n    3. Call the product's click_link field to get the merchant URL\n\nCredits: 1 per call (one secondary HTTP fetch).",
-        "operationId": "shopping_product_click_api_v1_shopping_product_click_get",
+        "summary": "Seller offers by barcode or catalog ID",
+        "description": "Get the seller offers Google Shopping lists for one product: one entry per merchant, each with its own price and link.\n\nIdentify the product with exactly one of `catalog_id` or `barcode`:\n\n- `catalog_id` is Google's Shopping catalog identifier: the `catalog_id` field on a Shopping search result, or `prds=catalogid:<id>` in a Google Shopping product URL. The sellers are read from Google's product page, every page of sellers fetched in parallel, so up to 60 offers come back.\n- `barcode` is a GTIN-8, UPC-A, EAN-13 or GTIN-14. Google Shopping does not match raw barcodes, so the barcode is first resolved to a product through a Google web search (`resolved_query`), and the offers come from a Shopping search for that product.\n\nCredits: 25 per call, whichever identifier you pass.",
+        "operationId": "shopping_offers_api_v1_shopping_offers_get",
         "parameters": [
           {
-            "name": "title",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "description": "Exact product title from a search result",
-              "title": "Title"
-            },
-            "description": "Exact product title from a search result"
-          },
-          {
-            "name": "source",
+            "name": "barcode",
             "in": "query",
             "required": false,
             "schema": {
@@ -3115,13 +3104,16 @@
                   "type": "null"
                 }
               ],
-              "description": "Merchant source name from the shopping card (e.g. 'Walmart', 'Best Buy'). Forces the resolved URL to that merchant via site: operator.",
-              "title": "Source"
+              "description": "Product barcode: GTIN-8, UPC-A (12 digits), EAN-13 or GTIN-14. The check digit is validated. Exactly one of `barcode` / `catalog_id` is required.",
+              "title": "Barcode",
+              "examples": [
+                "0711719541028"
+              ]
             },
-            "description": "Merchant source name from the shopping card (e.g. 'Walmart', 'Best Buy'). Forces the resolved URL to that merchant via site: operator."
+            "description": "Product barcode: GTIN-8, UPC-A (12 digits), EAN-13 or GTIN-14. The check digit is validated. Exactly one of `barcode` / `catalog_id` is required."
           },
           {
-            "name": "q",
+            "name": "catalog_id",
             "in": "query",
             "required": false,
             "schema": {
@@ -3133,40 +3125,31 @@
                   "type": "null"
                 }
               ],
-              "description": "Original search query (optional, improves disambiguation)",
-              "title": "Q"
+              "description": "Google Shopping catalog ID: the `catalog_id` on a Shopping search result, or `prds=catalogid:<id>` in a Google Shopping product URL. Digits only. Exactly one of `barcode` / `catalog_id` is required.",
+              "title": "Catalog Id",
+              "examples": [
+                "762120719996356571"
+              ]
             },
-            "description": "Original search query (optional, improves disambiguation)"
-          },
-          {
-            "name": "product_id",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Stable product_id from the /shopping/search result",
-              "title": "Product Id"
-            },
-            "description": "Stable product_id from the /shopping/search result"
+            "description": "Google Shopping catalog ID: the `catalog_id` on a Shopping search result, or `prds=catalogid:<id>` in a Google Shopping product URL. Digits only. Exactly one of `barcode` / `catalog_id` is required."
           },
           {
             "name": "gl",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string",
-              "description": "Country code",
-              "default": "us",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Country code (ISO 3166-1 alpha-2), for example `us`, `de` or `au`. Sets which merchants and which currency you see. When omitted, the country follows `domain` (`us` for `google.com`).",
               "title": "Gl"
             },
-            "description": "Country code"
+            "description": "Country code (ISO 3166-1 alpha-2), for example `us`, `de` or `au`. Sets which merchants and which currency you see. When omitted, the country follows `domain` (`us` for `google.com`)."
           },
           {
             "name": "hl",
@@ -3179,72 +3162,18 @@
               "title": "Hl"
             },
             "description": "Language code"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ShoppingClickResponse"
-                }
-              }
-            }
           },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        },
-        "x-availability": "active"
-      }
-    },
-    "/v1/google/shopping/product": {
-      "get": {
-        "tags": [
-          "Google Shopping"
-        ],
-        "summary": "Product details",
-        "description": "Get detailed product information with seller offers.",
-        "operationId": "shopping_product_api_v1_shopping_product_get",
-        "parameters": [
           {
-            "name": "product_id",
+            "name": "domain",
             "in": "query",
-            "required": true,
+            "required": false,
             "schema": {
               "type": "string",
-              "description": "Product ID from search results",
-              "title": "Product Id"
+              "description": "Google domain",
+              "default": "google.com",
+              "title": "Domain"
             },
-            "description": "Product ID from search results"
-          },
-          {
-            "name": "gl",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "default": "us",
-              "title": "Gl"
-            }
-          },
-          {
-            "name": "hl",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "default": "en",
-              "title": "Hl"
-            }
+            "description": "Google domain"
           }
         ],
         "responses": {
@@ -3253,20 +3182,22 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ShoppingProductResponse"
+                  "$ref": "#/components/schemas/ShoppingOffersResponse"
                 }
               }
             }
           },
+          "400": {
+            "description": "Neither or both of `barcode` and `catalog_id` were passed."
+          },
+          "404": {
+            "description": "The barcode did not resolve to a product, or Google lists no sellers for the catalog ID."
+          },
           "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
+            "description": "The barcode is malformed or fails its check digit, or `catalog_id` is not all digits."
+          },
+          "502": {
+            "description": "Google did not return the product page. Not billed; retry."
           }
         },
         "x-availability": "active"
@@ -12659,64 +12590,6 @@
         "title": "SearchInformation",
         "description": "Metadata about the search query."
       },
-      "ShoppingClickResponse": {
-        "properties": {
-          "product_id": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Product Id"
-          },
-          "title": {
-            "type": "string",
-            "title": "Title"
-          },
-          "merchant_url": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Merchant Url"
-          },
-          "merchant_domain": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Merchant Domain"
-          },
-          "source_query": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Source Query"
-          }
-        },
-        "type": "object",
-        "required": [
-          "title"
-        ],
-        "title": "ShoppingClickResponse",
-        "description": "Response for GET /api/v1/shopping/product/click.\n\nReturns the direct merchant URL for a given product title by using\nGoogle's \"I'm Feeling Lucky\" redirect. Mirrors \nimmersive product link pattern \u2014 an on-demand per-product\nenrichment that materializes the merchant link that Google strips from\norganic Shopping HTML."
-      },
       "ShoppingFilter": {
         "properties": {
           "name": {
@@ -12785,6 +12658,187 @@
         "title": "ShoppingFilterOption",
         "description": "A single filter option."
       },
+      "ShoppingOffer": {
+        "properties": {
+          "position": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Position",
+            "description": "Place of the offer in Google's seller list."
+          },
+          "title": {
+            "type": "string",
+            "title": "Title",
+            "description": "The product title as the merchant lists it."
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source",
+            "description": "The merchant (seller) name, for example `Walmart` or `Best Buy`."
+          },
+          "price": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ShoppingPrice"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The merchant's price: `value`, `currency` and `extracted` (the price as Google shows it)."
+          },
+          "extracted_price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Extracted Price",
+            "description": "Numeric price, the same as `price.value`."
+          },
+          "link": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Link",
+            "description": "The merchant's product page URL, resolved from Google's redirect. If Google does not release the destination in time, Google's redirect URL (https://www.google.com/goto?url=...), which still opens the merchant page in a browser."
+          },
+          "delivery": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Delivery",
+            "description": "Shipping line as Google shows it."
+          },
+          "extensions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Extensions",
+            "description": "Availability, shipping and returns lines Google shows for the offer."
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rating",
+            "description": "Product rating on that merchant, when Google shows one."
+          }
+        },
+        "type": "object",
+        "required": [
+          "title"
+        ],
+        "title": "ShoppingOffer",
+        "description": "One merchant's offer for the product. In barcode mode an offer also carries the other fields of a Shopping search result (for example `thumbnail`, `product_id`, `gpcid`); fields Google does not show are `null`."
+      },
+      "ShoppingOffersResponse": {
+        "properties": {
+          "barcode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Barcode",
+            "description": "The normalised barcode that was looked up (barcode mode)."
+          },
+          "catalog_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Catalog Id",
+            "description": "The catalog ID that was looked up (catalog mode)."
+          },
+          "total_offers": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total Offers",
+            "description": "Total sellers Google lists for the catalog entry (catalog mode)."
+          },
+          "resolved_query": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolved Query",
+            "description": "The product name the barcode resolved to through Google web search (barcode mode)."
+          },
+          "product_title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Product Title",
+            "description": "Title of the matched product."
+          },
+          "offers": {
+            "items": {
+              "$ref": "#/components/schemas/ShoppingOffer"
+            },
+            "type": "array",
+            "title": "Offers",
+            "description": "One entry per merchant."
+          }
+        },
+        "type": "object",
+        "title": "ShoppingOffersResponse",
+        "description": "Response for GET /v1/google/shopping/offers."
+      },
       "ShoppingPrice": {
         "properties": {
           "value": {
@@ -12824,131 +12878,6 @@
         "type": "object",
         "title": "ShoppingPrice",
         "description": "Product price."
-      },
-      "ShoppingProductDetail": {
-        "properties": {
-          "title": {
-            "type": "string",
-            "title": "Title"
-          },
-          "description": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Description"
-          },
-          "brand": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Brand"
-          },
-          "rating": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Rating"
-          },
-          "reviews_count": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Reviews Count"
-          },
-          "price_range_low": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Price Range Low"
-          },
-          "price_range_high": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Price Range High"
-          },
-          "currency": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Currency"
-          },
-          "sellers": {
-            "items": {
-              "$ref": "#/components/schemas/ShoppingSeller"
-            },
-            "type": "array",
-            "title": "Sellers"
-          },
-          "specs": {
-            "additionalProperties": {
-              "type": "string"
-            },
-            "type": "object",
-            "title": "Specs"
-          },
-          "images": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array",
-            "title": "Images"
-          }
-        },
-        "type": "object",
-        "required": [
-          "title"
-        ],
-        "title": "ShoppingProductDetail",
-        "description": "Detailed product information."
-      },
-      "ShoppingProductResponse": {
-        "properties": {
-          "product": {
-            "$ref": "#/components/schemas/ShoppingProductDetail"
-          }
-        },
-        "type": "object",
-        "required": [
-          "product"
-        ],
-        "title": "ShoppingProductResponse",
-        "description": "Response for GET /api/v1/shopping/product."
       },
       "ShoppingProductResult": {
         "properties": {
@@ -13102,17 +13031,6 @@
               }
             ],
             "title": "Link"
-          },
-          "click_link": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Click Link"
           },
           "page_token": {
             "anyOf": [
@@ -13415,119 +13333,6 @@
         ],
         "title": "ShoppingSearchResponse",
         "description": "Response for GET /api/v1/shopping/search."
-      },
-      "ShoppingSeller": {
-        "properties": {
-          "name": {
-            "type": "string",
-            "title": "Name"
-          },
-          "link": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Link"
-          },
-          "logo": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Logo"
-          },
-          "price": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Price"
-          },
-          "original_price": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Original Price"
-          },
-          "shipping": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Shipping"
-          },
-          "tax": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Tax"
-          },
-          "total_cost": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Total Cost"
-          },
-          "rating": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Rating"
-          },
-          "reviews_count": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Reviews Count"
-          }
-        },
-        "type": "object",
-        "required": [
-          "name"
-        ],
-        "title": "ShoppingSeller",
-        "description": "A seller offering the product."
       },
       "ShortVideoResult": {
         "properties": {

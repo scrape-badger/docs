@@ -42,9 +42,9 @@ scrapebadger twitter search "AI agents" --output table
 # Google web search
 scrapebadger google search "python 3.13" --gl us --num 20
 
-# Google shopping + per-product merchant URL enrichment
+# Google shopping search + seller offers for a product
 scrapebadger google shopping "laptop" --max-price 2000
-scrapebadger google shopping-click "Lenovo IdeaPad 5" --source "Walmart"
+scrapebadger google shopping-offers --catalog-id 762120719996356571 --gl de
 
 # Search Vinted in Germany
 scrapebadger vinted search "nike shoes" --market de
@@ -89,7 +89,7 @@ scrapebadger twitter trends -o csv -f name,domain_context
 |-------|----------|
 | **Account** | `auth`, `credits`, `logout` |
 | **Twitter** | `user`, `tweets`, `tweet`, `search`, `followers`, `following`, `mentions`, `trends`, `replies`, `quotes`, `retweeters`, `community`, `list`, `space` + more |
-| **Google** | `search`, `maps-search`, `maps-place`, `maps-reviews`, `maps-photos`, `maps-posts`, `news`, `news-topics`, `news-trending`, `hotels`, `hotels-details`, `trends`, `trends-regions`, `trends-related`, `trends-trending`, `jobs`, `shopping`, `shopping-product`, `shopping-click`, `patents`, `patent`, `scholar`, `autocomplete`, `images`, `videos`, `finance`, `ai-mode`, `lens`, `product-detail` (29 commands covering 16 Google products) |
+| **Google** | `search`, `maps-search`, `maps-place`, `maps-reviews`, `maps-photos`, `maps-posts`, `news`, `news-topics`, `news-trending`, `hotels`, `hotels-details`, `trends`, `trends-regions`, `trends-related`, `trends-trending`, `jobs`, `shopping`, `shopping-offers`, `patents`, `patent`, `scholar`, `autocomplete`, `images`, `videos`, `finance`, `ai-mode`, `lens`, `product-detail` (28 commands covering 16 Google products) |
 | **Vinted** | `search`, `item`, `user`, `user-items`, `brands`, `markets` |
 | **Web** | `scrape`, `detect`, `screenshot`, `extract`, `batch`, `batch-status` |
 
