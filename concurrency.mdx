@@ -64,7 +64,13 @@ Every response to a request that counts carries these headers:
 |--------|-------------|---------|
 | `X-Concurrency-Limit` | Your account's max concurrency | `25` |
 | `X-Concurrency-Remaining` | How many more requests you can start right now, with this one running | `24` |
+| `RateLimit-Policy` | The same limit as an [IETF RateLimit](https://datatracker.ietf.org/doc/draft-ietf-httpapi-ratelimit-headers/) policy: the `concurrency` quota, in concurrent requests | `"concurrency";q=25;qu="concurrent-requests"` |
+| `RateLimit` | How much of that quota is free right now. `a` is the available quota; `r` repeats it for clients built on earlier drafts | `"concurrency";a=24;r=24` |
 | `Retry-After` | On a `429` only: seconds to wait before you retry. Always `1`. | `1` |
+
+The `RateLimit` fields carry no window: a slot frees as soon as one of your requests ends, not after a fixed time. Clients that read the IETF headers can throttle on them directly.
+
+A `401` (missing or invalid API key) carries the policy of the failed-authentication throttle instead, for example `RateLimit-Policy: "auth-failures";q=20;w=600`: 20 failed attempts in 10 minutes for one key (or one IP without a key) block it for a while. A blocked key gets `429` with `Retry-After` and `RateLimit: "auth-failures";a=0`.
 
 ## Over the limit: 429
 
@@ -79,7 +85,7 @@ When all of your account's slots are in use, the next request is refused at once
 }
 ```
 
-The response also carries `Retry-After: 1`, `X-Concurrency-Limit: 5` and `X-Concurrency-Remaining: 0`.
+The response also carries `Retry-After: 1`, `X-Concurrency-Limit: 5`, `X-Concurrency-Remaining: 0`, `RateLimit-Policy: "concurrency";q=5;qu="concurrent-requests"` and `RateLimit: "concurrency";a=0;r=0`.
 
 | Field | Description |
 |-------|-------------|
