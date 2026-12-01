@@ -104,7 +104,6 @@
             "group": "Overview",
             "pages": [
               "google/overview",
-              "google/shopping-click-enrichment",
               "google/shopping-offers",
               "google-light/overview"
             ]
@@ -164,8 +163,7 @@
             "group": "Shopping",
             "pages": [
               "api-reference/google/google-shopping/search-products",
-              "api-reference/google/google-shopping/product-details",
-              "api-reference/google/google-shopping/resolve-merchant-url-for-a-product"
+              "api-reference/google/google-shopping/offers"
             ]
           },
           {
@@ -2028,6 +2026,21 @@
     {
       "source": "/api-reference/endpoint/facebook/search",
       "destination": "/api-reference/endpoint/facebook/marketplace-search",
+      "permanent": true
+    },
+    {
+      "source": "/google/shopping-click-enrichment",
+      "destination": "/google/shopping-offers",
+      "permanent": true
+    },
+    {
+      "source": "/api-reference/google/google-shopping/resolve-merchant-url-for-a-product",
+      "destination": "/api-reference/google/google-shopping/offers",
+      "permanent": true
+    },
+    {
+      "source": "/api-reference/google/google-shopping/product-details",
+      "destination": "/api-reference/google/google-products/immersive-product-detail",
       "permanent": true
     }
   ]

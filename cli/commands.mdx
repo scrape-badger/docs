@@ -121,12 +121,12 @@ scrapebadger google jobs "software engineer" \ --location "San Francisco, CA" --
 ```bash
 scrapebadger google shopping <query> # Product search
 scrapebadger google shopping --min-price 500 --max-price 2000 --sort-by price_low
-scrapebadger google shopping-product <product_id> # Product detail + sellers
-scrapebadger google shopping-click "<product title>" --source <merchant>
+scrapebadger google shopping-offers --catalog-id <catalog_id> # Seller offers for one product
+scrapebadger google shopping-offers <barcode> --gl us # Seller offers by GTIN/UPC/EAN
+scrapebadger google product-detail <gpcid> -q <query> --include-offers # Full detail + merchant offers
 ```
 
-<Tip> The `shopping-click` command resolves the real merchant URL for a product by title. Google has removed direct merchant links from organic Shopping HTML; this command uses an "I'm Feeling Lucky" redirect scoped to the source merchant (via `site:` operator) to materialize the product page URL. Costs **1 credit per call**.
-</Tip> ### Patents, Scholar, Finance, Products
+### Patents, Scholar, Finance, Products
 
 ```bash
 scrapebadger google patents <query> --inventor Smith --assignee Google
@@ -141,8 +141,8 @@ scrapebadger google product-detail <product_id> # Immersive product
 ```bash
 # Export top 20 SERP results as CSV
 scrapebadger google search "python 3.13" --num 20 -o csv > results.csv # Pipe to jq
-scrapebadger google shopping "laptop" | jq '.results[].title' # Full shopping search → click enrichment workflow
-scrapebadger google shopping "laptop" | \ jq -r '.results[0] | [.title,.source] | @tsv' | \ while IFS=$'\t' read -r title source; do scrapebadger google shopping-click "$title" --source "$source" done
+scrapebadger google shopping "laptop" | jq '.results[].title' # Shopping search → seller offers for the first result
+scrapebadger google shopping "laptop" | \ jq -r '.results[0].catalog_id // empty' | \ xargs -I{} scrapebadger google shopping-offers --catalog-id {}
 ``` ---
 
 ## Vinted Commands All Vinted commands are under `scrapebadger vinted`.
