@@ -143,9 +143,12 @@ The hosted MCP server has two endpoints:
 - **`https://mcp.scrapebadger.com/mcp/lean`** has only the helpers, for clients that load every tool definition into context:
   - `search_endpoints` and `describe_endpoint`
   - `quote_call` and `call_endpoint` (which accepts `jq`, `fields`, `max_items` and `summary`)
+  - `call_endpoints`, up to 50 calls in one tool call, run in parallel
   - `get_request`
   - `report_bug` and `send_feedback`
   - `get_account_info`
+
+`describe_endpoint` also returns `response_shape`, the keys and types of a real response, and a JSON-object result comes back as `structuredContent` too, for clients that have the model write code against the tools ([Code Mode](/mcp/overview#code-mode-and-many-calls-at-once)).
 
 A result too large for the context window comes back as a preview. To get the rest, call again with `jq`, `fields` or `max_items` to narrow it; the new call is billed. A call still running after about 45 seconds returns a `request_id`; use `get_request` to fetch the result. See [MCP](/mcp/overview).
 
@@ -155,4 +158,4 @@ A `402` response body includes `upgrade_url`, `free_credits_url` and `pricing_ur
 
 ## Too many calls at once
 
-Your account has a [max concurrency](/concurrency): how many calls it can run at the same time, across all of its keys. Free calls such as `quote_call` and `get_account_info` count too. A call over it gets `429` with `"error": "concurrency_limit_exceeded"`, `max_concurrency` and `concurrent_requests`. It isn't run or billed. Wait `Retry-After` (1 s) and send it again, and run fewer calls in parallel. `get_account_info` returns `max_concurrency` and `concurrent_requests`.
+Your account has a [max concurrency](/concurrency): how many calls it can run at the same time, across all of its keys. Free calls such as `quote_call` and `get_account_info` count too. A call over it gets `429` with `"error": "concurrency_limit_exceeded"`, `max_concurrency` and `concurrent_requests`. It isn't run or billed. Wait `Retry-After` (1 s) and send it again, and run fewer calls in parallel. Through the hosted MCP server, a call over the limit first waits up to 30 seconds for a free slot. `get_account_info` returns `max_concurrency` and `concurrent_requests`.
