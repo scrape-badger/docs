@@ -152,6 +152,28 @@ The hosted MCP server has two endpoints:
 
 A result too large for the context window comes back as a preview. To get the rest, call again with `jq`, `fields` or `max_items` to narrow it; the new call is billed. A call still running after about 45 seconds returns a `request_id`; use `get_request` to fetch the result. See [MCP](/mcp/overview).
 
+## Discovery files for agents
+
+An agent that lands on scrapebadger.com can find everything without reading HTML:
+
+| File | What it gives |
+|---|---|
+| [`/agents.md`](https://scrapebadger.com/agents.md) | How to use ScrapeBadger as an agent: interfaces, credentials, endpoints, costs, limits |
+| [`/auth.md`](https://scrapebadger.com/auth.md) | How to get credentials: trial key, device sign-in, OAuth for MCP clients |
+| [`/pricing.md`](https://scrapebadger.com/pricing.md) | Plans and the price per 1,000 requests for each API |
+| [`/llms.txt`](https://scrapebadger.com/llms.txt) | The site index; each product also has its own, e.g. [`/google-scraper-api/llms.txt`](https://scrapebadger.com/google-scraper-api/llms.txt) |
+| [`/.well-known/api-catalog`](https://scrapebadger.com/.well-known/api-catalog) | RFC 9727 catalog of our APIs and their OpenAPI description |
+| [`/.well-known/ard.json`](https://scrapebadger.com/.well-known/ard.json) | Agentic Resource Discovery catalog: MCP servers, A2A agent, skills, API |
+| [`/.well-known/agent-skills/index.json`](https://scrapebadger.com/.well-known/agent-skills/index.json) | Agent Skills, also in [github.com/scrape-badger/agent-skills](https://github.com/scrape-badger/agent-skills) |
+| [`/.well-known/agent-card.json`](https://scrapebadger.com/.well-known/agent-card.json) | A2A agent that names the endpoints and prices for a task |
+| [`https://mcp.scrapebadger.com/mcp/server-card`](https://mcp.scrapebadger.com/mcp/server-card) | The MCP server card: name, icon, description, address |
+
+Every page is also available as markdown: add `.md` to its URL ([`/index.md`](https://scrapebadger.com/index.md) for the homepage), or send `Accept: text/markdown`.
+
+To find endpoints in plain language, `POST https://scrapebadger.com/ask` with `{"query": {"text": "amazon product reviews"}}` (NLWeb). Add `"prefer": {"streaming": true}` for server-sent events. In a browser with WebMCP, every scrapebadger.com page registers tools such as `search_apis`, `get_api_details` and `get_pricing` on `document.modelContext`.
+
+To try the API without side effects, see [Sandbox and testing](/sandbox).
+
 ## Out of credits
 
 A `402` response body includes `upgrade_url`, `free_credits_url` and `pricing_url`. For a trial key, it includes `claim_url` instead.
