@@ -9,5 +9,9 @@ description: "A user's posted videos, newest first, with cursor pagination."
 </Note>
 
 Pass `pagination.cursor` unchanged with the same username and region to continue.
-Cursors last up to 15 minutes and can expire earlier (HTTP 410). Public metadata can omit native-only fields. CDN links may
-return 403 and are not guaranteed downloads.
+Cursors last up to 15 minutes and can expire earlier (HTTP 410). Public metadata can omit native-only fields.
+
+Each video's `video.media_headers` is set when its `play_addr`, `download_addr` and
+`download_no_watermark_addr` were verified downloadable with no cookie, login or API key.
+When it is null, those URLs are null too: fetch the
+[video detail](/api-reference/endpoint/tiktok/get-video-detail) for a downloadable link.

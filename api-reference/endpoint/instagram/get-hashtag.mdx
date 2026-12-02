@@ -5,6 +5,7 @@ description: "Hashtag metadata by name, plus its top, recent and reels feeds."
 ---
 
 Fetch a hashtag's metadata by `tag` (no `#`), then page its `top`, `recent` or `reels` media feed.
+The feeds hold the posts Instagram shows for `#tag`.
 
 **Credits:** 8 (hashtag info) · 12 (feeds)
 
@@ -22,15 +23,21 @@ Fetch a hashtag's metadata by `tag` (no `#`), then page its `top`, `recent` or `
 
 ## Query Parameters (feed paths)
 
-<ParamField query="amount" type="integer" default="20">Page size.</ParamField>
-<ParamField query="cursor" type="string">Opaque next-page token from a previous `next_cursor`.</ParamField>
+<ParamField query="amount" type="integer" default="20">Page size (1–100). A page can hold a few more posts than `amount`.</ParamField>
+<ParamField query="cursor" type="string">**`top` and `recent`** — opaque next-page token from a previous `next_cursor`, passed back unchanged with the same `tag`.</ParamField>
 
 ## Paths
 
 - `GET /v1/instagram/hashtags/{tag}` — hashtag info. **8 credits.**
-- `GET /v1/instagram/hashtags/{tag}/top` — top media. **12 credits.**
-- `GET /v1/instagram/hashtags/{tag}/recent` — most recent media. **12 credits.**
-- `GET /v1/instagram/hashtags/{tag}/reels` — reels for the tag. **12 credits.**
+- `GET /v1/instagram/hashtags/{tag}/top` — the posts Instagram shows for `#tag`, in Instagram's order. **12 credits.**
+- `GET /v1/instagram/hashtags/{tag}/recent` — the same posts as `top`, each page sorted by `taken_at`, newest first. Instagram no longer lists a hashtag's posts by date. **12 credits.**
+- `GET /v1/instagram/hashtags/{tag}/reels` — the reels among those posts, up to `amount`, in one page. **12 credits.**
+
+<Note>
+  A feed never answers an empty, billed `200`. When its posts can't be read
+  right now, the answer is a `503` that is not charged: retry later. A hashtag
+  with no posts at all is a `404`.
+</Note>
 
 ## Response
 

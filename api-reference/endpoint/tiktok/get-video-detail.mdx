@@ -14,10 +14,12 @@ description: "Full metadata for a single TikTok video or photo slideshow."
 
 ## Downloading video media
 
-Fetch video detail immediately before downloading. When available,
-`video.video.media_headers` contains the CDN headers that must accompany
-**that same response's** `play_addr` or `download_addr`. Do not mix a URL from a list
-response with headers from video detail. No TikTok account is needed.
+Fetch video detail immediately before downloading. When `video.video.media_headers`
+is set, **that same response's** `play_addr`, `download_addr` and
+`download_no_watermark_addr` were verified downloadable. They need no cookie, login or
+API key; `media_headers` holds only a `Referer` you may send with them. Video lists
+carry the same fields for each video: use a video's own `media_headers` with its own URLs.
+No TikTok account is needed.
 
 ```python
 media = response["video"]["video"]
@@ -27,11 +29,10 @@ if headers:
     download.raise_for_status()
 ```
 
-The headers are short-lived TikTok media headers, not your ScrapeBadger API key.
-Send them only to the returned TikTok media URL. Do not send your ScrapeBadger key
-to the CDN. Refresh video detail if the link expires. If `media_headers` is null,
-metadata is available but a playable media link could not be confirmed; do not treat
-this as a verified downloadable link. Photo slideshows may have no video media.
+Do not send your ScrapeBadger key to the CDN. Refresh video detail if the link
+expires. If `media_headers` is null, metadata is available but a downloadable link was
+not obtained, and the media URLs are null rather than links that would be refused.
+Photo slideshows may have no video media.
 
 Social-list requests accept count up to 50, but TikTok returns at most 30 per
 page. A response may contain fewer rows; follow its returned cursor.

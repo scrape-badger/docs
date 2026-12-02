@@ -4,7 +4,7 @@ openapi: "GET /v1/leboncoin/departments"
 description: "List Leboncoin's French departments, optionally filtered by region."
 ---
 
-Returns the reference list of French departments used by Leboncoin. Use a returned `id` with the [`department_id`](/api-reference/endpoint/leboncoin/search-ads) parameter on search.
+Returns the reference list of French departments used by Leboncoin. Pass a returned `department_id` or `name` as the [`department_id`](/api-reference/endpoint/leboncoin/search-ads) parameter on search, e.g. `75` or `Paris`. Two exceptions: an overseas department (`971`–`974`) searches its whole region, which covers the same area, and Corsica's departments (`2A`, `2B`) are a `422` on search because Leboncoin files Corsica by region only; use `region_id=9` instead.
 
 ## Query Parameters
 
@@ -18,7 +18,7 @@ Returns the reference list of French departments used by Leboncoin. Use a return
   Array of departments.
 
   <Expandable title="Department object">
-    <ResponseField name="id" type="string">Leboncoin department id (e.g. `75`).</ResponseField>
+    <ResponseField name="department_id" type="string">Leboncoin department id (e.g. `75`).</ResponseField>
     <ResponseField name="name" type="string">Department name (e.g. `Paris`).</ResponseField>
     <ResponseField name="region_id" type="string">The region this department belongs to.</ResponseField>
   </Expandable>
@@ -29,10 +29,10 @@ Returns the reference list of French departments used by Leboncoin. Use a return
 ```json
 {
   "departments": [
-    { "id": "75", "name": "Paris", "region_id": "22" },
-    { "id": "77", "name": "Seine-et-Marne", "region_id": "22" },
-    { "id": "92", "name": "Hauts-de-Seine", "region_id": "22" },
-    { "id": "93", "name": "Seine-Saint-Denis", "region_id": "22" }
+    { "department_id": "75", "region_id": "12", "name": "Paris" },
+    { "department_id": "77", "region_id": "12", "name": "Seine-et-Marne" },
+    { "department_id": "92", "region_id": "12", "name": "Hauts-de-Seine" },
+    { "department_id": "93", "region_id": "12", "name": "Seine-Saint-Denis" }
   ]
 }
 ```

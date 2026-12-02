@@ -12,3 +12,6 @@ An expired cursor returns 410; restart from the first page.
 
 Private or hidden data returns 403. Temporary TikTok failures return 503.
 Lists can be partial even when the profile reports a larger total.
+A video's media URLs can be null, with a null `video.media_headers`, when no
+downloadable link was obtained for it: fetch its
+[video detail](/api-reference/endpoint/tiktok/get-video-detail) to download it.

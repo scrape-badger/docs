@@ -4,7 +4,7 @@ openapi: "GET /v1/leboncoin/categories"
 description: "List Leboncoin's categories and their ids."
 ---
 
-Returns the reference list of Leboncoin categories and their ids. Use a returned `id` with the [`category`](/api-reference/endpoint/leboncoin/search-ads) parameter on search.
+Returns the reference list of Leboncoin categories. Pass a returned `category_id`, `key` or `label` as the [`category`](/api-reference/endpoint/leboncoin/search-ads) parameter on search: `2`, `voitures` and `Voitures` all search cars. Every listed category can be searched; a value that is not listed is a `422` on search, not a whole-site result.
 
 ## Response
 
@@ -12,10 +12,10 @@ Returns the reference list of Leboncoin categories and their ids. Use a returned
   Array of categories.
 
   <Expandable title="Category object">
-    <ResponseField name="id" type="string">Leboncoin category id (e.g. `24`).</ResponseField>
-    <ResponseField name="name" type="string">Human-readable category name (e.g. `Vélos`).</ResponseField>
+    <ResponseField name="category_id" type="string">Leboncoin category id (e.g. `2`).</ResponseField>
+    <ResponseField name="key" type="string">Machine key (e.g. `voitures`).</ResponseField>
+    <ResponseField name="label" type="string">Category name as Leboncoin shows it (e.g. `Voitures`).</ResponseField>
     <ResponseField name="parent_id" type="string">Parent category id, if nested (nullable).</ResponseField>
-    <ResponseField name="parent_name" type="string">Parent category name, if nested (nullable).</ResponseField>
   </Expandable>
 </ResponseField>
 
@@ -24,10 +24,10 @@ Returns the reference list of Leboncoin categories and their ids. Use a returned
 ```json
 {
   "categories": [
-    { "id": "1", "name": "Véhicules", "parent_id": null, "parent_name": null },
-    { "id": "2", "name": "Voitures", "parent_id": "1", "parent_name": "Véhicules" },
-    { "id": "24", "name": "Vélos", "parent_id": "1", "parent_name": "Véhicules" },
-    { "id": "9", "name": "Immobilier", "parent_id": null, "parent_name": null }
+    { "category_id": "1", "key": "vehicules", "label": "Véhicules", "parent_id": null },
+    { "category_id": "2", "key": "voitures", "label": "Voitures", "parent_id": "1" },
+    { "category_id": "8", "key": "immobilier", "label": "Immobilier", "parent_id": null },
+    { "category_id": "9", "key": "ventes_immobilieres", "label": "Ventes immobilières", "parent_id": "8" }
   ]
 }
 ```

@@ -53,6 +53,8 @@ Leboncoin operates as one national marketplace (`leboncoin.fr`). Instead of pick
 | Department | `department_id` | [`/v1/leboncoin/departments`](/api-reference/endpoint/leboncoin/list-departments) |
 | City / postal code | `city`, `zipcode` | [`/v1/leboncoin/locations/search`](/api-reference/endpoint/leboncoin/search-locations) |
 
+`region_id`, `department_id` and `category` take the id or the name from their lookup endpoint (`region_id=Ile-de-France`, `department_id=Paris`, `category=voitures`). An overseas department (`971`–`974`) searches its region; Corsica has no departments on Leboncoin, so search it with `region_id=9`. A value Leboncoin cannot filter by is a `422` that names what to send instead, and it is not billed.
+
 <Tip>
   Use [`/v1/leboncoin/locations/search`](/api-reference/endpoint/leboncoin/search-locations) to resolve a free-text place name (e.g. `Lyon`) into a structured location with its `region_id`, `department_id`, and coordinates. Use [`/v1/leboncoin/markets`](/api-reference/endpoint/leboncoin/list-markets) to get the market metadata (currency, locale) programmatically.
 </Tip>

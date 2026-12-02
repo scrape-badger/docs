@@ -7,3 +7,8 @@ description: "Videos that use a given TikTok sound, with cursor pagination."
 <Note>
   Each request costs **12 credits**. Failed requests are not charged.
 </Note>
+
+Videos come with downloadable media: when `video.media_headers` is set, the
+video's `play_addr` and `download_addr` were verified downloadable with no cookie,
+login or API key. A video whose media URLs are null can be downloaded through its
+[video detail](/api-reference/endpoint/tiktok/get-video-detail).
