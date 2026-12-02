@@ -38,10 +38,12 @@ places, top, reels, music, autocomplete).
   a user's followers.
 - **Media** — media detail by shortcode `code`, oEmbed, `likers`, paginated
   `comments`, comment `replies` and per-comment `likers`.
-- **Hashtags** — hashtag info by `tag`, plus `top`, `recent` and `reels` feeds.
+- **Hashtags** — hashtag info by `tag`, plus `top`, `recent` and `reels` feeds
+  of the posts Instagram shows for `#tag` (`recent` is the same posts, newest
+  first).
 - **Locations** — search, location detail by `pk`, plus `top` and `recent` feeds.
 - **Audio** — trending audio, track info and the media using a track.
-- **Search** — `users`, `hashtags`, `places`, blended `top`, `reels`, `music`
+- **Search** — `users`, `hashtags`, `places`, `top` posts, `reels`, `music`
   and `autocomplete`.
 
 ## Endpoints
@@ -74,6 +76,11 @@ places, top, reels, music, autocomplete).
   `next_cursor` back as `cursor` to continue the feed.
 - **`/search/places`** takes optional `lat` and `lng` to bias the ranking
   toward a point; without them the ranking is global.
+- **`/search/top`** returns the posts Instagram's search shows for `query`
+  (under `media_grid.sections[].layout_content.fill_items[].media`), and
+  **`/search/reels`** its reels; both page with `next_cursor` → `cursor`. An
+  empty answer is never billed: when nothing can be read right now these and
+  the hashtag feeds answer an unbilled `503`; retry later.
 
 ## Honesty caveat
 

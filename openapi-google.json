@@ -1615,7 +1615,7 @@
           "Google Hotels"
         ],
         "summary": "Search Google Hotels",
-        "description": "Search Google Hotels with dates and pricing. When Google suggests other dates, the response carries them as `suggested_stay`.",
+        "description": "Search Google Hotels with dates and pricing. When Google suggests other dates, the response carries them as `suggested_stay`. `sort_by`, `min_price`/`max_price` and `hotel_class` filter and order the list the way Google Hotels' own filters do; rates come in `currency`. A value Google cannot apply is a 422. Each property carries its star class as `hotel_class`. The search returns one page of results.",
         "operationId": "hotels_search_api_v1_hotels_search_get",
         "parameters": [
           {
@@ -1685,11 +1685,11 @@
             "required": false,
             "schema": {
               "type": "string",
-              "description": "Currency code",
+              "description": "ISO 4217 code the rates are given in, any currency Google Hotels offers (USD, EUR, GBP, JPY, ...); another code is a 422",
               "default": "USD",
               "title": "Currency"
             },
-            "description": "Currency code"
+            "description": "ISO 4217 code the rates are given in, any currency Google Hotels offers (USD, EUR, GBP, JPY, ...); another code is a 422"
           },
           {
             "name": "gl",
@@ -1722,16 +1722,22 @@
             "schema": {
               "anyOf": [
                 {
+                  "enum": [
+                    "relevance",
+                    "price_low",
+                    "rating_high",
+                    "most_reviewed"
+                  ],
                   "type": "string"
                 },
                 {
                   "type": "null"
                 }
               ],
-              "description": "Sort: price_low, rating_high, most_reviewed",
+              "description": "Order of the results, as Google Hotels' Sort by menu: relevance (default), lowest price, highest rating, most reviewed",
               "title": "Sort By"
             },
-            "description": "Accepted but ignored: results keep Google's order."
+            "description": "Order of the results, as Google Hotels' Sort by menu: relevance (default), lowest price, highest rating, most reviewed"
           },
           {
             "name": "min_price",
@@ -1740,16 +1746,18 @@
             "schema": {
               "anyOf": [
                 {
-                  "type": "integer"
+                  "type": "integer",
+                  "maximum": 100000000,
+                  "minimum": 0
                 },
                 {
                   "type": "null"
                 }
               ],
-              "description": "Minimum price",
+              "description": "Lowest nightly rate to keep, in whole units of `currency`",
               "title": "Min Price"
             },
-            "description": "Minimum price. Accepted but not applied: results are not filtered by it."
+            "description": "Lowest nightly rate to keep, in whole units of `currency`"
           },
           {
             "name": "max_price",
@@ -1758,16 +1766,18 @@
             "schema": {
               "anyOf": [
                 {
-                  "type": "integer"
+                  "type": "integer",
+                  "maximum": 100000000,
+                  "minimum": 0
                 },
                 {
                   "type": "null"
                 }
               ],
-              "description": "Maximum price",
+              "description": "Highest nightly rate to keep, in whole units of `currency`; not below min_price",
               "title": "Max Price"
             },
-            "description": "Maximum price. Accepted but not applied: results are not filtered by it."
+            "description": "Highest nightly rate to keep, in whole units of `currency`; not below min_price"
           },
           {
             "name": "hotel_class",
@@ -1776,36 +1786,17 @@
             "schema": {
               "anyOf": [
                 {
-                  "type": "integer",
-                  "maximum": 5,
-                  "minimum": 2
+                  "type": "string",
+                  "pattern": "^[2-5](,[2-5])*$"
                 },
                 {
                   "type": "null"
                 }
               ],
-              "description": "Star rating",
+              "description": "Star classes to keep, 2 to 5: one (`4`) or a comma-separated list (`4,5`)",
               "title": "Hotel Class"
             },
-            "description": "Star rating. Accepted but not applied: results are not filtered by it."
-          },
-          {
-            "name": "next_page_token",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Pagination token",
-              "title": "Next Page Token"
-            },
-            "description": "Pagination token"
+            "description": "Star classes to keep, 2 to 5: one (`4`) or a comma-separated list (`4,5`)"
           }
         ],
         "responses": {
@@ -1891,10 +1882,11 @@
             "required": false,
             "schema": {
               "type": "string",
+              "description": "ISO 4217 code the rates are given in, any currency Google Hotels offers (USD, EUR, GBP, JPY, ...); another code is a 422",
               "default": "USD",
               "title": "Currency"
             },
-            "description": "Accepted; rates are returned as Google shows them (no currency conversion)."
+            "description": "ISO 4217 code the rates are given in, any currency Google Hotels offers (USD, EUR, GBP, JPY, ...); another code is a 422"
           },
           {
             "name": "gl",
@@ -7976,7 +7968,8 @@
                 "type": "null"
               }
             ],
-            "title": "Hotel Class"
+            "title": "Hotel Class",
+            "description": "Star class Google Hotels lists for the property (e.g. 4 for a 4-star hotel); null when it shows none"
           },
           "eco_certified": {
             "type": "boolean",

@@ -7,3 +7,7 @@ description: "Videos a TikTok user has reposted to their profile."
 <Note>
   Each request costs **12 credits**. Failed requests are not charged.
 </Note>
+
+A video's `video.play_addr` and `video.download_addr` can be null, with a null
+`video.media_headers`, when no downloadable link was obtained for it: fetch its
+[video detail](/api-reference/endpoint/tiktok/get-video-detail) to download it.

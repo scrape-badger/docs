@@ -11,15 +11,15 @@ description: "Search Leboncoin classified ads across France with location, price
 </ParamField>
 
 <ParamField query="category" type="string">
-  Restrict results to a Leboncoin category id. Use [`/v1/leboncoin/categories`](/api-reference/endpoint/leboncoin/list-categories) to look up ids.
+  Restrict results to a category: its `category_id`, `key` or `label` from [`/v1/leboncoin/categories`](/api-reference/endpoint/leboncoin/list-categories), e.g. `2`, `voitures` or `Voitures` (cars). Case, accents and punctuation are ignored. An unknown category, or one Leboncoin no longer offers as a search filter, is a `422` that says what to send instead.
 </ParamField>
 
 <ParamField query="region_id" type="string">
-  Restrict results to a French region (includes DOM-TOM overseas territories). Use [`/v1/leboncoin/regions`](/api-reference/endpoint/leboncoin/list-regions) to look up ids.
+  Restrict results to a French region: its `region_id`, `key` or `name` from [`/v1/leboncoin/regions`](/api-reference/endpoint/leboncoin/list-regions), e.g. `12`, `ILE_DE_FRANCE` or `Ile-de-France`. The overseas regions (Guadeloupe, Martinique, Guyane, Réunion) are included. An unknown region is a `422`.
 </ParamField>
 
 <ParamField query="department_id" type="string">
-  Restrict results to a French department. Use [`/v1/leboncoin/departments`](/api-reference/endpoint/leboncoin/list-departments) to look up ids.
+  Restrict results to a French department: its `department_id` or `name` from [`/v1/leboncoin/departments`](/api-reference/endpoint/leboncoin/list-departments), e.g. `75` or `Paris` (`01` and `1` are the same). An overseas department (`971`–`974`) searches its region, which covers the same area. Leboncoin does not split Corsica into departments, so `20`, `2A` and `2B` are a `422`: use `region_id=9` (Corse), a `city` or a `zipcode`. An unknown department is a `422`.
 </ParamField>
 
 <ParamField query="city" type="string">
@@ -181,7 +181,7 @@ description: "Search Leboncoin classified ads across France with location, price
       "ad_type": "offer",
       "url": "https://www.leboncoin.fr/velos/2845123456.htm",
       "status": "active",
-      "category_id": "24",
+      "category_id": "55",
       "category_name": "Vélos",
       "price": [890],
       "price_cents": 89000,
@@ -206,8 +206,8 @@ description: "Search Leboncoin classified ads across France with location, price
       ],
       "location": {
         "country_id": "FR",
-        "region_id": "22",
-        "region_name": "Île-de-France",
+        "region_id": "12",
+        "region_name": "Ile-de-France",
         "department_id": "75",
         "department_name": "Paris",
         "city": "paris",
@@ -238,5 +238,8 @@ description: "Search Leboncoin classified ads across France with location, price
 ```
 
 <Note>
-  Each search request costs **7 credits**. Failed requests are not charged.
+  Each search request costs **7 credits**. Failed requests are not charged, and
+  neither is a `422` for a `category`, `region_id` or `department_id` value
+  Leboncoin cannot filter by: the error names the value to use, e.g.
+  `unknown category "cars": pass a category_id, key or label from /v1/leboncoin/categories, e.g. 2 or voitures for cars`.
 </Note>

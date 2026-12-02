@@ -1,7 +1,7 @@
 ---
 title: "Search"
 api: "GET https://scrapebadger.com/v1/instagram/search/top"
-description: "Search Instagram users, hashtags, places, reels, music, blended top results and autocomplete."
+description: "Search Instagram users, hashtags, places, top posts, reels, music and autocomplete."
 ---
 
 Search Instagram by keyword. Every search endpoint takes `query`.
@@ -34,7 +34,8 @@ Search Instagram by keyword. Every search endpoint takes `query`.
 </ParamField>
 
 <ParamField query="cursor" type="string">
-  **`top` and `reels` only** — opaque next-page token.
+  **`top` and `reels` only** — opaque next-page token: a previous response's
+  `next_cursor`, passed back unchanged with the same `query`.
 </ParamField>
 
 ## Paths
@@ -42,7 +43,7 @@ Search Instagram by keyword. Every search endpoint takes `query`.
 - `GET /v1/instagram/search/users` — matching accounts (`UserShort[]`). **8 credits.**
 - `GET /v1/instagram/search/hashtags` — matching hashtags (`Hashtag[]`). **3 credits.**
 - `GET /v1/instagram/search/places` — matching places. **8 credits.**
-- `GET /v1/instagram/search/top` — blended top results (users, hashtags, places). **8 credits.**
+- `GET /v1/instagram/search/top` — the posts Instagram's search shows for the keyword. **8 credits.**
 - `GET /v1/instagram/search/reels` — reels matching the keyword. **8 credits.**
 - `GET /v1/instagram/search/music` — matching audio tracks. **8 credits.**
 - `GET /v1/instagram/search/autocomplete` — keyword typeahead suggestions. **3 credits.**
@@ -51,10 +52,32 @@ Search Instagram by keyword. Every search endpoint takes `query`.
 
 <ResponseField name="items" type="object[]">
   `users`, `hashtags`, `places` and `music` return typed results wrapped in
-  `{ items, count, next_cursor, has_more }`. `top`, `reels` and
-  `autocomplete` return Instagram's blended payload. `top` and `reels` add a
-  `next_cursor` field; pass it back as `cursor` for the next page.
+  `{ items, count, next_cursor, has_more }`. `autocomplete` returns
+  Instagram's suggestion payload.
 </ResponseField>
+
+<ResponseField name="media_grid" type="object">
+  **`top` only.** The posts are under
+  `media_grid.sections[].layout_content.fill_items[].media`, one Instagram
+  media object per post (`pk`, `code`, `taken_at`, `media_type`,
+  `product_type`, `caption`, `user`, `like_count`, `comment_count`, image and
+  video versions).
+</ResponseField>
+
+<ResponseField name="reels_serp_modules" type="object[]">
+  **`reels` only.** The reels are under `reels_serp_modules[].clips[].media`.
+</ResponseField>
+
+<ResponseField name="next_cursor" type="string">
+  **`top` and `reels`.** Pass it back as `cursor` for the next page; `has_more`
+  is `false` on the last one.
+</ResponseField>
+
+<Note>
+  A `top` or `reels` search never answers an empty, billed `200`. When no
+  results can be read right now, the answer is a `503` that is not charged:
+  retry later.
+</Note>
 
 ## Example
 
@@ -103,5 +126,44 @@ items = res.json()["items"]
   "count": 1,
   "next_cursor": null,
   "has_more": false
+}
+```
+
+`search/top` (trimmed: each `media` is Instagram's full media object):
+
+```json Response
+{
+  "media_grid": {
+    "sections": [
+      {
+        "layout_type": "media_grid",
+        "feed_type": "media",
+        "layout_content": {
+          "fill_items": [
+            {
+              "media": {
+                "pk": "3496713030253339167",
+                "id": "3496713030253339167_528817151",
+                "code": "DCG0fmBuuIf",
+                "taken_at": 1731060934,
+                "media_type": 2,
+                "product_type": "clips",
+                "caption": { "text": "Liftoff! #nasa #space" },
+                "user": { "username": "nasa", "is_verified": true },
+                "like_count": 88384,
+                "comment_count": 321
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "has_more": true,
+    "next_max_id": "serp.eyJxIjoibmFzYSJ9"
+  },
+  "has_more": true,
+  "next_max_id": "serp.eyJxIjoibmFzYSJ9",
+  "next_cursor": "a1.MTAwY2M2MTMtZDlh",
+  "status": "ok"
 }
 ```

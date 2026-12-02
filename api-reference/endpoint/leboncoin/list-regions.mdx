@@ -4,7 +4,7 @@ openapi: "GET /v1/leboncoin/regions"
 description: "List Leboncoin's French regions, including DOM-TOM overseas territories."
 ---
 
-Returns the reference list of French regions used by Leboncoin. Use a returned `id` with the [`region_id`](/api-reference/endpoint/leboncoin/search-ads) parameter on search. Overseas territories (DOM-TOM) are included as region values.
+Returns the reference list of French regions used by Leboncoin. Pass a returned `region_id`, `key` or `name` as the [`region_id`](/api-reference/endpoint/leboncoin/search-ads) parameter on search: `12`, `ILE_DE_FRANCE` and `Ile-de-France` are the same region. Overseas territories (DOM-TOM) are included as region values, and so is Corse (`9`), which Leboncoin does not split into departments.
 
 ## Response
 
@@ -12,8 +12,9 @@ Returns the reference list of French regions used by Leboncoin. Use a returned `
   Array of regions.
 
   <Expandable title="Region object">
-    <ResponseField name="id" type="string">Leboncoin region id (e.g. `22`).</ResponseField>
-    <ResponseField name="name" type="string">Region name (e.g. `Île-de-France`).</ResponseField>
+    <ResponseField name="region_id" type="string">Leboncoin region id (e.g. `12`).</ResponseField>
+    <ResponseField name="key" type="string">Machine key (e.g. `ILE_DE_FRANCE`).</ResponseField>
+    <ResponseField name="name" type="string">Region name (e.g. `Ile-de-France`).</ResponseField>
   </Expandable>
 </ResponseField>
 
@@ -22,12 +23,12 @@ Returns the reference list of French regions used by Leboncoin. Use a returned `
 ```json
 {
   "regions": [
-    { "id": "22", "name": "Île-de-France" },
-    { "id": "20", "name": "Auvergne-Rhône-Alpes" },
-    { "id": "6", "name": "Provence-Alpes-Côte d'Azur" },
-    { "id": "26", "name": "Guadeloupe" },
-    { "id": "27", "name": "Martinique" },
-    { "id": "29", "name": "La Réunion" }
+    { "region_id": "12", "key": "ILE_DE_FRANCE", "name": "Ile-de-France" },
+    { "region_id": "30", "key": "AUVERGNE_RHONE_ALPES", "name": "Auvergne-Rhône-Alpes" },
+    { "region_id": "21", "key": "PROVENCE_ALPES_COTE_DAZUR", "name": "Provence-Alpes-Côte d'Azur" },
+    { "region_id": "9", "key": "CORSE", "name": "Corse" },
+    { "region_id": "23", "key": "GUADELOUPE", "name": "Guadeloupe" },
+    { "region_id": "26", "key": "REUNION", "name": "Réunion" }
   ]
 }
 ```
