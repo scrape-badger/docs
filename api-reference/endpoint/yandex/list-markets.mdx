@@ -27,9 +27,9 @@ and language.
     <ResponseField name="domain" type="string">The Yandex host, e.g. `yandex.com.tr`.</ResponseField>
     <ResponseField name="country_code" type="string">Two-letter country code.</ResponseField>
     <ResponseField name="default_lr" type="integer">Default Yandex region id for the domain.</ResponseField>
-    <ResponseField name="lang" type="string">Default UI language.</ResponseField>
+    <ResponseField name="lang" type="string">The market's main language. Not applied to searches; pass `lang` to filter results by language.</ResponseField>
     <ResponseField name="name" type="string">Human-readable name.</ResponseField>
-    <ResponseField name="clears_reliably" type="boolean">Whether this domain reliably clears anti-bot (`tr` is the safe default).</ResponseField>
+    <ResponseField name="clears_reliably" type="boolean">Whether this domain answers reliably (`tr` is the safe default).</ResponseField>
   </Expandable>
 </ResponseField>
 
@@ -76,6 +76,6 @@ data = res.json()
 ```
 
 <Tip>
-  Default to `tr` (`yandex.com.tr`) — it's the only domain that reliably clears
-  Yandex's anti-bot. Switch domains only when you need another country's index.
+  Default to `tr` (`yandex.com.tr`) — it's the only domain that answers
+  reliably. Switch domains only when you need another country's index.
 </Tip>

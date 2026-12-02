@@ -21,9 +21,11 @@ detail, Group metadata and feeds, post and comment threads, and the public
 <Warning>
   **Global keyword Search** (`/search`, `/search/pages`, `/search/people`,
   `/search/groups`, `/search/posts`, `/search/places`, `/search/events`) is
-  **temporarily unavailable** while we expand capacity and currently returns
-  `503 {"error": "temporarily_unavailable"}`. Everything else — Marketplace,
-  Pages, profiles, Groups, posts, comments and the Ad Library — is live.
+  **temporarily unavailable** and currently returns
+  `503 {"error": "temporarily_unavailable"}` (not billed). To find a Page by
+  name, use [`/v1/facebook/ads/pages/search`](/api-reference/endpoint/facebook/ad-pages).
+  Everything else — Marketplace, Pages, profiles, Groups, posts, comments and
+  the Ad Library — is live.
 </Warning>
 
 <Note>
@@ -145,7 +147,7 @@ print(len(res.json()["listings"]), "listings")
 
 ## Pagination
 
-Every list endpoint uses Facebook's Relay **cursor** pagination — there are no
+Every list endpoint uses **cursor** pagination — there are no
 page numbers. Read `end_cursor` from the response and pass it back as the
 `after` query parameter while `has_next_page` is `true`.
 

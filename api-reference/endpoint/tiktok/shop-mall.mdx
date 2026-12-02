@@ -13,12 +13,11 @@ that tab's feed. Tabs are merchandising groups, not a complete category tree or
 a sales ranking.
 
 For the next page, pass `next_page_token` unchanged as `page_token`, keeping the
-same `region` and `tab_id`. Tokens expire after 15 minutes and may expire earlier
-when the service or guest context changes. Restart from the first page if a token
+same `region` and `tab_id`. Tokens expire after 15 minutes and may expire earlier. Restart from the first page if a token
 is rejected. Stop when `has_more` is false; page sizes vary.
 
 Products include their formatted `price_display` and ISO `currency`. Japan's
-prices are in JPY. An upstream verification failure returns an error instead of
+prices are in JPY. When TikTok refuses the request, you get an error instead of
 an empty successful page.
 
 Each request costs **8 credits**. Failed requests are not charged.

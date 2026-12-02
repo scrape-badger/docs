@@ -14,8 +14,7 @@ Accepts `GET` (query params) or `POST` (JSON body) with identical fields.
 **Credits:** 20
 
 <Warning>
-  A fresh answer usually takes **15–25 s**, and retries across exits can add
-  more, so raise your client timeout well above the 5–10 s default (the
+  A fresh answer usually takes **15–25 s** and can take longer, so raise your client timeout well above the 5–10 s default (the
   examples use 120 s). When Copilot serves its own recent cached answer for the
   same prompt, the call returns in under 1 s with `cached: true`.
 </Warning>
@@ -34,12 +33,12 @@ Accepts `GET` (query params) or `POST` (JSON body) with identical fields.
 </ParamField>
 
 <ParamField query="country" type="string">
-  ISO-3166 alpha-2 country, e.g. `US`, `DE`, `JP`. The ask egresses from that
-  country and, unless you set `market`, is answered in that country's Bing
-  market (e.g. `JP`: `ja-JP`).
+  ISO-3166 alpha-2 country to ask from, e.g. `US`, `DE`, `JP`. Unless you set
+  `market`, the ask is answered in that country's Bing market (e.g. `JP`:
+  `ja-JP`).
 
-  The egress is **best-effort**: when no exit in that country answers, the last
-  retry may egress from the `US` and the response `country` says so. Set
+  The country is **best-effort**: when that country is unavailable, the ask may
+  be answered from the `US` instead and the response `country` says so. Set
   `strict_country` to forbid that.
 </ParamField>
 
@@ -51,8 +50,8 @@ Accepts `GET` (query params) or `POST` (JSON body) with identical fields.
 </ParamField>
 
 <ParamField query="strict_country" type="boolean" default="false">
-  Answer only from an exit in `country`, never another one. When no exit there
-  answers the call fails with **`503`** and
+  Answer only from `country`, never from another country. When that country is
+  unavailable right now the call fails with **`503`** and
   `detail.code = "country_unavailable"`. It is **not billed** (only `2xx`
   responses are). Requires `country` — `400` otherwise. A JSON `boolean` on
   `POST`.
@@ -94,7 +93,7 @@ Accepts `GET` (query params) or `POST` (JSON body) with identical fields.
 <ResponseField name="cached" type="boolean">`true` when Copilot served its own recent cached answer for the same prompt.</ResponseField>
 <ResponseField name="conversation_id" type="string | null">Copilot's id for this one-shot exchange.</ResponseField>
 <ResponseField name="market" type="string">The Bing market that answered, e.g. `ja-JP`.</ResponseField>
-<ResponseField name="country" type="string">The country the ask egressed from. Without `strict_country` it can differ from the `country` you asked for.</ResponseField>
+<ResponseField name="country" type="string">The country the question was asked from. Without `strict_country` it can differ from the `country` you asked for.</ResponseField>
 <ResponseField name="answer_length" type="integer">Length of `answer` in characters.</ResponseField>
 <ResponseField name="citation_count" type="integer">Number of entries in `citations`.</ResponseField>
 <ResponseField name="latency_ms" type="integer">End-to-end time in milliseconds.</ResponseField>
@@ -107,8 +106,8 @@ Accepts `GET` (query params) or `POST` (JSON body) with identical fields.
 | ------ | ------------- | ---- | ------ |
 | `400` | — | Empty `prompt`, `prompt` over 2,000 characters, `strict_country` without `country`, or a malformed `country`/`market` | No |
 | `422` | `content_refused` | Copilot declined to answer the prompt | No |
-| `502` | `empty_answer`, `blocked`, `throttled` | Upstream failure at Copilot | No |
-| `503` | `country_unavailable` | `strict_country` set and no exit in `country` answered | No |
+| `502` | `empty_answer`, `blocked`, `throttled` | Copilot did not produce an answer this time; retry | No |
+| `503` | `country_unavailable` | `strict_country` set and `country` is unavailable right now | No |
 
 Only `2xx` responses are billed.
 
@@ -191,12 +190,12 @@ such as `it-trend.jp`. An abridged response:
 
 ## Strict country
 
-By default `country` is best-effort, so a country that is short of exits still
-gets an answer, possibly from a `US` exit on the last retry. Check the response
-`country` to see where the ask egressed. When the country matters more than the
+By default `country` is best-effort, so when a country is unavailable the ask
+still gets an answer, possibly from the `US`. Check the response `country` to
+see where the question was asked from. When the country matters more than the
 answer (local rankings, per-country visibility tracking), set
-`strict_country=true`. If no exit there answers you get a `503`, which is not
-billed. Retry later rather than dropping `strict_country`:
+`strict_country=true`. If that country is unavailable you get a `503`, which is
+not billed. Retry later rather than dropping `strict_country`:
 
 ```json 503 Response
 {

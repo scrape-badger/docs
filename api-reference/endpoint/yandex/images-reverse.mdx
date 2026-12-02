@@ -119,8 +119,9 @@ data = res.json()
 ## Notes
 
 <Info>
-  Reverse search runs Yandex's two-step CBIR flow: the API derives a `cbir_id`
-  for your image, then reads the hosting pages, similar images, tags and other
-  sizes. When Yandex finds nothing, `is_empty` is `true` and the result arrays
-  are empty.
+  The response carries Yandex's `cbir_id` for your image with its hosting
+  pages, similar images, tags and other sizes. When Yandex finds nothing,
+  `is_empty` is `true` and the result arrays are empty. An image Yandex can't
+  download answers `422` (not billed): check that `image_url` is public and
+  points straight at an image.
 </Info>

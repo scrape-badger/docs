@@ -57,7 +57,7 @@ Request up to twelve months from a starting `month` / `year`.
         <ResponseField name="available_for_checkout" type="boolean">Usable as a check-out date.</ResponseField>
         <ResponseField name="min_nights" type="integer">Minimum stay length starting on this date.</ResponseField>
         <ResponseField name="max_nights" type="integer">Maximum stay length starting on this date.</ResponseField>
-        <ResponseField name="price" type="string">Formatted nightly price, e.g. `€172` — `null` when Airbnb hides it.</ResponseField>
+        <ResponseField name="price" type="string">Formatted nightly price, e.g. `€172` — `null` when Airbnb hides it. Airbnb often shows no calendar prices without trip dates, so expect `null` on many days.</ResponseField>
       </Expandable>
     </ResponseField>
   </Expandable>

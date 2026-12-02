@@ -7,7 +7,7 @@ import AsyncRequests from "/snippets/async-requests.mdx";
 
 ## Scraper API for Redfin
 
-Search **active for-sale homes** with 15+ filters and map-bound tiling, pull **full property detail** with the Redfin Estimate, rent estimate, price and tax history, schools, and grouped amenities, look up agent profiles with ratings, sales stats, and active listings, and autocomplete locations across the **US and Canada** — a dedicated Redfin real-estate API. ScrapeBadger handles anti-bot bypass, sessions, and proxies automatically, and you don't need a Redfin API key.
+Search **active for-sale homes** with 15+ filters and map-bound tiling, pull **full property detail** with the Redfin Estimate, rent estimate, price and tax history, schools, and grouped amenities, look up agent profiles with ratings, sales stats, and active listings, and autocomplete locations across the **US and Canada** — a dedicated Redfin real-estate API. ScrapeBadger handles blocks and retries for you, and you don't need a Redfin API key.
 
 <Card title="Code examples on GitHub" icon="github" href="https://github.com/scrape-badger/redfin-scraper">
   Runnable Python, Node.js and cURL examples for the Redfin endpoints, with real output samples, in scrape-badger/redfin-scraper.
@@ -31,8 +31,8 @@ Search **active for-sale homes** with 15+ filters and map-bound tiling, pull **f
   <Card title="Map-Bounds Tiling" icon="map">
     Every search returns the `map_bounds` it covered. Re-issue the search over smaller `north`/`south`/`east`/`west` boxes to get past Redfin's per-query result cap.
   </Card>
-  <Card title="Anti-Bot Bypass" icon="shield-halved">
-    Chrome impersonation over residential proxies, automatic block detection, and a real-browser fallback when needed — no CAPTCHAs on your end.
+  <Card title="Reliable Access" icon="shield-halved">
+    Blocks and retries are handled for you, and failed requests are not billed — no CAPTCHAs on your end.
   </Card>
 </CardGroup>
 
@@ -42,7 +42,7 @@ Search **active for-sale homes** with 15+ filters and map-bound tiling, pull **f
 
 ## Coverage
 
-Redfin covers the **United States** and **Canada**. Both are served from redfin.com behind a US residential IP, so there is no `market` or currency parameter to manage. Search accepts any US or Canadian city, state, ZIP, county, or neighborhood as the `location`.
+Redfin covers the **United States** and **Canada**. Both are served from redfin.com, so there is no `market` or currency parameter to manage. Search accepts any US or Canadian city, state, ZIP, county, or neighborhood as the `location`.
 
 | Market | Country |
 |--------|---------|
@@ -198,9 +198,9 @@ curl "https://scrapebadger.com/v1/redfin/search?location=Miami,+FL" \
 
 Credits are charged per successful request (see the table above) and reported on the `X-Credits-Used` response header.
 
-## Anti-Bot Handling
+## Reliability
 
-Redfin combines bot detection, IP-reputation scoring, and TLS/HTTP fingerprinting on suspicious traffic. ScrapeBadger uses Chrome impersonation over residential proxies, detects blocks, and falls back to a real browser when needed — all automatically. You never configure proxies, manage fingerprints, or solve CAPTCHAs.
+Blocks and retries are handled for you, and failed requests are not billed. There are no proxies or CAPTCHAs to manage on your side. When the site can't be read right now, the API answers `503` `temporarily_unavailable` (not billed); retry later.
 
 ## Rich Datapoints
 

@@ -3,7 +3,7 @@
   "info": {
     "title": "ScrapeBadger TikTok API",
     "version": "1.0.0",
-    "description": "TikTok scraping API for user profiles, videos, comments, transcripts, hashtags, music/sounds, search, trending, and the EU Commercial Content (ad transparency) library. Returns clean structured JSON; handles signing, anti-bot bypass, and regional proxy routing automatically."
+    "description": "TikTok scraping API for user profiles, videos, comments, transcripts, hashtags, music/sounds, search, trending, and the EU Commercial Content (ad transparency) library. Returns clean structured JSON."
   },
   "servers": [
     {
@@ -42,7 +42,7 @@
               "type": "string",
               "default": "US"
             },
-            "description": "Content region (ISO 3166-1 alpha-2). Routes the request through a proxy and signer for that locale."
+            "description": "Content region (ISO 3166-1 alpha-2): results as TikTok shows them in that region."
           }
         ],
         "responses": {
@@ -116,7 +116,7 @@
               "type": "string",
               "default": "US"
             },
-            "description": "Content region (ISO 3166-1 alpha-2). Routes the request through a proxy and signer for that locale."
+            "description": "Content region (ISO 3166-1 alpha-2): results as TikTok shows them in that region."
           },
           {
             "name": "count",
@@ -237,7 +237,7 @@
         "operationId": "getTikTokUserFollowers",
         "summary": "Get Followers (Deprecated)",
         "deprecated": true,
-        "description": "**Deprecated (HTTP 410 Gone).** TikTok followers/following/liked-video lists require an authenticated account session, which the ScrapeBadger TikTok API does not provide. This route is retained for contract discoverability but always returns 410. All other TikTok endpoints remain fully supported.",
+        "description": "**Deprecated (HTTP 410 Gone).** This route is retained for contract discoverability but always returns 410. All other TikTok endpoints remain fully supported.",
         "tags": [
           "TikTok Users"
         ],
@@ -258,7 +258,7 @@
               "type": "string",
               "default": "US"
             },
-            "description": "Content region (ISO 3166-1 alpha-2). Routes the request through a proxy and signer for that locale."
+            "description": "Content region (ISO 3166-1 alpha-2): results as TikTok shows them in that region."
           },
           {
             "name": "count",
@@ -284,7 +284,7 @@
                   "error": "endpoint_deprecated",
                   "endpoint": "users/charlidamelio/followers",
                   "deprecated": true,
-                  "message": "This endpoint is deprecated and no longer available. TikTok followers, following, and liked-video lists require an authenticated account session, which the ScrapeBadger TikTok API does not provide."
+                  "message": "This endpoint is deprecated and no longer available."
                 }
               }
             }
@@ -298,7 +298,7 @@
         "operationId": "getTikTokUserFollowing",
         "summary": "Get Following (Deprecated)",
         "deprecated": true,
-        "description": "**Deprecated (HTTP 410 Gone).** TikTok followers/following/liked-video lists require an authenticated account session, which the ScrapeBadger TikTok API does not provide. This route is retained for contract discoverability but always returns 410. All other TikTok endpoints remain fully supported.",
+        "description": "**Deprecated (HTTP 410 Gone).** This route is retained for contract discoverability but always returns 410. All other TikTok endpoints remain fully supported.",
         "tags": [
           "TikTok Users"
         ],
@@ -319,7 +319,7 @@
               "type": "string",
               "default": "US"
             },
-            "description": "Content region (ISO 3166-1 alpha-2). Routes the request through a proxy and signer for that locale."
+            "description": "Content region (ISO 3166-1 alpha-2): results as TikTok shows them in that region."
           },
           {
             "name": "count",
@@ -345,7 +345,7 @@
                   "error": "endpoint_deprecated",
                   "endpoint": "users/charlidamelio/followers",
                   "deprecated": true,
-                  "message": "This endpoint is deprecated and no longer available. TikTok followers, following, and liked-video lists require an authenticated account session, which the ScrapeBadger TikTok API does not provide."
+                  "message": "This endpoint is deprecated and no longer available."
                 }
               }
             }
@@ -359,7 +359,7 @@
         "operationId": "getTikTokUserLiked",
         "summary": "Get Liked Videos (Deprecated)",
         "deprecated": true,
-        "description": "**Deprecated (HTTP 410 Gone).** TikTok followers/following/liked-video lists require an authenticated account session, which the ScrapeBadger TikTok API does not provide. This route is retained for contract discoverability but always returns 410. All other TikTok endpoints remain fully supported.",
+        "description": "**Deprecated (HTTP 410 Gone).** This route is retained for contract discoverability but always returns 410. All other TikTok endpoints remain fully supported.",
         "tags": [
           "TikTok Users"
         ],
@@ -380,7 +380,7 @@
               "type": "string",
               "default": "US"
             },
-            "description": "Content region (ISO 3166-1 alpha-2). Routes the request through a proxy and signer for that locale."
+            "description": "Content region (ISO 3166-1 alpha-2): results as TikTok shows them in that region."
           },
           {
             "name": "count",
@@ -406,7 +406,7 @@
                   "error": "endpoint_deprecated",
                   "endpoint": "users/charlidamelio/followers",
                   "deprecated": true,
-                  "message": "This endpoint is deprecated and no longer available. TikTok followers, following, and liked-video lists require an authenticated account session, which the ScrapeBadger TikTok API does not provide."
+                  "message": "This endpoint is deprecated and no longer available."
                 }
               }
             }
@@ -440,7 +440,7 @@
               "type": "string",
               "default": "US"
             },
-            "description": "Content region (ISO 3166-1 alpha-2). Routes the request through a proxy and signer for that locale."
+            "description": "Content region (ISO 3166-1 alpha-2): results as TikTok shows them in that region."
           },
           {
             "name": "count",
@@ -572,7 +572,7 @@
               "type": "string",
               "default": "US"
             },
-            "description": "Content region (ISO 3166-1 alpha-2). Routes the request through a proxy and signer for that locale."
+            "description": "Content region (ISO 3166-1 alpha-2): results as TikTok shows them in that region."
           },
           {
             "name": "username",
@@ -693,7 +693,7 @@
               "type": "string",
               "default": "US"
             },
-            "description": "Content region (ISO 3166-1 alpha-2). Routes the request through a proxy and signer for that locale."
+            "description": "Content region (ISO 3166-1 alpha-2): results as TikTok shows them in that region."
           },
           {
             "name": "count",
@@ -797,7 +797,7 @@
               "type": "string",
               "default": "US"
             },
-            "description": "Content region (ISO 3166-1 alpha-2). Routes the request through a proxy and signer for that locale."
+            "description": "Content region (ISO 3166-1 alpha-2): results as TikTok shows them in that region."
           },
           {
             "name": "count",
@@ -929,7 +929,7 @@
               "type": "string",
               "default": "US"
             },
-            "description": "Content region (ISO 3166-1 alpha-2). Routes the request through a proxy and signer for that locale."
+            "description": "Content region (ISO 3166-1 alpha-2): results as TikTok shows them in that region."
           }
         ],
         "responses": {
@@ -995,7 +995,7 @@
               "type": "string",
               "default": "US"
             },
-            "description": "Content region (ISO 3166-1 alpha-2). Routes the request through a proxy and signer for that locale."
+            "description": "Content region (ISO 3166-1 alpha-2): results as TikTok shows them in that region."
           },
           {
             "name": "count",
@@ -1078,7 +1078,7 @@
       "get": {
         "operationId": "getTikTokOEmbed",
         "summary": "Get oEmbed Metadata",
-        "description": "Cheap, unauthenticated oEmbed metadata for a TikTok video or profile URL.",
+        "description": "Cheap oEmbed metadata for a TikTok video or profile URL.",
         "tags": [
           "TikTok Videos"
         ],
@@ -1099,7 +1099,7 @@
               "type": "string",
               "default": "US"
             },
-            "description": "Content region (ISO 3166-1 alpha-2). Routes the request through a proxy and signer for that locale."
+            "description": "Content region (ISO 3166-1 alpha-2): results as TikTok shows them in that region."
           }
         ],
         "responses": {
@@ -1157,7 +1157,7 @@
               "type": "string",
               "default": "US"
             },
-            "description": "Content region (ISO 3166-1 alpha-2). Routes the request through a proxy and signer for that locale."
+            "description": "Content region (ISO 3166-1 alpha-2): results as TikTok shows them in that region."
           }
         ],
         "responses": {
@@ -1213,7 +1213,7 @@
               "type": "string",
               "default": "US"
             },
-            "description": "Content region (ISO 3166-1 alpha-2). Routes the request through a proxy and signer for that locale."
+            "description": "Content region (ISO 3166-1 alpha-2): results as TikTok shows them in that region."
           },
           {
             "name": "count",
@@ -1354,7 +1354,7 @@
               "type": "string",
               "default": "US"
             },
-            "description": "Content region (ISO 3166-1 alpha-2). Routes the request through a proxy and signer for that locale."
+            "description": "Content region (ISO 3166-1 alpha-2): results as TikTok shows them in that region."
           }
         ],
         "responses": {
@@ -1413,7 +1413,7 @@
               "type": "string",
               "default": "US"
             },
-            "description": "Content region (ISO 3166-1 alpha-2). Routes the request through a proxy and signer for that locale."
+            "description": "Content region (ISO 3166-1 alpha-2): results as TikTok shows them in that region."
           },
           {
             "name": "count",
@@ -1554,7 +1554,7 @@
               "type": "string",
               "default": "US"
             },
-            "description": "Content region (ISO 3166-1 alpha-2). Routes the request through a proxy and signer for that locale."
+            "description": "Content region (ISO 3166-1 alpha-2): results as TikTok shows them in that region."
           },
           {
             "name": "count",
@@ -1695,7 +1695,7 @@
               "type": "string",
               "default": "US"
             },
-            "description": "Content region (ISO 3166-1 alpha-2). Routes the request through a proxy and signer for that locale."
+            "description": "Content region (ISO 3166-1 alpha-2): results as TikTok shows them in that region."
           },
           {
             "name": "count",
@@ -1783,7 +1783,7 @@
               "type": "string",
               "default": "US"
             },
-            "description": "Content region (ISO 3166-1 alpha-2). Routes the request through a proxy and signer for that locale."
+            "description": "Content region (ISO 3166-1 alpha-2): results as TikTok shows them in that region."
           },
           {
             "name": "count",
@@ -1924,7 +1924,7 @@
               "type": "string",
               "default": "US"
             },
-            "description": "Content region (ISO 3166-1 alpha-2). Routes the request through a proxy and signer for that locale."
+            "description": "Content region (ISO 3166-1 alpha-2): results as TikTok shows them in that region."
           },
           {
             "name": "count",
@@ -1999,7 +1999,7 @@
               "type": "string",
               "default": "US"
             },
-            "description": "Content region (ISO 3166-1 alpha-2). Routes the request through a proxy and signer for that locale."
+            "description": "Content region (ISO 3166-1 alpha-2): results as TikTok shows them in that region."
           },
           {
             "name": "count",
@@ -2110,7 +2110,7 @@
       "get": {
         "operationId": "getTikTokTrendingHashtags",
         "summary": "Trending Hashtags",
-        "description": "Trending hashtags ranked by usage (served via the on-device signer path \u2014 view counts and distinct-creator counts).",
+        "description": "Trending hashtags ranked by usage (view counts and distinct-creator counts).",
         "tags": [
           "TikTok Trending"
         ],
@@ -2122,7 +2122,7 @@
               "type": "string",
               "default": "US"
             },
-            "description": "Content region (ISO 3166-1 alpha-2). Routes the request through a proxy and signer for that locale."
+            "description": "Content region (ISO 3166-1 alpha-2): results as TikTok shows them in that region."
           },
           {
             "name": "period",
@@ -2183,7 +2183,7 @@
       "get": {
         "operationId": "getTikTokTrendingSongs",
         "summary": "Trending Songs",
-        "description": "Trending songs/sounds ranked by usage (served via the on-device signer path \u2014 hot-music feed).",
+        "description": "Trending songs/sounds ranked by usage (TikTok's hot-music feed).",
         "tags": [
           "TikTok Trending"
         ],
@@ -2195,7 +2195,7 @@
               "type": "string",
               "default": "US"
             },
-            "description": "Content region (ISO 3166-1 alpha-2). Routes the request through a proxy and signer for that locale."
+            "description": "Content region (ISO 3166-1 alpha-2): results as TikTok shows them in that region."
           },
           {
             "name": "period",

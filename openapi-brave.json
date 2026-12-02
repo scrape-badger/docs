@@ -1008,7 +1008,8 @@
           },
           "source_url": {
             "type": "string",
-            "title": "Source Url"
+            "title": "Source Url",
+            "description": "The Brave Search page for the same request."
           },
           "fetched_at": {
             "type": "string",
@@ -1105,11 +1106,13 @@
           "query_info": {
             "additionalProperties": true,
             "type": "object",
-            "title": "Query Info"
+            "title": "Query Info",
+            "description": "How Brave read the query (original and altered query, spellcheck, related queries, operators, safesearch) and the `applied_preferences`."
           },
           "source_url": {
             "type": "string",
-            "title": "Source Url"
+            "title": "Source Url",
+            "description": "The Brave Search page for the same request."
           },
           "fetched_at": {
             "type": "string",
@@ -1189,11 +1192,13 @@
           "query_info": {
             "additionalProperties": true,
             "type": "object",
-            "title": "Query Info"
+            "title": "Query Info",
+            "description": "How Brave read the query (original and altered query, spellcheck, related queries, operators, safesearch) and the `applied_preferences`."
           },
           "source_url": {
             "type": "string",
-            "title": "Source Url"
+            "title": "Source Url",
+            "description": "The Brave Search page for the same request."
           },
           "fetched_at": {
             "type": "string",
@@ -1735,11 +1740,13 @@
           "query_info": {
             "additionalProperties": true,
             "type": "object",
-            "title": "Query Info"
+            "title": "Query Info",
+            "description": "How Brave read the query (original and altered query, spellcheck, related queries, operators, safesearch) and the `applied_preferences`."
           },
           "source_url": {
             "type": "string",
-            "title": "Source Url"
+            "title": "Source Url",
+            "description": "The Brave Search page for the same request."
           },
           "fetched_at": {
             "type": "string",

@@ -7,7 +7,7 @@ import AsyncRequests from "/snippets/async-requests.mdx";
 
 ## Scraper API for Depop
 
-Search **second-hand fashion** items, pull **full product detail** (title, description, brand, condition, price, and photos), and look up **seller shops** and their listings across Depop's **10 localised markets** — US, UK, Australia, Ireland, Italy, France, Germany, Spain, Netherlands, and New Zealand. Authentication, anti-bot bypass, and market localisation are handled automatically.
+Search **second-hand fashion** items, pull **full product detail** (title, description, brand, condition, price, and photos), and look up **seller shops** and their listings across Depop's **10 localised markets** — US, UK, Australia, Ireland, Italy, France, Germany, Spain, Netherlands, and New Zealand. Blocks, retries, and market localisation are handled for you.
 
 <Card title="Code examples on GitHub" icon="github" href="https://github.com/scrape-badger/depop-scraper">
   Runnable Python, Node.js and cURL examples for the Depop endpoints, with real output samples, in scrape-badger/depop-scraper.
@@ -31,8 +31,8 @@ Search **second-hand fashion** items, pull **full product detail** (title, descr
   <Card title="Structured Data" icon="database">
     Clean JSON responses with prices, currencies, sizes, brands, conditions, and seller info.
   </Card>
-  <Card title="Anti-Bot Bypass" icon="shield-halved">
-    Depop is fully browser-rendered. ScrapeBadger renders each page with real-browser sessions — no proxies or CAPTCHAs to manage.
+  <Card title="Reliable Access" icon="shield-halved">
+    Blocks and retries are handled for you, and failed requests are not billed — no proxies or CAPTCHAs to manage.
   </Card>
 </CardGroup>
 
@@ -124,12 +124,12 @@ curl "https://scrapebadger.com/v1/depop/search?query=vintage+levis" \
   -H "X-API-Key: YOUR_API_KEY"
 ```
 
-## Anti-Bot Handling
+## Reliability
 
-Depop serves all of its data through a browser-rendered front end. ScrapeBadger renders each page with real Chrome browser sessions routed through proxies, clearing anti-bot checks automatically. You never need to manage proxies, sessions, or CAPTCHAs.
+Blocks and retries are handled for you, and failed requests are not billed. There are no proxies, CAPTCHAs, or Depop credentials to manage on your side.
 
 <Note>
-  Because every response is served through a real browser, Depop requests take a **few seconds** each — slower than plain-HTTP scrapers.
+  Depop requests take a **few seconds** each.
 </Note>
 
 ## Run this asynchronously

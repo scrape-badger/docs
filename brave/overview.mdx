@@ -72,7 +72,9 @@ for valid codes. UI language controls interface labels and date formatting; it
 is not a result-language filter. `country=all` selects all regions.
 
 Web search also accepts `freshness=any|day|week|month|year` and `spellcheck`.
-Read `query_info` for source spelling corrections and query relaxation. Brave
+Read `query_info` for Brave's spelling corrections and query relaxation (it
+describes the query only, plus `applied_preferences`). `source_url` is the
+Brave Search page for the same request. Brave
 can broaden a query even with spellcheck disabled. Unsupported parameters return `422`.
 
 ## Result fields

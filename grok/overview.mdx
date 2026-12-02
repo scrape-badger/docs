@@ -31,7 +31,7 @@ You authenticate only with a ScrapeBadger API key. No xAI developer key is requi
 - **Actual tool activity** — `web_search_triggered` and `x_search_triggered` report what Grok did rather than assuming a search occurred.
 - **Multi-turn conversations** — pass the returned `conversation_id` to retain prior-turn context.
 - **Brand visibility** — deterministic mentions, share of voice, position, competitor metrics, and citation rank.
-- **Three assistant modes** — `auto`, `fast`, and `expert`.
+- **Three assistant modes** — `auto` (answers in fast mode), `fast`, and `expert`. `expert` can answer `503` (not billed) asking you to retry with `mode=fast`.
 
 ## Credits
 
@@ -92,7 +92,7 @@ print(data["x_search_results"])
 
 ## Continue a conversation
 
-Pass the entire `conversation_id` from the first response. Treat it as an opaque identifier and do not split or rewrite it.
+Pass the `conversation_id` from the first response (Grok's conversation id, digits only).
 
 ```javascript Node.js
 const followUp = await fetch("https://scrapebadger.com/v1/grok/ask", {
@@ -125,7 +125,7 @@ Fetch the normalized history with `GET /v1/grok/conversations/{conversation_id}`
     `web_search=auto` lets Grok decide, `force` requests web and X research, and `off` disables those tools. Check the response's trigger fields for what actually happened.
   </Accordion>
   <Accordion title="Can I continue a conversation?">
-    Yes. Pass the complete `conversation_id` from the previous answer. The service pins follow-ups to the X account that owns the conversation.
+    Yes. Pass the complete `conversation_id` from the previous answer, and the follow-up continues that conversation with its earlier context.
   </Accordion>
   <Accordion title="Will the same prompt always return the same answer?">
     No. Grok is non-deterministic and live sources change. For monitoring, sample repeatedly and aggregate the results.

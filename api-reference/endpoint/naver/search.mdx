@@ -23,7 +23,12 @@ for the query, those entries are returned in `place_results[]`.
 </ParamField>
 
 <ParamField query="page" type="integer" default="1">
-  1-based result page for pagination.
+  1-based result page for pagination, `1`–`40`.
+</ParamField>
+
+<ParamField query="view" type="string">
+  `more` returns Naver's extended result list instead: 20 results per page,
+  pages `1`–`10`, with `start`, `next_start` and `has_more`.
 </ParamField>
 
 ## Response
@@ -43,7 +48,14 @@ for the query, those entries are returned in `place_results[]`.
     <ResponseField name="source" type="string">Site or publisher name.</ResponseField>
   </Expandable>
 </ResponseField>
-<ResponseField name="related_searches" type="string[]">Naver's related query suggestions, when present.</ResponseField>
+<ResponseField name="related_searches" type="RelatedSearch[]">
+  Naver's related search keywords, when present (otherwise empty).
+
+  <Expandable title="RelatedSearch">
+    <ResponseField name="query" type="string">The related keyword.</ResponseField>
+    <ResponseField name="url" type="string">Naver search URL for that keyword.</ResponseField>
+  </Expandable>
+</ResponseField>
 <ResponseField name="place_results" type="PlaceResult[]">
   The local "place" pack Naver shows for the query, when present — same shape as
   a [`/local`](/api-reference/endpoint/naver/local) result (`place_id`, `name`,
@@ -97,7 +109,16 @@ data = res.json()
       "source": "제주맛집블로그"
     }
   ],
-  "related_searches": ["제주도 흑돼지 맛집", "제주 고기국수", "제주 애월 맛집"],
+  "related_searches": [
+    {
+      "query": "제주도 흑돼지 맛집",
+      "url": "https://search.naver.com/search.naver?where=nexearch&query=제주도+흑돼지+맛집"
+    },
+    {
+      "query": "제주 고기국수",
+      "url": "https://search.naver.com/search.naver?where=nexearch&query=제주+고기국수"
+    }
+  ],
   "place_results": [
     {
       "place_id": "1234567890",

@@ -198,4 +198,4 @@ app = res.json()
 | `400` | Malformed country code. |
 | `404` | No such app in that storefront (Apple answers `200` with an empty result; the absence is detected so you are not billed for an empty success). |
 | `429` | Apple is throttling — retry shortly. |
-| `502` | Unexpected upstream failure — **not billed**. |
+| `502` | The App Store could not be read this time — **not billed**. Retry. |

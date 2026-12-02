@@ -10,9 +10,8 @@ as [`/search`](/api-reference/endpoint/walmart/search).
 **Credits:** 5
 
 <Warning>
-  **`query` is required.** The seller storefront renders its grid client-side,
-  so this endpoint goes through Walmart search with a `retailer_id` facet — and
-  that facet returns zero results with no query term. Scope the catalogue with
+  **`query` is required.** This endpoint searches Walmart within the seller's
+  catalogue, and that search returns zero results with no query term. Scope the catalogue with
   a term (`camera`, `laptop`, a brand …) and repeat across terms to enumerate a
   seller.
 </Warning>
@@ -134,4 +133,4 @@ data = res.json()
 | Status | Meaning |
 | ------ | ------- |
 | `404` | Seller does not exist — check you passed the numeric `catalog_seller_id`. |
-| `422` | Anti-bot challenge — **not billed**. Retry; it succeeds. |
+| `422` | Walmart refused the request this time — **not billed**. Retry; it succeeds. |

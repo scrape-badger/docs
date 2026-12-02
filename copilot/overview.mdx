@@ -47,8 +47,9 @@ market sees.
 - **Brand visibility (AEO/GEO) built in** — one call returns mention counts,
   position score, share of voice against named competitors, and whether and
   how highly your domain was cited.
-- **Country and market control** — `country` picks the egress country and,
-  by default, its Bing market (`JP`: `ja-JP`); `market` overrides it. Set
+- **Country and market control** — `country` picks the country the question
+  is asked from and, by default, its Bing market (`JP`: `ja-JP`); `market`
+  overrides it. Set
   `strict_country` to fail with an unbilled `503` instead of falling back.
 
 ## Honesty caveat
@@ -132,7 +133,7 @@ such as `it-trend.jp`.
   </Card>
   <Card title="Per-market research" icon="globe">
     Compare the answer in `ja-JP` against `en-US` or `de-DE`. Use
-    `strict_country` when the egress country must be exact.
+    `strict_country` when the country must be exact.
   </Card>
   <Card title="Cross-engine comparison" icon="quote-left">
     Ask the same prompt on the [ChatGPT](/chatgpt/overview),
@@ -160,13 +161,14 @@ such as `it-trend.jp`.
     sources.
   </Accordion>
   <Accordion title="How do country and market interact?">
-    `country` sets where the ask egresses from and, unless you pass `market`,
+    `country` sets the country the question is asked from and, unless you pass `market`,
     which Bing market answers (`JP`: `ja-JP`). With neither, the market is
     `en-US`. See [List Markets](/api-reference/endpoint/copilot/list-markets).
   </Accordion>
   <Accordion title="Why does the response country differ from the one I sent?">
-    `country` is best-effort: when no exit there answers, the last retry may
-    egress from the `US`, and the response `country` says so. Set
+    `country` is best-effort: when that country can't be served at the moment,
+    the answer may come from the `US` instead, and the response `country` says
+    so. Set
     `strict_country=true` to get an unbilled `503 country_unavailable` instead.
   </Accordion>
   <Accordion title="Can I continue a conversation?">

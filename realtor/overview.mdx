@@ -7,7 +7,7 @@ import AsyncRequests from "/snippets/async-requests.mdx";
 
 ## Scraper API for Realtor.com & Realtor.ca
 
-Search for-sale, for-rent, sold, and pending listings, pull **full property detail** with price and tax history, schools, and agent contacts, and autocomplete locations across **realtor.com (US)** and **realtor.ca (Canada)** — a unified real-estate API over both markets. The API handles authentication, anti-bot bypass, and market routing automatically.
+Search for-sale, for-rent, sold, and pending listings, pull **full property detail** with price and tax history, schools, and agent contacts, and autocomplete locations across **realtor.com (US)** and **realtor.ca (Canada)** — a unified real-estate API over both markets. The API handles blocks, retries, and market localisation for you.
 
 <Card title="Code examples on GitHub" icon="github" href="https://github.com/scrape-badger/realtor-scraper">
   Runnable Python, Node.js and cURL examples for the Realtor.com endpoints, with real output samples, in scrape-badger/realtor-scraper.
@@ -28,11 +28,11 @@ Search for-sale, for-rent, sold, and pending listings, pull **full property deta
   <Card title="Schools & Agents" icon="graduation-cap">
     Nearby schools with ratings, plus agent/office/broker contact details (name, email, phones).
   </Card>
-  <Card title="Anti-Bot Bypass" icon="shield-halved">
-    Automatic session management, Chrome TLS impersonation, and fingerprint rotation to avoid blocks.
+  <Card title="Reliable Access" icon="shield-halved">
+    Blocks, retries, and rate limits are handled for you; failed requests are not billed.
   </Card>
-  <Card title="Country Proxies" icon="globe">
-    Requests are routed through proxies matching the target market for accurate listings and availability.
+  <Card title="Local Results" icon="globe">
+    Each request is answered for the market's own country, so listings and availability match what local buyers see.
   </Card>
 </CardGroup>
 
@@ -120,12 +120,12 @@ curl "https://scrapebadger.com/v1/realtor/search?location=Miami,+FL" \
   -H "X-API-Key: YOUR_API_KEY"
 ```
 
-## Anti-Bot Handling
+## Reliability
 
-Both realtor.com and realtor.ca protect their listings with IP-reputation scoring, TLS/HTTP-2 fingerprinting, and server-side rendering. ScrapeBadger clears these automatically using Chrome TLS impersonation on sessions matched to the target market. You never need to manage proxies, sessions, or CAPTCHAs.
+Blocks and retries are handled for you, and failed requests are not billed. There are no proxies, CAPTCHAs, or realtor.com / realtor.ca credentials to manage on your side. When the site can't be read right now, the API answers `503` `temporarily_unavailable` (not billed); retry later.
 
 <Note>
-  For accurate listings and availability, requests are routed through proxies in the market's country. This is handled automatically based on the `market` parameter.
+  For accurate listings and availability, each request is made from the market's country. This is handled automatically based on the `market` parameter.
 </Note>
 
 ## Rich Datapoints

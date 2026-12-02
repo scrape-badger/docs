@@ -20,9 +20,10 @@ from the id shape rather than making you know which one you hold.
 ## Path Parameters
 
 <ParamField path="developer" type="string" required>
-  Either the numeric id from an app's `developer.developer_id`
-  (e.g. `5700313618786177705`) or the display name from `developer.name`
-  (e.g. `WhatsApp LLC`). URL-encode names containing spaces.
+  Developer name or numeric id from app detail: pass an app's
+  `developer.developer_id` as-is. It is numeric (e.g. `5700313618786177705`)
+  only where Play has a custom developer page; otherwise it is the developer
+  name (e.g. `WhatsApp LLC`). URL-encode names containing spaces.
 </ParamField>
 
 ## Query Parameters
@@ -108,9 +109,8 @@ apps = res.json()["apps"]
 ```
 
 <Warning>
-  Play server-renders only the first rail of a large catalogue — around 10 apps
-  for a publisher with dozens. The rest load on scroll behind a cluster RPC
-  Google has closed off, so they are not reachable.
+  Play shows only the first rail of a large catalogue — around 10 apps for a
+  publisher with dozens. The rest are not reachable.
 </Warning>
 
 ## Errors

@@ -7,7 +7,7 @@ import AsyncRequests from "/snippets/async-requests.mdx";
 
 ## Scraper API for YouTube
 
-Search YouTube, pull full **video and Shorts detail**, fetch comments and replies, export **transcripts** (SRT/VTT/plain text), enumerate a channel's videos, shorts, streams, playlists, and community posts, and retrieve trending feeds, hashtags, and playlists — from the world's largest video platform. The API handles authentication, anti-bot bypass, and region routing automatically.
+Search YouTube, pull full **video and Shorts detail**, fetch comments and replies, export **transcripts** (SRT/VTT/plain text), enumerate a channel's videos, shorts, streams, playlists, and community posts, and retrieve trending feeds, hashtags, and playlists — from the world's largest video platform. The API handles blocks, retries, and regional results for you.
 
 <Card title="Code examples on GitHub" icon="github" href="https://github.com/scrape-badger/youtube-scraper-api">
   Runnable Python, Node.js and cURL examples for the YouTube endpoints, with real output samples, in scrape-badger/youtube-scraper-api.
@@ -22,8 +22,8 @@ Search YouTube, pull full **video and Shorts detail**, fetch comments and replie
   <Card title="Transcripts & Captions" icon="closed-captioning">
     The [`/v1/youtube/videos/{id}/transcript`](/api-reference/endpoint/youtube/video-transcript) endpoint returns timed segments plus ready-to-use **SRT**, **VTT**, and full-text exports.
   </Card>
-  <Card title="Anti-Bot Bypass" icon="shield-halved">
-    Automatic session management, Chrome TLS impersonation, and fingerprint rotation to avoid blocks.
+  <Card title="Reliable Access" icon="shield-halved">
+    Blocks, retries, and rate limits are handled for you; failed requests are not billed.
   </Card>
   <Card title="Rich Video Data" icon="video">
     Views, likes, chapters, heatmap (most-replayed), keywords, hashtags, live details, and streaming formats.
@@ -189,12 +189,12 @@ curl "https://scrapebadger.com/v1/youtube/videos/dQw4w9WgXcQ" \
   -H "X-API-Key: YOUR_API_KEY"
 ```
 
-## Anti-Bot Handling
+## Reliability
 
-YouTube protects its data with IP-reputation scoring, TLS/HTTP-2 fingerprinting, bot-guard challenges, and PO-token requirements on media. ScrapeBadger clears these automatically using Chrome TLS impersonation on sessions matched to the target region. You never need to manage proxies, sessions, or tokens.
+Blocks and retries are handled for you, and failed requests are not billed. There are no proxies, tokens, or YouTube API keys to manage on your side.
 
 <Note>
-  For accurate, localized results, requests are routed through proxies in the `gl` region. This is handled automatically. Some fields (such as `dislike_count` and direct media `url`s) are restricted by YouTube platform-wide and may be `null`.
+  For accurate, localized results, each request is made from the `gl` region. This is handled automatically. Some fields (such as `dislike_count` and direct media `url`s) are restricted by YouTube platform-wide and may be `null`.
 </Note>
 
 ## Run this asynchronously

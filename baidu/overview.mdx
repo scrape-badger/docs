@@ -1,6 +1,6 @@
 ---
 title: "Baidu Scraper by ScrapeBadger — Overview"
-description: "Scrape Baidu — China's #1 search engine — as clean JSON: web SERP with language and date-window filters, the news vertical, image search and autocomplete. Every result carries the real target URL, not Baidu's tracking redirect. No China proxy required."
+description: "Scrape Baidu — China's #1 search engine — as clean JSON: web SERP with language and date-window filters, the news vertical, image search and autocomplete. Every result carries the real target URL, not Baidu's tracking redirect. Works from anywhere, no China-based setup required."
 ---
 
 import AsyncRequests from "/snippets/async-requests.mdx";
@@ -54,12 +54,11 @@ ScrapeBadger returns **both**, on every result:
 So a rank-tracking or domain-visibility job needs **one call, not 1 + N** — you
 can group results by real hostname straight out of the response.
 
-## Global access, no China proxy
+## Global access
 
 Baidu is reachable from outside China but rate-limits and challenges foreign
-traffic aggressively. ScrapeBadger absorbs that: requests are served through
-its own exit pool with session reuse and challenge handling, so **you do not
-need a China-based proxy, a mainland VPS, or an ICP filing**. Call the API from
+traffic aggressively. ScrapeBadger handles that for you, so **you do not need
+a China-based server, a mainland VPS, or an ICP filing**. Call the API from
 anywhere.
 
 ## Features
@@ -181,13 +180,13 @@ Chinese terms return meaningfully richer results.
 
 | Status | Meaning |
 | ------ | ------- |
-| `422` | Anti-bot challenge — **not billed**. Retry; it succeeds. |
+| `422` | Baidu refused this request — **not billed**. Retry; it usually succeeds. |
 | `502` | Baidu returned a page without the expected result container. Retry. |
 
 <Note>
-  Baidu serves a challenge page with HTTP 200. Those are detected by result-
-  container marker, not status code, and surfaced as `422` so a challenge is
-  never billed or mistaken for a genuinely empty SERP.
+  Baidu sometimes answers with a challenge page instead of results. Those come
+  back as `422`, so a refused request is never billed or mistaken for a
+  genuinely empty SERP.
 </Note>
 
 ## Run this asynchronously

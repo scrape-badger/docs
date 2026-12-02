@@ -45,7 +45,8 @@ snippet and deep links.
 <ResponseField name="query" type="string">Echo of the requested query.</ResponseField>
 <ResponseField name="market" type="string">The market the results were fetched for.</ResponseField>
 <ResponseField name="total_results" type="integer">
-  Bing's reported total match count (approximate), e.g. `59300`.
+  Bing's reported total match count (approximate), e.g. `59300`. `null` when
+  Bing shows no count.
 </ResponseField>
 <ResponseField name="total_results_text" type="string">
   The count as displayed, e.g. `About 59,300 results`.
@@ -69,6 +70,7 @@ snippet and deep links.
 
   <Expandable title="Ad">
     <ResponseField name="position" type="integer" />
+    <ResponseField name="block" type="string">Where the ad sits on the page: `top`, `middle`, `bottom` or `right`.</ResponseField>
     <ResponseField name="title" type="string" />
     <ResponseField name="url" type="string" />
     <ResponseField name="display_url" type="string" />
@@ -131,6 +133,7 @@ data = res.json()
   "ads": [
     {
       "position": 1,
+      "block": "top",
       "title": "Coffee Machines - Free Delivery",
       "url": "https://www.example-retailer.com/coffee",
       "display_url": "www.example-retailer.com",
@@ -144,9 +147,8 @@ data = res.json()
 ## Result depth
 
 <Warning>
-  Bing serves non-JS clients a server-rendered layout carrying the first
-  **~4–10 organic results**; the rest are lazy-loaded only in a real JS
-  browser. The API returns everything Bing renders plus the true
+  A Bing page returns the first **~4–10 organic results**; Bing loads the rest
+  later as you scroll. The API returns every result on the page plus the true
   `total_results` — treat `count` as an upper bound and `result_count` as the
   truth.
 </Warning>

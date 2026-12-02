@@ -88,8 +88,8 @@ rather than return `422`. To include a semicolon inside a value, encode it as `%
 
 ## Pagination
 
-Ten businesses per page, `page` 1 to 11 (up to 110 businesses for one search). Yelp challenges
-direct requests for deeper pages. Follow `next_page` while `has_next_page` is true; the last page can
+Ten businesses per page, `page` 1 to 11 (up to 110 businesses for one search). Deeper pages
+are not available. Follow `next_page` while `has_next_page` is true; the last page can
 hold fewer than ten businesses. To cover more of a city, split the search by neighbourhood,
 postcode or category and deduplicate by `id`.
 

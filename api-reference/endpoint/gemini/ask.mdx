@@ -14,7 +14,7 @@ Accepts `GET` (query params) or `POST` (JSON body) with identical fields.
 
 <Warning>
   With web search the call can take tens of seconds. Set your client timeout to
-  at least 60 s. Every call renders a fresh answer: nothing is cached, so the
+  at least 60 s. Every call gets a fresh answer: nothing is cached, so the
   same prompt sent again gets a new answer and is billed again.
 </Warning>
 
@@ -32,15 +32,14 @@ Accepts `GET` (query params) or `POST` (JSON body) with identical fields.
 </ParamField>
 
 <ParamField query="country" type="string" default="US">
-  ISO-3166 alpha-2 egress country, e.g. `US`, `GB`, `DE`: the ask exits from an
-  IP in that country. Changes the localised results Gemini retrieves.
+  ISO-3166 alpha-2 country to ask from, e.g. `US`, `GB`, `DE`. Changes the
+  localised results Gemini retrieves.
 
   Any alpha-2 code is accepted; there is no allow-list. Targeting is
-  country-level, not city-level. A country with no available exit (for example
+  country-level, not city-level. A country that is not available (for example
   `KP`) fails with `502` and is not billed. The ask never falls back to another
   country. Where gemini.google.com itself is not offered, the call fails with
-  `422` and `"code": "unsupported_location"`, also not billed. See
-  [Proxy countries](/web-scraping/proxy-countries) for measured coverage.
+  `422` and `"code": "unsupported_location"`, also not billed.
 </ParamField>
 
 <ParamField query="web_search" type="string" default="auto">
@@ -57,8 +56,8 @@ Accepts `GET` (query params) or `POST` (JSON body) with identical fields.
 </ParamField>
 
 <ParamField query="image_url" type="string" deprecated>
-  **Not supported — returns `422`.** Signed-out Gemini refuses image questions,
-  so this fails immediately and is never billed. Use
+  **Not supported — returns `422`.** Gemini does not answer image questions
+  through this API, so this fails immediately and is never billed. Use
   [ChatGPT `/ask`](/api-reference/endpoint/chatgpt/ask) for image input.
 </ParamField>
 
@@ -67,9 +66,8 @@ Accepts `GET` (query params) or `POST` (JSON body) with identical fields.
 </ParamField>
 
 <Warning>
-  Anonymous gemini.google.com neither reads nor GENERATES images — its
-  logged-out page gates both behind a login — so no request to this endpoint can
-  answer about a picture or return one it drew. `images` in the response is what
+  Gemini neither reads nor GENERATES images through this endpoint, so no request
+  can answer about a picture or return one it drew. `images` in the response is what
   the answer *displayed*.
 </Warning>
 
@@ -121,11 +119,11 @@ Accepts `GET` (query params) or `POST` (JSON body) with identical fields.
 
 <ResponseField name="source_domains" type="string[]">Distinct hostnames across the cited sources — a quick view of who Gemini trusted.</ResponseField>
 <ResponseField name="web_search_triggered" type="boolean">Whether Gemini **actually** ran a web search for this answer. It can be `true` with an empty `citations` list: Gemini searched (the pages are in `search_results`, all `cited: false`) but did not use any of them.</ResponseField>
-<ResponseField name="truncated" type="boolean">`true` when the render budget expired while Gemini was still writing, so `answer` is the partial text produced so far.</ResponseField>
+<ResponseField name="truncated" type="boolean">`true` when the time limit expired while Gemini was still writing, so `answer` is the partial text produced so far.</ResponseField>
 <ResponseField name="model" type="string | null">Which model answered — a Gemini Flash-Lite build. Reported, not requestable.</ResponseField>
 <ResponseField name="conversation_id" type="string | null">Identifier of the one-shot exchange. Not a handle you can continue from.</ResponseField>
 <ResponseField name="message_id" type="string | null">Identifier of the answer message.</ResponseField>
-<ResponseField name="country" type="string">Echo of the egress country used.</ResponseField>
+<ResponseField name="country" type="string">Echo of the country the question was asked from.</ResponseField>
 <ResponseField name="answer_length" type="integer">Length of `answer` in characters.</ResponseField>
 <ResponseField name="citation_count" type="integer">Number of entries in `citations`.</ResponseField>
 <ResponseField name="latency_ms" type="integer">End-to-end time to produce the answer, in milliseconds.</ResponseField>
@@ -267,14 +265,11 @@ for c in data["citations"]:
   **Gemini cannot answer about an image, and this endpoint no longer tries.**
 
   Passing `image_url` or `image_base64` returns `422` with
-  `"code": "image_not_supported"`. Nothing is billed and no browser is spent.
+  `"code": "image_not_supported"`. Nothing is billed.
 
-  The upload itself works — the picture reaches Google and the prompt reaches
-  the conversation — but signed-out sessions get `PERMISSION_DENIED` back from
-  Gemini's own answer-generation call, so no answer is ever produced. The same
-  request without a picture answers normally in a few seconds. This is a Google
-  restriction on anonymous sessions, not a limit we impose, and there is no
-  request shape that works around it.
+  Gemini does not answer image questions through this API, and there is no
+  request shape that works around it. The same request without a picture
+  answers normally in a few seconds.
 
   **Use [ChatGPT `/ask`](/api-reference/endpoint/chatgpt/ask) instead** — it
   takes `image_url` or `image_base64` and answers about the picture.
@@ -287,9 +282,7 @@ curl -X POST "https://scrapebadger.com/v1/gemini/ask" \
   -d '{"prompt": "What is in this photo?", "image_url": "https://example.com/a.jpg"}'
 
 # {"detail":{"code":"image_not_supported",
-#            "message":"Gemini refuses image questions for signed-out sessions
-#                       (PERMISSION_DENIED on its own generate RPC).
-#                       Use /v1/chatgpt/ask for image input."}}
+#            "message":"... Use /v1/chatgpt/ask for image input."}}
 ```
 
 <Warning>

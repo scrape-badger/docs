@@ -23,7 +23,7 @@ sees.
 </Info>
 
 <Warning>
-  **Answers take 20-25s ungrounded, 30-70s with web search.** This is a live browse of chatgpt.com, not a
+  **Answers take 20-25s ungrounded, 30-70s with web search.** This is a live answer from chatgpt.com, not a
   cached lookup — the clock includes ChatGPT composing the answer and, when it
   browses, running its own web search. Set your HTTP client timeout to **130 s**;
   the default 5–10 s timeout in most SDKs will abort the call. At volume, run asks
@@ -51,8 +51,8 @@ sees.
 - **Brand visibility (AEO/GEO) built in** — one call returns mention counts,
   position score, share of voice against named competitors, and whether your
   domain was cited. No separate subscription.
-- **Country control** — `country` picks the egress country, so you can compare
-  the answer a user in `DE` gets against the one in `US`.
+- **Country control** — `country` picks the country the question is asked
+  from, so you can compare the answer a user in `DE` gets against the one in `US`.
 - **Ask about an image** — attach a picture with `image_url` or `image_base64`
   and ChatGPT answers about it (JPEG/PNG/GIF/WEBP/BMP, up to 5 MB). Image
   *generation* is not available: anonymous chatgpt.com gates that behind a login.
@@ -193,8 +193,8 @@ Five things that are genuinely ours:
 
 <AccordionGroup>
   <Accordion title="Is this the OpenAI API?">
-    No. This drives the public `chatgpt.com` web interface as an anonymous
-    visitor. You do not need an OpenAI account, an OpenAI API key, or an OpenAI
+    No. Answers come from the public `chatgpt.com`, as an anonymous visitor
+    sees them. You do not need an OpenAI account, an OpenAI API key, or an OpenAI
     subscription — and answers include web citations, which the OpenAI
     completions API does not return.
   </Accordion>
@@ -226,12 +226,12 @@ Five things that are genuinely ours:
     result.
   </Accordion>
   <Accordion title="Does country change the answer?">
-    It changes the egress country of the request, which affects the localised
-    results ChatGPT retrieves and can change the answer's emphasis and language.
-    Pass any ISO-3166 alpha-2 code; the default is `US`. Targeting is
-    country-level, not city-level. A country with no available exit fails with
-    `502` and is not billed; the ask never falls back to another country. See
-    [Proxy countries](/web-scraping/proxy-countries) for measured coverage.
+    It changes the country the question is asked from, which affects the
+    localised results ChatGPT retrieves and can change the answer's emphasis and
+    language. Pass any ISO-3166 alpha-2 code; the default is `US`. Targeting is
+    country-level, not city-level. A country that can't be served at the moment
+    fails with `502` and is not billed; the ask never falls back to another
+    country.
   </Accordion>
   <Accordion title="What happens if a request fails?">
     You get `{"detail": {"code": ..., "message": ...}}` with an HTTP status of

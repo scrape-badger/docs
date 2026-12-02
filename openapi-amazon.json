@@ -772,7 +772,7 @@
                 "full"
               ]
             },
-            "description": "public returns the anonymous featured block; full uses an authenticated account to paginate all accessible written reviews."
+            "description": "public: the reviews shown on the product page (fast; a subset) | full: the deeper review history, collected across Amazon's review pages (slower)"
           },
           {
             "name": "max_pages",
@@ -810,7 +810,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Full mode on com only: optional current Woot offer URL or slug. Otherwise the service attempts automatic offer resolution."
+            "description": "Full mode, amazon.com only: optional URL (or slug) of a current woot.com offer page for the same product. Its reviews are merged in, deduplicated by review id. Without it, the API tries to find a matching offer itself."
           }
         ],
         "responses": {
@@ -1668,7 +1668,7 @@
                           },
                           "country_code": {
                             "type": "string",
-                            "description": "ISO country code used for proxy geo-targeting."
+                            "description": "ISO country code of the marketplace's country."
                           }
                         }
                       }

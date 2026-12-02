@@ -69,7 +69,7 @@ domain-based and will not find a brand by name.
 <ResponseField name="country" type="string">The applied `country` filter, upper-cased, or null.</ResponseField>
 <ResponseField name="fuzzy" type="boolean" />
 <ResponseField name="variants" type="string[]">`fuzzy=true` only: the query variants that were searched.</ResponseField>
-<ResponseField name="variants_failed" type="string[]">`fuzzy=true` only: variants whose upstream call failed. The rest are still returned.</ResponseField>
+<ResponseField name="variants_failed" type="string[]">`fuzzy=true` only: variants whose lookup failed. The rest are still returned.</ResponseField>
 <ResponseField name="next_page_token" type="string">Pass as `cursor` for the next page of domain rows.</ResponseField>
 <ResponseField name="advertisers" type="AdvertiserSuggestion[]">
   <Expandable title="AdvertiserSuggestion">
@@ -198,4 +198,4 @@ to see the ads.
 | ------ | ------- |
 | `400` | Unknown `country`, or `cursor` combined with `fuzzy`. |
 | `422` | `query` shorter than 2 characters, or `num` / `num_domains` out of range. |
-| `502` | Upstream Transparency Center failure — **not billed**. |
+| `502` | The Ads Transparency Center could not be read this time — **not billed**. Retry. |

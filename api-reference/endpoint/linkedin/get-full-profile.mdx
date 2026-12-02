@@ -1,15 +1,14 @@
 ---
 title: "Get Full Profile"
 api: "GET https://scrapebadger.com/v1/linkedin/profiles/{public_id}/full"
-description: "A full LinkedIn member profile through the separately authenticated projection, with paginated positions and richer verticals."
+description: "A full LinkedIn member profile, with paginated positions and the richer sections a public profile does not show."
 ---
 
-Fetch a full member profile through the server-owned authenticated LinkedIn session. This is a separate tier, never a fallback for the public profile endpoint. Results are limited to what that session is allowed to view.
+Fetch a full member profile: paginated positions and the richer sections a public profile does not show. This is a separate, higher tier than the [public profile](/api-reference/endpoint/linkedin/get-profile) endpoint, never a fallback for it.
 
 <Warning>
-  This route requires the service's authenticated projection to be configured.
-  It returns `access_scope: authenticated`. Public-profile calls keep returning
-  `access_scope: public`.
+  Responses from this tier carry `access_scope: authenticated`. Public-profile
+  calls keep returning `access_scope: public`.
 </Warning>
 
 **Credits:** 16
@@ -29,7 +28,7 @@ Fetch a full member profile through the server-owned authenticated LinkedIn sess
 ## Query Parameters
 
 <ParamField query="country" type="string" default="us">
-  Residential proxy country for the request.
+  Country to view LinkedIn from (ISO alpha-2), e.g. `us`, `gb`.
 </ParamField>
 
 ## Response

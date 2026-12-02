@@ -10,10 +10,8 @@ details and address, rating, badges and policies.
 **Credits:** 5
 
 <Warning>
-  **This endpoint returns no product list.** Walmart renders storefront grids
-  client-side (`searchResult` comes back as `{isEmptySearchResult: true}` for
-  every seller tested), and adding `?page=` makes Walmart's own server-side
-  render throw. Use
+  **This endpoint returns no product list** (Walmart's storefront page carries
+  none for any seller tested), and it takes no `page` parameter. Use
   [`/sellers/{seller_id}/products`](/api-reference/endpoint/walmart/get-seller-products)
   for the catalogue.
 </Warning>
@@ -66,8 +64,8 @@ details and address, rating, badges and policies.
   </Expandable>
 </ResponseField>
 <ResponseField name="featured_items" type="SearchItem[]">
-  Any items Walmart server-rendered on the storefront. Usually empty — the grid
-  is client-side.
+  Any items Walmart shows on the storefront page itself. Usually empty: use
+  `/sellers/{id}/products` for the catalogue.
 </ResponseField>
 
 ## Example
@@ -137,4 +135,4 @@ seller = res.json()["seller"]
 | Status | Meaning |
 | ------ | ------- |
 | `404` | Seller does not exist — most often because a hex `seller_id` was passed instead of the numeric `catalog_seller_id`. |
-| `422` | Anti-bot challenge — **not billed**. Retry; it succeeds. |
+| `422` | Walmart refused the request this time — **not billed**. Retry; it succeeds. |

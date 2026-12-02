@@ -12,7 +12,7 @@ Ask a shopping question and receive the real Rufus answer after its streamed res
 **Credits:** 50 per successful answer
 
 <Warning>
-  Allow up to **100 seconds**. Empty answers, `softlanding_error`, truncated streams, authentication failures, and upstream errors return non-2xx responses and are not billed.
+  Allow up to **100 seconds**. Empty answers, `softlanding_error`, truncated streams, and other failures return non-2xx responses and are not billed.
 </Warning>
 
 ## Authorization
@@ -132,9 +132,9 @@ Errors use `{"detail":{"code":"...","message":"..."}}`.
 
 | Code | HTTP | Meaning |
 | ---- | ---- | ------- |
-| `pool_disabled`, `pool_exhausted` | 503 | No authenticated account is currently available. Retry later. |
-| `authentication_required` | 503 | Amazon requested fresh authentication and the affected session was rotated. |
-| `blocked` | 422 | Amazon served an anti-bot page. Not billed. |
+| `pool_disabled`, `pool_exhausted` | 503 | Rufus is temporarily unavailable. Retry later. |
+| `authentication_required` | 503 | Rufus is temporarily unavailable. Retry later. |
+| `blocked` | 422 | Amazon refused the request this time. Not billed; retry. |
 | `answer_timeout`, `stream_truncated`, `softlanding_error` | 502 | The response did not complete successfully. Not billed. |
 | `empty_answer` | 502 | The stream ended without usable answer text. Not billed. |
-| `composer_not_found`, `new_chat_unavailable`, `upstream_error` | 502 | The upstream page or answer failed. Not billed. |
+| `composer_not_found`, `new_chat_unavailable`, `upstream_error` | 502 | Rufus did not produce an answer. Not billed. |

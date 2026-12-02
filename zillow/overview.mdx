@@ -7,7 +7,7 @@ import AsyncRequests from "/snippets/async-requests.mdx";
 
 ## Scraper API for Zillow
 
-Search for-sale, for-rent, and sold listings, pull **maximal property detail** with the full `resoFacts` home-facts block, price / tax / Zestimate history, schools, and listing-agent attribution, look up agent profiles with reviews and past sales, and autocomplete locations across **zillow.com** — a dedicated Zillow real-estate API. The API handles authentication, anti-bot bypass, and session/proxy routing automatically.
+Search for-sale, for-rent, and sold listings, pull **maximal property detail** with the full `resoFacts` home-facts block, price / tax / Zestimate history, schools, and listing-agent attribution, look up agent profiles with reviews and past sales, and autocomplete locations across **zillow.com** — a dedicated Zillow real-estate API. The API handles blocks and retries for you.
 
 <Card title="Code examples on GitHub" icon="github" href="https://github.com/scrape-badger/zillow-scraper">
   Runnable Python, Node.js and cURL examples for the Zillow endpoints, with real output samples, in scrape-badger/zillow-scraper.
@@ -31,11 +31,11 @@ Search for-sale, for-rent, and sold listings, pull **maximal property detail** w
   <Card title="Map-Bounds Tiling" icon="map">
     Beat Zillow's ~820-result (20-page) cap by re-issuing a search over subdivided `north`/`south`/`east`/`west` map-bound boxes returned in `map_bounds`.
   </Card>
-  <Card title="Anti-Bot Bypass" icon="shield-halved">
-    Automatic session management, Chrome TLS impersonation, and fingerprint rotation to avoid blocks.
+  <Card title="Reliable Access" icon="shield-halved">
+    Blocks, retries, and rate limits are handled for you; failed requests are not billed.
   </Card>
-  <Card title="US Proxies" icon="globe">
-    Requests are pinned to US residential IPs — Zillow serves all inventory (including Canadian MLS feeds) from zillow.com behind a US IP.
+  <Card title="US Results" icon="globe">
+    Every request is answered as zillow.com shows it to US visitors — Zillow serves all inventory (including Canadian MLS feeds) from zillow.com.
   </Card>
 </CardGroup>
 
@@ -45,7 +45,7 @@ Search for-sale, for-rent, and sold listings, pull **maximal property detail** w
 
 ## Coverage
 
-Zillow is a **single-domain, single-locale** target: every market is served from `zillow.com` in USD / en-US behind a US residential IP. `zillow.ca` redirects to zillow.com and Canadian inventory is an MLS data feed surfaced inside zillow.com — there is no separate Canadian portal or currency/locale switcher.
+Zillow is a **single-domain, single-locale** target: every market is served from `zillow.com` in USD / en-US. `zillow.ca` redirects to zillow.com and Canadian inventory is an MLS data feed surfaced inside zillow.com — there is no separate Canadian portal or currency/locale switcher.
 
 | Market | Portal | Country | Currency | Locale |
 |--------|--------|---------|----------|--------|
@@ -125,12 +125,12 @@ curl "https://scrapebadger.com/v1/zillow/search?location=Miami,+FL" \
   -H "X-API-Key: YOUR_API_KEY"
 ```
 
-## Anti-Bot Handling
+## Reliability
 
-Zillow protects its listings with PerimeterX/HUMAN fingerprinting, IP-reputation scoring, and TLS/HTTP-2 fingerprinting, and renders most data as embedded page JSON (`__NEXT_DATA__` search state and `gdpClientCache` property detail). ScrapeBadger clears these automatically using Chrome TLS impersonation on US-pinned sessions. You never need to manage proxies, sessions, or CAPTCHAs.
+Blocks and retries are handled for you, and failed requests are not billed. There are no proxies, CAPTCHAs, or Zillow credentials to manage on your side. When the site can't be read right now, the API answers `503` `temporarily_unavailable` (not billed); retry later.
 
 <Note>
-  A few Zillow datapoints (comparable sales, Walk/Transit/Bike scores, climate risk) are lazy-loaded client-side and are **not** in the server-rendered JSON, so they are intentionally absent from responses.
+  A few Zillow datapoints (comparable sales, Walk/Transit/Bike scores, climate risk) are **not** included in property detail, so they are intentionally absent from those responses.
 </Note>
 
 ## Rich Datapoints

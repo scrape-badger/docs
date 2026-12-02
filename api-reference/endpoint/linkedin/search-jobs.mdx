@@ -1,12 +1,12 @@
 ---
 title: "Search Jobs"
 api: "GET https://scrapebadger.com/v1/linkedin/jobs/search"
-description: "Search LinkedIn's public jobs guest API by keyword and location, with date, experience, job-type and workplace filters."
+description: "Search LinkedIn's public job postings by keyword and location, with date, experience, job-type and workplace filters."
 ---
 
 Search `linkedin.com`'s public jobs surface by keyword and location, with
 filters for date posted, experience level, job type and workplace. Paginates
-in blocks of 25 via `start` (`0`, `25`, `50`). Returns lightweight
+in pages of 10 via `start` (`0`, `10`, `20`). Returns lightweight
 `JobCard`s — hydrate a single card with
 [`/jobs/{job_id}`](/api-reference/endpoint/linkedin/get-job).
 
@@ -53,7 +53,7 @@ in blocks of 25 via `start` (`0`, `25`, `50`). Returns lightweight
   One of `relevant`, `recent`.
 </ParamField>
 <ParamField query="start" type="integer" default="0">
-  Pagination offset — `0`, `25`, `50`, … (page size is 25).
+  Pagination offset. LinkedIn returns pages of 10: the next page is `start` + `meta.result_count`, while `meta.has_more` is `true`.
 </ParamField>
 <ParamField query="country" type="string" default="us">
   Country/locale for the request.
@@ -139,6 +139,6 @@ data = res.json()
 ```
 
 <Note>
-  `start` pages in increments of 25. Keep requesting the next page while
-  `meta.has_more` is `true`.
+  Pages hold 10 jobs. Request the next page with `start` + `meta.result_count`
+  while `meta.has_more` is `true`.
 </Note>

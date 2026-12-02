@@ -18,7 +18,7 @@ Ask Grok a buyer-intent prompt and receive the full answer plus deterministic br
 <ParamField query="brand" type="string" required>Brand name to measure.</ParamField>
 <ParamField query="competitors" type="string[]">Competitor names. Repeat the query parameter on `GET`, or use a JSON array on `POST`.</ParamField>
 <ParamField query="brand_domain" type="string">Domain used to calculate `citation_rank`.</ParamField>
-<ParamField query="mode" type="string" default="auto">`auto`, `fast`, or `expert`.</ParamField>
+<ParamField query="mode" type="string" default="auto">Assistant mode: `auto` (answers in fast mode), `fast`, or `expert`. `expert` can answer `503` (not billed) asking you to retry with `mode=fast`.</ParamField>
 <ParamField query="web_search" type="string" default="force">`auto`, `force`, or `off`. Defaults to `force` for grounded visibility analysis.</ParamField>
 
 ## Response

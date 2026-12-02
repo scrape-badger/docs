@@ -25,10 +25,10 @@ courses, and a geo/company typeahead for resolving filter ids.
 
 ## Features
 
-- **Job search** — keyword + location search over LinkedIn's public jobs
-  guest API, with filters for date posted, experience level, job type,
+- **Job search** — keyword + location search over LinkedIn's public job
+  listings, with filters for date posted, experience level, job type,
   workplace (onsite/remote/hybrid), company and sort order. Paginates in
-  blocks of 25 via `start`.
+  pages of 10 via `start`.
 - **Job detail** — full description (HTML + text), salary, seniority,
   employment type, job functions, industries, applicant counts and the apply
   URL, by numeric `job_id`.
@@ -41,7 +41,7 @@ courses, and a geo/company typeahead for resolving filter ids.
   location, about, detailed experience and education, languages and awards,
   volunteering, recommendations, instructor courses, recent posts and articles,
   by vanity `public_id`.
-- **Authenticated full profiles** — a separately labelled `/full` tier with
+- **Full profiles** — a separately labelled `/full` tier with
   paginated position groups, skills, certifications, honors, publications,
   projects, courses, organizations, patents and test scores.
 - **Posts & articles** — a public post or Pulse article with author, body,
@@ -58,8 +58,8 @@ courses, and a geo/company typeahead for resolving filter ids.
   LinkedIn's **public, logged-out** surface. Public profiles include only the
   fields LinkedIn exposes to signed-out visitors, which vary by profile and
   response variant. People search, employee search, contact info and connection
-  graphs remain out of scope. The `/full` route uses a server-owned
-  authenticated session and is limited to what that session may view.
+  graphs remain out of scope. The `/full` route returns more detail, limited
+  to what LinkedIn shows people outside the member's own network.
 </Warning>
 
 ## Coverage
@@ -129,7 +129,7 @@ print(len(res.json()["jobs"]), "jobs")
   turn a free-text place or company name into the numeric `geo_id` /
   `company_id` that
   [`/jobs/search`](/api-reference/endpoint/linkedin/search-jobs) filters on,
-  then page results in blocks of 25 with `start`.
+  then page results in pages of 10 with `start`.
 </Tip>
 
 ## Run this asynchronously

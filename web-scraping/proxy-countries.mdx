@@ -317,10 +317,10 @@ covered when the exit IP geolocated in the requested country.
 ## Other endpoints
 
 [ChatGPT](/api-reference/endpoint/chatgpt/ask) and
-[Gemini](/api-reference/endpoint/gemini/ask) asks also use `country` as the exit
-country, with exits from the same providers. They were not measured
-separately. A country with no exit fails there with `502` and is not billed.
+[Gemini](/api-reference/endpoint/gemini/ask) asks use `country` as the country
+the question is asked from. Their coverage was not measured separately. A
+country that can't be served right now fails there with `502` and is not billed.
 
-Google AI Mode's `gl` is different. It sets Google's market, not the exit
-country. See
+Google AI Mode's `gl` is different. It sets Google's market, not the country the
+request is made from. See
 [Google AI Mode search](/api-reference/google/google-ai-mode/google-ai-mode-search#country-and-language).

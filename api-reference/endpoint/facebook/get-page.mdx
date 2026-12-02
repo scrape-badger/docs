@@ -45,7 +45,7 @@ Returns a single `Profile` object.
 <ResponseField name="category" type="string">Page category, e.g. `Government Organization`.</ResponseField>
 <ResponseField name="description" type="string">Bio / Page intro.</ResponseField>
 <ResponseField name="followers_count" type="integer">Follower count. `null` when Facebook renders only an abbreviated string or the entity hides it.</ResponseField>
-<ResponseField name="likes_count" type="integer">Page like count.</ResponseField>
+<ResponseField name="likes_count" type="integer">Always `null`: Facebook no longer shows a like count on Pages. Use `followers_count`.</ResponseField>
 <ResponseField name="friends_count" type="integer">Friend count (profiles).</ResponseField>
 <ResponseField name="is_business_page" type="boolean">Whether the entity is a business Page.</ResponseField>
 <ResponseField name="website" type="string">Website from the About tile.</ResponseField>
@@ -101,7 +101,7 @@ page = res.json()
   "category": "Government Organization",
   "description": "Explore the universe and discover our home planet with NASA.",
   "followers_count": 22140883,
-  "likes_count": 21876204,
+  "likes_count": null,
   "friends_count": null,
   "is_business_page": true,
   "website": "http://www.nasa.gov",

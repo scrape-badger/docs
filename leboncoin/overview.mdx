@@ -7,7 +7,7 @@ import AsyncRequests from "/snippets/async-requests.mdx";
 
 ## Scraper API for Leboncoin
 
-Search classified ads, pull full ad detail, fetch similar ads, and retrieve seller profiles and storefronts from **Leboncoin** — France's largest classifieds marketplace. The API handles authentication, DataDome anti-bot bypass, and French location routing automatically.
+Search classified ads, pull full ad detail, fetch similar ads, and retrieve seller profiles and storefronts from **Leboncoin** — France's largest classifieds marketplace. The API handles blocks, retries, and French localisation for you.
 
 <Card title="Code examples on GitHub" icon="github" href="https://github.com/scrape-badger/leboncoin-scraper">
   Runnable Python, Node.js and cURL examples for the Leboncoin endpoints, with real output samples, in scrape-badger/leboncoin-scraper.
@@ -22,8 +22,8 @@ Search classified ads, pull full ad detail, fetch similar ads, and retrieve sell
   <Card title="Location Filters" icon="location-dot">
     Narrow searches by [`region_id`](/api-reference/endpoint/leboncoin/list-regions), [`department_id`](/api-reference/endpoint/leboncoin/list-departments), `city`, or `zipcode`, including DOM-TOM overseas territories.
   </Card>
-  <Card title="DataDome Bypass" icon="shield-halved">
-    Automatic session management, Chrome TLS impersonation, and fingerprint rotation to clear Leboncoin's DataDome protection.
+  <Card title="Reliable Access" icon="shield-halved">
+    Blocks, retries, and rate limits are handled for you; failed requests are not billed.
   </Card>
   <Card title="Rich Ad Data" icon="box">
     Prices, category-specific attributes, images, publication dates, shipping eligibility, and seller info.
@@ -31,8 +31,8 @@ Search classified ads, pull full ad detail, fetch similar ads, and retrieve sell
   <Card title="Seller Insights" icon="store">
     Private and pro seller profiles, feedback scores, store ratings, reviews, and full storefront listings.
   </Card>
-  <Card title="French Proxies" icon="globe">
-    Requests are routed through French proxies for accurate pricing, availability, and DataDome trust.
+  <Card title="Local Results" icon="globe">
+    Each request is answered as a visitor in France sees it, so prices and availability match what local buyers see.
   </Card>
   <Card title="SDK Support" icon="code">
     First-class support via the ScrapeBadger Node.js and Python SDKs.
@@ -136,12 +136,12 @@ curl "https://scrapebadger.com/v1/leboncoin/search?text=iphone" \
   -H "X-API-Key: YOUR_API_KEY"
 ```
 
-## Anti-Bot Handling
+## Reliability
 
-Leboncoin protects its catalog with **DataDome**, which combines IP-reputation scoring, TLS/HTTP-2 fingerprinting, and JavaScript challenges. ScrapeBadger clears these automatically using Chrome TLS impersonation on French sessions. You never need to manage proxies, sessions, or CAPTCHAs.
+Blocks and retries are handled for you, and failed requests are not billed. There are no proxies, CAPTCHAs, or Leboncoin credentials to manage on your side.
 
 <Note>
-  For accurate pricing, availability, and DataDome trust, requests are routed through French proxies. This is handled automatically.
+  For accurate pricing and availability, each request is made from France. This is handled automatically.
 </Note>
 
 ## Run this asynchronously

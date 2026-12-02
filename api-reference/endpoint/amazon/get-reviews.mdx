@@ -56,8 +56,8 @@ description: "Customer reviews for an ASIN (featured + paginated, with filters).
 
   | Value | Description |
   |-------|-------------|
-  | `public` | Return only the anonymous featured-review block |
-  | `full` | Use an authenticated account to paginate all accessible written reviews |
+  | `public` | The reviews shown on the product page (fast; a subset) |
+  | `full` | The deeper review history, collected across Amazon's review pages (slower) |
 
   Full mode is available for `com`, `de`, `fr`, `co.uk`, `it`, and `es`.
 </ParamField>
@@ -75,7 +75,7 @@ description: "Customer reviews for an ASIN (featured + paginated, with filters).
 </ParamField>
 
 <ParamField query="woot_offer" type="string">
-  Full mode on `com` only: optional URL or slug of a current Woot offer. Without it, the service attempts to resolve a matching offer automatically from Woot's public catalog.
+  Full mode on `com` only: optional URL or slug of a current woot.com offer page for the same product. Its reviews are merged in, deduplicated by review id. Without it, the API tries to find a matching offer in Woot's public catalog itself.
 </ParamField>
 
 ## Response
@@ -139,5 +139,5 @@ description: "Customer reviews for an ASIN (featured + paginated, with filters).
 ```
 
 <Note>
-  `public` mode returns only Amazon's featured subset. Use `mode=full` to collect the complete written-review set exposed by Amazon's cursor pagination. `ratings_total` includes ratings without written text and can be higher than `pagination.total_results`. Full-mode credit usage depends on the number of upstream pages fetched and appears in the `X-Credits-Used` response header.
+  `public` mode returns only Amazon's featured subset. When Amazon hides a product's reviews from visitors, `public` mode answers `422` `blocking_page_detected` (not billed) rather than an empty list; on amazon.com Amazon currently hides them for most products. Use `mode=full` to collect the deeper written-review history across Amazon's review pages; it is not available on every marketplace (an unsupported one answers `503`). `ratings_total` includes ratings without written text and can be higher than `pagination.total_results`. Full-mode credit usage depends on the number of Amazon review pages read and appears in the `X-Credits-Used` response header.
 </Note>

@@ -735,7 +735,7 @@
           "Vinted"
         ],
         "summary": "Read Vinted mobile data",
-        "description": "Read catalog, listing, seller, review, sold-comparable, pricing, reference,\nshipping-reference, homepage or help data. No Vinted account is required.\nThis is an allowlisted read API, including read-only upstream POST queries.\nReturns operation, market, and the upstream JSON under data. One credit.\nSold comparable prices are not guaranteed final negotiated sale prices.",
+        "description": "Read catalog, listing, seller, review, sold-comparable, pricing, reference,\nshipping-reference, homepage or help data. No Vinted account is required.\nRead-only: only the listed operations run.\nReturns operation, market, and Vinted's own JSON under data. One credit.\nSold comparable prices are not guaranteed final negotiated sale prices.",
         "operationId": "vinted_read_vinted_mobile_data",
         "parameters": [
           {
@@ -794,7 +794,7 @@
           "Vinted"
         ],
         "summary": "Search by image",
-        "description": "Supply exactly one of image_url or image_base64 (JPEG/PNG/WebP, at most 5 MiB decoded). Find active Vinted listings from a photo. 10 credits per successful request. Returns the usual items, pagination and\nmarket envelope. Visual ranking. Each item carries similarity_score (0-1; the query image's own listing scores 1.0) on the calls where Vinted returns a ranking, and null on the ones where it does not. Resend the same image\nand pagination time for subsequent pages. Structured brand data may be null.",
+        "description": "Supply exactly one of image_url or image_base64 (JPEG/PNG/WebP, at most 5 MiB decoded). Find active Vinted listings from a photo, ranked by visual similarity.\n\n10 credits per successful request. Returns the usual items, pagination and market\nenvelope. Each item carries a `similarity_score` when Vinted ranks the call, null when it\ndoes not (a null says nothing about the item). The score is on Vinted's own scale, which\nhas no fixed range and can change without notice: compare it only with the other items in\nthe same response, never with a fixed cut-off. For the next pages, send the same image\nwith the `pagination.time` of the first page. Structured brand data may be null.",
         "operationId": "vinted_search_by_image",
         "requestBody": {
           "content": {
@@ -983,7 +983,7 @@
           "similarity_score": {
             "type": "number",
             "nullable": true,
-            "description": "Visual similarity to the query image, 0-1, where the query image's own listing scores 1.0. Populated only by search_by_image, and only on the calls where Vinted returns a ranking; null otherwise. A null says nothing about the item, only that Vinted sent no score."
+            "description": "Visual similarity to the query image, on Vinted's own scale, which has no fixed range and can change without notice. Use it only to rank items within the same response, never against a fixed threshold or across responses. Set only by search_by_image, and only when Vinted ranks the call; null otherwise, which says nothing about the item."
           }
         }
       },

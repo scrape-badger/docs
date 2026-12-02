@@ -25,7 +25,7 @@ South Korea actually uses — into a clean JSON feed. It covers three areas:
   All endpoints are `GET`, live under `https://scrapebadger.com/v1/naver/*`,
   and authenticate with the `X-API-Key` header. Credits are charged per request
   and reported on the `X-Credits-Used` response header. A request that returns
-  an empty result, or that Naver answers with a challenge, is **not billed**.
+  an empty result, or that Naver refuses, is **not billed**.
 </Info>
 
 <Card title="Code examples on GitHub" icon="github" href="https://github.com/scrape-badger/naver-scraper">
@@ -65,7 +65,7 @@ South Korea actually uses — into a clean JSON feed. It covers three areas:
 ## Market
 
 Naver serves **South Korea** only. Results are returned in Korean (`ko-KR`),
-ranked for Korean users, and requests exit from a Korean IP. There is no market
+ranked for Korean users. There is no market
 or country parameter — every endpoint is single-market.
 
 ## SmartStore vs. Brand Store
@@ -88,10 +88,10 @@ standard tier is **5 credits**, with these exceptions:
 | Place reviews | `GET /v1/naver/place/{place_id}/reviews` | 8 |
 | Shopping catalog search, price compare | `GET /v1/naver/shopping/search-catalog`, `/shopping/price-compare` | 8 |
 | Shopping bestsellers, insight, keywords | `GET /v1/naver/shopping/bestsellers`, `/shopping/insight`, `/shopping/keywords` | 8 |
-| Place detail | `GET /v1/naver/place/{place_id}` | 11 (browser-rendered) |
+| Place detail | `GET /v1/naver/place/{place_id}` | 11 |
 | Shopping Live broadcast, channel and shortclip detail | `GET /v1/naver/shopping/live/broadcasts/{id}`, `/channels/{id}`, `/shortclips/{id}` | 3 |
 | Shopping Live keyword search | `GET /v1/naver/shopping/live/search/keywords` | 3 |
-| Review SSR queries, review video key | `GET /v1/naver/reviews/{id}/ssr-queries`, `/reviews/video-inkey` | 3 |
+| Review page data, review video key | `GET /v1/naver/reviews/{id}/ssr-queries`, `/reviews/video-inkey` | 3 |
 | Autocomplete | `GET /v1/naver/autocomplete` | 2 |
 | Shopping categories | `GET /v1/naver/shopping/categories` | 0 (free reference) |
 | Everything else | `GET /v1/naver/*` | 5 |
@@ -101,8 +101,7 @@ standard tier is **5 credits**, with these exceptions:
   ([`/shopping/search-catalog`](/api-reference/endpoint/naver/shopping-search-catalog)
   and
   [`/shopping/price-compare`](/api-reference/endpoint/naver/shopping-price-compare))
-  clear Naver's shopping challenge in a live browser session, so they are the
-  heaviest calls and a page can take up to ~90 seconds.
+  are the heaviest calls: a page can take up to ~90 seconds.
 </Note>
 
 ## Quickstart
@@ -157,8 +156,8 @@ print(data["result_count"], "results returned")
 | Status | Meaning |
 | ------ | ------- |
 | `404` | The place, product or resource does not exist. |
-| `422` | Naver served a challenge instead of content — **not billed**. Retry; it succeeds. |
-| `502` | Unexpected upstream failure — **not billed**. |
+| `422` | Naver refused this request — **not billed**. Retry; it usually succeeds. |
+| `502` | Naver returned an unexpected response — **not billed**. Retry shortly. |
 
 <Tip>
   Start from [`/autocomplete`](/api-reference/endpoint/naver/autocomplete)

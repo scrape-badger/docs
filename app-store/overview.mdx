@@ -33,7 +33,7 @@ top-grossing charts.
   ratings), `genres` and `genre_ids`, `minimum_os_version`, `file_size_bytes`,
   `content_rating`, `advisories`, `language_codes`, `supported_devices` and
   every artwork URL.
-- **`extras` enrichment** — the storefront page adds what the API omits: the
+- **`extras` enrichment** — adds what the core fields lack: the
   1–5 star `rating_histogram`, the `in_app_purchases` price list,
   full-resolution iPhone and iPad screenshots with dimensions, `whats_new`,
   chart position, Editors' Choice and the App Privacy ("nutrition label")
@@ -104,14 +104,14 @@ print(app["name"], app["version"], app["rating"])
 ## Result depth
 
 <Warning>
-  **Search is capped at 200 results per query, with no deep paging.** Apple's
-  Search API rejects its own `offset` parameter, so `offset` here is a slice of
+  **Search is capped at 200 results per query, with no deep paging.** Apple
+  returns at most 200 results for a search, so `offset` here is a slice of
   one 200-result response and `offset + limit` is capped at 200.
 </Warning>
 
 - **Reviews** stop at page 10 (500 reviews per storefront per sort). Apple
   hard-rejects page 11+, so the ceiling is enforced with a clear `400` rather
-  than a confusing upstream error.
+  than a confusing error from Apple.
 - **Charts** return up to 200 entries; `rank` is the app's position in the feed.
 
 ## Other notes
@@ -120,10 +120,9 @@ print(app["name"], app["version"], app["rating"])
   one app are different review sets.
 - **Reviews need a numeric id.** Apple's review feed has no bundle-id form —
   resolve a bundle id through `/apps/{bundle_id}` first and use its `app_id`.
-- **`extras` is best-effort.** It comes from Apple's server-rendered product
-  page, a web-client implementation detail; if that fetch or parse fails the
-  response degrades to the core iTunes fields rather than failing. Set
-  `include_extras=false` to skip the second fetch entirely.
+- **`extras` is best-effort.** If it can't be read for an app, the response
+  still returns the core fields rather than failing. Set
+  `include_extras=false` to skip it entirely.
 
 ## Errors
 

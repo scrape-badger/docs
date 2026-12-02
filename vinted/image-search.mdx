@@ -29,7 +29,7 @@ curl 'https://scrapebadger.com/v1/vinted/search_by_image' \
 Replace the example URL with your photo. An inaccessible URL, malformed base64,
 unsupported image or oversized decoded image returns an error, not a text-search
 fallback. Invalid parameter combinations return 422; invalid image input returns
-400; an upstream failure returns 502.
+400; a failure on Vinted's side returns 502 (not billed).
 
 ## Filters
 
@@ -119,8 +119,8 @@ is not.
   between two responses.
 </Warning>
 
-Whether a given photo gets scored is close to fixed for that photo within a
-session — repeated calls on one image tend to be all scored or all unscored — so
+Whether a given photo gets scored is close to fixed for that photo — repeated
+calls on one image tend to be all scored or all unscored — so
 retrying to obtain a score is not worth the credits. An unscored response is
 billed the same as a scored one.
 

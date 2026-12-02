@@ -6,7 +6,7 @@ openapi: "GET /v1/google/products/detail"
 
 ## Identifying the product
 
-This endpoint does **not** take an arbitrary `product_id`. To look a product up you must supply its **`gpcid`** — Google's Shopping product identifier — together with the original search query `q` that surfaced it. Pass the `gpcid` value in the `product_id` parameter:
+This endpoint does **not** take an arbitrary `product_id`. Pass either the `page_token` of a `/v1/google/shopping/search` result, or the product's **`gpcid`** — Google's Shopping product identifier — together with the original search query `q` that surfaced it. Pass the `gpcid` value in the `product_id` parameter:
 
 ```bash cURL
 curl "https://scrapebadger.com/v1/google/products/detail?product_id=12337842083609640743&q=wireless+earbuds" \
@@ -14,7 +14,7 @@ curl "https://scrapebadger.com/v1/google/products/detail?product_id=123378420836
 ```
 
 <Note>
-  The `gpcid` is returned as the `gpcid` (also surfaced as `product_id`) field on every [`/v1/google/shopping/search`](/api-reference/google/google-shopping/search-products) result tile. The `q` is required because Google's RPC re-renders the SERP for that exact query to mint the session tokens used to fetch the detail page — so the product must be discoverable via `q`.
+  The `gpcid` is returned as the `gpcid` (also surfaced as `product_id`) field on every [`/v1/google/shopping/search`](/api-reference/google/google-shopping/search-products) result tile. The `q` is required with `product_id` because the product is looked up through the Shopping results for that exact query — so the product must be discoverable via `q`.
 </Note>
 
 <Tip>

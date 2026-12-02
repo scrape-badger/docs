@@ -47,7 +47,7 @@ curl 'https://scrapebadger.com/v1/vinted/mobile/sold-comparables' \
   -d '{"market":"fr","parameters":{"catalog_id":"1242","brand_id":"53","status_id":"2"}}'
 ```
 
-The response contains `operation`, `market`, and the upstream JSON in `data`.
+The response contains `operation`, `market`, and Vinted's own JSON in `data`.
 Each successful read costs **1 credit**. Failed requests are free. An empty
 collection can be a valid result; the operation description identifies inputs
 that returned empty or limited data during validation.

@@ -45,8 +45,8 @@ absolute publish timestamps, and search-box autocomplete.
 Every endpoint takes a single `market` code in `language-COUNTRY` form
 (`en-US`, `de-DE`, `pt-BR`, …). There are no per-country domains: every
 market is served from `www.bing.com`, and the `market` alone sets the result
-language and country ranking. Requests leave from one fast exit region for
-every market, because Bing localizes from `market`, not from the visitor's IP.
+language and country ranking. Bing localizes from `market`, not from where
+the request comes from.
 
 [`GET /v1/bing/markets`](/api-reference/endpoint/bing/list-markets) (free)
 returns the curated reference set of 30 market codes. Any well-formed `mkt`
@@ -102,15 +102,14 @@ print(data["total_results"], "matches,", data["result_count"], "returned")
 ## Result depth
 
 <Warning>
-  `/search` has a **depth ceiling**. Bing serves non-JS clients a
-  server-rendered layout that carries the first **~4–10 organic results** and
-  lazy-loads the rest only in a real JS browser. The API extracts everything
-  Bing renders plus the true `total_results` count — it does not pretend to
-  paginate past what Bing serves. `count` is an upper bound, not a guarantee.
+  `/search` has a **depth ceiling**. Each page returns the first **~4–10
+  organic results** plus Bing's true `total_results` count — the API does not
+  pretend to paginate past what Bing serves. `count` is an upper bound, not a
+  guarantee.
 </Warning>
 
-`/images` and `/videos` do not have this ceiling — their grids are
-server-rendered densely, so the default `count=35` is genuinely reachable.
+`/images` and `/videos` do not have this ceiling, so the default `count=35`
+is genuinely reachable.
 
 ## Other notes
 
@@ -120,9 +119,8 @@ server-rendered densely, so the default `count=35` is genuinely reachable.
   When that happens the API returns `200` with an empty `results` array, not
   an error, so don't retry it.
 
-- **News comes from Bing's RSS feed**, not the HTML news cards. That is why
-  publish times are absolute (`published_at`, `published_utc`) and the schema
-  is stable — but article thumbnails are not included.
+- **News publish times are absolute** (`published_at`, `published_utc`) and
+  the schema is stable, but article thumbnails are not included.
 - **Organic `url` values are final destinations.** Bing wraps every result in
   a `/ck/a` tracking redirect; the API resolves it so you get the real URL.
 - **`ads[]` and `related_searches[]`** appear only when Bing serves them for

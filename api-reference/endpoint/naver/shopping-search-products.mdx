@@ -1,15 +1,15 @@
 ---
 title: "Shopping Product Search"
 api: "GET https://scrapebadger.com/v1/naver/shopping/search-products"
-description: "Product search across Naver Shopping via the mobile integrated-search finder preview — every preview page in one response."
+description: "Naver Shopping product search preview — every preview page in one response."
 ---
 
-Search products across Naver Shopping using the **mobile integrated-search shopping finder**. One call returns the complete finder preview (all preview pages at once), each product carrying its catalogue id, mall, price, discount, review score and category path.
+Search products across Naver Shopping and get the **product search preview**. One call returns the complete preview (all preview pages at once), each product carrying its catalogue id, mall, price, discount, review score and category path.
 
 **Credits:** 5
 
 <Note>
-  This is the **finder preview** — one response holds every preview page. Deep full-catalog pagination is served by [`/shopping/search-catalog`](/api-reference/endpoint/naver/shopping-search-catalog).
+  This is the **search preview** — one response holds every preview page. Deep full-catalog pagination is served by [`/shopping/search-catalog`](/api-reference/endpoint/naver/shopping-search-catalog).
 </Note>
 
 ## Authorization
@@ -25,7 +25,7 @@ Search products across Naver Shopping using the **mobile integrated-search shopp
 </ParamField>
 
 <ParamField query="tab" type="string" default="m_view">
-  Finder tab: `m_view` or `m_shop`.
+  Result tab: `m_view` or `m_shop`.
 </ParamField>
 
 ## Response
@@ -36,7 +36,7 @@ Search products across Naver Shopping using the **mobile integrated-search shopp
 <ResponseField name="result_count" type="integer" />
 <ResponseField name="total_pages" type="integer">Preview pages folded into this response.</ResponseField>
 <ResponseField name="products" type="Product[]">
-  Finder product cards.
+  Product cards.
 
   <Expandable title="Product">
     <ResponseField name="rank" type="integer" />
@@ -141,5 +141,5 @@ data = res.json()
 
 | Status | Meaning |
 | ------ | ------- |
-| `422` | Naver served a challenge instead of content — **not billed**. Retry; it succeeds. |
-| `502` | Unexpected upstream failure — **not billed**. |
+| `422` | Naver refused this request — **not billed**. Retry; it usually succeeds. |
+| `502` | Naver returned an unexpected response — **not billed**. Retry shortly. |

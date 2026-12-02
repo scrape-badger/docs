@@ -7,7 +7,7 @@ import AsyncRequests from "/snippets/async-requests.mdx";
 
 ## Scraper API for LoopNet
 
-Search **for-lease**, **for-sale**, and **auction** commercial listings, pull **full listing detail** (rent/price with $/SF, building class and size, spaces, amenities, walk score, photos and 3D tours, the complete facts table), and look up **broker profiles** across **loopnet.com (US)**, **loopnet.ca (CA)**, **loopnet.co.uk (UK)**, **loopnet.fr (FR)**, and **loopnet.es (ES)** — the widest LoopNet commercial-real-estate API. Authentication, anti-bot bypass, and market routing are handled automatically.
+Search **for-lease**, **for-sale**, and **auction** commercial listings, pull **full listing detail** (rent/price with $/SF, building class and size, spaces, amenities, walk score, photos and 3D tours, the complete facts table), and look up **broker profiles** across **loopnet.com (US)**, **loopnet.ca (CA)**, **loopnet.co.uk (UK)**, **loopnet.fr (FR)**, and **loopnet.es (ES)** — the widest LoopNet commercial-real-estate API. Blocks, retries, and market localisation are handled for you.
 
 ## Key Features
 
@@ -27,8 +27,8 @@ Search **for-lease**, **for-sale**, and **auction** commercial listings, pull **
   <Card title="Media" icon="camera">
     Photo galleries, videos, documents, and **3D virtual tour** flags on every listing.
   </Card>
-  <Card title="Anti-Bot Bypass" icon="shield-halved">
-    LoopNet sits behind Akamai Bot Manager. ScrapeBadger clears it automatically with real-browser sessions — no proxies or CAPTCHAs to manage.
+  <Card title="Reliable Access" icon="shield-halved">
+    Blocks and retries are handled for you, and failed requests are not billed — no proxies or CAPTCHAs to manage.
   </Card>
 </CardGroup>
 
@@ -121,12 +121,12 @@ curl "https://scrapebadger.com/v1/loopnet/search?location=Miami,+FL" \
   -H "X-API-Key: YOUR_API_KEY"
 ```
 
-## Anti-Bot Handling
+## Reliability
 
-Every LoopNet portal is protected by Akamai Bot Manager with behavioral scoring and sensor challenges. ScrapeBadger clears these automatically using real Chrome browser sessions routed through proxies in the market's country. You never need to manage proxies, sessions, or CAPTCHAs.
+Blocks and retries are handled for you, and failed requests are not billed. Each request is answered for the market you pick, and there are no proxies, CAPTCHAs, or LoopNet credentials to manage on your side.
 
 <Note>
-  Because requests are served through real browsers, LoopNet responses are slower than plain-HTTP scrapers — expect **~15-20 seconds** per request.
+  LoopNet responses are slower than most APIs — expect **~15-20 seconds** per request.
 </Note>
 
 ## Rich Datapoints

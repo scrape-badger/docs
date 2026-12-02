@@ -46,7 +46,7 @@ Fetch a public LinkedIn **Pulse** article by its `article_slug` (the
     <ResponseField name="published_at" type="string" />
     <ResponseField name="like_count" type="integer" />
     <ResponseField name="comment_count" type="integer" />
-    <ResponseField name="comments" type="Comment[]">Each: `author`, `author_url`, `text`, `published_at`, `like_count`.</ResponseField>
+    <ResponseField name="comments" type="Comment[]">The comments shown publicly, usually far fewer than `comment_count`. Each: `author`, `author_url`, `text`, `published_at`, `like_count`.</ResponseField>
   </Expandable>
 </ResponseField>
 

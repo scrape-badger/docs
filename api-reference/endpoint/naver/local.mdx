@@ -25,10 +25,33 @@ addresses, and any badges Naver attaches.
   Place search keywords, e.g. `강남 파스타` or a business name.
 </ParamField>
 
+<ParamField query="start" type="integer" default="1">
+  1-based position of the first place to return. For the next page, add
+  `display` to the previous `start` (`1`, `11`, `21`, … with the default page
+  size).
+</ParamField>
+
+<ParamField query="display" type="integer" default="10">
+  Places per page, `1`–`100`.
+</ParamField>
+
+<ParamField query="x" type="number">
+  Longitude to rank results from and measure `distance` from. Send it together
+  with `y`.
+</ParamField>
+
+<ParamField query="y" type="number">
+  Latitude to rank results from and measure `distance` from. Send it together
+  with `x`.
+</ParamField>
+
 ## Response
 
 <ResponseField name="query" type="string">Echo of the requested query.</ResponseField>
-<ResponseField name="result_count" type="integer">Places returned.</ResponseField>
+<ResponseField name="result_count" type="integer">Places returned in this page.</ResponseField>
+<ResponseField name="total_results" type="integer">Total places Naver matched for the query.</ResponseField>
+<ResponseField name="start" type="integer">Echo of `start`.</ResponseField>
+<ResponseField name="display" type="integer">Echo of `display`.</ResponseField>
 <ResponseField name="results" type="Place[]">
   Local places.
 
@@ -44,11 +67,17 @@ addresses, and any badges Naver attaches.
     <ResponseField name="is_open" type="boolean">Whether the place is open right now.</ResponseField>
     <ResponseField name="open_status_text" type="string">Human-readable status, e.g. `영업 중`, `21:00에 영업 종료`.</ResponseField>
     <ResponseField name="badges" type="string[]">Labels Naver attaches, e.g. `예약`, `주차`.</ResponseField>
+    <ResponseField name="description" type="string">Short review blurb Naver shows on the card, when present.</ResponseField>
+    <ResponseField name="coupon_text" type="string">Coupon line Naver shows on the card, when present.</ResponseField>
+    <ResponseField name="thumbnail_url" type="string" />
+    <ResponseField name="latitude" type="number" />
+    <ResponseField name="longitude" type="number" />
+    <ResponseField name="distance" type="string">Distance from the `x`/`y` point. `null` unless you send both `x` and `y`.</ResponseField>
     <ResponseField name="url" type="string">Naver Place page URL.</ResponseField>
     <ResponseField name="rank" type="integer">1-based rank within the results.</ResponseField>
   </Expandable>
 </ResponseField>
-<ResponseField name="url" type="string">The Naver Place search URL for this query.</ResponseField>
+<ResponseField name="url" type="string">The public Naver search page for this query.</ResponseField>
 
 ## Example
 
@@ -99,9 +128,13 @@ data = res.json()
       "open_status_text": "영업 중 · 22:00에 영업 종료",
       "badges": ["예약", "포장"],
       "url": "https://map.naver.com/p/entry/place/1234567890",
-      "rank": 1
+      "rank": 1,
+      "distance": null
     }
   ],
-  "url": "https://map.naver.com/p/search/강남+파스타"
+  "total_results": 312,
+  "start": 1,
+  "display": 10,
+  "url": "https://search.naver.com/search.naver?where=local&query=강남+파스타"
 }
 ```

@@ -43,10 +43,10 @@ Send one prompt to Meta AI and receive its complete answer. Every request is a f
   `true` when Meta AI's response stream ended with its own end marker.
 </ResponseField>
 <ResponseField name="used_dom_fallback" type="boolean">
-  `true` when the answer was read from the rendered page rather than the response stream. It is still the assistant's full answer.
+  A diagnostic flag about how the answer was collected. Either way, `answer` is the assistant's full answer.
 </ResponseField>
 <ResponseField name="elapsed_ms" type="integer">
-  Time spent in the Meta AI session, in milliseconds.
+  Time spent getting the answer from Meta AI, in milliseconds.
 </ResponseField>
 
 ## Example
@@ -104,11 +104,11 @@ print(data["answer"])
 
 ## Errors
 
-Upstream errors use `{"detail":{"code":"...","message":"..."}}`. A `502` can also arrive as a plain-text `error code: 502` body from our edge. Non-2xx responses are not billed.
+Errors use `{"detail":{"code":"...","message":"..."}}`. A `502` can also arrive as a plain-text `error code: 502` body from our edge. Non-2xx responses are not billed.
 
 | Code | HTTP | Meaning |
 | ---- | ---- | ------- |
 | _validation_ | 422 | `prompt` is missing, empty, or longer than 4,000 characters, or `country` is not two letters. |
-| `blocked` | 422 | Meta AI served a challenge page instead of the assistant. Retry. |
-| `rate_limited` | 429 | Meta AI's anonymous quota was reached for the session. Retry after a short pause. |
-| `composer_not_found`, `no_frames`, `render_failed`, `native_failed`, `native_timeout`, `upstream_error` | 502 | The live session did not produce an answer. Retry with backoff. |
+| `blocked` | 422 | Meta AI refused the request this time. Retry. |
+| `rate_limited` | 429 | Meta AI's rate limit was reached. Retry after a short pause. |
+| `composer_not_found`, `no_frames`, `render_failed`, `native_failed`, `native_timeout`, `upstream_error` | 502 | Meta AI did not produce an answer. Retry with backoff. |

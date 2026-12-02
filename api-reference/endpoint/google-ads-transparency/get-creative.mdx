@@ -32,8 +32,8 @@ political-ad spend disclosure for the region.
 </ParamField>
 
 <ParamField query="political" type="boolean" default="false">
-  Also fetch the advertiser's political-ad spend disclosure for `region`. Costs
-  one extra upstream call and is empty for non-political advertisers.
+  Also fetch the advertiser's political-ad spend disclosure for `region`. Adds
+  one extra lookup and is empty for non-political advertisers.
 </ParamField>
 
 ## Response
@@ -158,4 +158,4 @@ creative = res.json()
 | ------ | ------- |
 | `400` | Unknown region. |
 | `404` | No such creative for that advertiser. |
-| `502` | Upstream Transparency Center failure — **not billed**. |
+| `502` | The Ads Transparency Center could not be read this time — **not billed**. Retry. |

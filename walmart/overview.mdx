@@ -145,10 +145,10 @@ products per query**.
 
 ## Store-specific prices
 
-Walmart resolves the assortment store from the **request IP**. It cannot be
-pinned by a parameter or cookie — the server overwrites any store id back to
-the IP default. Prices and availability are therefore store-specific whether
-you asked for it or not.
+Walmart picks the assortment store **itself**, from where the request comes
+from. It cannot be set by a parameter — Walmart overrides any store id with its
+own default. Prices and availability are therefore store-specific whether you
+asked for it or not.
 
 Every product response carries a `location` block naming the store that was
 resolved, so the answer is always attributable:
@@ -169,12 +169,10 @@ resolved, so the answer is always attributable:
   identical ids with and without it, and the param is not echoed back). Sort on
   `/search` instead.
 - **Facets can be applied but not enumerated.** Pass `facet=brand:HP` and it
-  filters; there is no endpoint listing available facets, because Walmart
-  renders the filter rail client-side.
+  filters; there is no endpoint listing available facets.
 - **The seller id is the numeric `catalog_seller_id`** found on a product —
   *not* the 32-char hex `seller_id`, which 404s as a storefront URL.
-- **`/sellers/{id}` returns no product list.** The storefront grid is rendered
-  client-side. Use
+- **`/sellers/{id}` returns no product list.** Use
   [`/sellers/{id}/products`](/api-reference/endpoint/walmart/get-seller-products),
   which goes through search and therefore **requires a `query`**.
 - **Searching by UPC does not work.** Walmart returns zero results for a bare
@@ -187,7 +185,7 @@ resolved, so the answer is always attributable:
 | Status | Meaning |
 | ------ | ------- |
 | `404` | Item, seller or store does not exist (or has been removed). |
-| `422` | Anti-bot challenge — **not billed**. Retry; it succeeds. |
+| `422` | Walmart refused this request — **not billed**. Retry; it usually succeeds. |
 
 <Tip>
   Start from [`/autocomplete`](/api-reference/endpoint/walmart/autocomplete) (1

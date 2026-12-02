@@ -5,8 +5,7 @@ description: "Search baidu.com — organic results with the real target URL, Bai
 ---
 
 Search `baidu.com` — the web SERP of China's #1 search engine. Every organic
-result carries the **real target URL** in `url` (decoded from Baidu's `mu`
-attribute), alongside the `baidu.com/link?url=` tracking redirect in
+result carries the **real target URL** in `url`, alongside the `baidu.com/link?url=` tracking redirect in
 `baidu_url`. Baidu's own cards on the page (Baike, its AI answer, images,
 goods, notes ...) come back separately in [`cards`](#baidus-own-cards).
 
@@ -37,17 +36,18 @@ goods, notes ...) come back separately in [`cards`](#baidus-own-cards).
 </ParamField>
 
 <ParamField query="language" type="string" default="all">
-  Restrict result language. One of `all`, `zh-cn` (simplified Chinese), `zh-tw`
-  (traditional Chinese) — Baidu's only three language codes.
+  Baidu's language filter. One of `all`, `zh-cn` (Simplified Chinese), `zh-tw`
+  (Traditional Chinese) — Baidu's only three language codes. Baidu treats it as a
+  preference: results in the other script still appear.
 </ParamField>
 
 <ParamField query="time_from" type="integer">
-  Unix timestamp — only results published **after** this.
+  Unix time (seconds) — only pages Baidu dates **at or after** this.
 </ParamField>
 
 <ParamField query="time_to" type="integer">
-  Unix timestamp — only results published **before** this. Pass either bound
-  alone; the other end of the window defaults to open.
+  Unix time (seconds) — only pages Baidu dates **at or before** this. Defaults to
+  now. Pass either bound alone.
 </ParamField>
 
 ## Response
@@ -332,7 +332,7 @@ mid-crawl shifts the offset window and re-serves rows you already have.
 
 ## Date filtering
 
-`time_from` / `time_to` are Unix timestamps and map onto Baidu's own `gpc`
+`time_from` / `time_to` are Unix timestamps (seconds) and use Baidu's own date
 filter. Either bound may be passed alone — the open end defaults to `0` (from)
 or now (to).
 
@@ -352,5 +352,5 @@ curl "https://scrapebadger.com/v1/baidu/search?query=%E5%92%96%E5%95%A1%E6%9C%BA
 
 | Status | Meaning |
 | ------ | ------- |
-| `422` | Baidu answered every attempt with its anti-bot challenge — **not billed**. Retry: the next call usually succeeds. |
+| `422` | Baidu refused the request this time — **not billed**. Retry: the next call usually succeeds. |
 | `502` | Baidu returned a page without the result container. Retry. |

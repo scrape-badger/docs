@@ -11,7 +11,7 @@ import AsyncRequests from "/snippets/async-requests.mdx";
 
 The ScrapeBadger **Amazon Rufus API** sends shopping questions to the real **Alexa for Shopping** experience, formerly branded Rufus. It returns the complete answer and any recommended products as structured JSON.
 
-ScrapeBadger manages the authenticated browser sessions, residential exits, and streamed-response reconstruction. You make one REST call.
+ScrapeBadger handles access, retries, and assembling the complete answer. You make one REST call.
 
 <Info>
   Endpoints live under `https://scrapebadger.com/v1/rufus/*` and authenticate with the `X-API-Key` header. `/ask` accepts both `GET` and `POST`. Successful responses report credits on the `X-Credits-Used` response header.
@@ -25,7 +25,7 @@ ScrapeBadger manages the authenticated browser sessions, residential exits, and 
 
 - **Real Rufus answers** — responses come from Amazon's shopping assistant, not a generic model imitating it.
 - **Product-aware context** — add an ASIN to ask about a specific product, its reviews, tradeoffs, or alternatives.
-- **Complete streamed answers** — JSON Patch events are reduced in order; intermediate fragments are never returned as the final answer.
+- **Complete answers** — you get the finished answer; intermediate fragments are never returned as the final answer.
 - **Structured product cards** — ASIN, title, URL, price, rating, rating count, badge, image, and rank when Amazon supplies them.
 - **Independent conversations** — every call starts a new conversation so unrelated questions cannot leak context into one another.
 
@@ -100,7 +100,7 @@ print(data["products"])
     Ask about common complaints, praised features, and suitability for a specific customer or use case.
   </Card>
   <Card title="Shopping assistants" icon="cart-shopping">
-    Add real Amazon shopping answers to your own application without maintaining browser profiles.
+    Add real Amazon shopping answers to your own application with one REST call.
   </Card>
   <Card title="Competitor monitoring" icon="chart-line">
     Track which products Rufus recommends for the buying questions your customers ask.
