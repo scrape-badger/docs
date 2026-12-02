@@ -136,7 +136,7 @@ print(app["title"], app["score"], app["installs"])
 | `400` | Unknown collection id. |
 | `404` | The app, developer or category does not exist in that storefront. |
 | `422` | Play returned no usable data (a refused request, or a top chart) — **not billed**. |
-| `502` | Unexpected upstream failure — **not billed**. |
+| `503` (`X-Upstream-Status: 502`) | Unexpected upstream failure — **not billed**. |
 
 <Tip>
   App detail already carries the permission tree, the Data Safety card and the

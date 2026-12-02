@@ -38,7 +38,7 @@ Requests are **anonymous**: you need no Meta account or Meta app. You authentica
 
   `answer` is Markdown-style text. Meta AI decides when to search the web, and source links appear inline in the text. The API does not return a separate structured citation list.
 
-  Meta AI is not served everywhere. In our testing, Meta AI did not answer questions asked from Germany (`DE`) or France (`FR`), and those asks fail with an unbilled `502`.
+  Meta AI is not served everywhere. In our testing, Meta AI did not answer questions asked from Germany (`DE`) or France (`FR`), and those asks fail with an unbilled `503` (`X-Upstream-Status: 502`).
 
   Meta AI is non-deterministic. The same prompt asked twice can produce different wording.
 </Warning>

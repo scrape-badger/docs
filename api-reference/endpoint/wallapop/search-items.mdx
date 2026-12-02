@@ -342,7 +342,7 @@ Car listings carry their specs in `attributes`:
 | Status | Cause |
 |--------|-------|
 | `422` | Neither `query` nor `category_id` was sent, a value is out of range, or `market` is not `es`, `it`, or `pt`. |
-| `502` | Wallapop did not answer after retries. Not charged — retry the request. |
+| `503` (`X-Upstream-Status: 502`) | Wallapop did not answer after retries. Not charged — retry the request. |
 
 <Note>
   Each search request costs **8 credits**. Pages with no results and failed requests are not charged.

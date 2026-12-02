@@ -181,7 +181,7 @@ Chinese terms return meaningfully richer results.
 | Status | Meaning |
 | ------ | ------- |
 | `422` | Baidu refused this request — **not billed**. Retry; it usually succeeds. |
-| `502` | Baidu returned a page without the expected result container. Retry. |
+| `503` (`X-Upstream-Status: 502`) | Baidu returned a page without the expected result container. Retry. |
 
 <Note>
   Baidu sometimes answers with a challenge page instead of results. Those come

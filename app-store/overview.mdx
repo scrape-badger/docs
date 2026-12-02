@@ -131,7 +131,7 @@ print(app["name"], app["version"], app["rating"])
 | `400` | Bad country, entity, sort, chart type or genre id; a bundle id where a numeric id is required; review page above 10. |
 | `404` | No such app, or no such developer in that storefront. |
 | `429` | Apple is throttling — retry shortly. |
-| `502` | Unexpected upstream failure — **not billed**. |
+| `503` (`X-Upstream-Status: 502`) | Unexpected upstream failure — **not billed**. |
 
 <Tip>
   Search results carry the same ~40 fields as the detail endpoint, so a search

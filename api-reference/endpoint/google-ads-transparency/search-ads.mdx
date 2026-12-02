@@ -204,4 +204,4 @@ data = res.json()
 | Status | Meaning |
 | ------ | ------- |
 | `400` | Neither `advertiser_id` nor `query` given; unknown `platform`, `format`, region or date. |
-| `502` | The Ads Transparency Center could not be read this time — **not billed**. Retry. |
+| `503` (`X-Upstream-Status: 502`) | The Ads Transparency Center could not be read this time — **not billed**. Retry. |

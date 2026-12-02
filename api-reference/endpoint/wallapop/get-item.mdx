@@ -210,7 +210,7 @@ scrapebadger wallapop item nzxeknm5x562 --market es
 |--------|-------|
 | `404` | The listing does not exist or has been removed. Not charged. |
 | `422` | `market` is not `es`, `it`, or `pt`. |
-| `502` | Wallapop did not answer after retries. Not charged — retry the request. |
+| `503` (`X-Upstream-Status: 502`) | Wallapop did not answer after retries. Not charged — retry the request. |
 
 <Note>
   Each listing lookup costs **8 credits**. Failed requests are not charged.

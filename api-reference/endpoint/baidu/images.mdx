@@ -147,4 +147,4 @@ data = res.json()
 | Status | Meaning |
 | ------ | ------- |
 | `422` | Baidu refused the request this time — **not billed**. Retry; it succeeds. |
-| `502` | Baidu returned image results that could not be read. Retry. |
+| `503` (`X-Upstream-Status: 502`) | Baidu returned image results that could not be read. Retry. |

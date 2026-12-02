@@ -77,8 +77,8 @@ market sees.
 | List markets | `GET` `/v1/copilot/markets` | 1 |
 
 <Note>
-  Only `2xx` responses are billed. A `400`, a `422 content_refused`, a `502`
-  upstream failure or a `503 country_unavailable` costs nothing.
+  Only `2xx` responses are billed. A `400`, a `422 content_refused`, a `503`
+  upstream failure (`X-Upstream-Status: 502`) or a `503 country_unavailable` costs nothing.
 </Note>
 
 ## Quickstart
@@ -177,8 +177,8 @@ such as `it-trend.jp`.
   </Accordion>
   <Accordion title="What happens if a request fails?">
     You get `{"detail": {"code": ..., "message": ...}}`: `400` for bad input,
-    `422 content_refused` when Copilot declines the prompt, `502`
-    (`empty_answer`, `blocked`, `throttled`) for upstream failures, and
+    `422 content_refused` when Copilot declines the prompt, `503` with
+    `X-Upstream-Status: 502` (`empty_answer`, `blocked`, `throttled`) for upstream failures, and
     `503 country_unavailable` under `strict_country`. **Non-2xx responses are
     never billed.**
   </Accordion>

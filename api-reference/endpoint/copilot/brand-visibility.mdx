@@ -106,8 +106,8 @@ Accepts `GET` (query params) or `POST` (JSON body).
 ## Errors
 
 The same as [`/ask`](/api-reference/endpoint/copilot/ask#errors): `400` for bad
-input (including a missing `brand`), `422 content_refused`, `502`
-`empty_answer`/`blocked`/`throttled` and `503 country_unavailable`. Only `2xx`
+input (including a missing `brand`), `422 content_refused`, `503` with
+`X-Upstream-Status: 502` (`empty_answer`/`blocked`/`throttled`) and `503 country_unavailable`. Only `2xx`
 responses are billed.
 
 ## Example

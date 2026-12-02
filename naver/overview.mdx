@@ -157,7 +157,7 @@ print(data["result_count"], "results returned")
 | ------ | ------- |
 | `404` | The place, product or resource does not exist. |
 | `422` | Naver refused this request — **not billed**. Retry; it usually succeeds. |
-| `502` | Naver returned an unexpected response — **not billed**. Retry shortly. |
+| `503` (`X-Upstream-Status: 502`) | Naver returned an unexpected response — **not billed**. Retry shortly. |
 
 <Tip>
   Start from [`/autocomplete`](/api-reference/endpoint/naver/autocomplete)

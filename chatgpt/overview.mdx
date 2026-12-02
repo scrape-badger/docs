@@ -230,12 +230,13 @@ Five things that are genuinely ours:
     localised results ChatGPT retrieves and can change the answer's emphasis and
     language. Pass any ISO-3166 alpha-2 code; the default is `US`. Targeting is
     country-level, not city-level. A country that can't be served at the moment
-    fails with `502` and is not billed; the ask never falls back to another
+    fails with `503` (`X-Upstream-Status: 502`) and is not billed; the ask never falls back to another
     country.
   </Accordion>
   <Accordion title="What happens if a request fails?">
     You get `{"detail": {"code": ..., "message": ...}}` with an HTTP status of
-    422, 429 or 502 depending on the cause. **Non-2xx responses are never
+    422, 429 or 503 depending on the cause (a failed ask is a 503 with
+    `X-Upstream-Status: 502`). **Non-2xx responses are never
     billed**, so a retry costs you nothing extra beyond the successful call.
   </Accordion>
 </AccordionGroup>

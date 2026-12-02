@@ -50,6 +50,8 @@ If authentication fails, the API returns one of these status codes:
 | `402` | Payment Required | Insufficient credits. Purchase more credits to continue making requests. |
 | `403` | Forbidden | The key is not permitted to call this API (`insufficient_scope`), the request came from an IP address the key doesn't allow (`ip_not_allowed`), or the account is restricted. See below. |
 
+Other failures (`429` over your max concurrency, `503` when the service or the target site is unavailable) are listed under [Error handling](/api-reference/introduction#error-handling). The API never answers `502` or `504`: a failed or timed-out call is a `503` with an `X-Upstream-Status` header that says `502` or `504`. No failed request is billed.
+
 ```json Error Response Format
 {
   "detail": "Invalid or expired API key."

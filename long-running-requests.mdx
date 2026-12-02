@@ -93,7 +93,7 @@ The response also carries a `Location` header with the poll URL and a `Retry-Aft
 Poll `GET /v1/requests/{request_id}` with any API key on the same account. Polling is free.
 
 - While the call runs, it returns `202` in the shape above.
-- When the call completes, it returns the call's own status, headers and body, as if you had made the call synchronously.
+- When the call completes, it returns the call's own status, headers and body, as if you had made the call synchronously. A call that failed or timed out at the target site completes as `503` with an `X-Upstream-Status` header (`502` or `504`), never as `502` or `504`.
 - The result is held in memory only, never written to disk, for about **15 minutes** after the call completes. After that, polling returns `404 request_not_found`.
 - Wait `retry_after_seconds` between polls.
 
@@ -177,7 +177,7 @@ That returns `202` at once. If you also set a wait and the call finishes within 
 }
 ```
 
-- `status`, `headers` and `body` are the call's own, errors included. Header names are lower case.
+- `status`, `headers` and `body` are the call's own, errors included. Header names are lower case. A call that failed or timed out at the target site has `"status": 503` and an `x-upstream-status` header (`"502"` or `"504"`).
 - `body` is decoded JSON when the call returned JSON, and text otherwise.
 - A body over 1 MB is left out: you get `"body": null` and `"body_omitted": true`. Fetch it from `result_url` before `result_expires_at`.
 - `batch_id` is set when the call came from a [batch](#submit-a-batch).
@@ -543,4 +543,4 @@ Unclaimed trial keys can't batch (`403 trial_not_allowed`) or use webhooks (`tri
 
 Async calls and batch items count toward your account's [max concurrency](/concurrency) until they finish, not just until the `202`. A submit over the limit gets `429` with `"error": "concurrency_limit_exceeded"`; in a batch, that item comes back with `"accepted": false`. Neither is billed, so resubmit once earlier calls finish. Polling `GET /v1/requests/{request_id}` doesn't count.
 
-AI asks render a live answer, so latency rises when many run at once. Start around 10 in parallel per engine, within your max concurrency, and scale up while you watch the error rate. A `502` on an AI ask means the engine produced no usable answer on that attempt. It is not billed, and retrying it is safe.
+AI asks render a live answer, so latency rises when many run at once. Start around 10 in parallel per engine, within your max concurrency, and scale up while you watch the error rate. A `503` with `X-Upstream-Status: 502` on an AI ask means the engine produced no usable answer on that attempt. It is not billed, and retrying it is safe.

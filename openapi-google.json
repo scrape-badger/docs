@@ -136,11 +136,11 @@
                 "html"
               ],
               "type": "string",
-              "description": "Response format: json (parsed) or html (the raw Google page). Full Search returns html only when the page is complete: Google's basic no-JavaScript page, a challenge page, or (with ai_overview=true) an AI Overview that could not be loaded fail with 502 and are not billed.",
+              "description": "Response format: json (parsed) or html (the raw Google page). Full Search returns html only when the page is complete: Google's basic no-JavaScript page, a challenge page, or (with ai_overview=true) an AI Overview that could not be loaded fail with 503 (X-Upstream-Status: 502) and are not billed.",
               "default": "json",
               "title": "Output"
             },
-            "description": "Response format: json (parsed) or html (the raw Google page). Full Search returns html only when the page is complete: Google's basic no-JavaScript page, a challenge page, or (with ai_overview=true) an AI Overview that could not be loaded fail with 502 and are not billed."
+            "description": "Response format: json (parsed) or html (the raw Google page). Full Search returns html only when the page is complete: Google's basic no-JavaScript page, a challenge page, or (with ai_overview=true) an AI Overview that could not be loaded fail with 503 (X-Upstream-Status: 502) and are not billed."
           },
           {
             "name": "pages",
@@ -150,11 +150,11 @@
               "type": "integer",
               "maximum": 3,
               "minimum": 1,
-              "description": "Consecutive result pages to fetch together as one consistent set of pages, starting at start. Requires output=html. With pages above 1 the response is JSON: pages[] with each page's html, plus search_metadata.session_fingerprint. Each page is billed as one Search request; a request that cannot deliver every page fails with 502 and is not billed.",
+              "description": "Consecutive result pages to fetch together as one consistent set of pages, starting at start. Requires output=html. With pages above 1 the response is JSON: pages[] with each page's html, plus search_metadata.session_fingerprint. Each page is billed as one Search request; a request that cannot deliver every page fails with 503 (X-Upstream-Status: 502) and is not billed.",
               "default": 1,
               "title": "Pages"
             },
-            "description": "Consecutive result pages to fetch together as one consistent set of pages, starting at start. Requires output=html. With pages above 1 the response is JSON: pages[] with each page's html, plus search_metadata.session_fingerprint. Each page is billed as one Search request; a request that cannot deliver every page fails with 502 and is not billed."
+            "description": "Consecutive result pages to fetch together as one consistent set of pages, starting at start. Requires output=html. With pages above 1 the response is JSON: pages[] with each page's html, plus search_metadata.session_fingerprint. Each page is billed as one Search request; a request that cannot deliver every page fails with 503 (X-Upstream-Status: 502) and is not billed."
           },
           {
             "name": "location",
@@ -869,8 +869,8 @@
               }
             }
           },
-          "502": {
-            "description": "Google did not return a complete page (challenge, basic page, AI Overview not loaded, or a later page lost). Not billed; retry."
+          "503": {
+            "description": "Google did not return a complete page (challenge, basic page, AI Overview not loaded, or a later page lost). Sent with X-Upstream-Status: 502. Not billed; retry."
           }
         },
         "x-availability": "active"
@@ -3197,8 +3197,8 @@
           "422": {
             "description": "The barcode is malformed or fails its check digit, or `catalog_id` is not all digits."
           },
-          "502": {
-            "description": "Google did not return the product page. Not billed; retry."
+          "503": {
+            "description": "Google did not return the product page. Sent with X-Upstream-Status: 502. Not billed; retry."
           }
         },
         "x-availability": "active"

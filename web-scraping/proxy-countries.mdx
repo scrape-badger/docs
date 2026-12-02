@@ -319,7 +319,7 @@ covered when the exit IP geolocated in the requested country.
 [ChatGPT](/api-reference/endpoint/chatgpt/ask) and
 [Gemini](/api-reference/endpoint/gemini/ask) asks use `country` as the country
 the question is asked from. Their coverage was not measured separately. A
-country that can't be served right now fails there with `502` and is not billed.
+country that can't be served right now fails there with `503` (`X-Upstream-Status: 502`) and is not billed.
 
 Google AI Mode's `gl` is different. It sets Google's market, not the country the
 request is made from. See

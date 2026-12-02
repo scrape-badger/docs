@@ -23,7 +23,7 @@ Legacy `/search?mode=fast` requests remain compatible at the regular route's
 Pass `output=html` to receive the Google page itself instead of parsed JSON.
 Full Search returns it only when the page is complete. Google's basic
 no-JavaScript page, a challenge page, or an AI Overview that could not be
-loaded (with `ai_overview=true`) fail with **502** and are **not billed**, so
+loaded (with `ai_overview=true`) fail with **503** (`X-Upstream-Status: 502`) and are **not billed**, so
 a retry is free.
 
 With `ai_overview=true`, an overview that Google loads after the page is
@@ -45,7 +45,8 @@ pages, starting at `start`. The response is JSON:
 ```
 
 Each page is billed as one Search request (`pages=2` costs 40 credits). If any
-page of the set cannot be delivered, the whole request fails with 502, unbilled.
+page of the set cannot be delivered, the whole request fails with 503
+(`X-Upstream-Status: 502`), unbilled.
 Separate requests with `start=0` and `start=10` are fetched independently.
 `session_fingerprint` is an opaque id: equal values mean the pages were fetched
 together.

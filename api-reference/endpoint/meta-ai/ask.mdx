@@ -25,7 +25,7 @@ Send one prompt to Meta AI and receive its complete answer. Every request is a f
 </ParamField>
 
 <ParamField query="country" type="string" default="US">
-  Two-letter ISO 3166-1 alpha-2 code for the country the question is asked from, such as `US`, `GB`, or `CA`. Location-sensitive questions are answered for that country. Meta AI does not serve every country: German (`DE`) and French (`FR`) asks currently fail with an unbilled `502`.
+  Two-letter ISO 3166-1 alpha-2 code for the country the question is asked from, such as `US`, `GB`, or `CA`. Location-sensitive questions are answered for that country. Meta AI does not serve every country: German (`DE`) and French (`FR`) asks currently fail with an unbilled `503` (`X-Upstream-Status: 502`).
 </ParamField>
 
 ## Response
@@ -104,11 +104,11 @@ print(data["answer"])
 
 ## Errors
 
-Errors use `{"detail":{"code":"...","message":"..."}}`. A `502` can also arrive as a plain-text `error code: 502` body from our edge. Non-2xx responses are not billed.
+Errors use `{"detail":{"code":"...","message":"..."}}`. A failed ask is a `503` with `X-Upstream-Status: 502` and the JSON body above. Non-2xx responses are not billed.
 
 | Code | HTTP | Meaning |
 | ---- | ---- | ------- |
 | _validation_ | 422 | `prompt` is missing, empty, or longer than 4,000 characters, or `country` is not two letters. |
 | `blocked` | 422 | Meta AI refused the request this time. Retry. |
 | `rate_limited` | 429 | Meta AI's rate limit was reached. Retry after a short pause. |
-| `composer_not_found`, `no_frames`, `render_failed`, `native_failed`, `native_timeout`, `upstream_error` | 502 | Meta AI did not produce an answer. Retry with backoff. |
+| `composer_not_found`, `no_frames`, `render_failed`, `native_failed`, `native_timeout`, `upstream_error` | 503 (`X-Upstream-Status: 502`) | Meta AI did not produce an answer. Retry with backoff. |
