@@ -109,7 +109,7 @@ print(data["result_count"], "organic results")
 | Status | Meaning |
 | ------ | ------- |
 | `422` | Yandex refused this request — **not billed**. Retry; it usually succeeds. |
-| `502` | Yandex could not be reached — **not billed**. Retry shortly. |
+| `503` (`X-Upstream-Status: 502`) | Yandex could not be reached — **not billed**. Retry shortly. |
 
 <Tip>
   `domain=tr` is the default. For web search, `com`, `ru`, `by`, `kz` and `uz`

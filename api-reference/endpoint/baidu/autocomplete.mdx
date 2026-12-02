@@ -107,4 +107,4 @@ response feeds the same loop for free.
 | Status | Meaning |
 | ------ | ------- |
 | `422` | Baidu refused the request this time — **not billed**. Retry; it succeeds. |
-| `502` | Baidu's suggestion API returned an unparseable payload. Retry. |
+| `503` (`X-Upstream-Status: 502`) | Baidu's suggestion API returned an unparseable payload. Retry. |

@@ -29,7 +29,7 @@ curl 'https://scrapebadger.com/v1/vinted/search_by_image' \
 Replace the example URL with your photo. An inaccessible URL, malformed base64,
 unsupported image or oversized decoded image returns an error, not a text-search
 fallback. Invalid parameter combinations return 422; invalid image input returns
-400; a failure on Vinted's side returns 502 (not billed).
+400; a failure on Vinted's side returns 503 with `X-Upstream-Status: 502` (not billed).
 
 ## Filters
 

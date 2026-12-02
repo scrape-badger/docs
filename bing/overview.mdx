@@ -131,7 +131,7 @@ is genuinely reachable.
 | Status | Meaning |
 | ------ | ------- |
 | `422` | Bing served a challenge instead of content — **not billed**. Retry; it succeeds. |
-| `502` | Unexpected upstream failure — **not billed**. |
+| `503` (`X-Upstream-Status: 502`) | Unexpected upstream failure — **not billed**. |
 
 <Tip>
   Start from [`/autocomplete`](/api-reference/endpoint/bing/autocomplete)

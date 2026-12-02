@@ -104,4 +104,4 @@ data = res.json()
 | Status | Meaning |
 | ------ | ------- |
 | `422` | Naver refused this request — **not billed**. Retry; it usually succeeds. |
-| `502` | Naver returned an unexpected response — **not billed**. Retry shortly. |
+| `503` (`X-Upstream-Status: 502`) | Naver returned an unexpected response — **not billed**. Retry shortly. |

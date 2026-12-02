@@ -3,7 +3,7 @@ title: Screenshot
 description: Render a URL in a real browser and get a PNG screenshot back.
 ---
 
-Loads the page in the browser engine and returns a PNG of the viewport, or of the whole scrollable page with `full_page`. It is billed like a browser scrape plus the proxy tier, the same as `POST /v1/web/scrape` with `screenshot: true`. If the page loads but no screenshot comes back, the call returns `502` and costs **0 credits**.
+Loads the page in the browser engine and returns a PNG of the viewport, or of the whole scrollable page with `full_page`. It is billed like a browser scrape plus the proxy tier, the same as `POST /v1/web/scrape` with `screenshot: true`. If the page loads but no screenshot comes back, the call returns `503` (`X-Upstream-Status: 502`) and costs **0 credits**.
 
 ## Request Body
 
@@ -118,7 +118,7 @@ await writeFile("page.png", Buffer.from(screenshot, "base64"));
 | `402` | Insufficient credits |
 | `422` | Invalid request, or the target blocked the request (not billed) |
 | `429` | Your account is at its [max concurrency](/concurrency) (`concurrency_limit_exceeded`), or browser capacity is temporarily full (not billed) |
-| `502` | The page loaded but no screenshot was captured (not billed) |
+| `503` (`X-Upstream-Status: 502`) | The page loaded but no screenshot was captured (not billed) |
 
 <ResponseExample>
 

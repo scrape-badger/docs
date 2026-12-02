@@ -198,4 +198,4 @@ to see the ads.
 | ------ | ------- |
 | `400` | Unknown `country`, or `cursor` combined with `fuzzy`. |
 | `422` | `query` shorter than 2 characters, or `num` / `num_domains` out of range. |
-| `502` | The Ads Transparency Center could not be read this time — **not billed**. Retry. |
+| `503` (`X-Upstream-Status: 502`) | The Ads Transparency Center could not be read this time — **not billed**. Retry. |

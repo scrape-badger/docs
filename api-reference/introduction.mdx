@@ -79,6 +79,29 @@ All errors return a JSON object with a `detail` field:
 }
 ```
 
+Every response carries an `X-Request-Id` header. Quote it when you contact support.
+
+| Status | Meaning | Billed |
+|--------|---------|--------|
+| `400`, `422` | The request has an invalid or missing parameter. Fix it before retrying. | No |
+| `401`, `402`, `403` | Key, credit or permission problem. See [Authentication](/authentication#error-responses). | No |
+| `404` | The requested item doesn't exist. | No |
+| `429` | Too many requests at once for your [max concurrency](/concurrency), or a short backoff. Retry after `Retry-After`. | No |
+| `500` | Unexpected error on our side. Retry; contact support if it persists. | No |
+| `503` | The service or the target site is temporarily unavailable, failed or timed out. Retry after `Retry-After`. | No |
+
+The API doesn't send `502` or `504`. When the target site fails (`502`) or times out (`504`), you get a `503` with the same JSON body, plus an `X-Upstream-Status` header saying `502` or `504` and a `Retry-After` header (in seconds). Retrying is safe: failed calls are never billed.
+
+```http
+HTTP/2 503
+content-type: application/json
+x-upstream-status: 502
+retry-after: 5
+x-request-id: 1cfe8ac1-9cd8-4019-94e5-9b7a4d08f23c
+
+{"error":"upstream_fetch_failed","detail":"The page could not be fetched; retry.","retryable":true}
+```
+
 ### Credits
 
 Each endpoint has its own credit cost, shown on its page and in each API's Credit Costs table. Failed requests (4xx/5xx) do not consume credits. See [Credits & Pricing](/credits-and-pricing) for details.

@@ -108,4 +108,4 @@ res = requests.get(
 | ------ | ------- |
 | `400` | Unknown collection id. |
 | `422` | Play renders this chart client-side — **not billed**. Retrying will not help; use `/categories/{id}`. |
-| `502` | Google Play could not be read this time — **not billed**. Retry. |
+| `503` (`X-Upstream-Status: 502`) | Google Play could not be read this time — **not billed**. Retry. |

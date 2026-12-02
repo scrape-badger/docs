@@ -353,4 +353,4 @@ curl "https://scrapebadger.com/v1/baidu/search?query=%E5%92%96%E5%95%A1%E6%9C%BA
 | Status | Meaning |
 | ------ | ------- |
 | `422` | Baidu refused the request this time — **not billed**. Retry: the next call usually succeeds. |
-| `502` | Baidu returned a page without the result container. Retry. |
+| `503` (`X-Upstream-Status: 502`) | Baidu returned a page without the result container. Retry. |

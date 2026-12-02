@@ -42,7 +42,8 @@ Timestamp pairs use ISO `*_at` and Unix-seconds `*_utc`.
 Invalid tab/parameter combinations are rejected before source requests. Unknown
 handles return 404; invalid values return 400/422; authentication, scope, credit
 and [concurrency](/concurrency) errors follow the standard API contract. Source failures,
-challenge pages or unexpected markup return 502/503 and are not billed. An empty
+challenge pages or unexpected markup return 503 (with `X-Upstream-Status: 502` when
+GitHub failed) and are not billed. An empty
 list is a verified native empty state, never a substitute for a source failure.
 
 See the [overview](/github/overview) for examples and the

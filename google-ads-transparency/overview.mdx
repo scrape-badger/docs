@@ -129,4 +129,4 @@ print(data["returned_results"], "creatives of", data["total_results"])
 | ------ | ------- |
 | `400` | Neither `advertiser_id` nor `query` given; unknown platform, format, region or date. |
 | `404` | No such creative for that advertiser, or no disclosure for that advertiser and region. |
-| `502` | Upstream Transparency Center failure — **not billed**. |
+| `503` (`X-Upstream-Status: 502`) | Upstream Transparency Center failure — **not billed**. |

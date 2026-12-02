@@ -135,6 +135,6 @@ Errors use `{"detail":{"code":"...","message":"..."}}`.
 | `pool_disabled`, `pool_exhausted` | 503 | Rufus is temporarily unavailable. Retry later. |
 | `authentication_required` | 503 | Rufus is temporarily unavailable. Retry later. |
 | `blocked` | 422 | Amazon refused the request this time. Not billed; retry. |
-| `answer_timeout`, `stream_truncated`, `softlanding_error` | 502 | The response did not complete successfully. Not billed. |
-| `empty_answer` | 502 | The stream ended without usable answer text. Not billed. |
-| `composer_not_found`, `new_chat_unavailable`, `upstream_error` | 502 | Rufus did not produce an answer. Not billed. |
+| `answer_timeout`, `stream_truncated`, `softlanding_error` | 503 (`X-Upstream-Status: 502`) | The response did not complete successfully. Not billed. |
+| `empty_answer` | 503 (`X-Upstream-Status: 502`) | The stream ended without usable answer text. Not billed. |
+| `composer_not_found`, `new_chat_unavailable`, `upstream_error` | 503 (`X-Upstream-Status: 502`) | Rufus did not produce an answer. Not billed. |

@@ -140,7 +140,7 @@ page on that, not on `result_count`.
 | Status | Meaning |
 | ------ | ------- |
 | `422` | DuckDuckGo refused this request — **not billed**. Retry; it usually succeeds. |
-| `502` | Unexpected upstream failure — not billed. |
+| `503` (`X-Upstream-Status: 502`) | Unexpected upstream failure — not billed. |
 
 <Tip>
   Start from [`/autocomplete`](/api-reference/endpoint/duckduckgo/autocomplete)

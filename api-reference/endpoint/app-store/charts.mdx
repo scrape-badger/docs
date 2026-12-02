@@ -136,4 +136,4 @@ chart = res.json()["apps"]
 | ------ | ------- |
 | `400` | Unknown chart type, entity, genre id, or malformed country. |
 | `429` | Apple is throttling — retry shortly. |
-| `502` | The App Store could not be read this time — **not billed**. Retry. |
+| `503` (`X-Upstream-Status: 502`) | The App Store could not be read this time — **not billed**. Retry. |

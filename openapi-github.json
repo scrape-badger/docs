@@ -225,18 +225,8 @@
               }
             }
           },
-          "502": {
-            "description": "GitHub could not be read right now; not billed, retry.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GitHubProfileError"
-                }
-              }
-            }
-          },
           "503": {
-            "description": "Temporarily unavailable; not billed.",
+            "description": "Temporarily unavailable, or GitHub could not be read right now (X-Upstream-Status: 502); not billed, retry.",
             "content": {
               "application/json": {
                 "schema": {

@@ -106,7 +106,7 @@ Accepts `GET` (query params) or `POST` (JSON body) with identical fields.
 | ------ | ------------- | ---- | ------ |
 | `400` | — | Empty `prompt`, `prompt` over 2,000 characters, `strict_country` without `country`, or a malformed `country`/`market` | No |
 | `422` | `content_refused` | Copilot declined to answer the prompt | No |
-| `502` | `empty_answer`, `blocked`, `throttled` | Copilot did not produce an answer this time; retry | No |
+| `503` (`X-Upstream-Status: 502`) | `empty_answer`, `blocked`, `throttled` | Copilot did not produce an answer this time; retry | No |
 | `503` | `country_unavailable` | `strict_country` set and `country` is unavailable right now | No |
 
 Only `2xx` responses are billed.

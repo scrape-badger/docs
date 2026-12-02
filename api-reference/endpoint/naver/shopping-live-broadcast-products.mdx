@@ -111,4 +111,4 @@ data = res.json()
 | ------ | ------- |
 | `404` | The requested resource does not exist or has been removed. |
 | `422` | Naver refused this request — **not billed**. Retry; it usually succeeds. |
-| `502` | Naver returned an unexpected response — **not billed**. Retry shortly. |
+| `503` (`X-Upstream-Status: 502`) | Naver returned an unexpected response — **not billed**. Retry shortly. |

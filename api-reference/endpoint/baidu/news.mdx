@@ -141,4 +141,4 @@ Chinese outlets syndicate the same headline across many domains, and on
 | Status | Meaning |
 | ------ | ------- |
 | `422` | Baidu refused the request this time — **not billed**. Retry; it succeeds. |
-| `502` | Baidu returned a page without the result container. Retry. |
+| `503` (`X-Upstream-Status: 502`) | Baidu returned a page without the result container. Retry. |
