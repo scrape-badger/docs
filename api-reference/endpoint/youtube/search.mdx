@@ -28,9 +28,10 @@ description: "Search YouTube for videos, channels, playlists, or movies."
   | Value | Description |
   |-------|-------------|
   | `relevance` | Best match (default) |
-  | `date` | Most recently uploaded |
-  | `views` | Most viewed |
-  | `rating` | Highest rated |
+  | `views` | Most viewed (YouTube's Popularity order) |
+
+  YouTube no longer sorts search by upload date or rating: `date` and `rating` return the
+  relevance order. For recent videos, filter with `upload_date`.
 </ParamField>
 
 <ParamField query="upload_date" type="string">

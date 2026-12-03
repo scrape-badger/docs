@@ -909,10 +909,10 @@
                   "type": "null"
                 }
               ],
-              "description": "GPS coords @lat,lng,zoom",
+              "description": "Search around a map position instead of the place in q: @lat,lng,<zoom>z (e.g. @40.745,-74.008,14z) or @lat,lng,<height>m. A malformed value is rejected with 422.",
               "title": "Ll"
             },
-            "description": "GPS coords @lat,lng,zoom"
+            "description": "Search around a map position instead of the place in q: @lat,lng,<zoom>z (e.g. @40.745,-74.008,14z) or @lat,lng,<height>m. A malformed value is rejected with 422."
           },
           {
             "name": "gl",
@@ -945,11 +945,30 @@
             "schema": {
               "type": "integer",
               "minimum": 0,
-              "description": "Pagination offset (increments of 20)",
+              "description": "Offset in places (increments of 20): start=20 is page 2. page wins when both are sent.",
               "default": 0,
               "title": "Start"
             },
-            "description": "Pagination offset (increments of 20)"
+            "description": "Offset in places (increments of 20): start=20 is page 2. page wins when both are sent."
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "1-based page of 20 places (page 2 is start=20); wins over start. pagination.next is the next page's number, null on the last page.",
+              "title": "Page"
+            },
+            "description": "1-based page of 20 places (page 2 is start=20); wins over start. pagination.next is the next page's number, null on the last page."
           }
         ],
         "responses": {
