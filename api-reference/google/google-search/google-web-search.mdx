@@ -59,8 +59,8 @@ result page can be followed: a few at once, the rest over about a minute, and
 every link once the result page is about 160 seconds old. A search answers
 within seconds and does not wait for that.
 
-Today a search returns the real URL for the first few results of a
-result page, usually one to three. Each other `organic_results` item has a `link` that is still a
+A search returns the real URL for most results of a result page. An
+`organic_results` item whose link Google still holds has a `link` that is still a
 Google redirect, and two more fields:
 
 | Field | Type | Meaning |
@@ -180,6 +180,27 @@ Google used that location.
 `session_fingerprint`: equal values mean the pages were fetched together.
 If organic results came from a second fallback page, `organic_results_url`
 and `mixed_sources` identify that situation.
+
+### Shallow result pages
+
+Google sometimes answers a query with a shallow page: on-topic results drawn from
+a small set, often from little-known sites, with the page links cut short ("About
+60 results", 4 pages instead of 10). Search checks page 1 of a plain query for
+this. When it finds a shallow page, it takes the organic results from a second
+Google page that carries the full set. `search_metadata.serp_quality` reports
+the outcome:
+
+| Value | Meaning |
+|---|---|
+| `ok` | The page carried Google's full result set. |
+| `rescued` | Google served a shallow page. `organic_results` come from a second page, named in `organic_results_source`, and `mixed_sources` is `true`: the other blocks still come from the first page. |
+| `suspect` | Google served a shallow page and no second page carried a fuller set. The results are returned as Google showed them. |
+| `unjudged` | The page was not checked: queries with operators such as `site:` or with quoted phrases, pages after the first, `num` above 10, time or language filters, and `mode=fast`. |
+
+`organic_results_source` is `web_filter` when the organic results come from
+Google's Web filter page (its URL is in `organic_results_url`), and `lightweight`
+when they come from Google's lightweight results page. It is absent when the
+organic results come from the page itself.
 
 Matching query, location, language, country, device, and time reduces differences
 between runs. Google can still vary rankings between runs. Every request is
