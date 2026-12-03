@@ -1,7 +1,7 @@
 ---
 title: "Google Light Search"
 openapi: "GET /v1/google/light/search"
-description: "Organic results and related searches through a dedicated lightweight endpoint."
+description: "Google organic results, each with its own URL, through a dedicated lightweight endpoint."
 ---
 
 A successful request costs **10 credits**. Failed requests are free. Check
@@ -11,75 +11,105 @@ prices and promotions.
 ```bash
 curl --get 'https://scrapebadger.com/v1/google/light/search' \
   --header 'X-API-Key: YOUR_API_KEY' \
-  --data-urlencode 'q=vinted api' \
+  --data-urlencode 'q=vinted scraper api' \
   --data-urlencode 'gl=us' \
   --data-urlencode 'hl=en'
 ```
 
-The JSON response contains `search_information`, `organic_results`,
-`related_searches` and `pagination`. Light skips ads, AI Overviews, Knowledge
-Graph, People Also Ask, local results, news, inline videos and shopping.
-No `mode` parameter is required. Passing `mode=full` or `ai_overview=true`
-cannot enable rich SERP features.
+Light returns Google's organic web results in a short JSON response. Every
+result's `link` is the result's own URL. A typical response takes about one
+second.
 
-Use `start=10`, `20`, and so on for later pages. Google may return fewer results
-than requested by `num`; a page commonly contains about ten organic results.
-Set `output=html` to receive the raw Google response instead of parsed JSON.
+Light skips ads, AI Overviews, Knowledge Graph, People Also Ask, local
+results, news, inline videos, shopping and related searches. Use
+[regular Search](/api-reference/google/google-search/google-web-search) for
+those. No `mode` parameter is required. Passing `mode=full` or
+`ai_overview=true` cannot enable rich SERP features.
 
-`search_information.organic_results_state` is `Results for exact spelling`, `Results for spelling correction` (Google showed results for a corrected spelling), `Results with suggested correction` (Google suggested a spelling with "Did you mean" but kept your query) or `no_results`. `total_results` and `time_taken` are filled only when Google prints them. Light usually gets Google's basic page, which shows no result count or search time, so both are often `null` on Light. Use [regular Search](/api-reference/google/google-search/google-web-search) when you need them.
+## Response
 
-Google hides a result's URL behind a redirect link
-(`https://www.google.com/goto?url=...`) and paces how fast the links of a
-result page can be followed. Light answers within seconds and does not wait for
-that. Today it returns the real URL for the first few results of a
-result page, usually one to three. Each other `organic_results` item has a `link` that is still a
-Google redirect, and two more fields:
+```json
+{
+  "search_parameters": {
+    "gl_requested": "us",
+    "domain_requested": "google.com",
+    "google_parameters": {"q": "vinted scraper api", "gl": "us", "hl": "en", "num": "10"}
+  },
+  "search_metadata": {
+    "requested_device": "desktop",
+    "custom_user_agent": false,
+    "serp_quality": "ok",
+    "organic_results_source": "lightweight"
+  },
+  "search_information": {
+    "query_displayed": "vinted scraper api",
+    "url": "https://www.google.com/search?q=vinted+scraper+api&gl=us&hl=en&num=10"
+  },
+  "organic_results": [
+    {
+      "position": 1,
+      "title": "Vinted Scraper API - 5K records/Month for Free - Bright Data",
+      "link": "https://brightdata.com/products/web-scraper/vinted",
+      "displayed_link": "https://brightdata.com › products › web-scraper › vinted",
+      "snippet": "Rating4.6(1,015)",
+      "rank": 1,
+      "page_rank": 1
+    }
+  ],
+  "pagination": {"current": "1"}
+}
+```
 
-- `link_token`: send it to
-  [`POST /v1/google/resolve`](/api-reference/endpoint/google/resolve) to get
-  the result's own URL. Resolving costs 0 credits.
-- `retry_after_seconds`: how long to wait before resolving this link. `0` means
-  you can send it right away.
+| Field | What it holds |
+| --- | --- |
+| `search_parameters` | `gl_requested`, `domain_requested` and `google_parameters`: the Google parameters the query was sent with. `google_parameters` always has `q`, `gl`, `hl` and `num`, plus `start`, `safe`, `tbs`, `lr`, `cr`, `nfpr`, `filter`, `uule` and the `as_*` parameters when you send them. `location_requested`, `location_resolved`, `uule_requested`, `lat`, `lon` and `radius` appear only when your request has them. |
+| `search_metadata` | `requested_device` (your `device`, `desktop` by default), `custom_user_agent` (whether you sent `user_agent`), `serp_quality` (`ok`) and `organic_results_source` (`lightweight`). |
+| `search_information` | `query_displayed` and `url`, the Google search URL for the query. |
+| `organic_results` | The organic results in page order. Each has `position`, `title`, `link`, `displayed_link`, `snippet`, `rank` and `page_rank`. `rank` and `page_rank` equal `position`. A result can have no `displayed_link` or `snippet`. The list is empty when Google has no results for the query. |
+| `pagination` | `current`: the page number, as a string. |
 
-Both fields are `null` on a result whose `link` is already the real URL. Every
-result keeps its position. When you track rankings, do not count `google.com`
-as the ranking website of a result whose `link` is a Google redirect. Resolve
-the link first.
+Fields without a value are left out of the response. Light never returns
+`null`.
 
-Light has a 12-second processing budget. If the budget expires, the response is `503` with `Retry-After`.
+Each `organic_results` item's `link` is the result's own URL, never a Google
+redirect. Light results have no `link_token` or `retry_after_seconds`, so you
+do not need [`POST /v1/google/resolve`](/api-reference/endpoint/google/resolve)
+for them. Regular Search still returns link tokens.
 
-The CLI command is `scrapebadger google light-search "vinted api"`. The MCP tool
-is `google_light_search`, with `start` for pagination.
+## Pages and results
+
+`num` takes 1 to 100. Google may return fewer results. Use `start` for later
+pages, for example `start=10` with the default `num=10`.
+
+`site:` and `inurl:` operators are honoured.
+
+Set `output=html` to receive Google's raw results page HTML instead of the
+JSON. It is unchanged.
+
+## Errors
+
+| Status | Meaning |
+| --- | --- |
+| `503` | Light could not get results this time. The response has `Retry-After: 1`. It is not billed. Retry the request. |
+| `422` | Light returns web results only. A JSON request with `tbm`, a `udm` other than `14` or `web`, `ludocid`, `lsig`, `kgmid`, `ibp` or `uds` is refused. Use `GET /v1/google/search` for those. |
+
+The CLI command is `scrapebadger google light-search "vinted scraper api"`. The
+MCP tool is `google_light_search`, with `start` for pagination.
 
 See the [Light overview](/google-light/overview) or
 [regular Search](/api-reference/google/google-search/google-web-search).
 
 ## Location and request controls
 
-Light resolves `location` into Google UULE, like full Search. It also accepts
-`uule`, paired `lat`/`lon`, `radius`, `color_scheme` and advanced `as_*` filters.
-Every request is fetched fresh. Its response includes `search_parameters`, which
-records the targeting you asked for and what was sent to Google, and `search_metadata`,
-which repeats the device you asked for.
+Light turns `location` into a Google UULE, like full Search. It also accepts
+`uule`, paired `lat`/`lon`, `radius`, and the advanced `as_*` filters.
+`gl`, `hl`, `start`, `safe`, `tbs`, `lr`, `cr`, `nfpr` and `filter` apply too.
+Responses are never cached. `search_parameters` records the targeting you
+asked for and the Google parameters the query was sent with.
+
+`device` and `user_agent` are accepted and echoed in `search_metadata`, but they
+do not change Light results.
 
 See [location and request controls](/api-reference/google/google-search/google-web-search#location-and-request-controls)
 for validation rules and examples. Light remains a web-only API and cannot enable
 other search types or rich result blocks.
-
-## Google request fields
-
-Search sends `oq=q`, `sourceid=chrome`, and `ie=UTF-8` by default. Override them with the same-named parameters. An explicit empty string omits that field from the Google request. These are Google query parameters; `sourceid` does not change the browser User-Agent, and `ie` is an encoding hint.
-
-<ParamField query="oq" type="string">
-  Original query sent to Google. Defaults to q; an empty string omits it.
-</ParamField>
-
-<ParamField query="sourceid" type="string" default="chrome">
-  Google source identifier. Defaults to chrome; an empty string omits it.
-</ParamField>
-
-<ParamField query="ie" type="string" default="UTF-8">
-  Google input encoding hint. Defaults to UTF-8; an empty string omits it.
-</ParamField>
-
-The `udm=web` alias is accepted and sent to Google as `udm=14`. Inspect `search_parameters.google_parameters` to see the actual request. Matching these fields does not guarantee identical rankings across separate requests.

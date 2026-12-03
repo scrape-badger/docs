@@ -12,8 +12,8 @@ openapi: "GET /v1/google/search"
 
 Regular Search costs **20 credits** per successful request.
 [Google Light Search](/api-reference/endpoint/google/light-search) has a dedicated
-`/v1/google/light/search` endpoint and costs **10 credits** for organic results
-and related searches. No `mode` parameter is required on the Light endpoint.
+`/v1/google/light/search` endpoint and costs **10 credits** for organic results,
+each with its own URL. No `mode` parameter is required on the Light endpoint.
 
 Legacy `/search?mode=fast` requests remain compatible at the regular route's
 20-credit price. Move to `/light/search` for the 10-credit rate.
@@ -84,8 +84,10 @@ request, the response rows and the recommended loop.
 
 Every result keeps its position. When you track rankings, do not count
 `google.com` as the ranking website of a result whose `link` is a Google
-redirect. Resolve the link first. This applies to `/v1/google/search` and
-`/v1/google/light/search`.
+redirect. Resolve the link first.
+
+[Google Light Search](/api-reference/endpoint/google/light-search) results have
+no `link_token`. Their `link` is always the result's own URL.
 
 Links in other blocks of the response can also be Google redirects. Only
 `organic_results` items have a `link_token`.
@@ -120,7 +122,7 @@ curl "https://scrapebadger.com/v1/google/search?q=are+noise+cancelling+headphone
 
 With `mode=fast`, search has a 12-second processing budget. If no result is ready within that budget, the API returns `503` with `Retry-After: 60`. Wait at least 60 seconds before retrying. Network transit and gateway processing can add to the time you observe.
 
-This budget also applies to `/v1/google/light/search`. The dedicated Light endpoint cannot enable rich SERP features through `mode=full` or `ai_overview=true`. The budget does not apply to regular full Search.
+The budget does not apply to regular full Search. `/v1/google/light/search` answers `503` with `Retry-After: 1` when it could not get results. That response is not billed. Retry it. The dedicated Light endpoint cannot enable rich SERP features through `mode=full` or `ai_overview=true`.
 
 ## Location and request controls
 
