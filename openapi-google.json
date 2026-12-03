@@ -150,11 +150,11 @@
               "type": "integer",
               "maximum": 3,
               "minimum": 1,
-              "description": "Consecutive result pages to fetch together as one consistent set of pages, starting at start. Requires output=html. With pages above 1 the response is JSON: pages[] with each page's html, plus search_metadata.session_fingerprint. Each page is billed as one Search request; a request that cannot deliver every page fails with 503 (X-Upstream-Status: 502) and is not billed.",
+              "description": "Consecutive result pages to fetch together as one consistent set of pages, starting at start. Requires output=html. With pages above 1 the response is JSON: pages[] with each page's html. Each page is billed as one Search request; a request that cannot deliver every page fails with 503 (X-Upstream-Status: 502) and is not billed.",
               "default": 1,
               "title": "Pages"
             },
-            "description": "Consecutive result pages to fetch together as one consistent set of pages, starting at start. Requires output=html. With pages above 1 the response is JSON: pages[] with each page's html, plus search_metadata.session_fingerprint. Each page is billed as one Search request; a request that cannot deliver every page fails with 503 (X-Upstream-Status: 502) and is not billed."
+            "description": "Consecutive result pages to fetch together as one consistent set of pages, starting at start. Requires output=html. With pages above 1 the response is JSON: pages[] with each page's html. Each page is billed as one Search request; a request that cannot deliver every page fails with 503 (X-Upstream-Status: 502) and is not billed."
           },
           {
             "name": "location",

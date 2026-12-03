@@ -36,7 +36,7 @@ pages, starting at `start`. The response is JSON:
 
 ```json
 {
-  "search_metadata": { "session_fingerprint": "5f56c4fd78d3a2e9cf1c", "single_session": true },
+  "search_metadata": { "requested_device": "desktop", "custom_user_agent": false },
   "pages": [
     { "page": 1, "start": 0, "url": "https://www.google.com/search?q=...", "html": "<!doctype html>..." },
     { "page": 2, "start": 10, "url": "https://www.google.com/search?q=...&start=10", "html": "<!doctype html>..." }
@@ -48,8 +48,6 @@ Each page is billed as one Search request (`pages=2` costs 40 credits). If any
 page of the set cannot be delivered, the whole request fails with 503
 (`X-Upstream-Status: 502`), unbilled.
 Separate requests with `start=0` and `start=10` are fetched independently.
-`session_fingerprint` is an opaque id: equal values mean the pages were fetched
-together.
 
 ## Google redirect links
 
@@ -176,15 +174,15 @@ curl --get 'https://scrapebadger.com/v1/google/search' \
 request URL. A resolved location means it was encoded and sent; it does not prove
 Google used that location.
 
-`search_metadata` includes the fetch source and, when available, an opaque
-`session_fingerprint`: equal values mean the pages were fetched together.
+`search_metadata` repeats the device you asked for (`requested_device`, and
+`custom_user_agent` when you set `user_agent`) and gives `serp_quality`: `ok` for
+a normal results page, `suspect` when the page looked incomplete (retry it).
 If organic results came from a second fallback page, `organic_results_url`
 and `mixed_sources` identify that situation.
 
 Matching query, location, language, country, device, and time reduces differences
 between runs. Google can still vary rankings between runs. Every request is
-fetched fresh; a fingerprint is a correlation hint and cannot be used to request
-the same results again.
+fetched fresh.
 
 ## Google request fields
 
