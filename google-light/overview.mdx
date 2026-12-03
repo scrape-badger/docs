@@ -1,17 +1,17 @@
 ---
 title: "Google Light Search API"
-description: "Google organic results and related searches for 10 credits per successful request."
+description: "Google organic results, each with its own URL, for 10 credits per successful request."
 ---
 
 Google Light Search has a dedicated endpoint:
 `GET https://scrapebadger.com/v1/google/light/search`.
-It returns `search_information`, `organic_results`, `related_searches` and
-`pagination`. It skips ads, AI Overviews, Knowledge Graph, People Also Ask,
-local results, news, videos and shopping blocks.
+It returns Google's organic web results in a short JSON response. Every
+result's `link` is the result's own URL. A typical response takes about one
+second.
 
 | Endpoint | Data | Credits per successful request |
 | --- | --- | --- |
-| `/v1/google/light/search` | Organic results and related searches | **10** |
+| `/v1/google/light/search` | Organic results, each with its own URL | **10** |
 | `/v1/google/search` | Full SERP, including available rich results | **20** |
 
 Failed requests are not charged. The response header
@@ -21,36 +21,102 @@ Failed requests are not charged. The response header
 ```bash
 curl --get 'https://scrapebadger.com/v1/google/light/search' \
   --header 'X-API-Key: YOUR_API_KEY' \
-  --data-urlencode 'q=vinted api' \
+  --data-urlencode 'q=vinted scraper api' \
   --data-urlencode 'gl=us' \
   --data-urlencode 'hl=en'
 ```
 
-No `mode` parameter is required. Light always uses the lightweight path;
-`mode=full` and `ai_overview=true` cannot enable full Search features.
-Use `start=10` for the next page. `num` requests 1–100 results; Google may
-return fewer. Google page variants can have different rankings, even for the
-same query and locale.
-
-`search_information.organic_results_state` is `Results for exact spelling`, `Results for spelling correction` (Google showed results for a corrected spelling), `Results with suggested correction` (Google suggested a spelling with "Did you mean" but kept your query) or `no_results`. `total_results` and `time_taken` are filled only when Google prints them. Light usually gets Google's basic page, which shows no result count or search time, so both are often `null` on Light. Use [regular Search](/api-reference/google/google-search/google-web-search) when you need them.
-
 ```bash
-scrapebadger google light-search "vinted api" --gl us --hl en
+scrapebadger google light-search "vinted scraper api" --gl us --hl en
 ```
 
-Google hides a result's URL behind a redirect link
-(`https://www.google.com/goto?url=...`) and paces how fast the links of a
-result page can be followed. Light does not wait for that. Today it returns the
-real URL for the first few results of a result page, usually one to three. Each other
-`organic_results` item has a `link` that is still a Google redirect, a
-`link_token` and a `retry_after_seconds`. Send the `link_token` to
-[`POST /v1/google/resolve`](/api-reference/endpoint/google/resolve) to get the
-result's own URL. Resolving costs 0 credits. All results and ranks are retained.
-See [Google redirect links](/api-reference/google/google-search/google-web-search#google-redirect-links).
+## Response
+
+```json
+{
+  "search_parameters": {
+    "gl_requested": "us",
+    "domain_requested": "google.com",
+    "google_parameters": {"q": "vinted scraper api", "gl": "us", "hl": "en", "num": "10"}
+  },
+  "search_metadata": {
+    "requested_device": "desktop",
+    "custom_user_agent": false,
+    "serp_quality": "ok",
+    "organic_results_source": "lightweight"
+  },
+  "search_information": {
+    "query_displayed": "vinted scraper api",
+    "url": "https://www.google.com/search?q=vinted+scraper+api&gl=us&hl=en&num=10"
+  },
+  "organic_results": [
+    {
+      "position": 1,
+      "title": "Vinted Scraper API - 5K records/Month for Free - Bright Data",
+      "link": "https://brightdata.com/products/web-scraper/vinted",
+      "displayed_link": "https://brightdata.com › products › web-scraper › vinted",
+      "snippet": "Rating4.6(1,015)",
+      "rank": 1,
+      "page_rank": 1
+    }
+  ],
+  "pagination": {"current": "1"}
+}
+```
+
+| Field | What it holds |
+| --- | --- |
+| `search_parameters` | `gl_requested`, `domain_requested` and `google_parameters`: the Google parameters the query was sent with. `google_parameters` always has `q`, `gl`, `hl` and `num`, plus `start`, `safe`, `tbs`, `lr`, `cr`, `nfpr`, `filter`, `uule` and the `as_*` parameters when you send them. `location_requested`, `location_resolved`, `uule_requested`, `lat`, `lon` and `radius` appear only when your request has them. |
+| `search_metadata` | `requested_device` (your `device`, `desktop` by default), `custom_user_agent` (whether you sent `user_agent`), `serp_quality` (`ok`) and `organic_results_source` (`lightweight`). |
+| `search_information` | `query_displayed` and `url`, the Google search URL for the query. |
+| `organic_results` | The organic results in page order. Each has `position`, `title`, `link`, `displayed_link`, `snippet`, `rank` and `page_rank`. `rank` and `page_rank` equal `position`. A result can have no `displayed_link` or `snippet`. The list is empty when Google has no results for the query. |
+| `pagination` | `current`: the page number, as a string. |
+
+Fields without a value are left out of the response. Light never returns
+`null`.
+
+## Every link is the result's own URL
+
+Each `organic_results` item's `link` is the result's own URL, never a Google
+redirect. Light results have no `link_token` or `retry_after_seconds`. You do
+not need [`POST /v1/google/resolve`](/api-reference/endpoint/google/resolve)
+for Light. Regular Search still returns link tokens. See
+[Google redirect links](/api-reference/google/google-search/google-web-search#google-redirect-links).
+
+## What Light returns
+
+Light returns organic web results only. It does not return ads, AI Overviews,
+Knowledge Graph, People Also Ask, local results, news, videos, shopping or
+related searches. Use [regular Search](/api-reference/google/google-search/google-web-search)
+for those.
+
+## Parameters
+
+No `mode` parameter is required. `mode=full` and `ai_overview=true` cannot
+enable full Search features.
+
+- `num` takes 1 to 100. Google may return fewer results.
+- Use `start` for later pages, for example `start=10` with the default `num=10`.
+- `site:` and `inurl:` operators are honoured.
+- `location`, `uule`, `lat`/`lon`/`radius`, `gl`, `hl`, `safe`, `tbs`, `lr`,
+  `cr`, `nfpr`, `filter` and the `as_*` advanced search parameters all apply.
+- `device` and `user_agent` are accepted and echoed in `search_metadata`, but
+  they do not change Light results.
+- `output=html` is unchanged. It returns Google's raw results page HTML
+  instead of this JSON.
+
+## Errors
+
+| Status | Meaning |
+| --- | --- |
+| `503` | Light could not get results this time. The response has `Retry-After: 1`. It is not billed. Retry the request. |
+| `422` | Light returns web results only. A JSON request with `tbm`, a `udm` other than `14` or `web`, `ludocid`, `lsig`, `kgmid`, `ibp` or `uds` is refused. Use `GET /v1/google/search` for those. |
+
+## CLI and MCP
 
 The MCP tool is `google_light_search`. Both the CLI and MCP call the dedicated
 Light endpoint. Existing `/search?mode=fast` clients still work, but that is
-the regular Search route and retains its 20-credit price. Migrate to
-`/light/search` for the 10-credit rate.
+the regular Search route. It keeps the regular Search response and its
+20-credit price. Migrate to `/light/search` for the 10-credit rate.
 
 See the [endpoint reference](/api-reference/endpoint/google/light-search).

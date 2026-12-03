@@ -32,13 +32,14 @@ Programmatic access to **16 Google product APIs** with structured JSON responses
 | Full Search | `GET /v1/google/search` | 20 |
 | Light Search | `GET /v1/google/light/search` | 10 |
 
-Use [Light Search](/google-light/overview) for organic results and related
-searches only. Use regular Search for the complete SERP and available rich
-results, such as the local pack (`local_results`), which Light Search never
-returns. Failed requests are free. Check `X-Credits-Used` for
+Use [Light Search](/google-light/overview) for organic results only. Every
+Light result's `link` is the result's own URL. Use regular Search for the
+complete SERP and available rich results, such as the local pack
+(`local_results`) and related searches, which Light Search never returns.
+Failed requests are free. Check `X-Credits-Used` for
 actual charges and `/api/public/pricing` for current prices and promotions.
 
-Google hides a result's URL behind a redirect link
+On regular Search, Google hides a result's URL behind a redirect link
 (`https://www.google.com/goto?url=...`) and paces how fast the links of a
 result page can be followed. A search does not wait for that. Today it returns
 the real URL for the first few results of a result page, usually one to three. Each other
@@ -49,6 +50,8 @@ result's own URL. Resolving costs 0 credits. Rich-feature links can also be
 Google redirects. They have no `link_token`. All results and ranks are
 retained. See
 [Google redirect links](/api-reference/google/google-search/google-web-search#google-redirect-links).
+Light Search results have no `link_token`, because their `link` is already the
+result's own URL.
 
 ## Products
 

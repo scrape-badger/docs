@@ -5,14 +5,17 @@ description: "Get the real URL of each Google search result whose link is still 
 ---
 
 Send the `link_token` of a search result here to get the result's own URL.
-[Google Search](/api-reference/google/google-search/google-web-search) and
-[Google Light Search](/api-reference/endpoint/google/light-search) set a
+[Google Search](/api-reference/google/google-search/google-web-search) sets a
 `link_token` on each `organic_results` item whose `link` is still a Google
 redirect (`https://www.google.com/goto?url=...`). One call takes 1 to 25
 results. Each result comes back with its own URL in `link`, with the time to
 wait before you send it again, or with an `error`.
 
 A call costs **0 credits**.
+
+[Google Light Search](/api-reference/endpoint/google/light-search) results have
+no `link_token`. Their `link` is always the result's own URL, so you do not need
+this endpoint for them.
 
 ## Where a `link_token` comes from
 

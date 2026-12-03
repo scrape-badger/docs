@@ -5327,7 +5327,7 @@
           "Google Light Search"
         ],
         "summary": "Google Light web search",
-        "description": "Google Light Search: organic results and related searches, 10 credits.\n\nThe dedicated route always uses the lightweight fetch path. It cannot be\nupgraded to full Search by passing mode=full or ai_overview=true.",
+        "description": "Google Light Search: organic results, each with its own URL. 10 credits per successful request; failed requests are not billed.\n\nEvery organic result's `link` is the result's own URL. Light results have no `link_token` or `retry_after_seconds`, so they never need `POST /v1/google/resolve`. Fields without a value are left out of the response. `organic_results` is an empty list when Google has no results for the query.\n\n`num` takes 1 to 100. `site:` and `inurl:` operators are honoured. `location`, `uule`, `lat`/`lon`/`radius`, `gl`, `hl`, `start`, `safe`, `tbs`, `lr`, `cr`, `nfpr`, `filter` and the `as_*` advanced search parameters apply. `device` and `user_agent` are accepted and echoed in `search_metadata`, but they do not change Light results.\n\nLight returns web results only: no ads, AI Overview, Knowledge Graph, People Also Ask, local pack, news, videos or related searches. Use `GET /v1/google/search` for those. Passing `mode=full` or `ai_overview=true` cannot enable them.\n\n`output=html` returns Google's raw results page HTML instead of this JSON.",
         "operationId": "google_light_search_api_v1_light_search_get",
         "parameters": [
           {
@@ -6108,17 +6108,69 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/GoogleLightSearchResponse"
+                },
+                "examples": {
+                  "organic": {
+                    "summary": "Organic results, each with its own URL",
+                    "value": {
+                      "search_parameters": {
+                        "gl_requested": "us",
+                        "domain_requested": "google.com",
+                        "google_parameters": {
+                          "q": "vinted scraper api",
+                          "gl": "us",
+                          "hl": "en",
+                          "num": "10"
+                        }
+                      },
+                      "search_metadata": {
+                        "requested_device": "desktop",
+                        "custom_user_agent": false,
+                        "serp_quality": "ok",
+                        "organic_results_source": "lightweight"
+                      },
+                      "search_information": {
+                        "query_displayed": "vinted scraper api",
+                        "url": "https://www.google.com/search?q=vinted+scraper+api&gl=us&hl=en&num=10"
+                      },
+                      "organic_results": [
+                        {
+                          "position": 1,
+                          "title": "Vinted Scraper API - 5K records/Month for Free - Bright Data",
+                          "link": "https://brightdata.com/products/web-scraper/vinted",
+                          "displayed_link": "https://brightdata.com \u203a products \u203a web-scraper \u203a vinted",
+                          "snippet": "Rating4.6(1,015)",
+                          "rank": 1,
+                          "page_rank": 1
+                        }
+                      ],
+                      "pagination": {
+                        "current": "1"
+                      }
+                    }
+                  }
                 }
               },
               "text/html": {}
             }
           },
           "422": {
-            "description": "Validation Error",
+            "description": "Validation Error. Light returns web results only, so a JSON request with `tbm`, a `udm` other than `14` or `web`, `ludocid`, `lsig`, `kgmid`, `ibp` or `uds` is refused. Use `GET /v1/google/search` for those.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Light could not get results this time. Not billed; retry the request.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before retrying (1).",
+                "schema": {
+                  "type": "integer"
                 }
               }
             }
@@ -6133,7 +6185,7 @@
           "Google Search"
         ],
         "summary": "Resolve Google result links",
-        "description": "Get the real URLs of search results whose `link` is still a Google redirect (`https://www.google.com/goto?url=...`).\n\nSend the `link_token` values from a Google Search or Light Search response, 1 to 25 results per call. Each row comes back in the order sent, as one of:\n\n- **resolved**: no `link_token`; `link` is the result's own URL.\n- **not ready**: `link_token` and `retry_after_seconds`. Wait that long, then send the row's `link_token` again. The token can differ from the one sent: always keep the latest.\n- **failed**: `link_token` and `error`. Do not send it again; run the search again if you need the link.\n\nThe call never waits for Google and answers in about a second. A token sent before its wait is over is not an error and costs nothing: the row comes back not ready with the wait that is left.\n\nCosts 0 credits. The async request forms (`async`, `callback_url`) are not available on this endpoint.",
+        "description": "Get the real URLs of search results whose `link` is still a Google redirect (`https://www.google.com/goto?url=...`).\n\nSend the `link_token` values from a Google Search response, 1 to 25 results per call. Each row comes back in the order sent, as one of:\n\n- **resolved**: no `link_token`; `link` is the result's own URL.\n- **not ready**: `link_token` and `retry_after_seconds`. Wait that long, then send the row's `link_token` again. The token can differ from the one sent: always keep the latest.\n- **failed**: `link_token` and `error`. Do not send it again; run the search again if you need the link.\n\nThe call never waits for Google and answers in about a second. A token sent before its wait is over is not an error and costs nothing: the row comes back not ready with the wait that is left.\n\nCosts 0 credits. The async request forms (`async`, `callback_url`) are not available on this endpoint.",
         "operationId": "google_resolve_api_v1_resolve_post",
         "requestBody": {
           "required": true,
@@ -14342,34 +14394,37 @@
       },
       "GoogleLightSearchResponse": {
         "properties": {
+          "search_parameters": {
+            "$ref": "#/components/schemas/LightSearchParameters"
+          },
+          "search_metadata": {
+            "$ref": "#/components/schemas/LightSearchMetadata"
+          },
           "search_information": {
-            "$ref": "#/components/schemas/SearchInformation"
+            "$ref": "#/components/schemas/LightSearchInformation"
           },
           "organic_results": {
             "items": {
-              "$ref": "#/components/schemas/OrganicResult"
+              "$ref": "#/components/schemas/LightOrganicResult"
             },
             "type": "array",
-            "title": "Organic Results"
-          },
-          "related_searches": {
-            "items": {
-              "$ref": "#/components/schemas/RelatedSearch"
-            },
-            "type": "array",
-            "title": "Related Searches"
+            "title": "Organic Results",
+            "description": "Empty when Google has no results for the query."
           },
           "pagination": {
-            "$ref": "#/components/schemas/Pagination"
+            "$ref": "#/components/schemas/LightPagination"
           }
         },
         "type": "object",
         "required": [
+          "search_parameters",
+          "search_metadata",
           "search_information",
+          "organic_results",
           "pagination"
         ],
         "title": "GoogleLightSearchResponse",
-        "description": "Essential SERP data returned by GET /api/v1/light/search."
+        "description": "Organic results returned by GET /v1/google/light/search. Fields without a value are left out of the response."
       },
       "Perspective": {
         "description": "A card in the \"What people are saying\" block: an article, video or post.",
@@ -14815,7 +14870,7 @@
             "type": "string",
             "minLength": 1,
             "title": "Link Token",
-            "description": "The `link_token` of an organic result, from a Google Search or Light Search response or from an earlier resolve response."
+            "description": "The `link_token` of an organic result, from a Google Search response or from an earlier resolve response."
           }
         },
         "additionalProperties": true,
@@ -14905,6 +14960,202 @@
         ],
         "title": "GoogleResolveResponse",
         "description": "Response of `POST /v1/google/resolve`."
+      },
+      "LightSearchParameters": {
+        "properties": {
+          "gl_requested": {
+            "type": "string",
+            "title": "Gl Requested",
+            "description": "The `gl` you sent, `us` by default."
+          },
+          "domain_requested": {
+            "type": "string",
+            "title": "Domain Requested",
+            "description": "The Google domain you sent."
+          },
+          "google_parameters": {
+            "properties": {
+              "q": {
+                "type": "string",
+                "title": "Q"
+              },
+              "gl": {
+                "type": "string",
+                "title": "Gl"
+              },
+              "hl": {
+                "type": "string",
+                "title": "Hl"
+              },
+              "num": {
+                "type": "string",
+                "title": "Num"
+              }
+            },
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "required": [
+              "q",
+              "gl",
+              "hl",
+              "num"
+            ],
+            "title": "Google Parameters",
+            "description": "The Google search parameters the query was sent with. Always `q`, `gl`, `hl` and `num`; plus `start`, `safe`, `tbs`, `lr`, `cr`, `nfpr`, `filter`, `uule` and the `as_*` parameters when you send them."
+          },
+          "location_requested": {
+            "type": "string",
+            "title": "Location Requested",
+            "description": "The `location` you sent. Only when you sent one."
+          },
+          "location_resolved": {
+            "type": "string",
+            "title": "Location Resolved",
+            "description": "The Google location `location` resolved to. Only when you sent one."
+          },
+          "uule_requested": {
+            "type": "string",
+            "title": "Uule Requested",
+            "description": "The `uule` you sent. Only when you sent one."
+          },
+          "lat": {
+            "type": "number",
+            "title": "Lat",
+            "description": "Only when you sent it."
+          },
+          "lon": {
+            "type": "number",
+            "title": "Lon",
+            "description": "Only when you sent it."
+          },
+          "radius": {
+            "type": "number",
+            "title": "Radius",
+            "description": "Only when you sent it."
+          }
+        },
+        "type": "object",
+        "required": [
+          "gl_requested",
+          "domain_requested",
+          "google_parameters"
+        ],
+        "title": "LightSearchParameters",
+        "description": "What you asked for and the Google parameters the query was sent with."
+      },
+      "LightSearchMetadata": {
+        "properties": {
+          "requested_device": {
+            "type": "string",
+            "title": "Requested Device",
+            "description": "The `device` you sent, `desktop` by default. It does not change Light results."
+          },
+          "custom_user_agent": {
+            "type": "boolean",
+            "title": "Custom User Agent",
+            "description": "Whether you sent `user_agent`. It does not change Light results."
+          },
+          "serp_quality": {
+            "type": "string",
+            "title": "Serp Quality",
+            "description": "`ok`."
+          },
+          "organic_results_source": {
+            "type": "string",
+            "title": "Organic Results Source",
+            "description": "`lightweight`."
+          }
+        },
+        "type": "object",
+        "required": [
+          "requested_device",
+          "custom_user_agent",
+          "serp_quality",
+          "organic_results_source"
+        ],
+        "title": "LightSearchMetadata"
+      },
+      "LightSearchInformation": {
+        "properties": {
+          "query_displayed": {
+            "type": "string",
+            "title": "Query Displayed"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url",
+            "description": "The Google search URL for this query."
+          }
+        },
+        "type": "object",
+        "required": [
+          "query_displayed",
+          "url"
+        ],
+        "title": "LightSearchInformation"
+      },
+      "LightOrganicResult": {
+        "properties": {
+          "position": {
+            "type": "integer",
+            "title": "Position"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "link": {
+            "type": "string",
+            "title": "Link",
+            "description": "The result's own URL. Never a Google redirect."
+          },
+          "displayed_link": {
+            "type": "string",
+            "title": "Displayed Link",
+            "description": "Can be absent."
+          },
+          "snippet": {
+            "type": "string",
+            "title": "Snippet",
+            "description": "Can be absent."
+          },
+          "rank": {
+            "type": "integer",
+            "title": "Rank",
+            "description": "Equals `position`."
+          },
+          "page_rank": {
+            "type": "integer",
+            "title": "Page Rank",
+            "description": "Equals `position`."
+          }
+        },
+        "type": "object",
+        "required": [
+          "position",
+          "title",
+          "link",
+          "rank",
+          "page_rank"
+        ],
+        "title": "LightOrganicResult",
+        "description": "One organic result. `link` is the result's own URL."
+      },
+      "LightPagination": {
+        "properties": {
+          "current": {
+            "type": "string",
+            "title": "Current",
+            "description": "The page number, as a string."
+          }
+        },
+        "type": "object",
+        "required": [
+          "current"
+        ],
+        "title": "LightPagination"
       }
     },
     "securitySchemes": {
