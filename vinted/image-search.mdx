@@ -7,6 +7,14 @@ description: "Find visually similar active Vinted listings from an image URL, ba
 ordinary active listings with prices, photos and URLs. No Vinted login is needed.
 A successful request costs **10 credits**; failed requests are free.
 
+<Warning>
+Since December 4, 2026, Vinted offers image search to signed-in users only. Until
+it opens image search to signed-out visitors again, this endpoint answers `423`
+with that explanation instead of results. Retrying will not help, and failed calls
+are not billed. The endpoint starts returning results again by itself when Vinted
+reopens image search.
+</Warning>
+
 ## Image input
 
 Supply exactly one of:
