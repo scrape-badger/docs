@@ -3,6 +3,14 @@ title: "Search by Image"
 openapi: "POST /v1/vinted/search_by_image"
 ---
 
+<Warning>
+Since December 4, 2026, Vinted offers image search to signed-in users only. Until
+it opens image search to signed-out visitors again, this endpoint answers `423`
+with that explanation instead of results. Retrying will not help, and failed calls
+are not billed. The endpoint starts returning results again by itself when Vinted
+reopens image search.
+</Warning>
+
 Find active listings from one image URL or base64 photo. See the
 [image-search guide](/vinted/image-search) for local files, filters and client examples.
 
