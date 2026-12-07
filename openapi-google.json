@@ -4802,11 +4802,11 @@
             "required": false,
             "schema": {
               "type": "boolean",
-              "description": "When true (only meaningful with ``include_offers=true``), every offer whose ``link`` is still Google's redirect (``https://www.google.com/goto?url=...``) gets the merchant's own product URL, read from the product's seller pages. Usually adds 5\u201310 s, at most about 25 s. An offer whose merchant is not on those pages keeps the redirect, which still opens the store in a browser.",
+              "description": "When true (only meaningful with ``include_offers=true``), every offer whose ``link`` is still Google's redirect (``https://www.google.com/goto?url=...``) gets the merchant's own product URL, read from the product's seller pages. Usually adds 10\u201330 s. An offer whose merchant is not on those pages keeps the redirect, which still opens the store in a browser.",
               "default": false,
               "title": "Resolve Deep Urls"
             },
-            "description": "When true (only meaningful with ``include_offers=true``), every offer whose ``link`` is still Google's redirect (``https://www.google.com/goto?url=...``) gets the merchant's own product URL, read from the product's seller pages. Usually adds 5\u201310 s, at most about 25 s. An offer whose merchant is not on those pages keeps the redirect, which still opens the store in a browser."
+            "description": "When true (only meaningful with ``include_offers=true``), every offer whose ``link`` is still Google's redirect (``https://www.google.com/goto?url=...``) gets the merchant's own product URL, read from the product's seller pages. Usually adds 10\u201330 s. An offer whose merchant is not on those pages keeps the redirect, which still opens the store in a browser."
           }
         ],
         "responses": {
