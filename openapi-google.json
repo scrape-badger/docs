@@ -4802,11 +4802,11 @@
             "required": false,
             "schema": {
               "type": "boolean",
-              "description": "When true (only meaningful with ``include_offers=true``), look up deep product URLs for more merchants. Best-effort: catalog-feed retailers (DSW / Famous Footwear / Shoe Carnival / Myer / rebel) get deep URLs; paid-Shopping-Ads merchants (Zappos, GOAT, Academy, etc.) still get their homepage because Google only links to them through its ad redirect. Adds ~5\u20138 s latency.",
+              "description": "When true (only meaningful with ``include_offers=true``), every offer whose ``link`` is still Google's redirect (``https://www.google.com/goto?url=...``) gets the merchant's own product URL, read from the product's seller pages. Usually adds 10\u201330 s. An offer whose merchant is not on those pages keeps the redirect, which still opens the store in a browser.",
               "default": false,
               "title": "Resolve Deep Urls"
             },
-            "description": "When true (only meaningful with ``include_offers=true``), look up deep product URLs for more merchants. Best-effort: catalog-feed retailers (DSW / Famous Footwear / Shoe Carnival / Myer / rebel) get deep URLs; paid-Shopping-Ads merchants (Zappos, GOAT, Academy, etc.) still get their homepage because Google only links to them through its ad redirect. Adds ~5\u20138 s latency."
+            "description": "When true (only meaningful with ``include_offers=true``), every offer whose ``link`` is still Google's redirect (``https://www.google.com/goto?url=...``) gets the merchant's own product URL, read from the product's seller pages. Usually adds 10\u201330 s. An offer whose merchant is not on those pages keeps the redirect, which still opens the store in a browser."
           }
         ],
         "responses": {
@@ -13077,7 +13077,8 @@
                 "type": "null"
               }
             ],
-            "title": "Delivery"
+            "title": "Delivery",
+            "description": "The tile's delivery line as Google shows it, in the page's language (\"Free delivery by Fri\"). `null` when the tile shows none: in some markets (for example `gl=ro`) Google shows the return policy instead."
           },
           "return_policy": {
             "anyOf": [
@@ -13088,7 +13089,8 @@
                 "type": "null"
               }
             ],
-            "title": "Return Policy"
+            "title": "Return Policy",
+            "description": "The tile's returns line as Google shows it, in the page's language (\"30-day returns\", \"Se poate returna \u00een 14 zile\"). `null` when the tile shows none."
           },
           "extensions": {
             "items": {
