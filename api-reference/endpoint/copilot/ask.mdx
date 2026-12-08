@@ -55,6 +55,9 @@ Accepts `GET` (query params) or `POST` (JSON body) with identical fields.
   `detail.code = "country_unavailable"`. It is **not billed** (only `2xx`
   responses are). Requires `country` — `400` otherwise. A JSON `boolean` on
   `POST`.
+  `US` is where a non-strict call falls back to, so with `country=US` this
+  flag changes nothing: a failure is an upstream one (`503` with
+  `X-Upstream-Status: 502`), as without it.
 </ParamField>
 
 ## Response
@@ -107,7 +110,7 @@ Accepts `GET` (query params) or `POST` (JSON body) with identical fields.
 | `400` | — | Empty `prompt`, `prompt` over 2,000 characters, `strict_country` without `country`, or a malformed `country`/`market` | No |
 | `422` | `content_refused` | Copilot declined to answer the prompt | No |
 | `503` (`X-Upstream-Status: 502`) | `empty_answer`, `blocked`, `throttled` | Copilot did not produce an answer this time; retry | No |
-| `503` | `country_unavailable` | `strict_country` set and `country` is unavailable right now | No |
+| `503` | `country_unavailable` | `strict_country` set and `country` (other than `US`) is unavailable right now | No |
 
 Only `2xx` responses are billed.
 
