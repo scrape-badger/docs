@@ -169,7 +169,8 @@ such as `it-trend.jp`.
     `country` is best-effort: when that country can't be served at the moment,
     the answer may come from the `US` instead, and the response `country` says
     so. Set
-    `strict_country=true` to get an unbilled `503 country_unavailable` instead.
+    `strict_country=true` to get an unbilled `503 country_unavailable` instead
+    (for any `country` but `US`, which is the fallback itself).
   </Accordion>
   <Accordion title="Can I continue a conversation?">
     No. Every request is a fresh, standalone question. Put all necessary
