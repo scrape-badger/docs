@@ -1,0 +1,171 @@
+---
+title: "Trustpilot API"
+description: "Trustpilot business profiles with TrustScore and star distribution, reviews with the business's replies and filters, single reviews, business search and category rankings, as JSON."
+---
+
+import AsyncRequests from "/snippets/async-requests.mdx";
+
+Read public Trustpilot data with your ScrapeBadger key: a business's profile, its reviews with the
+business's replies, one review by id, business search, and the businesses ranked in a category.
+You do not need a Trustpilot account or a Trustpilot API key.
+
+<Info>
+  All endpoints are `GET`, live under `https://scrapebadger.com/v1/trustpilot/*` and authenticate
+  with the `X-API-Key` header. Keys restricted to particular APIs need the `trustpilot` scope.
+</Info>
+
+## Credit Costs
+
+| Endpoint | Path | Credits |
+| --- | --- | --- |
+| [Get business](/api-reference/endpoint/trustpilot/get-business) | `GET /v1/trustpilot/businesses/{domain}` | 10 credits |
+| [Get business reviews](/api-reference/endpoint/trustpilot/get-business-reviews) | `GET /v1/trustpilot/businesses/{domain}/reviews` | 10 credits |
+| [Get review](/api-reference/endpoint/trustpilot/get-review) | `GET /v1/trustpilot/reviews/{review_id}` | 10 credits |
+| [Search businesses](/api-reference/endpoint/trustpilot/search-businesses) | `GET /v1/trustpilot/search` | 5 credits |
+| [List categories](/api-reference/endpoint/trustpilot/list-categories) | `GET /v1/trustpilot/categories` | 2 credits |
+| [Get category businesses](/api-reference/endpoint/trustpilot/get-category-businesses) | `GET /v1/trustpilot/categories/{category_id}` | 10 credits |
+| An empty review page, search or category page | | 0 credits |
+
+Invalid input (`422`), an unknown business, review or category (`404`) and temporary failures
+(`503`) are not billed. Read `X-Credits-Used` for the charge on a response, and the
+[pricing page](https://scrapebadger.com/pricing) for the current price of credits.
+
+## Quickstart
+
+<CodeGroup>
+
+```bash cURL
+# A business's profile
+curl "https://scrapebadger.com/v1/trustpilot/businesses/www.amazon.com" \
+  -H "X-API-Key: YOUR_API_KEY"
+
+# Its 1- and 2-star reviews from the last 3 months
+curl -G "https://scrapebadger.com/v1/trustpilot/businesses/www.amazon.com/reviews" \
+  -H "X-API-Key: YOUR_API_KEY" \
+  --data-urlencode "stars=1,2" \
+  --data-urlencode "date=last3months"
+```
+
+```python Python
+import os
+import httpx
+
+headers = {"X-API-Key": os.environ["SCRAPEBADGER_API_KEY"]}
+base = "https://scrapebadger.com/v1/trustpilot"
+
+profile = httpx.get(f"{base}/businesses/www.amazon.com", headers=headers, timeout=120)
+profile.raise_for_status()
+business = profile.json()["business"]
+print(business["name"], business["trust_score"], business["review_count"])
+
+page = httpx.get(
+    f"{base}/businesses/paypal.com/uk/reviews",
+    headers=headers,
+    params={"stars": "1", "replies": "true"},
+    timeout=120,
+)
+page.raise_for_status()
+for review in page.json()["reviews"]:
+    print(review["rating"], review["title"], review["reply"]["text"][:80])
+```
+
+```javascript Node.js
+const headers = { "X-API-Key": process.env.SCRAPEBADGER_API_KEY };
+const base = "https://scrapebadger.com/v1/trustpilot";
+
+const res = await fetch(`${base}/search?` + new URLSearchParams({ query: "vinted", country: "GB" }), { headers });
+if (!res.ok) throw new Error(`HTTP ${res.status}`);
+const { businesses } = await res.json();
+console.log(businesses.map((b) => [b.domain, b.trust_score, b.review_count]));
+```
+
+</CodeGroup>
+
+## Name a business
+
+Every business endpoint takes `domain`: the name in the business's Trustpilot address,
+`trustpilot.com/review/<domain>`. It is usually the website, such as `www.amazon.com` or
+`vinted.co.uk`. Some businesses are listed under a path, such as `paypal.com/uk` or
+`lloydsbank.com/insurance.html`; put the path in the URL as it is, without encoding its `/`:
+
+```bash
+curl "https://scrapebadger.com/v1/trustpilot/businesses/paypal.com/uk/reviews" \
+  -H "X-API-Key: YOUR_API_KEY"
+```
+
+A Trustpilot review page URL also works. If you only know the business's name,
+[search](/api-reference/endpoint/trustpilot/search-businesses) for it and use `domain` from the result.
+If Trustpilot has moved a business to another name, the API follows Trustpilot to it; use
+`business.domain` from the response in later calls.
+
+## Reviews: 10 pages per list
+
+Trustpilot shows visitors who are not signed in **10 pages of 20 reviews** for each review list,
+where a list is one combination of filters. The API returns the same pages: `page` is 1 to 10, so
+one list reaches its newest 200 reviews. `total_reviews` counts every review that matches the filters,
+and `total_pages` is the number of pages you can read (at most 10).
+
+Filters give each narrower list its own 10 pages, so they reach older reviews:
+
+- `stars`: comma-separated ratings, such as `1` or `1,2`.
+- `languages`: `all` (the default) or a two-letter language code. The business's `review_languages`
+  lists the codes and how many reviews each has.
+- `date`: `last30days`, `last3months`, `last6months` or `last12months`.
+- `verified=true`, `replies=true` (only reviews the business answered), `search` (text the review
+  contains, up to 100 characters) and `topics` (up to 5 ids from the business's `topics`).
+- `sort`: `recency` (newest first, the default) or `relevance`.
+
+To collect more than 200 reviews, read one list per star rating and per language, and deduplicate by
+review `id`. The `filters` object in every response shows the filters Trustpilot applied.
+
+## Categories
+
+[List categories](/api-reference/endpoint/trustpilot/list-categories) returns Trustpilot's 22
+top-level categories and their subcategories. Pass any of those ids, or a category id from a
+business's `categories` (such as `bank`), to
+[Get category businesses](/api-reference/endpoint/trustpilot/get-category-businesses). It lists the
+businesses in that category in one country, 20 per page, sorted by relevance, review count or latest
+review, and can keep only businesses with at least 3, 4 or 4.5 stars or only claimed profiles.
+
+## Response fields
+
+**Business** (`GET /businesses/{domain}`, in `business`): `id`, `name`, `domain`, `trustpilot_url`,
+`website_url`, `logo_url`, `trust_score` (1.0 to 5.0), `stars` (the star rating shown, in half stars),
+`review_count`, `review_count_last_12_months`, `rating_distribution` (`one` to `five`), `categories`
+(`id`, `name`, `is_primary`), `category_path` (the primary category's path, top level first),
+`country_code`, `is_claimed`, `claimed_at`, `is_closed`, `is_temporarily_closed`,
+`is_collecting_reviews`, `verification` (`verified_user_identity`, `verified_payment_method`,
+`verified_by_google`), `reply_behavior` (`reply_percentage` of negative reviews answered,
+`average_days_to_reply`, `negative_reviews_count`, `negative_reviews_with_replies_count`,
+`last_reply_to_negative_review_at`) and `contact` (`email`, `phone`, `address`, `city`, `zip_code`,
+`country`). Next to it: `ai_summary` (Trustpilot's summary of the reviews), `topics` (`id`,
+`summary`), `review_languages` (`code`, `name`, `review_count`) and `similar_businesses`.
+
+**Review**: `id`, `url`, `title`, `text`, `rating` (1 to 5), `language`, `published_at`,
+`experienced_at` (the date of the experience), `updated_at`, `likes`, `source` (how the review was
+collected, such as `Organic`), `is_verified`, `verification_level`, `verification_source`, `consumer`
+(`id`, `name`, `country_code`, `review_count`, `image_url`, `is_verified`, `profile_url`) and `reply`
+(the business's public reply: `text`, `published_at`, `updated_at`), which is `null` when the business
+has not replied.
+
+Times are ISO 8601 in UTC. A field Trustpilot does not show for a business or review is `null` or an
+empty list; the keys are always present.
+
+## Errors
+
+| Status | Meaning |
+| --- | --- |
+| `403` | The key does not include the `trustpilot` scope. |
+| `404 not_found` | No business with this `domain`, no review with this id, or no category with this id. Not billed. |
+| `422` | Invalid input, such as `page=11`, an unknown filter value or a malformed `domain`. Not billed. |
+| `503 source_unavailable` | Trustpilot did not answer in time or sent an unexpected page. Not billed; retry the request. |
+
+`detail` in the error body explains the problem.
+
+## Run this asynchronously
+
+<AsyncRequests />
+
+---
+
+*ScrapeBadger is an independent tool and is not affiliated with, endorsed by, or sponsored by Trustpilot. "Trustpilot" is a trademark of its respective owner, used here only to describe the platform this API reads.*

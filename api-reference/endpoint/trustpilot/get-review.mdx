@@ -1,0 +1,21 @@
+---
+title: "Get review"
+openapi: "GET /v1/trustpilot/reviews/{review_id}"
+description: "One Trustpilot review with its reviewer, the business's reply and the business it is about."
+---
+
+Each request costs **10 credits**. An unknown review returns `404` and is not billed.
+
+`review_id` is the 24-character id in a review's address, `trustpilot.com/reviews/<id>`, or a
+review's `id` from [Get business reviews](/api-reference/endpoint/trustpilot/get-business-reviews).
+
+```bash
+curl "https://scrapebadger.com/v1/trustpilot/reviews/6b1c3b8a4d152680403910ca" \
+  -H "X-API-Key: YOUR_API_KEY"
+```
+
+The response has `review`, with the same fields as a review in a list, and `business` (`id`, `name`,
+`domain`, `trustpilot_url`). The business's `trust_score`, `stars` and `review_count` are `null` on
+this endpoint; call [Get business](/api-reference/endpoint/trustpilot/get-business) for them.
+
+See the [overview](/trustpilot/overview#response-fields) for every review field.

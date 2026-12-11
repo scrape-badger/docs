@@ -1,0 +1,25 @@
+---
+title: "Get business"
+openapi: "GET /v1/trustpilot/businesses/{domain}"
+description: "A business's Trustpilot profile: TrustScore, star distribution, categories, contact details, reply behaviour, AI review summary and topics, review languages and similar businesses."
+---
+
+Each request costs **10 credits**. An unknown business returns `404` and is not billed.
+
+`domain` is the name in the business's Trustpilot address, `trustpilot.com/review/<domain>`: for
+example `www.amazon.com`, `vinted.co.uk`, or `paypal.com/uk` for a business listed under a path.
+A Trustpilot review page URL also works. See [Name a business](/trustpilot/overview#name-a-business).
+
+```bash
+curl "https://scrapebadger.com/v1/trustpilot/businesses/www.amazon.com" \
+  -H "X-API-Key: YOUR_API_KEY"
+```
+
+The response has `business` (scores, `rating_distribution`, `categories` and `category_path`,
+claim and closure flags, `verification`, `reply_behavior`, `contact`), `ai_summary`, `topics`,
+`review_languages` and `similar_businesses`. Use a topic's `id` in the
+[reviews](/api-reference/endpoint/trustpilot/get-business-reviews) `topics` filter and a language's
+`code` in its `languages` filter. `ai_summary`, `reply_behavior` and `rating_distribution` are `null`
+when Trustpilot does not show them for the business.
+
+See the [overview](/trustpilot/overview#response-fields) for every field.

@@ -1,0 +1,43 @@
+---
+title: "Get business reviews"
+openapi: "GET /v1/trustpilot/businesses/{domain}/reviews"
+description: "A business's Trustpilot reviews, 20 per page, with the business's replies. Filter by stars, language, period, verified, replied-to, text or topic."
+---
+
+Each request costs **10 credits**. A page with no reviews is free.
+
+Returns 20 reviews per page, newest first, each with its reviewer and the business's public `reply`.
+`page` is 1 to 10: Trustpilot shows visitors who are not signed in 10 pages of 20 reviews for each
+combination of filters. Narrow the list with `stars`, `languages` or `date` to reach older reviews;
+each narrower list has its own 10 pages. See
+[Reviews: 10 pages per list](/trustpilot/overview#reviews-10-pages-per-list).
+
+```bash
+curl -G "https://scrapebadger.com/v1/trustpilot/businesses/vinted.co.uk/reviews" \
+  -H "X-API-Key: YOUR_API_KEY" \
+  --data-urlencode "replies=true"
+```
+
+## Filters
+
+| Parameter | Values |
+| --- | --- |
+| `page` | `1` to `10` (default `1`). |
+| `stars` | Comma-separated star ratings, such as `1,2`. |
+| `languages` | `all` (default) or a two-letter language code from the business's `review_languages`. |
+| `sort` | `recency` (default) or `relevance`. |
+| `date` | `last30days`, `last3months`, `last6months` or `last12months`. |
+| `verified` | `true`: only verified reviews. |
+| `replies` | `true`: only reviews the business replied to. |
+| `search` | Only reviews containing this text (up to 100 characters). |
+| `topics` | Up to 5 comma-separated topic ids from the business's `topics`, such as `delivery_service`. |
+
+## Response
+
+`business` (`id`, `name`, `domain`, `trustpilot_url`, `trust_score`, `stars`, `review_count`),
+`reviews`, `page`, `total_pages` (pages you can read, at most 10), `total_reviews` (reviews that match
+the filters), `has_more` and `filters`, the filters Trustpilot applied. A page past the end of a short
+list returns `reviews: []` and is not billed.
+
+A `page` above 10 or an invalid filter returns `422`; an unknown business returns `404`. Neither is
+billed.

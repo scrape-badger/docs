@@ -1,0 +1,41 @@
+---
+title: "Get category businesses"
+openapi: "GET /v1/trustpilot/categories/{category_id}"
+description: "Businesses in a Trustpilot category and country, 20 per page, with their latest reviews. Sort by relevance, review count or latest review; filter by star rating and claimed profiles."
+---
+
+Each request costs **10 credits**. A page with no businesses is free.
+
+`category_id` is an id from [List categories](/api-reference/endpoint/trustpilot/list-categories) or
+from a business's `categories`, such as `bank` or `electronics_technology`. An unknown category
+returns `404` and is not billed.
+
+| Parameter | Values |
+| --- | --- |
+| `country` | Two-letter country code (default `US`). Only businesses in this country are listed. |
+| `page` | `1` to `100`, 20 businesses per page (default `1`). |
+| `sort` | `most_relevant` (default), `reviews_count` or `latest_review`. |
+| `min_stars` | `3`, `4` or `4.5`: only businesses with at least this star rating. The star rating is the TrustScore rounded to half a star, so a TrustScore of 3.9 counts as 4 stars. |
+| `claimed` | `true`: only businesses that claimed their Trustpilot profile. |
+
+```bash
+curl -G "https://scrapebadger.com/v1/trustpilot/categories/bank" \
+  -H "X-API-Key: YOUR_API_KEY" \
+  --data-urlencode "country=GB" \
+  --data-urlencode "sort=reviews_count" \
+  --data-urlencode "min_stars=4" \
+  --data-urlencode "claimed=true" \
+  --data-urlencode "page=2"
+```
+
+## Response
+
+`category` (`id`, `name`, `parent_id`, `business_count`, `subcategories`), `country`, `page`,
+`total_pages`, `total_results` (businesses that match the country and filters), `has_more` and
+`businesses`. Each business has `id`, `name`, `domain`, `trustpilot_url`, `website_url`, `logo_url`,
+`trust_score`, `stars`, `review_count`, `location` (`address`, `city`, `zip_code`, `country`), `phone`,
+`email`, `categories` and `recent_reviews` (`id`, `rating`, `text`, `published_at`, `consumer_name`).
+A recent review's `text` is the excerpt Trustpilot shows on the category page; get the full review
+with [Get review](/api-reference/endpoint/trustpilot/get-review).
+
+A page past the last one returns `businesses: []` and is not billed.
