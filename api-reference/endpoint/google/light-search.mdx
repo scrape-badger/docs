@@ -30,10 +30,9 @@ Set `output=html` to receive the raw Google response instead of parsed JSON.
 
 Google hides a result's URL behind a redirect link
 (`https://www.google.com/goto?url=...`) and paces how fast the links of a
-result page can be followed. Light answers within seconds and does not wait for
-that. Today it returns the real URL for the first few results of a
-result page, usually one to three. Each other `organic_results` item has a `link` that is still a
-Google redirect, and two more fields:
+result page can be followed. Most Light results still come with the result's
+own URL. A result whose URL is not known in time keeps the Google redirect in
+`link` and has two more fields:
 
 - `link_token`: send it to
   [`POST /v1/google/resolve`](/api-reference/endpoint/google/resolve) to get
@@ -41,7 +40,7 @@ Google redirect, and two more fields:
 - `retry_after_seconds`: how long to wait before resolving this link. `0` means
   you can send it right away.
 
-Both fields are `null` on a result whose `link` is already the real URL. Every
+A result whose `link` is already the real URL has neither field. Every
 result keeps its position. When you track rankings, do not count `google.com`
 as the ranking website of a result whose `link` is a Google redirect. Resolve
 the link first.

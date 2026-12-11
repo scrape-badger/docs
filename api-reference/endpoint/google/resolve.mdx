@@ -19,17 +19,17 @@ A call costs **0 credits**.
 Google hides a result's URL behind a redirect link. It also paces how fast the
 links of a result page can be followed: a few at once, the rest over about a
 minute, and every link once the result page is about 160 seconds old. A
-search answers within seconds and does not wait for that.
-
-Today a search returns the real URL for the first few results of a result
-page, usually one to three. Each of the other results has two more fields:
+search answers within seconds, so it returns the real URL for most results but
+not always for every one. Each result whose URL is not known in time has two
+more fields:
 
 | Field | Type | Meaning |
 |---|---|---|
 | `link_token` | string | Send it to this endpoint to get the result's own URL. |
 | `retry_after_seconds` | integer | How long to wait before resolving this link. `0` means you can send it right away. |
 
-Both fields are `null` on a result whose `link` is already the real URL.
+On a result whose `link` is already the real URL, both fields are `null` on
+Search and left out on Light Search.
 
 ## Body parameters
 
