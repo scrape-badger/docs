@@ -1,0 +1,19 @@
+---
+title: "List categories"
+openapi: "GET /v1/trustpilot/categories"
+description: "Trustpilot's category tree: 22 top-level categories and their subcategories."
+---
+
+Each request costs **2 credits**.
+
+Returns `categories`: Trustpilot's 22 top-level categories, each with `id`, `name` and
+`subcategories` (`id`, `name`).
+
+```bash
+curl "https://scrapebadger.com/v1/trustpilot/categories" \
+  -H "X-API-Key: YOUR_API_KEY"
+```
+
+Pass an `id` to [Get category businesses](/api-reference/endpoint/trustpilot/get-category-businesses)
+to list the businesses in that category. A business's own `categories` can also hold more specific
+ids, such as `bank`, which work there too.

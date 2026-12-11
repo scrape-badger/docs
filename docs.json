@@ -31,7 +31,8 @@
       "openapi-autoscout24.json",
       "openapi-brave.json",
       "openapi-yelp.json",
-      "openapi-facebook.json"
+      "openapi-facebook.json",
+      "openapi-trustpilot.json"
     ],
     "baseUrl": "https://scrapebadger.com",
     "auth": {
@@ -1933,6 +1934,38 @@
             "pages": [
               "api-reference/endpoint/yelp/search",
               "api-reference/endpoint/yelp/markets"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Trustpilot",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "trustpilot/overview"
+            ]
+          },
+          {
+            "group": "Businesses",
+            "pages": [
+              "api-reference/endpoint/trustpilot/get-business",
+              "api-reference/endpoint/trustpilot/search-businesses"
+            ]
+          },
+          {
+            "group": "Reviews",
+            "pages": [
+              "api-reference/endpoint/trustpilot/get-business-reviews",
+              "api-reference/endpoint/trustpilot/get-review"
+            ]
+          },
+          {
+            "group": "Categories",
+            "pages": [
+              "api-reference/endpoint/trustpilot/list-categories",
+              "api-reference/endpoint/trustpilot/get-category-businesses"
             ]
           }
         ]

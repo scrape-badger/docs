@@ -1,0 +1,2802 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Trustpilot API",
+    "description": "Trustpilot business profiles, filtered reviews with replies, business search and category rankings.",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://scrapebadger.com"
+    }
+  ],
+  "security": [
+    {
+      "ApiKeyAuth": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "Trustpilot"
+    }
+  ],
+  "paths": {
+    "/v1/trustpilot/businesses/{domain}": {
+      "get": {
+        "tags": [
+          "Trustpilot"
+        ],
+        "summary": "Get business",
+        "description": "A business's Trustpilot profile: TrustScore, star distribution, categories, contact details, reply behaviour, AI review summary and topics, review languages and similar businesses. 10 credits.",
+        "operationId": "trustpilot_get_business",
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "The business's website as Trustpilot lists it, as in trustpilot.com/review/<domain>: www.amazon.com, paypal.com/uk. A Trustpilot review page address also works, written without https://, such as www.trustpilot.com/review/www.amazon.com.",
+              "examples": [
+                "www.amazon.com"
+              ],
+              "title": "Domain"
+            },
+            "description": "The business's website as Trustpilot lists it, as in trustpilot.com/review/<domain>: www.amazon.com, paypal.com/uk. A Trustpilot review page address also works, written without https://, such as www.trustpilot.com/review/www.amazon.com."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BusinessResponse"
+                },
+                "example": {
+                  "business": {
+                    "id": "46ad346800006400050092d0",
+                    "name": "Amazon",
+                    "domain": "www.amazon.com",
+                    "trustpilot_url": "https://www.trustpilot.com/review/www.amazon.com",
+                    "website_url": "https://www.amazon.com",
+                    "logo_url": "https://s3-eu-west-1.amazonaws.com/tpd/screenshots/46ad346800006400050092d0/198x149.png",
+                    "trust_score": 1.5,
+                    "stars": 1.5,
+                    "review_count": 51104,
+                    "review_count_last_12_months": 8877,
+                    "rating_distribution": {
+                      "one": 34729,
+                      "two": 3073,
+                      "three": 1899,
+                      "four": 2438,
+                      "five": 8965
+                    },
+                    "categories": [
+                      {
+                        "id": "shoe_store",
+                        "name": "Shoe Store",
+                        "is_primary": false
+                      },
+                      {
+                        "id": "clothing_store",
+                        "name": "Clothing Store",
+                        "is_primary": false
+                      },
+                      {
+                        "id": "book_store",
+                        "name": "Book Store",
+                        "is_primary": true
+                      },
+                      {
+                        "id": "hobby_store",
+                        "name": "Hobby Store",
+                        "is_primary": false
+                      }
+                    ],
+                    "category_path": [
+                      {
+                        "id": "media_publishing",
+                        "name": "Media & Publishing"
+                      },
+                      {
+                        "id": "books_magazines",
+                        "name": "Books & Magazines"
+                      },
+                      {
+                        "id": "book_store",
+                        "name": "Book Store"
+                      }
+                    ],
+                    "country_code": "GB",
+                    "is_claimed": true,
+                    "claimed_at": "2015-02-18T19:08:43.000Z",
+                    "is_closed": false,
+                    "is_temporarily_closed": false,
+                    "is_collecting_reviews": false,
+                    "verification": {
+                      "verified_user_identity": false,
+                      "verified_payment_method": false,
+                      "verified_by_google": false
+                    },
+                    "reply_behavior": {
+                      "reply_percentage": 0,
+                      "average_days_to_reply": 0,
+                      "negative_reviews_count": 7831,
+                      "negative_reviews_with_replies_count": 0,
+                      "last_reply_to_negative_review_at": null
+                    },
+                    "contact": {
+                      "email": null,
+                      "phone": null,
+                      "address": null,
+                      "city": null,
+                      "zip_code": null,
+                      "country": "GB"
+                    }
+                  },
+                  "ai_summary": {
+                    "text": "Considering 6,137 reviews, most reviewers were let down by their experience overall. Consumers frequently complain about severely delayed deliveries, missing packages, and careless drivers leaving items completely exposed on doorsteps or outside in the heavy rain. Furthermore, people report receiving broken or faulty merchandise, while customer support representatives are often remarkably rude, unhelpful, and nearly impossible to reach for a proper resolution.\n\nSome of the reviewers were happy with smooth returns processes, timely shipments, and good overall product quality on certain occasions. These satisfied customers appreciated when their multiple orders arrived promptly and when their specific requests were handled quickly by the support staff."
+                  },
+                  "topics": [
+                    {
+                      "id": "delivery_service",
+                      "summary": "Consumers find delivery service to be a source of deep frustration due to widespread carelessness. Reviewers frequently report that drivers leave packages unattended on doorsteps or in public areas without ringing bells or following instructions, while others note chronic delays and shipments arriving at incorrect addresses."
+                    },
+                    {
+                      "id": "product",
+                      "summary": "Reviewers mention negative feedback about product quality and accuracy, with consumers reporting defective items, missing parts, and goods arriving broken. Despite these widespread issues with faulty merchandise, a few shoppers noted they still appreciate successful purchases."
+                    },
+                    {
+                      "id": "customer_service",
+                      "summary": "People report negative experiences with customer service, highlighting frustration over unhelpful representatives who offer empty apologies and refuse to resolve issues. Reviewers frequently complain about agents abruptly hanging up during calls, abruptly ending chats, or simply reading from scripts without listening. Despite these widespread complaints about poor support, a few consumers mentioned eventually receiving refunds after persistent chasing."
+                    }
+                  ],
+                  "review_languages": [
+                    {
+                      "code": "da",
+                      "name": "dansk",
+                      "review_count": 493
+                    },
+                    {
+                      "code": "de",
+                      "name": "Deutsch",
+                      "review_count": 1654
+                    },
+                    {
+                      "code": "en",
+                      "name": "English",
+                      "review_count": 31472
+                    },
+                    {
+                      "code": "es",
+                      "name": "espa\u00f1ol",
+                      "review_count": 953
+                    },
+                    {
+                      "code": "fr",
+                      "name": "fran\u00e7ais",
+                      "review_count": 749
+                    }
+                  ],
+                  "similar_businesses": [
+                    {
+                      "id": "6335ac89378fdbaca36b576b",
+                      "name": "Temu",
+                      "domain": "temu.com",
+                      "logo_url": "https://s3-eu-west-1.amazonaws.com/tpd/logos/6335ac89378fdbaca36b576b/0x0.png",
+                      "trust_score": 1.7,
+                      "stars": 1.5,
+                      "review_count": 58031
+                    },
+                    {
+                      "id": "46a67b91000064000500910d",
+                      "name": "Amazon.co.uk",
+                      "domain": "www.amazon.co.uk",
+                      "logo_url": "https://s3-eu-west-1.amazonaws.com/tpd/logos/46a67b91000064000500910d/0x0.png",
+                      "trust_score": 1.3,
+                      "stars": 1.5,
+                      "review_count": 35179
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/trustpilot/businesses/{domain}/reviews": {
+      "get": {
+        "tags": [
+          "Trustpilot"
+        ],
+        "summary": "Get business reviews",
+        "description": "A business's reviews, 20 per page, newest first, with the business's replies. 10 credits; empty pages free.\n\nFilter by stars, language, period, verified, replied-to, text or topic. Trustpilot shows\n10 pages of each list to visitors, so narrow the filters to reach older reviews.",
+        "operationId": "trustpilot_get_business_reviews",
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "The business's website as Trustpilot lists it, as in trustpilot.com/review/<domain>: www.amazon.com, paypal.com/uk. A Trustpilot review page address also works, written without https://, such as www.trustpilot.com/review/www.amazon.com.",
+              "examples": [
+                "www.amazon.com"
+              ],
+              "title": "Domain"
+            },
+            "description": "The business's website as Trustpilot lists it, as in trustpilot.com/review/<domain>: www.amazon.com, paypal.com/uk. A Trustpilot review page address also works, written without https://, such as www.trustpilot.com/review/www.amazon.com."
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 10,
+              "minimum": 1,
+              "description": "1-based page of 20 reviews. Trustpilot shows 10 pages of each list; narrow it with stars, languages or date to reach older reviews.",
+              "default": 1,
+              "title": "Page"
+            },
+            "description": "1-based page of 20 reviews. Trustpilot shows 10 pages of each list; narrow it with stars, languages or date to reach older reviews."
+          },
+          {
+            "name": "stars",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[1-5](,[1-5]){0,4}$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Comma-separated star ratings to keep, e.g. 1,2.",
+              "title": "Stars"
+            },
+            "description": "Comma-separated star ratings to keep, e.g. 1,2."
+          },
+          {
+            "name": "languages",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^(all|[a-z]{2})$",
+              "description": "all, or a two-letter language code (see review_languages in the business).",
+              "default": "all",
+              "title": "Languages"
+            },
+            "description": "all, or a two-letter language code (see review_languages in the business)."
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "recency",
+                "relevance"
+              ],
+              "type": "string",
+              "default": "recency",
+              "title": "Sort"
+            }
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "last30days",
+                    "last3months",
+                    "last6months",
+                    "last12months"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only reviews published in this period.",
+              "title": "Date"
+            },
+            "description": "Only reviews published in this period."
+          },
+          {
+            "name": "verified",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Only verified reviews.",
+              "default": false,
+              "title": "Verified"
+            },
+            "description": "Only verified reviews."
+          },
+          {
+            "name": "replies",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Only reviews the business replied to.",
+              "default": false,
+              "title": "Replies"
+            },
+            "description": "Only reviews the business replied to."
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only reviews containing this text.",
+              "title": "Search"
+            },
+            "description": "Only reviews containing this text."
+          },
+          {
+            "name": "topics",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]{1,80}(,[a-z0-9_]{1,80}){0,4}$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Comma-separated topic ids (see topics in the business), e.g. delivery_service.",
+              "title": "Topics"
+            },
+            "description": "Comma-separated topic ids (see topics in the business), e.g. delivery_service."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewsResponse"
+                },
+                "example": {
+                  "business": {
+                    "id": "559c40650000ff000580d6d2",
+                    "name": "Vinted UK",
+                    "domain": "vinted.co.uk",
+                    "trustpilot_url": "https://www.trustpilot.com/review/vinted.co.uk",
+                    "trust_score": 2.9,
+                    "stars": 3,
+                    "review_count": 78170
+                  },
+                  "reviews": [
+                    {
+                      "id": "630e5c326a3e1ed2c3c50d9d",
+                      "url": "https://www.trustpilot.com/reviews/630e5c326a3e1ed2c3c50d9d",
+                      "title": "Awful customer service from Vinted",
+                      "text": "I sold a perfume on Vinted, packaged it in 2 layers of bubble wrap held together with cellotape, then placed in a bubble wrap padded envelope. The item was delivered, I heard nothing from the buyer, but was contacted from Vinted to say the item had arrived damaged. I have had no proof of this, I have asked vinted to send me pictures as I can no longer contact the buyer as they appear to have blocked me. I have been told I am now \u00a325 down as the buyer has received a refund but is not required to send my item back to me! How is this fair?? This is clearly a scammer getting away with this & Vinted Customer Service are doing nothing about it!! & cannot send me any proof!",
+                      "rating": 1,
+                      "language": "en",
+                      "published_at": "2022-08-30T20:51:30.000Z",
+                      "experienced_at": "2022-08-30T00:00:00.000Z",
+                      "updated_at": null,
+                      "likes": 0,
+                      "source": "Organic",
+                      "is_verified": false,
+                      "verification_level": "not-verified",
+                      "verification_source": "invitation",
+                      "consumer": {
+                        "id": "630e5c23076af90012e2d9f7",
+                        "name": "Laura",
+                        "country_code": "GB",
+                        "review_count": 2,
+                        "image_url": null,
+                        "is_verified": false,
+                        "profile_url": "https://www.trustpilot.com/users/630e5c23076af90012e2d9f7"
+                      },
+                      "reply": {
+                        "text": "Dear Laura,\n\nThank you for sharing your feedback with us. We appreciate the chance to record your remarks and have already forwarded them to the relevant departments.\n\nOur goal is to provide the best possible experience to our members, and your constant feedback can help us improve. It is unfortunate to hear you had a rather unpleasant situation, and we will work tirelessly to upscale your daily experience while using Vinted.\n\nPlease, do not hesitate to contact our Member Support team once more if you have any additional questions or concerns.\n\nAll the best,\nVinted Team\n\n\n\nAll the best,\nVinted Team",
+                        "published_at": "2022-08-31T07:55:41.764Z",
+                        "updated_at": null
+                      }
+                    },
+                    {
+                      "id": "630e2db87f7a8621ee4da459",
+                      "url": "https://www.trustpilot.com/reviews/630e2db87f7a8621ee4da459",
+                      "title": "The customer service seriously needs to\u2026",
+                      "text": "The customer service seriously needs to improve.\n\nIt seems that they are lacking guidelines and when it comes to authenticity dispute, they don't have any knowledge on how to handle a claim. The communication is very one way. They are a great disappointment.",
+                      "rating": 1,
+                      "language": "en",
+                      "published_at": "2022-08-30T17:33:12.000Z",
+                      "experienced_at": null,
+                      "updated_at": null,
+                      "likes": 3,
+                      "source": "Organic",
+                      "is_verified": false,
+                      "verification_level": "not-verified",
+                      "verification_source": "invitation",
+                      "consumer": {
+                        "id": "5eac167654485214c31e4037",
+                        "name": "Kim",
+                        "country_code": "NL",
+                        "review_count": 8,
+                        "image_url": null,
+                        "is_verified": false,
+                        "profile_url": "https://www.trustpilot.com/users/5eac167654485214c31e4037"
+                      },
+                      "reply": {
+                        "text": "Dear Kim,\n\nAt Vinted, your voice matters. Your suggestions have been recorded and passed on to the relevant departments. \n\nOur ultimate goal is to enhance your experience when using Vinted constantly.\n\nAll the best,\nVinted Team",
+                        "published_at": "2022-08-31T07:17:59.590Z",
+                        "updated_at": null
+                      }
+                    }
+                  ],
+                  "page": 1,
+                  "total_pages": 6,
+                  "total_reviews": 108,
+                  "has_more": true,
+                  "filters": {
+                    "languages": "all",
+                    "stars": [],
+                    "date": null,
+                    "sort": "recency",
+                    "verified": false,
+                    "replies": true,
+                    "search": null,
+                    "topics": []
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/trustpilot/reviews/{review_id}": {
+      "get": {
+        "tags": [
+          "Trustpilot"
+        ],
+        "summary": "Get review",
+        "description": "One review with its reviewer, the business's reply and the business it is about. 10 credits.",
+        "operationId": "trustpilot_get_review",
+        "parameters": [
+          {
+            "name": "review_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-fA-F]{24}$",
+              "description": "Trustpilot review id, as in trustpilot.com/reviews/<id>.",
+              "title": "Review Id"
+            },
+            "description": "Trustpilot review id, as in trustpilot.com/reviews/<id>."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewResponse"
+                },
+                "example": {
+                  "business": {
+                    "id": "46ad346800006400050092d0",
+                    "name": "Amazon",
+                    "domain": "www.amazon.com",
+                    "trustpilot_url": "https://www.trustpilot.com/review/www.amazon.com",
+                    "trust_score": null,
+                    "stars": null,
+                    "review_count": null
+                  },
+                  "review": {
+                    "id": "6b1c3b8a4d152680403910ca",
+                    "url": "https://www.trustpilot.com/reviews/6b1c3b8a4d152680403910ca",
+                    "title": "Amazon customer service",
+                    "text": "They should put phone number contact details it\u2019s very hard to communicate with them when you have a complaint.\nIn addition the UK site should be UK sellers only I purchased 2 items turned out to be from China\n1 item didn\u2019t work but to return it the seller was asking for more than I paid for the item\n2. The second item was never received and seller did not respond to any communication\n\nThere was no contact phone nos to complain to Amazon",
+                    "rating": 1,
+                    "language": "en",
+                    "published_at": "2026-12-11T20:06:02.000Z",
+                    "experienced_at": "2026-12-11T00:00:00.000Z",
+                    "updated_at": null,
+                    "likes": 0,
+                    "source": "Organic",
+                    "is_verified": false,
+                    "verification_level": "not-verified",
+                    "verification_source": "invitation",
+                    "consumer": {
+                      "id": "601454a4455229001a641329",
+                      "name": "Mags",
+                      "country_code": "GB",
+                      "review_count": 13,
+                      "image_url": null,
+                      "is_verified": false,
+                      "profile_url": "https://www.trustpilot.com/users/601454a4455229001a641329"
+                    },
+                    "reply": null
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/trustpilot/search": {
+      "get": {
+        "tags": [
+          "Trustpilot"
+        ],
+        "summary": "Search businesses",
+        "description": "Businesses on Trustpilot matching a name or website, with TrustScore, review count, categories and address. 5 credits; empty results free.",
+        "operationId": "trustpilot_search_businesses",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "description": "Business name or website to look for.",
+              "title": "Query"
+            },
+            "description": "Business name or website to look for."
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z]{2}$",
+              "description": "Two-letter country code that ranks local businesses first.",
+              "default": "US",
+              "title": "Country"
+            },
+            "description": "Two-letter country code that ranks local businesses first."
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "default": 20,
+              "title": "Page Size"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResponse"
+                },
+                "example": {
+                  "query": "amazon",
+                  "country": "US",
+                  "page": 1,
+                  "total_pages": 113,
+                  "total_results": 562,
+                  "has_more": true,
+                  "businesses": [
+                    {
+                      "id": "46ad346800006400050092d0",
+                      "name": "Amazon",
+                      "domain": "www.amazon.com",
+                      "trustpilot_url": "https://www.trustpilot.com/review/www.amazon.com",
+                      "website_url": "https://www.amazon.com",
+                      "logo_url": null,
+                      "trust_score": 1.5,
+                      "stars": 1.5,
+                      "review_count": 51104,
+                      "country_code": "GB",
+                      "is_verified": true,
+                      "categories": [
+                        {
+                          "id": "book_store",
+                          "name": "Book Store",
+                          "is_primary": true
+                        },
+                        {
+                          "id": "clothing_store",
+                          "name": "Clothing Store",
+                          "is_primary": false
+                        },
+                        {
+                          "id": "shoe_store",
+                          "name": "Shoe Store",
+                          "is_primary": false
+                        },
+                        {
+                          "id": "hobby_store",
+                          "name": "Hobby Store",
+                          "is_primary": false
+                        }
+                      ],
+                      "address": {
+                        "street": null,
+                        "city": null,
+                        "zip_code": null,
+                        "country": "United Kingdom",
+                        "latitude": 54.7023545,
+                        "longitude": -3.2765753
+                      },
+                      "phone": null,
+                      "email": null
+                    },
+                    {
+                      "id": "5f913f73f32f9f00013692a6",
+                      "name": "Amazon",
+                      "domain": "amazon.se",
+                      "trustpilot_url": "https://www.trustpilot.com/review/amazon.se",
+                      "website_url": "https://amazon.se",
+                      "logo_url": null,
+                      "trust_score": 1.9,
+                      "stars": 2,
+                      "review_count": 1627,
+                      "country_code": "SE",
+                      "is_verified": false,
+                      "categories": [
+                        {
+                          "id": "electronics_store",
+                          "name": "Electronics Store",
+                          "is_primary": true
+                        }
+                      ],
+                      "address": {
+                        "street": null,
+                        "city": null,
+                        "zip_code": null,
+                        "country": null,
+                        "latitude": 59.6749712,
+                        "longitude": 14.5208584
+                      },
+                      "phone": null,
+                      "email": null
+                    },
+                    {
+                      "id": "5dcbb19dd3403b00015162cf",
+                      "name": "Amazon",
+                      "domain": "amezon.com",
+                      "trustpilot_url": "https://www.trustpilot.com/review/amezon.com",
+                      "website_url": "https://amezon.com",
+                      "logo_url": null,
+                      "trust_score": 1.9,
+                      "stars": 2,
+                      "review_count": 53,
+                      "country_code": "US",
+                      "is_verified": false,
+                      "categories": [
+                        {
+                          "id": "software_company",
+                          "name": "Software Company",
+                          "is_primary": true
+                        },
+                        {
+                          "id": "e-commerce_solution_provider",
+                          "name": "e-Commerce Solution Provider",
+                          "is_primary": false
+                        },
+                        {
+                          "id": "e_commerce_agency",
+                          "name": "e-Commerce Agency",
+                          "is_primary": false
+                        },
+                        {
+                          "id": "e_commerce_service",
+                          "name": "e-Commerce Service",
+                          "is_primary": false
+                        }
+                      ],
+                      "address": {
+                        "street": "Terry Avenue North 410",
+                        "city": "Seattle",
+                        "zip_code": "98109",
+                        "country": "United States",
+                        "latitude": 47.622298,
+                        "longitude": -122.3365001
+                      },
+                      "phone": null,
+                      "email": null
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/trustpilot/categories": {
+      "get": {
+        "tags": [
+          "Trustpilot"
+        ],
+        "summary": "List categories",
+        "description": "Trustpilot's category tree: 22 top-level categories and their subcategories. 2 credits.",
+        "operationId": "trustpilot_list_categories",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoriesResponse"
+                },
+                "example": {
+                  "categories": [
+                    {
+                      "id": "money_insurance",
+                      "name": "Money & Insurance",
+                      "subcategories": [
+                        {
+                          "id": "accounting_tax",
+                          "name": "Accounting & Tax"
+                        },
+                        {
+                          "id": "banking_money",
+                          "name": "Banking & Money"
+                        },
+                        {
+                          "id": "credit_debt_services",
+                          "name": "Credit & Debt Services"
+                        },
+                        {
+                          "id": "insurance",
+                          "name": "Insurance"
+                        },
+                        {
+                          "id": "investments_wealth",
+                          "name": "Investments & Wealth"
+                        },
+                        {
+                          "id": "real_estate",
+                          "name": "Real Estate"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "shopping_fashion",
+                      "name": "Shopping & Fashion",
+                      "subcategories": [
+                        {
+                          "id": "accessories",
+                          "name": "Accessories"
+                        },
+                        {
+                          "id": "clothing_underwear",
+                          "name": "Clothing & Underwear"
+                        },
+                        {
+                          "id": "clothing_rental_repair",
+                          "name": "Clothing Rental & Repair"
+                        },
+                        {
+                          "id": "costume_wedding",
+                          "name": "Costume & Wedding"
+                        },
+                        {
+                          "id": "jewelry_watches",
+                          "name": "Jewelry & Watches"
+                        },
+                        {
+                          "id": "malls_marketplaces",
+                          "name": "Malls & Marketplaces"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ]
+      }
+    },
+    "/v1/trustpilot/categories/{category_id}": {
+      "get": {
+        "tags": [
+          "Trustpilot"
+        ],
+        "summary": "Get category businesses",
+        "description": "Businesses in a category and country, 20 per page, with their latest reviews. Sort by relevance, review count or latest review; filter by star rating and claimed profiles. 10 credits; empty pages free.",
+        "operationId": "trustpilot_get_category_businesses",
+        "parameters": [
+          {
+            "name": "category_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9_]{1,80}$",
+              "description": "Category id from /categories, e.g. bank, electronics_technology.",
+              "title": "Category Id"
+            },
+            "description": "Category id from /categories, e.g. bank, electronics_technology."
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z]{2}$",
+              "description": "Two-letter country code: the businesses listed are in this country.",
+              "default": "US",
+              "title": "Country"
+            },
+            "description": "Two-letter country code: the businesses listed are in this country."
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "description": "1-based page of 20 businesses.",
+              "default": 1,
+              "title": "Page"
+            },
+            "description": "1-based page of 20 businesses."
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "most_relevant",
+                "reviews_count",
+                "latest_review"
+              ],
+              "type": "string",
+              "default": "most_relevant",
+              "title": "Sort"
+            }
+          },
+          {
+            "name": "min_stars",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "3",
+                    "4",
+                    "4.5"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only businesses whose star rating (TrustScore rounded to half a star) is at least this.",
+              "title": "Min Stars"
+            },
+            "description": "Only businesses whose star rating (TrustScore rounded to half a star) is at least this."
+          },
+          {
+            "name": "claimed",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Only businesses that claimed their profile.",
+              "default": false,
+              "title": "Claimed"
+            },
+            "description": "Only businesses that claimed their profile."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoryResponse"
+                },
+                "example": {
+                  "category": {
+                    "id": "bank",
+                    "name": "Bank",
+                    "parent_id": "banking_money",
+                    "business_count": 1865,
+                    "subcategories": []
+                  },
+                  "country": "GB",
+                  "page": 2,
+                  "total_pages": 5,
+                  "total_results": 95,
+                  "has_more": true,
+                  "businesses": [
+                    {
+                      "id": "69d600d1cafd92bec357375e",
+                      "name": "PayPal UK",
+                      "domain": "paypal.com/uk",
+                      "trustpilot_url": "https://www.trustpilot.com/review/paypal.com/uk",
+                      "website_url": "https://paypal.com/uk/",
+                      "logo_url": "https://s3-eu-west-1.amazonaws.com/tpd/screenshotlogo-domain/69d600d1cafd92bec357375e/198x149.png",
+                      "trust_score": 3.9,
+                      "stars": 4,
+                      "review_count": 8876,
+                      "location": {
+                        "address": null,
+                        "city": null,
+                        "zip_code": null,
+                        "country": "United Kingdom"
+                      },
+                      "phone": null,
+                      "email": null,
+                      "categories": [
+                        {
+                          "id": "e-commerce_solution_provider",
+                          "name": "e-Commerce Solution Provider",
+                          "is_primary": false
+                        },
+                        {
+                          "id": "bank",
+                          "name": "Bank",
+                          "is_primary": false
+                        },
+                        {
+                          "id": "payment_service",
+                          "name": "Payment Service",
+                          "is_primary": true
+                        }
+                      ],
+                      "recent_reviews": [
+                        {
+                          "id": "6b1c29776efff91f44c2ee35",
+                          "rating": 1,
+                          "text": "Wow been PayPal for years booked a hotel with booking.com using PayPal the hotel emailed me direct saying I can't get check in details as\u2026",
+                          "published_at": "2026-12-11T18:48:57.000Z",
+                          "consumer_name": "wayne"
+                        },
+                        {
+                          "id": "6b1c0b9426c8775ceea09e3c",
+                          "rating": 1,
+                          "text": "PayPal knowingly supports fraudulent activity and it's unlikely you'll get your money back. ACCOUNT CLOSED!!!",
+                          "published_at": "2026-12-11T16:41:24.000Z",
+                          "consumer_name": "Mr Bucket"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "5178492e000064000527d4ee",
+                      "name": "thinkmoney",
+                      "domain": "thinkmoney.co.uk",
+                      "trustpilot_url": "https://www.trustpilot.com/review/thinkmoney.co.uk",
+                      "website_url": "https://www.thinkmoney.co.uk/",
+                      "logo_url": "https://s3-eu-west-1.amazonaws.com/tpd/screenshotlogo-domain/5178492e000064000527d4ee/198x149.png",
+                      "trust_score": 4.4,
+                      "stars": 4.5,
+                      "review_count": 8409,
+                      "location": {
+                        "address": "Orange Building, Media City, Salford Quays",
+                        "city": "Salford",
+                        "zip_code": "M50 2HF",
+                        "country": "United Kingdom"
+                      },
+                      "phone": "0161 779 5000",
+                      "email": "research@thinkmoney.co.uk",
+                      "categories": [
+                        {
+                          "id": "bank",
+                          "name": "Bank",
+                          "is_primary": true
+                        }
+                      ],
+                      "recent_reviews": [
+                        {
+                          "id": "6b1bfdbb3f6a3ad4352de0f7",
+                          "rating": 5,
+                          "text": "I spoke to a lovely young man today called Imran he was so kind and helpful it was a pleasure to speak to him ,I am so happy with my\u2026",
+                          "published_at": "2026-12-11T15:42:19.000Z",
+                          "consumer_name": "Lorraine"
+                        },
+                        {
+                          "id": "6b1b62810a3b5eaca6c4924d",
+                          "rating": 5,
+                          "text": "Such an easy account to open considering I don't have a driving licence or passport. They just done a biometric check and then sent a code\u2026",
+                          "published_at": "2026-12-11T04:40:01.000Z",
+                          "consumer_name": "stephen"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key"
+      }
+    },
+    "schemas": {
+      "AISummary": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Text"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "AISummary"
+      },
+      "Address": {
+        "properties": {
+          "street": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Street"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "City"
+          },
+          "zip_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Zip Code"
+          },
+          "country": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Country"
+          },
+          "latitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latitude"
+          },
+          "longitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Longitude"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "title": "Address"
+      },
+      "AppliedFilters": {
+        "properties": {
+          "languages": {
+            "type": "string",
+            "title": "Languages"
+          },
+          "stars": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Stars"
+          },
+          "date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date"
+          },
+          "sort": {
+            "type": "string",
+            "title": "Sort"
+          },
+          "verified": {
+            "type": "boolean",
+            "title": "Verified"
+          },
+          "replies": {
+            "type": "boolean",
+            "title": "Replies"
+          },
+          "search": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Search"
+          },
+          "topics": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Topics"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "languages",
+          "stars",
+          "sort",
+          "verified",
+          "replies",
+          "topics"
+        ],
+        "title": "AppliedFilters"
+      },
+      "Business": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "description": "Trustpilot business unit id."
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "domain": {
+            "type": "string",
+            "title": "Domain",
+            "description": "The name to pass to the other endpoints."
+          },
+          "trustpilot_url": {
+            "type": "string",
+            "title": "Trustpilot Url"
+          },
+          "website_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Website Url"
+          },
+          "logo_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Logo Url"
+          },
+          "trust_score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trust Score",
+            "description": "TrustScore, 1.0-5.0."
+          },
+          "stars": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stars",
+            "description": "Star rating shown, in half stars."
+          },
+          "review_count": {
+            "type": "integer",
+            "title": "Review Count"
+          },
+          "review_count_last_12_months": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Review Count Last 12 Months"
+          },
+          "rating_distribution": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RatingDistribution"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "categories": {
+            "items": {
+              "$ref": "#/components/schemas/Category"
+            },
+            "type": "array",
+            "title": "Categories"
+          },
+          "category_path": {
+            "items": {
+              "$ref": "#/components/schemas/CategoryLevel"
+            },
+            "type": "array",
+            "title": "Category Path",
+            "description": "The primary category's path, top level first."
+          },
+          "country_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Country Code"
+          },
+          "is_claimed": {
+            "type": "boolean",
+            "title": "Is Claimed"
+          },
+          "claimed_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Claimed At"
+          },
+          "is_closed": {
+            "type": "boolean",
+            "title": "Is Closed"
+          },
+          "is_temporarily_closed": {
+            "type": "boolean",
+            "title": "Is Temporarily Closed"
+          },
+          "is_collecting_reviews": {
+            "type": "boolean",
+            "title": "Is Collecting Reviews"
+          },
+          "verification": {
+            "$ref": "#/components/schemas/Verification"
+          },
+          "reply_behavior": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ReplyBehavior"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "contact": {
+            "$ref": "#/components/schemas/Contact"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "domain",
+          "trustpilot_url",
+          "review_count",
+          "categories",
+          "category_path",
+          "is_claimed",
+          "is_closed",
+          "is_temporarily_closed",
+          "is_collecting_reviews",
+          "verification",
+          "contact"
+        ],
+        "title": "Business"
+      },
+      "BusinessRef": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "domain": {
+            "type": "string",
+            "title": "Domain"
+          },
+          "trustpilot_url": {
+            "type": "string",
+            "title": "Trustpilot Url"
+          },
+          "trust_score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trust Score"
+          },
+          "stars": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stars"
+          },
+          "review_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Review Count"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "domain",
+          "trustpilot_url"
+        ],
+        "title": "BusinessRef"
+      },
+      "BusinessResponse": {
+        "properties": {
+          "business": {
+            "$ref": "#/components/schemas/Business"
+          },
+          "ai_summary": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AISummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "topics": {
+            "items": {
+              "$ref": "#/components/schemas/Topic"
+            },
+            "type": "array",
+            "title": "Topics"
+          },
+          "review_languages": {
+            "items": {
+              "$ref": "#/components/schemas/Language"
+            },
+            "type": "array",
+            "title": "Review Languages"
+          },
+          "similar_businesses": {
+            "items": {
+              "$ref": "#/components/schemas/SimilarBusiness"
+            },
+            "type": "array",
+            "title": "Similar Businesses"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "business",
+          "topics",
+          "review_languages",
+          "similar_businesses"
+        ],
+        "title": "BusinessResponse"
+      },
+      "CategoriesResponse": {
+        "properties": {
+          "categories": {
+            "items": {
+              "$ref": "#/components/schemas/CategoryNode"
+            },
+            "type": "array",
+            "title": "Categories"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "categories"
+        ],
+        "title": "CategoriesResponse"
+      },
+      "Category": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "is_primary": {
+            "type": "boolean",
+            "title": "Is Primary"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "is_primary"
+        ],
+        "title": "Category"
+      },
+      "CategoryBusiness": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "domain": {
+            "type": "string",
+            "title": "Domain"
+          },
+          "trustpilot_url": {
+            "type": "string",
+            "title": "Trustpilot Url"
+          },
+          "website_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Website Url"
+          },
+          "logo_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Logo Url"
+          },
+          "trust_score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trust Score"
+          },
+          "stars": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stars"
+          },
+          "review_count": {
+            "type": "integer",
+            "title": "Review Count"
+          },
+          "location": {
+            "$ref": "#/components/schemas/Location"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          },
+          "email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email"
+          },
+          "categories": {
+            "items": {
+              "$ref": "#/components/schemas/Category"
+            },
+            "type": "array",
+            "title": "Categories"
+          },
+          "recent_reviews": {
+            "items": {
+              "$ref": "#/components/schemas/RecentReview"
+            },
+            "type": "array",
+            "title": "Recent Reviews"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "domain",
+          "trustpilot_url",
+          "review_count",
+          "location",
+          "categories",
+          "recent_reviews"
+        ],
+        "title": "CategoryBusiness"
+      },
+      "CategoryInfo": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "parent_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Id"
+          },
+          "business_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Business Count"
+          },
+          "subcategories": {
+            "items": {
+              "$ref": "#/components/schemas/CategoryLevel"
+            },
+            "type": "array",
+            "title": "Subcategories"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "subcategories"
+        ],
+        "title": "CategoryInfo"
+      },
+      "CategoryLevel": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "CategoryLevel"
+      },
+      "CategoryNode": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "subcategories": {
+            "items": {
+              "$ref": "#/components/schemas/CategoryLevel"
+            },
+            "type": "array",
+            "title": "Subcategories"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "subcategories"
+        ],
+        "title": "CategoryNode"
+      },
+      "CategoryResponse": {
+        "properties": {
+          "category": {
+            "$ref": "#/components/schemas/CategoryInfo"
+          },
+          "country": {
+            "type": "string",
+            "title": "Country"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "total_pages": {
+            "type": "integer",
+            "title": "Total Pages"
+          },
+          "total_results": {
+            "type": "integer",
+            "title": "Total Results"
+          },
+          "has_more": {
+            "type": "boolean",
+            "title": "Has More"
+          },
+          "businesses": {
+            "items": {
+              "$ref": "#/components/schemas/CategoryBusiness"
+            },
+            "type": "array",
+            "title": "Businesses"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "category",
+          "country",
+          "page",
+          "total_pages",
+          "total_results",
+          "has_more",
+          "businesses"
+        ],
+        "title": "CategoryResponse"
+      },
+      "Consumer": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "country_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Country Code"
+          },
+          "review_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Review Count"
+          },
+          "image_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image Url"
+          },
+          "is_verified": {
+            "type": "boolean",
+            "title": "Is Verified"
+          },
+          "profile_url": {
+            "type": "string",
+            "title": "Profile Url"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "is_verified",
+          "profile_url"
+        ],
+        "title": "Consumer"
+      },
+      "Contact": {
+        "properties": {
+          "email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          },
+          "address": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Address"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "City"
+          },
+          "zip_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Zip Code"
+          },
+          "country": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Country"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "title": "Contact"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Language": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "review_count": {
+            "type": "integer",
+            "title": "Review Count"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "code",
+          "name",
+          "review_count"
+        ],
+        "title": "Language"
+      },
+      "Location": {
+        "properties": {
+          "address": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Address"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "City"
+          },
+          "zip_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Zip Code"
+          },
+          "country": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Country"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "title": "Location"
+      },
+      "RatingDistribution": {
+        "properties": {
+          "one": {
+            "type": "integer",
+            "title": "One"
+          },
+          "two": {
+            "type": "integer",
+            "title": "Two"
+          },
+          "three": {
+            "type": "integer",
+            "title": "Three"
+          },
+          "four": {
+            "type": "integer",
+            "title": "Four"
+          },
+          "five": {
+            "type": "integer",
+            "title": "Five"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "one",
+          "two",
+          "three",
+          "four",
+          "five"
+        ],
+        "title": "RatingDistribution"
+      },
+      "RecentReview": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "rating": {
+            "type": "integer",
+            "title": "Rating"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "published_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Published At"
+          },
+          "consumer_name": {
+            "type": "string",
+            "title": "Consumer Name"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "rating",
+          "text",
+          "consumer_name"
+        ],
+        "title": "RecentReview"
+      },
+      "Reply": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "published_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Published At"
+          },
+          "updated_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updated At"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "Reply"
+      },
+      "ReplyBehavior": {
+        "properties": {
+          "reply_percentage": {
+            "type": "number",
+            "title": "Reply Percentage",
+            "description": "Share of negative reviews replied to, 0-100."
+          },
+          "average_days_to_reply": {
+            "type": "number",
+            "title": "Average Days To Reply"
+          },
+          "negative_reviews_count": {
+            "type": "integer",
+            "title": "Negative Reviews Count"
+          },
+          "negative_reviews_with_replies_count": {
+            "type": "integer",
+            "title": "Negative Reviews With Replies Count"
+          },
+          "last_reply_to_negative_review_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Reply To Negative Review At"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "reply_percentage",
+          "average_days_to_reply",
+          "negative_reviews_count",
+          "negative_reviews_with_replies_count"
+        ],
+        "title": "ReplyBehavior"
+      },
+      "Review": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "rating": {
+            "type": "integer",
+            "maximum": 5.0,
+            "minimum": 1.0,
+            "title": "Rating"
+          },
+          "language": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Language"
+          },
+          "published_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Published At"
+          },
+          "experienced_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Experienced At",
+            "description": "Date of the experience."
+          },
+          "updated_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updated At"
+          },
+          "likes": {
+            "type": "integer",
+            "title": "Likes"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source",
+            "description": "How the review was collected, e.g. Organic, Invitation."
+          },
+          "is_verified": {
+            "type": "boolean",
+            "title": "Is Verified"
+          },
+          "verification_level": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verification Level"
+          },
+          "verification_source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verification Source"
+          },
+          "consumer": {
+            "$ref": "#/components/schemas/Consumer"
+          },
+          "reply": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Reply"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The business's public reply."
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "url",
+          "text",
+          "rating",
+          "likes",
+          "is_verified",
+          "consumer"
+        ],
+        "title": "Review"
+      },
+      "ReviewResponse": {
+        "properties": {
+          "business": {
+            "$ref": "#/components/schemas/BusinessRef"
+          },
+          "review": {
+            "$ref": "#/components/schemas/Review"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "business",
+          "review"
+        ],
+        "title": "ReviewResponse"
+      },
+      "ReviewsResponse": {
+        "properties": {
+          "business": {
+            "$ref": "#/components/schemas/BusinessRef"
+          },
+          "reviews": {
+            "items": {
+              "$ref": "#/components/schemas/Review"
+            },
+            "type": "array",
+            "title": "Reviews"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "total_pages": {
+            "type": "integer",
+            "title": "Total Pages",
+            "description": "Pages reachable, at most 10."
+          },
+          "total_reviews": {
+            "type": "integer",
+            "title": "Total Reviews",
+            "description": "Reviews matching the filters."
+          },
+          "has_more": {
+            "type": "boolean",
+            "title": "Has More"
+          },
+          "filters": {
+            "$ref": "#/components/schemas/AppliedFilters",
+            "description": "The filters Trustpilot applied."
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "business",
+          "reviews",
+          "page",
+          "total_pages",
+          "total_reviews",
+          "has_more",
+          "filters"
+        ],
+        "title": "ReviewsResponse"
+      },
+      "SearchBusiness": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "domain": {
+            "type": "string",
+            "title": "Domain"
+          },
+          "trustpilot_url": {
+            "type": "string",
+            "title": "Trustpilot Url"
+          },
+          "website_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Website Url"
+          },
+          "logo_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Logo Url"
+          },
+          "trust_score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trust Score"
+          },
+          "stars": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stars"
+          },
+          "review_count": {
+            "type": "integer",
+            "title": "Review Count"
+          },
+          "country_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Country Code"
+          },
+          "is_verified": {
+            "type": "boolean",
+            "title": "Is Verified"
+          },
+          "categories": {
+            "items": {
+              "$ref": "#/components/schemas/Category"
+            },
+            "type": "array",
+            "title": "Categories"
+          },
+          "address": {
+            "$ref": "#/components/schemas/Address"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          },
+          "email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "domain",
+          "trustpilot_url",
+          "review_count",
+          "is_verified",
+          "categories",
+          "address"
+        ],
+        "title": "SearchBusiness"
+      },
+      "SearchResponse": {
+        "properties": {
+          "query": {
+            "type": "string",
+            "title": "Query"
+          },
+          "country": {
+            "type": "string",
+            "title": "Country"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "total_pages": {
+            "type": "integer",
+            "title": "Total Pages"
+          },
+          "total_results": {
+            "type": "integer",
+            "title": "Total Results"
+          },
+          "has_more": {
+            "type": "boolean",
+            "title": "Has More"
+          },
+          "businesses": {
+            "items": {
+              "$ref": "#/components/schemas/SearchBusiness"
+            },
+            "type": "array",
+            "title": "Businesses"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "query",
+          "country",
+          "page",
+          "total_pages",
+          "total_results",
+          "has_more",
+          "businesses"
+        ],
+        "title": "SearchResponse"
+      },
+      "SimilarBusiness": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "domain": {
+            "type": "string",
+            "title": "Domain"
+          },
+          "logo_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Logo Url"
+          },
+          "trust_score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trust Score"
+          },
+          "stars": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stars"
+          },
+          "review_count": {
+            "type": "integer",
+            "title": "Review Count"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "domain",
+          "review_count"
+        ],
+        "title": "SimilarBusiness"
+      },
+      "Topic": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "description": "Pass to the reviews endpoint's topics filter."
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "summary"
+        ],
+        "title": "Topic"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "Verification": {
+        "properties": {
+          "verified_user_identity": {
+            "type": "boolean",
+            "title": "Verified User Identity"
+          },
+          "verified_payment_method": {
+            "type": "boolean",
+            "title": "Verified Payment Method"
+          },
+          "verified_by_google": {
+            "type": "boolean",
+            "title": "Verified By Google"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "verified_user_identity",
+          "verified_payment_method",
+          "verified_by_google"
+        ],
+        "title": "Verification"
+      }
+    }
+  }
+}

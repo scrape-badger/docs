@@ -1,0 +1,29 @@
+---
+title: "Search businesses"
+openapi: "GET /v1/trustpilot/search"
+description: "Businesses on Trustpilot matching a name or website, with TrustScore, review count, categories and address."
+---
+
+Each request costs **5 credits**. A search with no results is free.
+
+`query` is a business name or website (1 to 100 characters). `country` is a two-letter country code
+(default `US`); businesses from that country rank first. `page` is 1 to 100 and `page_size` is 1 to
+50 (default 20).
+
+```bash
+curl -G "https://scrapebadger.com/v1/trustpilot/search" \
+  -H "X-API-Key: YOUR_API_KEY" \
+  --data-urlencode "query=amazon" \
+  --data-urlencode "page_size=5"
+```
+
+## Response
+
+`query`, `country`, `page`, `total_pages`, `total_results`, `has_more` and `businesses`. Each business
+has `id`, `name`, `domain`, `trustpilot_url`, `website_url`, `logo_url`, `trust_score`, `stars`,
+`review_count`, `country_code`, `is_verified`, `categories` (`id`, `name`, `is_primary`), `address`
+(`street`, `city`, `zip_code`, `country`, `latitude`, `longitude`), `phone` and `email`. Fields
+Trustpilot does not show are `null`.
+
+Pass a result's `domain` to [Get business](/api-reference/endpoint/trustpilot/get-business) and
+[Get business reviews](/api-reference/endpoint/trustpilot/get-business-reviews).
