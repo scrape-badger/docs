@@ -55,11 +55,9 @@ Google hides a result's URL behind a redirect link
 (`https://www.google.com/goto?url=...`). It also paces how fast the links of a
 result page can be followed: a few at once, the rest over about a minute, and
 every link once the result page is about 160 seconds old. A search answers
-within seconds and does not wait for that.
-
-Today a search returns the real URL for the first few results of a
-result page, usually one to three. Each other `organic_results` item has a `link` that is still a
-Google redirect, and two more fields:
+within seconds, so it returns the real URL for most results but not always for
+every one. A result whose URL is not known in time keeps the Google redirect in
+`link` and has two more fields:
 
 | Field | Type | Meaning |
 |---|---|---|
