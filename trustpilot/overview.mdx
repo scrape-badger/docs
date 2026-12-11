@@ -93,7 +93,8 @@ curl "https://scrapebadger.com/v1/trustpilot/businesses/paypal.com/uk/reviews" \
   -H "X-API-Key: YOUR_API_KEY"
 ```
 
-A Trustpilot review page URL also works. If you only know the business's name,
+A Trustpilot review page address also works, written without `https://`, such as
+`www.trustpilot.com/review/www.amazon.com`. If you only know the business's name,
 [search](/api-reference/endpoint/trustpilot/search-businesses) for it and use `domain` from the result.
 If Trustpilot has moved a business to another name, the API follows Trustpilot to it; use
 `business.domain` from the response in later calls.

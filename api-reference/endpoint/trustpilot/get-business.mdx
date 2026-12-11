@@ -8,7 +8,7 @@ Each request costs **10 credits**. An unknown business returns `404` and is not 
 
 `domain` is the name in the business's Trustpilot address, `trustpilot.com/review/<domain>`: for
 example `www.amazon.com`, `vinted.co.uk`, or `paypal.com/uk` for a business listed under a path.
-A Trustpilot review page URL also works. See [Name a business](/trustpilot/overview#name-a-business).
+A Trustpilot review page address also works, written without `https://`, such as `www.trustpilot.com/review/www.amazon.com`. See [Name a business](/trustpilot/overview#name-a-business).
 
 ```bash
 curl "https://scrapebadger.com/v1/trustpilot/businesses/www.amazon.com" \
