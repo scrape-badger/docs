@@ -41,9 +41,6 @@ courses, and a geo/company typeahead for resolving filter ids.
   location, about, detailed experience and education, languages and awards,
   volunteering, recommendations, instructor courses, recent posts and articles,
   by vanity `public_id`.
-- **Full profiles** — a separately labelled `/full` tier with
-  paginated position groups, skills, certifications, honors, publications,
-  projects, courses, organizations, patents and test scores.
 - **Posts & articles** — a public post or Pulse article with author, body,
   reactions and top-level comments.
 - **LinkedIn Learning** — a course's title, description, provider, workload,
@@ -54,12 +51,11 @@ courses, and a geo/company typeahead for resolving filter ids.
 ## Honesty caveat
 
 <Warning>
-  Except for the separately labelled `/full` tier, these endpoints read
-  LinkedIn's **public, logged-out** surface. Public profiles include only the
-  fields LinkedIn exposes to signed-out visitors, which vary by profile and
-  response variant. People search, employee search, contact info and connection
-  graphs remain out of scope. The `/full` route returns more detail, limited
-  to what LinkedIn shows people outside the member's own network.
+  These endpoints read LinkedIn's **public, logged-out** surface only:
+  ScrapeBadger serves public LinkedIn data, never data behind a LinkedIn
+  sign-in. Public profiles include only the fields LinkedIn exposes to
+  signed-out visitors, which vary by profile and response variant. People
+  search, employee search, contact info and connection graphs are out of scope.
 </Warning>
 
 ## Coverage
@@ -83,7 +79,6 @@ courses, and a geo/company typeahead for resolving filter ids.
 | Get company | `GET /v1/linkedin/companies/{universal_name}` | 9 |
 | Get school | `GET /v1/linkedin/schools/{universal_name}` | 9 |
 | Get profile | `GET /v1/linkedin/profiles/{public_id}` | 12 |
-| Get full profile | `GET /v1/linkedin/profiles/{public_id}/full` | 16 |
 | Get post | `GET /v1/linkedin/posts/{post_slug}` | 8 |
 | Get article | `GET /v1/linkedin/articles/{article_slug}` | 8 |
 | Get course | `GET /v1/linkedin/learning/{course_slug}` | 8 |
