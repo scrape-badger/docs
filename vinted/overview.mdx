@@ -1,12 +1,12 @@
 ---
 title: "Vinted Scraper API — Overview"
-description: "Search Vinted by text or photo, inspect listings and sellers, compare sold prices, and explore reference data."
+description: "Search Vinted by text or photo, inspect listings and sellers, compare asking prices, and explore reference data."
 ---
 
 import AsyncRequests from "/snippets/async-requests.mdx";
 
 Search Vinted listings by **text or image**, inspect items and sellers, and compare
-sold listings and suggested prices. ScrapeBadger handles mobile authentication and
+asking prices across active listings. ScrapeBadger handles mobile authentication and
 market routing. You need a ScrapeBadger API key; no Vinted account is required.
 
 <CardGroup cols={3}>
@@ -16,8 +16,8 @@ market routing. You need a ScrapeBadger API key; no Vinted account is required.
   <Card title="Text search" icon="magnifying-glass" href="/api-reference/endpoint/vinted/search-items">
     Filter listings by category, brand, price, size, material, color and condition.
   </Card>
-  <Card title="64 read operations" icon="list" href="/vinted/mobile-api">
-    Explore sold comparables, suggested prices, seller feedback and reference data.
+  <Card title="61 read operations" icon="list" href="/vinted/mobile-api">
+    Explore seller feedback and reference data.
   </Card>
 </CardGroup>
 
@@ -31,17 +31,16 @@ endpoints by what they do.
 | Search | 2 | Search active listings by text or image |
 | Items | 8 | Inspect listing details, photos, related items and item metadata |
 | Sellers | 11 | Read profiles, wardrobes, feedback and seller relationships |
-| Reference | 22 | Discover markets, brands, categories, colors, conditions and filters |
+| Reference | 21 | Discover markets, brands, categories, colors, conditions and filters |
 | Discovery | 9 | Explore catalog results, navigation and discovery feeds |
 | Shipping | 3 | Read shipping reference information |
 | Help | 5 | Read help content and articles |
 | Configuration | 11 | Read public application and market configuration |
-| Pricing | 2 | Query sold comparables and suggested prices |
 
-The 73 entries include the normalized endpoints and 64 discoverable read
+The 70 entries include the normalized endpoints and 61 discoverable read
 operations. [Get the operation catalog](/api-reference/endpoint/vinted/mobile-operations)
 for current names, required parameters and runnable examples. Image search is a
-separate endpoint, not one of those 64 read operations.
+separate endpoint, not one of those 61 read operations.
 
 <Card title="Code examples on GitHub" icon="github" href="https://github.com/scrape-badger/vinted-scraper">
   Runnable Python, Node.js and cURL examples for the Vinted endpoints, with real output samples, in scrape-badger/vinted-scraper.
@@ -62,11 +61,11 @@ curl 'https://scrapebadger.com/v1/vinted/search_by_image' \
   -d '{"image_url":"https://example.com/photo.jpg","market":"nl","per_page":10}'
 ```
 
-```bash Sold comparables
-curl 'https://scrapebadger.com/v1/vinted/mobile/sold-comparables' \
+```bash Seller profile
+curl 'https://scrapebadger.com/v1/vinted/mobile/user-profile' \
   -H 'X-API-Key: YOUR_API_KEY' \
   -H 'Content-Type: application/json' \
-  -d '{"market":"fr","parameters":{"catalog_id":"1242","brand_id":"53","status_id":"2"}}'
+  -d '{"market":"fr","parameters":{"id":94118559}}'
 ```
 </CodeGroup>
 
@@ -113,8 +112,7 @@ by item ID because listings can change while you paginate.
   is a display label; do not treat it as a reliable brand ID.
 - Image search items carry a `similarity_score` when Vinted ranks the call, and null
   when it does not; see [Image search](/vinted/image-search).
-- Sold comparables are a sample of sold listings, not exhaustive history. Their
-  displayed prices are not guaranteed final negotiated sale prices.
+- Listing prices are asking prices. Final sale prices are unavailable.
 
 ## Pricing
 

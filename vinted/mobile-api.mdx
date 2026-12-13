@@ -1,14 +1,14 @@
 ---
 title: "Vinted mobile data"
-description: "Read listings, seller reviews, sold comparables, prices, categories, shipping references and help data through 63 public operations."
+description: "Read listings, seller reviews, categories, shipping references and help data through 61 public operations."
 ---
 
 The Vinted API now uses mobile JSON requests for search, item details, seller
 profiles, wardrobes, brands, colors and conditions. You do not need a Vinted account.
 The existing endpoints keep their response envelopes and pricing.
 
-For the wider data set, use **63 public read operations**. These include sold
-comparables, suggested prices, reviews, followers, related listings, category trees,
+For the wider data set, use **61 public read operations**. These include
+reviews, followers, related listings, category trees,
 homepage feeds, package sizes, and help articles.
 
 ## Discover operations
@@ -38,13 +38,13 @@ All operation calls use `POST /v1/vinted/mobile/{operation}` with a JSON body:
 }
 ```
 
-For example, retrieve comparable sold listings:
+This example retrieves a seller profile.
 
 ```bash
-curl 'https://scrapebadger.com/v1/vinted/mobile/sold-comparables' \
+curl 'https://scrapebadger.com/v1/vinted/mobile/user-profile' \
   -H 'X-API-Key: YOUR_API_KEY' \
   -H 'Content-Type: application/json' \
-  -d '{"market":"fr","parameters":{"catalog_id":"1242","brand_id":"53","status_id":"2"}}'
+  -d '{"market":"fr","parameters":{"id":94118559}}'
 ```
 
 The response contains `operation`, `market`, and Vinted's own JSON in `data`.
@@ -53,9 +53,9 @@ collection can be a valid result; the operation description identifies inputs
 that returned empty or limited data during validation.
 
 <Note>
-  Sold comparables are a sample of similar sold listings, not an exhaustive sales
-  history. Their prices are not guaranteed final negotiated settlement prices.
-  The `price-suggestions` operation returns Vinted's suggested price and range.
+  The two pricing operations have been retired. Requests for `price-suggestions`
+  or `sold-comparables` return HTTP 404 and cost no credits. For asking prices
+  on active listings, use `catalog-search`.
 </Note>
 
 ## CLI and MCP
@@ -64,8 +64,8 @@ CLI version 0.14.0 or later:
 
 ```bash
 scrapebadger vinted mobile-operations
-scrapebadger vinted mobile sold-comparables --market fr \
-  --params '{"catalog_id":"1242","brand_id":"53","status_id":"2"}'
+scrapebadger vinted mobile user-profile --market fr \
+  --params '{"id":94118559}'
 scrapebadger vinted mobile user-feedback --market pl \
   --params '{"user_id":94118559,"per_page":3}'
 ```
@@ -234,7 +234,7 @@ Since 17 November 2026 Vinted shows full item details only to signed-in users. `
 | `languages` | None | `languages`, `country` |
 | `recommended-locale` | None | `recommended_locale`, `recommended_iso_locale` |
 
-Eleven item-upload operations are retired: since 27 November 2026 Vinted serves its item-upload family only to a signed-in seller. They are `upload-categories`, `upload-category-search`, `upload-brands`, `book-isbn`, `book-isbn-validate`, `upload-configuration`, `upload-models`, `upload-model-search`, `upload-banners`, `upload-attributes` and `upload-attribute-search`, and a call to one of them now answers `404` like any unknown operation. For brand search, use `brands`; for the category tree, use `categories`. `colors` and `sold-comparables` are unaffected.
+Eleven item-upload operations are retired: since 27 November 2026 Vinted serves its item-upload family only to a signed-in seller. They are `upload-categories`, `upload-category-search`, `upload-brands`, `book-isbn`, `book-isbn-validate`, `upload-configuration`, `upload-models`, `upload-model-search`, `upload-banners`, `upload-attributes` and `upload-attribute-search`, and a call to one of them now answers `404` like any unknown operation. For brand search, use `brands`; for the category tree, use `categories`. `colors` remains available.
 
 `catalog-banners` is retired too: on 1 December 2026 Vinted removed the path behind it, and it had returned no banners before that. A call to it now answers `404` like any unknown operation. Use `banners` or `info-banners`.
 
@@ -274,14 +274,6 @@ Eleven item-upload operations are retired: since 27 November 2026 Vinted serves 
 | `banners` | None | `banners` |
 | `info-banners` | None | `info_banners` |
 
-### Pricing
-
-| Operation | Required parameters | Result |
-|---|---|---|
-| `price-suggestions` | `catalog_id`, `brand_id`, `status_id` | `price_suggestion`, `similar_sold_items_present` |
-| `sold-comparables` | `catalog_id`, `brand_id`, `status_id` | `items` |
-
-
 ## Python and Node SDKs
 
 Use SDK version 0.46.0 or newer. Python takes a `payload` keyword; Node takes the JSON body as its second argument.
@@ -294,8 +286,8 @@ async def main():
     async with ScrapeBadger(api_key="YOUR_API_KEY") as client:
         operations = await client.vinted.list_public_vinted_mobile_operations()
         result = await client.vinted.read_vinted_mobile_data(
-            "sold-comparables",
-            payload={"market": "fr", "parameters": {"catalog_id": "1242", "brand_id": "53", "status_id": "2"}},
+            "user-profile",
+            payload={"market": "fr", "parameters": {"id": 94118559}},
         )
         print(result)
 
@@ -307,9 +299,9 @@ import { ScrapeBadger } from "scrapebadger";
 
 const client = new ScrapeBadger({ apiKey: "YOUR_API_KEY" });
 const operations = await client.vinted.listPublicVintedMobileOperations();
-const result = await client.vinted.readVintedMobileData("sold-comparables", {
+const result = await client.vinted.readVintedMobileData("user-profile", {
   market: "fr",
-  parameters: { catalog_id: "1242", brand_id: "53", status_id: "2" },
+  parameters: { id: 94118559 },
 });
 console.log(result);
 ```
