@@ -2658,6 +2658,247 @@
             "type": "object",
             "title": "Parameters"
           },
+          "offer_status": {
+            "type": "string",
+            "title": "Offer Status",
+            "default": ""
+          },
+          "original_title": {
+            "type": "string",
+            "title": "Original Title",
+            "default": ""
+          },
+          "buy_now": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Buy Now"
+          },
+          "buyer_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Buyer Count"
+          },
+          "offer_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Offer Count"
+          },
+          "product_offers_url": {
+            "type": "string",
+            "title": "Product Offers Url",
+            "default": ""
+          },
+          "dispatch_country": {
+            "type": "string",
+            "title": "Dispatch Country",
+            "default": ""
+          },
+          "dispatch_country_name": {
+            "type": "string",
+            "title": "Dispatch Country Name",
+            "default": ""
+          },
+          "foreign_dispatch": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Foreign Dispatch"
+          },
+          "handling_time_label": {
+            "type": "string",
+            "title": "Handling Time Label",
+            "default": ""
+          },
+          "cheapest_delivery_price": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cheapest Delivery Price"
+          },
+          "price_with_delivery_label": {
+            "type": "string",
+            "title": "Price With Delivery Label",
+            "default": ""
+          },
+          "warranty_period_label": {
+            "type": "string",
+            "title": "Warranty Period Label",
+            "default": ""
+          },
+          "warranty_type_label": {
+            "type": "string",
+            "title": "Warranty Type Label",
+            "default": ""
+          },
+          "implied_warranty_period_label": {
+            "type": "string",
+            "title": "Implied Warranty Period Label",
+            "default": ""
+          },
+          "business_implied_warranty_period_label": {
+            "type": "string",
+            "title": "Business Implied Warranty Period Label",
+            "default": ""
+          },
+          "withdrawal_period_label": {
+            "type": "string",
+            "title": "Withdrawal Period Label",
+            "default": ""
+          },
+          "return_cost_label": {
+            "type": "string",
+            "title": "Return Cost Label",
+            "default": ""
+          },
+          "seller_company_verified": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seller Company Verified"
+          },
+          "seller_positive_count_last_year": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seller Positive Count Last Year"
+          },
+          "seller_negative_count_last_year": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seller Negative Count Last Year"
+          },
+          "seller_positive_percent_last_year": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seller Positive Percent Last Year"
+          },
+          "seller_negative_percent_last_year": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seller Negative Percent Last Year"
+          },
+          "started_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Started At"
+          },
+          "started_utc": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Started Utc"
+          },
+          "ending_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ending At"
+          },
+          "ending_utc": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ending Utc"
+          },
+          "ended_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ended At"
+          },
+          "ended_utc": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ended Utc"
+          },
           "product_name": {
             "type": "string",
             "title": "Product Name",
@@ -3715,6 +3956,58 @@
       },
       "AllegroRating": {
         "properties": {
+          "translated_comment": {
+            "type": "string",
+            "title": "Translated Comment",
+            "default": ""
+          },
+          "translation_language": {
+            "type": "string",
+            "title": "Translation Language",
+            "default": ""
+          },
+          "seller_reply": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AllegroSellerReply"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "edited_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Edited At"
+          },
+          "edited_utc": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Edited Utc"
+          },
+          "exclusion_code": {
+            "type": "string",
+            "title": "Exclusion Code",
+            "default": ""
+          },
+          "exclusion_description": {
+            "type": "string",
+            "title": "Exclusion Description",
+            "default": ""
+          },
           "id": {
             "type": "string",
             "title": "Id"
@@ -4531,6 +4824,58 @@
           "url"
         ],
         "title": "AllegroRepresentativeOffer"
+      },
+      "AllegroSellerReply": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "language": {
+            "type": "string",
+            "title": "Language"
+          },
+          "translated_text": {
+            "type": "string",
+            "title": "Translated Text"
+          },
+          "translation_language": {
+            "type": "string",
+            "title": "Translation Language"
+          },
+          "created_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created At"
+          },
+          "created_utc": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created Utc"
+          }
+        },
+        "type": "object",
+        "required": [
+          "text",
+          "language",
+          "translated_text",
+          "translation_language",
+          "created_at",
+          "created_utc"
+        ],
+        "title": "AllegroSellerReply"
       }
     }
   },
