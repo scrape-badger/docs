@@ -1,0 +1,17 @@
+---
+title: "List seller ratings"
+openapi: "GET /v1/allegro/sellers/{seller_id}/ratings"
+description: "Read seller feedback by numeric seller ID, including comments, reasons and rated offers."
+---
+
+The seller history can include purchases from several storefronts. The `market` selects the display language. A rated offer can link to the original storefront where the sale occurred.
+
+Set `recommend=false` for negative feedback or `recommend=true` for positive feedback. Original comments and seller replies are kept separate from their translations. A missing `seller_reply` is null. Edited ratings can include `edited_at`, and excluded ratings can include an exclusion code and explanation.
+
+Pass a page from 1 to 100. Follow `next_page` for more results.
+
+A successful response costs **5 credits**. Errors and empty lists are free.
+
+```bash
+curl "https://scrapebadger.com/v1/allegro/sellers/94972268/ratings" -H "X-API-Key: $SCRAPEBADGER_API_KEY"
+```

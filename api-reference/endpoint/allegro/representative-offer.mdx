@@ -1,0 +1,13 @@
+---
+title: "Get representative offer"
+openapi: "GET /v1/allegro/products/{product_id}/representative-offer"
+description: "Resolve the representative offer ID and URL for a product UUID and market."
+---
+
+Use a product UUID from search. The response includes the selected `offer_id` and its local `url`. The selection depends on the shipping destination and may change over time.
+
+A successful response costs **5 credits**. When no offer is selected, the endpoint returns HTTP 404 at no charge.
+
+```bash
+curl "https://scrapebadger.com/v1/allegro/products/3a7c61de-9af0-4d0d-b4b3-17c21650e362/representative-offer" -H "X-API-Key: $SCRAPEBADGER_API_KEY"
+```
