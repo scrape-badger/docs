@@ -1,0 +1,25 @@
+---
+title: "Allegro API"
+description: "Compare offers, prices, delivery costs and seller feedback on Allegro."
+---
+
+Use your API key with the `allegro` scope. Start with [Search offers](/api-reference/endpoint/allegro/search).
+Each row identifies an offer by `offer_id`. Use that number for details and the review sample.
+For competing offers, copy the full product slug from an Allegro product URL, including its UUID.
+For Polish product reviews pass just the UUID in `product_id`. Use the seller login to list inventory
+and the numeric seller ID for ratings.
+
+## Markets and prices
+
+Set `market` to `pl` (default, PLN), `cz` (CZK), `sk` (EUR) or `hu` (HUF).
+Suggestions, paginated product reviews, seller summaries and seller ratings are Polish feeds and take no market parameter.
+Amounts are decimal strings in local currency. Missing shipping costs do not imply free shipping.
+Search results include sponsored and promoted offers. Use the flags to separate them from organic rows.
+
+## Pagination and billing
+
+Start with `page=1` and follow `next_page` until it is null or you reach 100.
+Allegro may group offers by product, so the total can exceed the number of visible rows.
+Offer details cost 10 credits, suggestions cost 2 and all other operations cost 5 per successful nonempty response.
+Errors and empty lists are free. Check `X-Credits-Used` for the actual charge.
+See [pricing](https://scrapebadger.com/pricing) for current rates.

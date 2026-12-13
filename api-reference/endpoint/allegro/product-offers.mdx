@@ -1,0 +1,13 @@
+---
+title: "Get product offers"
+openapi: "GET /v1/allegro/products/{product}/offers"
+description: "Compare competing offers using the complete product slug ending in its UUID."
+---
+
+Pass a page from 1 to 100. Follow `next_page` for more results. Use `min_price` and `max_price` in local currency with a decimal point. Sort by `relevance`, `price_asc`, `price_desc`, `newest` or `popularity`.
+
+A successful response costs **5 credits**. Errors and empty lists are free.
+
+```bash
+curl "https://scrapebadger.com/v1/allegro/products/bosch-filtr-oleju-opel-astra-j-1-3-cdti-2-0-cdti-insignia-a-2-0-cdti-3a7c61de-9af0-4d0d-b4b3-17c21650e362/offers" -H "X-API-Key: $SCRAPEBADGER_API_KEY"
+```

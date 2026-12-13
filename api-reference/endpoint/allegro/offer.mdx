@@ -1,0 +1,13 @@
+---
+title: "Get offer"
+openapi: "GET /v1/allegro/offers/{offer_id}"
+description: "Look up a numeric offer ID for specifications, stock, price, images and seller information."
+---
+
+
+
+A successful response costs **10 credits**. Errors and empty lists are free.
+
+```bash
+curl "https://scrapebadger.com/v1/allegro/offers/18553287646" -H "X-API-Key: $SCRAPEBADGER_API_KEY"
+```

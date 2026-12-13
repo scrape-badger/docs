@@ -1,0 +1,13 @@
+---
+title: "List seller ratings"
+openapi: "GET /v1/allegro/sellers/{seller_id}/ratings"
+description: "Read Polish seller feedback by numeric seller ID, including comments, reasons and rated offers."
+---
+
+Pass a page from 1 to 100. Follow `next_page` for more results.
+
+A successful response costs **5 credits**. Errors and empty lists are free.
+
+```bash
+curl "https://scrapebadger.com/v1/allegro/sellers/94972268/ratings" -H "X-API-Key: $SCRAPEBADGER_API_KEY"
+```

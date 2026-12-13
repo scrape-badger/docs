@@ -32,6 +32,7 @@
       "openapi-brave.json",
       "openapi-yelp.json",
       "openapi-facebook.json",
+      "openapi-allegro.json",
       "openapi-trustpilot.json"
     ],
     "baseUrl": "https://scrapebadger.com",
@@ -1933,6 +1934,37 @@
             "pages": [
               "api-reference/endpoint/yelp/search",
               "api-reference/endpoint/yelp/markets"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Allegro",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "allegro/overview"
+            ]
+          },
+          {
+            "group": "Offers",
+            "pages": [
+              "api-reference/endpoint/allegro/search",
+              "api-reference/endpoint/allegro/category",
+              "api-reference/endpoint/allegro/seller-offers",
+              "api-reference/endpoint/allegro/product-offers",
+              "api-reference/endpoint/allegro/offer",
+              "api-reference/endpoint/allegro/reviews"
+            ]
+          },
+          {
+            "group": "Polish marketplace",
+            "pages": [
+              "api-reference/endpoint/allegro/suggestions",
+              "api-reference/endpoint/allegro/product-reviews",
+              "api-reference/endpoint/allegro/seller-ratings",
+              "api-reference/endpoint/allegro/seller-summary"
             ]
           }
         ]

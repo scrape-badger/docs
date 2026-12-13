@@ -1,0 +1,13 @@
+---
+title: "List product reviews"
+openapi: "GET /v1/allegro/products/{product_id}/reviews"
+description: "Page through Polish product reviews by UUID with star filters, pros, cons and feature sentiment."
+---
+
+Pass a page from 1 to 100. Follow `next_page` for more results.
+
+A successful response costs **5 credits**. Errors and empty lists are free.
+
+```bash
+curl "https://scrapebadger.com/v1/allegro/products/3a7c61de-9af0-4d0d-b4b3-17c21650e362/reviews" -H "X-API-Key: $SCRAPEBADGER_API_KEY"
+```
