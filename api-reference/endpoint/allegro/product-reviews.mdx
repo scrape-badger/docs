@@ -1,8 +1,12 @@
 ---
 title: "List product reviews"
 openapi: "GET /v1/allegro/products/{product_id}/reviews"
-description: "Page through product reviews by UUID with star filters, pros, cons and feature sentiment."
+description: "Filter product reviews by rating, feature ID and sentiment. Sort by newest or most helpful."
 ---
+
+Choose `sort=newest` or `sort=most_helpful`. Allegro may prioritize local-language reviews.
+Use `rating` for a star value from 1 to 5. Pass an ID from `features` as `feature_id` to select reviews mentioning that feature. Optionally add `sentiment=positive`, `negative` or `neutral`.
+When supplied by Allegro, `feature_mentions` identifies the source field and the start and end positions of each mention. Translated reviews may omit these positions.
 
 Pass a page from 1 to 100. Follow `next_page` for more results.
 

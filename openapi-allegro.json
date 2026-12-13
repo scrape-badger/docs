@@ -614,13 +614,191 @@
         ]
       }
     },
+    "/v1/allegro/products/{product_id}/representative-offer": {
+      "get": {
+        "tags": [
+          "Allegro"
+        ],
+        "summary": "Get representative offer",
+        "description": "Resolve the offer selected by Allegro for this product and market. 5 credits. A missing offer returns 404 at no charge.",
+        "operationId": "allegro_get_representative_offer",
+        "parameters": [
+          {
+            "name": "product_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$",
+              "examples": [
+                "3a7c61de-9af0-4d0d-b4b3-17c21650e362"
+              ],
+              "title": "Product Id"
+            }
+          },
+          {
+            "name": "market",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "pl",
+                "cz",
+                "sk",
+                "hu"
+              ],
+              "type": "string",
+              "description": "Storefront. Prices are in PLN, CZK, EUR or HUF respectively.",
+              "default": "pl",
+              "title": "Market"
+            },
+            "description": "Storefront. Prices are in PLN, CZK, EUR or HUF respectively."
+          },
+          {
+            "name": "Prefer",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "respond-async, wait=25"
+            },
+            "description": "`respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait.",
+            "x-scrapebadger-async": true
+          },
+          {
+            "name": "X-Callback-URL",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uri"
+            },
+            "description": "An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`.",
+            "x-scrapebadger-async": true
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "pattern": "^[!-~]{1,200}$"
+            },
+            "description": "1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`.",
+            "x-scrapebadger-async": true
+          },
+          {
+            "name": "async",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            },
+            "description": "Query form of `Prefer: respond-async`: `true` or `1` (also `yes`, `on`; `false`, `0`, `no`, `off` leave the call synchronous). Waits 25 s unless `async_wait` is given. Not sent to the scraper.",
+            "x-scrapebadger-async": true
+          },
+          {
+            "name": "async_wait",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Seconds (0-120; values outside are clamped) to wait for the result before answering `202`. Implies async. Not sent to the scraper.",
+            "x-scrapebadger-async": true
+          },
+          {
+            "name": "callback_url",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uri"
+            },
+            "description": "Query form of `X-Callback-URL` (URL-encode it). Implies async; on its own the answer is an immediate `202` (wait 0). Not sent to the scraper.",
+            "x-scrapebadger-async": true
+          },
+          {
+            "name": "idempotency_key",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "description": "Query form of `Idempotency-Key`. Not sent to the scraper.",
+            "x-scrapebadger-async": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AllegroRepresentativeOffer"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Accepted: the async call is still running (it outlived its wait, or a callback was given with no wait). Poll `next_action.url`. A repeat with the same `Idempotency-Key` answers what that poll answers, with `Idempotent-Replayed: true`.",
+            "headers": {
+              "Location": {
+                "description": "`/v1/requests/{request_id}`.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds until the next poll.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "Idempotent-Replayed": {
+                "description": "`true` when this answers an earlier call with the same key.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AsyncAccepted"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ]
+      }
+    },
     "/v1/allegro/products/{product_id}/reviews": {
       "get": {
         "tags": [
           "Allegro"
         ],
         "summary": "List product reviews",
-        "description": "Page through product reviews by UUID with star filters, pros, cons and feature sentiment. 5 credits. Empty lists are free.",
+        "description": "Page through product reviews by UUID. Filter by rating or feature and sentiment. Sort by newest or most helpful. 5 credits. Empty lists are free.",
         "operationId": "allegro_list_product_reviews",
         "parameters": [
           {
@@ -682,6 +860,64 @@
                 }
               ],
               "title": "Rating"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "newest",
+                    "most_helpful"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Sort"
+            }
+          },
+          {
+            "name": "feature_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[0-9]{1,20}$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Feature Id"
+            }
+          },
+          {
+            "name": "sentiment",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "positive",
+                    "negative",
+                    "neutral"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Sentiment"
             }
           },
           {
@@ -3160,6 +3396,13 @@
             "type": "number",
             "title": "Published Utc"
           },
+          "feature_mentions": {
+            "items": {
+              "$ref": "#/components/schemas/AllegroFeatureMention"
+            },
+            "type": "array",
+            "title": "Feature Mentions"
+          },
           "helpful_percent": {
             "anyOf": [
               {
@@ -4231,6 +4474,63 @@
           "alt"
         ],
         "title": "AllegroGalleryImage"
+      },
+      "AllegroFeatureMention": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "start": {
+            "type": "integer",
+            "title": "Start"
+          },
+          "end": {
+            "type": "integer",
+            "title": "End"
+          }
+        },
+        "type": "object",
+        "required": [
+          "source",
+          "start",
+          "end"
+        ],
+        "title": "AllegroFeatureMention"
+      },
+      "AllegroRepresentativeOffer": {
+        "properties": {
+          "market": {
+            "type": "string",
+            "title": "Market"
+          },
+          "product_id": {
+            "type": "string",
+            "title": "Product Id"
+          },
+          "view_type": {
+            "type": "string",
+            "const": "show-product",
+            "title": "View Type"
+          },
+          "offer_id": {
+            "type": "string",
+            "title": "Offer Id"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "market",
+          "product_id",
+          "view_type",
+          "offer_id",
+          "url"
+        ],
+        "title": "AllegroRepresentativeOffer"
       }
     }
   },
