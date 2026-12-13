@@ -5,14 +5,17 @@ description: "Compare offers, prices, delivery costs and seller feedback on Alle
 
 Use your API key with the `allegro` scope. Start with [Search offers](/api-reference/endpoint/allegro/search).
 Each row identifies an offer by `offer_id`. Use that number for details and the review sample.
-For competing offers, copy the full product slug from an Allegro product URL, including its UUID.
-For Polish product reviews pass just the UUID in `product_id`. Use the seller login to list inventory
+For competing offers, use the `product_slug` from search or copy the final segment of a product URL, including its UUID.
+For product reviews pass just the UUID in `product_id`. Use the seller login to list inventory
 and the numeric seller ID for ratings.
 
 ## Markets and prices
 
 Set `market` to `pl` (default, PLN), `cz` (CZK), `sk` (EUR) or `hu` (HUF).
-Suggestions, paginated product reviews, seller summaries and seller ratings are Polish feeds and take no market parameter.
+All endpoints take this parameter. Use the same market when following a product or seller link.
+[Seller shop](/api-reference/endpoint/allegro/seller-shop) returns localized tab names and the numeric seller ID.
+Offer details include shipping options, return methods, review counts and a star distribution when available.
+Paginated product reviews keep original text separate from the translated body, pros and cons.
 Amounts are decimal strings in local currency. Missing shipping costs do not imply free shipping.
 Search results include sponsored and promoted offers. Use the flags to separate them from organic rows.
 

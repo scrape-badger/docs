@@ -1,0 +1,13 @@
+---
+title: "Get seller shop"
+openapi: "GET /v1/allegro/sellers/{login}/shop"
+description: "Get the public shop name, numeric seller ID and localized navigation tabs by seller login."
+---
+
+
+
+A successful response costs **5 credits**. Errors and empty lists are free.
+
+```bash
+curl "https://scrapebadger.com/v1/allegro/sellers/Auto_Prima/shop" -H "X-API-Key: $SCRAPEBADGER_API_KEY"
+```

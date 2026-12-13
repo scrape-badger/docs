@@ -620,7 +620,7 @@
           "Allegro"
         ],
         "summary": "List product reviews",
-        "description": "Page through Polish product reviews by UUID with star filters, pros, cons and feature sentiment. 5 credits. Empty lists are free.",
+        "description": "Page through product reviews by UUID with star filters, pros, cons and feature sentiment. 5 credits. Empty lists are free.",
         "operationId": "allegro_list_product_reviews",
         "parameters": [
           {
@@ -635,6 +635,24 @@
               ],
               "title": "Product Id"
             }
+          },
+          {
+            "name": "market",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "pl",
+                "cz",
+                "sk",
+                "hu"
+              ],
+              "type": "string",
+              "description": "Storefront. Prices are in PLN, CZK, EUR or HUF respectively.",
+              "default": "pl",
+              "title": "Market"
+            },
+            "description": "Storefront. Prices are in PLN, CZK, EUR or HUF respectively."
           },
           {
             "name": "page",
@@ -1545,13 +1563,191 @@
         ]
       }
     },
+    "/v1/allegro/sellers/{login}/shop": {
+      "get": {
+        "tags": [
+          "Allegro"
+        ],
+        "summary": "Get seller shop",
+        "description": "Get the public shop name, numeric seller ID and localized navigation tabs by seller login. 5 credits.",
+        "operationId": "allegro_get_seller_shop",
+        "parameters": [
+          {
+            "name": "login",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,250}$",
+              "examples": [
+                "Auto_Prima"
+              ],
+              "title": "Login"
+            }
+          },
+          {
+            "name": "market",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "pl",
+                "cz",
+                "sk",
+                "hu"
+              ],
+              "type": "string",
+              "description": "Storefront. Prices are in PLN, CZK, EUR or HUF respectively.",
+              "default": "pl",
+              "title": "Market"
+            },
+            "description": "Storefront. Prices are in PLN, CZK, EUR or HUF respectively."
+          },
+          {
+            "name": "Prefer",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "respond-async, wait=25"
+            },
+            "description": "`respond-async[, wait=N]` (RFC 7240): run the call async. If it has not finished after `wait` seconds (0-120, default 25) the answer is `202` with a `request_id`; poll `GET /v1/requests/{request_id}`. Its `wait=` wins over `async_wait`; without one, `async_wait` sets the wait.",
+            "x-scrapebadger-async": true
+          },
+          {
+            "name": "X-Callback-URL",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uri"
+            },
+            "description": "An `https` URL that receives the signed `request.completed` webhook when the call finishes. Implies async: on its own (no `Prefer`, `async` or `async_wait`) the answer is an immediate `202`; with `Prefer: respond-async` or `async=true` the call still waits 25 s unless a wait is given. Wins over `callback_url`.",
+            "x-scrapebadger-async": true
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "pattern": "^[!-~]{1,200}$"
+            },
+            "description": "1-200 visible ASCII characters, per account, kept as long as the result (about 15 minutes). The same key on the same call returns that call's current state (`Idempotent-Replayed: true`) without running or billing it again; on a different call it is `409 idempotency_key_reused`. Applies to async calls only; on a synchronous call it is ignored. Wins over `idempotency_key`.",
+            "x-scrapebadger-async": true
+          },
+          {
+            "name": "async",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            },
+            "description": "Query form of `Prefer: respond-async`: `true` or `1` (also `yes`, `on`; `false`, `0`, `no`, `off` leave the call synchronous). Waits 25 s unless `async_wait` is given. Not sent to the scraper.",
+            "x-scrapebadger-async": true
+          },
+          {
+            "name": "async_wait",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Seconds (0-120; values outside are clamped) to wait for the result before answering `202`. Implies async. Not sent to the scraper.",
+            "x-scrapebadger-async": true
+          },
+          {
+            "name": "callback_url",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uri"
+            },
+            "description": "Query form of `X-Callback-URL` (URL-encode it). Implies async; on its own the answer is an immediate `202` (wait 0). Not sent to the scraper.",
+            "x-scrapebadger-async": true
+          },
+          {
+            "name": "idempotency_key",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "description": "Query form of `Idempotency-Key`. Not sent to the scraper.",
+            "x-scrapebadger-async": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AllegroShop"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Accepted: the async call is still running (it outlived its wait, or a callback was given with no wait). Poll `next_action.url`. A repeat with the same `Idempotency-Key` answers what that poll answers, with `Idempotent-Replayed: true`.",
+            "headers": {
+              "Location": {
+                "description": "`/v1/requests/{request_id}`.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds until the next poll.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "Idempotent-Replayed": {
+                "description": "`true` when this answers an earlier call with the same key.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AsyncAccepted"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ]
+      }
+    },
     "/v1/allegro/sellers/{login}/summary": {
       "get": {
         "tags": [
           "Allegro"
         ],
         "summary": "Get seller summary",
-        "description": "Get a Polish seller's numeric ID, feedback totals and account creation date by login. 5 credits.",
+        "description": "Get a seller's numeric ID, feedback totals and account creation date by login. 5 credits.",
         "operationId": "allegro_get_seller_summary",
         "parameters": [
           {
@@ -1563,6 +1759,24 @@
               "pattern": "^[a-zA-Z0-9_-]{1,250}$",
               "title": "Login"
             }
+          },
+          {
+            "name": "market",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "pl",
+                "cz",
+                "sk",
+                "hu"
+              ],
+              "type": "string",
+              "description": "Storefront. Prices are in PLN, CZK, EUR or HUF respectively.",
+              "default": "pl",
+              "title": "Market"
+            },
+            "description": "Storefront. Prices are in PLN, CZK, EUR or HUF respectively."
           },
           {
             "name": "Prefer",
@@ -1708,7 +1922,7 @@
           "Allegro"
         ],
         "summary": "List seller ratings",
-        "description": "Read Polish seller feedback by numeric seller ID, including comments, reasons and rated offers. 5 credits. Empty lists are free.",
+        "description": "Read seller feedback by numeric seller ID, including comments, reasons and rated offers. 5 credits. Empty lists are free.",
         "operationId": "allegro_list_seller_ratings",
         "parameters": [
           {
@@ -1723,6 +1937,24 @@
               ],
               "title": "Seller Id"
             }
+          },
+          {
+            "name": "market",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "pl",
+                "cz",
+                "sk",
+                "hu"
+              ],
+              "type": "string",
+              "description": "Storefront. Prices are in PLN, CZK, EUR or HUF respectively.",
+              "default": "pl",
+              "title": "Market"
+            },
+            "description": "Storefront. Prices are in PLN, CZK, EUR or HUF respectively."
           },
           {
             "name": "page",
@@ -1900,9 +2132,27 @@
           "Allegro"
         ],
         "summary": "Get suggestions",
-        "description": "Complete a search phrase with suggested queries, labels and images in Poland. 2 credits. Empty lists are free.",
+        "description": "Complete a search phrase with suggested queries, labels and images. 2 credits. Empty lists are free.",
         "operationId": "allegro_get_suggestions",
         "parameters": [
+          {
+            "name": "market",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "pl",
+                "cz",
+                "sk",
+                "hu"
+              ],
+              "type": "string",
+              "description": "Storefront. Prices are in PLN, CZK, EUR or HUF respectively.",
+              "default": "pl",
+              "title": "Market"
+            },
+            "description": "Storefront. Prices are in PLN, CZK, EUR or HUF respectively."
+          },
           {
             "name": "query",
             "in": "query",
@@ -2172,6 +2422,117 @@
             "type": "object",
             "title": "Parameters"
           },
+          "shipping_options": {
+            "items": {
+              "$ref": "#/components/schemas/AllegroShippingOption"
+            },
+            "type": "array",
+            "title": "Shipping Options"
+          },
+          "return_policy_url": {
+            "type": "string",
+            "title": "Return Policy Url"
+          },
+          "return_policy_category": {
+            "type": "string",
+            "title": "Return Policy Category"
+          },
+          "return_methods": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Return Methods"
+          },
+          "popularity": {
+            "type": "string",
+            "title": "Popularity"
+          },
+          "popularity_tooltip": {
+            "type": "string",
+            "title": "Popularity Tooltip"
+          },
+          "stock_label": {
+            "type": "string",
+            "title": "Stock Label"
+          },
+          "stock_type": {
+            "type": "string",
+            "title": "Stock Type"
+          },
+          "stock_hidden": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stock Hidden"
+          },
+          "purchase_limit": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Purchase Limit"
+          },
+          "verified_international_seller": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verified International Seller"
+          },
+          "rating_label": {
+            "type": "string",
+            "title": "Rating Label"
+          },
+          "review_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Review Count"
+          },
+          "deleted_rating_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deleted Rating Count"
+          },
+          "rating_distribution": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/AllegroRatingBucket"
+            },
+            "type": "object",
+            "title": "Rating Distribution"
+          },
+          "features": {
+            "items": {
+              "$ref": "#/components/schemas/AllegroFeature"
+            },
+            "type": "array",
+            "title": "Features"
+          },
           "breadcrumbs": {
             "items": {
               "$ref": "#/components/schemas/AllegroBreadcrumb"
@@ -2277,6 +2638,22 @@
           "rating",
           "rating_count",
           "parameters",
+          "shipping_options",
+          "return_policy_url",
+          "return_policy_category",
+          "return_methods",
+          "popularity",
+          "popularity_tooltip",
+          "stock_label",
+          "stock_type",
+          "stock_hidden",
+          "purchase_limit",
+          "verified_international_seller",
+          "rating_label",
+          "review_count",
+          "deleted_rating_count",
+          "rating_distribution",
+          "features",
           "breadcrumbs",
           "delivery_cost_label",
           "seller_url",
@@ -2414,6 +2791,63 @@
             },
             "type": "object",
             "title": "Parameters"
+          },
+          "product_name": {
+            "type": "string",
+            "title": "Product Name"
+          },
+          "representative_offer_id": {
+            "type": "string",
+            "title": "Representative Offer Id"
+          },
+          "product_url": {
+            "type": "string",
+            "title": "Product Url"
+          },
+          "product_slug": {
+            "type": "string",
+            "title": "Product Slug"
+          },
+          "seller_title": {
+            "type": "string",
+            "title": "Seller Title"
+          },
+          "seller_brand": {
+            "type": "string",
+            "title": "Seller Brand"
+          },
+          "seller_logo": {
+            "type": "string",
+            "title": "Seller Logo"
+          },
+          "navigation_tree": {
+            "type": "string",
+            "title": "Navigation Tree"
+          },
+          "unit_prices": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unit Prices"
+          },
+          "badges": {
+            "additionalProperties": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": "object",
+            "title": "Badges"
+          },
+          "popularity_tooltip": {
+            "type": "string",
+            "title": "Popularity Tooltip"
+          },
+          "position": {
+            "type": "integer",
+            "title": "Position"
           },
           "images": {
             "items": {
@@ -2575,6 +3009,18 @@
           "rating",
           "rating_count",
           "parameters",
+          "product_name",
+          "representative_offer_id",
+          "product_url",
+          "product_slug",
+          "seller_title",
+          "seller_brand",
+          "seller_logo",
+          "navigation_tree",
+          "unit_prices",
+          "badges",
+          "popularity_tooltip",
+          "position",
           "images",
           "company",
           "seller_url",
@@ -2614,6 +3060,25 @@
           "published_utc": {
             "type": "number",
             "title": "Published Utc"
+          },
+          "flags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Flags"
+          },
+          "translated_body": {
+            "type": "string",
+            "title": "Translated Body"
+          },
+          "translated_pros": {
+            "type": "string",
+            "title": "Translated Pros"
+          },
+          "translated_cons": {
+            "type": "string",
+            "title": "Translated Cons"
           },
           "id": {
             "type": "string",
@@ -2658,6 +3123,10 @@
           "body",
           "published_at",
           "published_utc",
+          "flags",
+          "translated_body",
+          "translated_pros",
+          "translated_cons",
           "id",
           "rating_percent",
           "pros",
@@ -2733,6 +3202,69 @@
       },
       "AllegroPage": {
         "properties": {
+          "search_phrase": {
+            "type": "string",
+            "title": "Search Phrase"
+          },
+          "order": {
+            "type": "string",
+            "title": "Order"
+          },
+          "available_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Available Count"
+          },
+          "products_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Products Count"
+          },
+          "applied_filters_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Applied Filters Count"
+          },
+          "products_listing": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Products Listing"
+          },
+          "result_set_too_large": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Result Set Too Large"
+          },
           "market": {
             "type": "string",
             "title": "Market"
@@ -2770,6 +3302,13 @@
         },
         "type": "object",
         "required": [
+          "search_phrase",
+          "order",
+          "available_count",
+          "products_count",
+          "applied_filters_count",
+          "products_listing",
+          "result_set_too_large",
           "market",
           "page",
           "total_results",
@@ -2904,6 +3443,24 @@
         ],
         "title": "AllegroRating"
       },
+      "AllegroRatingBucket": {
+        "properties": {
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          },
+          "percent": {
+            "type": "integer",
+            "title": "Percent"
+          }
+        },
+        "type": "object",
+        "required": [
+          "count",
+          "percent"
+        ],
+        "title": "AllegroRatingBucket"
+      },
       "AllegroRatings": {
         "properties": {
           "market": {
@@ -2974,6 +3531,48 @@
           "published_utc": {
             "type": "number",
             "title": "Published Utc"
+          },
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "seller": {
+            "type": "string",
+            "title": "Seller"
+          },
+          "language": {
+            "type": "string",
+            "title": "Language"
+          },
+          "pros": {
+            "type": "string",
+            "title": "Pros"
+          },
+          "cons": {
+            "type": "string",
+            "title": "Cons"
+          },
+          "flags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Flags"
+          },
+          "helpful": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Helpful"
           }
         },
         "type": "object",
@@ -2981,7 +3580,15 @@
           "rating",
           "body",
           "published_at",
-          "published_utc"
+          "published_utc",
+          "id",
+          "source",
+          "seller",
+          "language",
+          "pros",
+          "cons",
+          "flags",
+          "helpful"
         ],
         "title": "AllegroReview"
       },
@@ -3087,6 +3694,39 @@
             "type": "integer",
             "title": "Removed"
           },
+          "removed_by_admin": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Removed By Admin"
+          },
+          "removed_by_buyer": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Removed By Buyer"
+          },
+          "removed_after_compensation": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Removed After Compensation"
+          },
           "excluded": {
             "type": "integer",
             "title": "Excluded"
@@ -3128,14 +3768,112 @@
           "recommended_percent",
           "received",
           "removed",
+          "removed_by_admin",
+          "removed_by_buyer",
+          "removed_after_compensation",
           "excluded",
           "created_at",
           "created_utc"
         ],
         "title": "AllegroSellerSummary"
       },
+      "AllegroShippingOption": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "country": {
+            "type": "string",
+            "title": "Country"
+          },
+          "price": {
+            "type": "string",
+            "title": "Price"
+          },
+          "currency": {
+            "type": "string",
+            "title": "Currency"
+          }
+        },
+        "type": "object",
+        "required": [
+          "label",
+          "country",
+          "price",
+          "currency"
+        ],
+        "title": "AllegroShippingOption"
+      },
+      "AllegroShop": {
+        "properties": {
+          "market": {
+            "type": "string",
+            "title": "Market"
+          },
+          "seller_id": {
+            "type": "string",
+            "title": "Seller Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "login": {
+            "type": "string",
+            "title": "Login"
+          },
+          "tabs": {
+            "items": {
+              "$ref": "#/components/schemas/AllegroShopTab"
+            },
+            "type": "array",
+            "title": "Tabs"
+          }
+        },
+        "type": "object",
+        "required": [
+          "market",
+          "seller_id",
+          "name",
+          "login",
+          "tabs"
+        ],
+        "title": "AllegroShop"
+      },
+      "AllegroShopTab": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "type"
+        ],
+        "title": "AllegroShopTab"
+      },
       "AllegroSuggestion": {
         "properties": {
+          "group_type": {
+            "type": "string",
+            "title": "Group Type"
+          },
+          "display_type": {
+            "type": "string",
+            "title": "Display Type"
+          },
           "query": {
             "type": "string",
             "title": "Query"
@@ -3159,6 +3897,8 @@
         },
         "type": "object",
         "required": [
+          "group_type",
+          "display_type",
           "query",
           "label",
           "image",
@@ -3192,52 +3932,6 @@
           "suggestions"
         ],
         "title": "AllegroSuggestions"
-      },
-      "HTTPValidationError": {
-        "properties": {
-          "detail": {
-            "items": {
-              "$ref": "#/components/schemas/ValidationError"
-            },
-            "type": "array",
-            "title": "Detail"
-          }
-        },
-        "type": "object",
-        "title": "HTTPValidationError"
-      },
-      "ValidationError": {
-        "properties": {
-          "loc": {
-            "items": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "integer"
-                }
-              ]
-            },
-            "type": "array",
-            "title": "Location"
-          },
-          "msg": {
-            "type": "string",
-            "title": "Message"
-          },
-          "type": {
-            "type": "string",
-            "title": "Error Type"
-          }
-        },
-        "type": "object",
-        "required": [
-          "loc",
-          "msg",
-          "type"
-        ],
-        "title": "ValidationError"
       },
       "AsyncAccepted": {
         "title": "AsyncAccepted",
@@ -3290,6 +3984,52 @@
           "retry_after_seconds",
           "next_action"
         ]
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
       }
     }
   },
