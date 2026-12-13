@@ -19,6 +19,17 @@ Paginated product reviews keep original text separate from the translated body, 
 Amounts are decimal strings in local currency. Missing shipping costs do not imply free shipping.
 Search results include sponsored and promoted offers. Use the flags to separate them from organic rows.
 
+## Following a search result
+
+When a search returns `suggested_category_path`, each entry includes a localized name, ID and alias.
+Use a category alias such as `apple-iphone-15-322851` with [Browse category](/api-reference/endpoint/allegro/category).
+Skip the root alias `/`. The suggested category describes the search, and individual offers can belong to other categories.
+
+Check `dispatch_labels` for the shipping origin and `smart_labels` for Allegro Smart! terms.
+These labels are localized. An absent label leaves the corresponding list empty.
+An offer's `shipping_country` identifies the destination. The `gallery` array pairs each matching
+original image with its thumbnail, preview and alternative text.
+
 ## Pagination and billing
 
 Start with `page=1` and follow `next_page` until it is null or you reach 100.

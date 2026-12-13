@@ -2422,6 +2422,60 @@
             "type": "object",
             "title": "Parameters"
           },
+          "product_name": {
+            "type": "string",
+            "title": "Product Name",
+            "default": ""
+          },
+          "seller_logo": {
+            "type": "string",
+            "title": "Seller Logo",
+            "default": ""
+          },
+          "pharmacy": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pharmacy"
+          },
+          "auction": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Auction"
+          },
+          "category_id": {
+            "type": "string",
+            "title": "Category Id",
+            "default": ""
+          },
+          "category_name": {
+            "type": "string",
+            "title": "Category Name",
+            "default": ""
+          },
+          "shipping_country": {
+            "type": "string",
+            "title": "Shipping Country",
+            "default": ""
+          },
+          "gallery": {
+            "items": {
+              "$ref": "#/components/schemas/AllegroGalleryImage"
+            },
+            "type": "array",
+            "title": "Gallery"
+          },
           "shipping_options": {
             "items": {
               "$ref": "#/components/schemas/AllegroShippingOption"
@@ -2792,6 +2846,51 @@
             "type": "object",
             "title": "Parameters"
           },
+          "large_image": {
+            "type": "string",
+            "title": "Large Image",
+            "default": ""
+          },
+          "bundle_label": {
+            "type": "string",
+            "title": "Bundle Label",
+            "default": ""
+          },
+          "variants_label": {
+            "type": "string",
+            "title": "Variants Label",
+            "default": ""
+          },
+          "dispatch_labels": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Dispatch Labels"
+          },
+          "smart_labels": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Smart Labels"
+          },
+          "energy_label_icon": {
+            "type": "string",
+            "title": "Energy Label Icon",
+            "default": ""
+          },
+          "promotion_emphasized": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Promotion Emphasized"
+          },
           "product_name": {
             "type": "string",
             "title": "Product Name"
@@ -3061,6 +3160,28 @@
             "type": "number",
             "title": "Published Utc"
           },
+          "helpful_percent": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Helpful Percent"
+          },
+          "unhelpful_percent": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unhelpful Percent"
+          },
           "flags": {
             "items": {
               "type": "string"
@@ -3202,6 +3323,14 @@
       },
       "AllegroPage": {
         "properties": {
+          "suggested_category_path": {
+            "items": {
+              "$ref": "#/components/schemas/AllegroCategoryNode"
+            },
+            "type": "array",
+            "title": "Suggested Category Path",
+            "description": "Localized suggested category hierarchy, from root to leaf."
+          },
           "search_phrase": {
             "type": "string",
             "title": "Search Phrase"
@@ -3866,6 +3995,27 @@
       },
       "AllegroSuggestion": {
         "properties": {
+          "completion_text": {
+            "type": "string",
+            "title": "Completion Text",
+            "default": ""
+          },
+          "image_size": {
+            "type": "string",
+            "title": "Image Size",
+            "default": ""
+          },
+          "image_aspect": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image Aspect"
+          },
           "group_type": {
             "type": "string",
             "title": "Group Type"
@@ -4030,6 +4180,57 @@
           "type"
         ],
         "title": "ValidationError"
+      },
+      "AllegroCategoryNode": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "alias": {
+            "type": "string",
+            "title": "Alias"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "alias"
+        ],
+        "title": "AllegroCategoryNode"
+      },
+      "AllegroGalleryImage": {
+        "properties": {
+          "original": {
+            "type": "string",
+            "title": "Original"
+          },
+          "thumbnail": {
+            "type": "string",
+            "title": "Thumbnail"
+          },
+          "preview": {
+            "type": "string",
+            "title": "Preview"
+          },
+          "alt": {
+            "type": "string",
+            "title": "Alt"
+          }
+        },
+        "type": "object",
+        "required": [
+          "original",
+          "thumbnail",
+          "preview",
+          "alt"
+        ],
+        "title": "AllegroGalleryImage"
       }
     }
   },
