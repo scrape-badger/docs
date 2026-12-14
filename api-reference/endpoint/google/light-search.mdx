@@ -98,15 +98,41 @@ setting fixed. Compare `search_parameters.google_parameters` between runs.
 Save the time and the returned rows. Each offset is a separate search, so
 a URL can move or appear on more than one page.
 
+For a list of keywords, finish the pages for one keyword together. This
+reduces the time between observations. If you only need the first position
+of a site, stop once you find it on a checked page and all earlier pages
+have passed the same checks. A later page cannot fill a gap in an earlier
+one.
+
+To retry after a dropped connection, send `Prefer: respond-async, wait=4`
+and a unique `Idempotency-Key` on the original request. Reuse that key
+only for an identical retry while the [saved result is available](/long-running-requests#resend-safely-with-an-idempotency-key).
+Use a new key for each offset and each new measurement. If you receive
+`202`, wait for `Retry-After` and poll the job at `Location`.
+
 1. For a ten-result page, add `start` to the row's `position`. Position 3
    with `start=10` is the 13th organic position in that observation.
 2. Resolve pending links before matching a domain. Compare final URLs
    across pages. If the same URL repeats, flag the run for review. Removing
    the repeat and renumbering later rows would change their observed positions.
-3. Check `search_metadata.serp_quality`. A later page marked `suspect` has
-   little wording in common with the query. Review it before recording a
-   rank change. You still receive the original rows. The check applies to
-   some English desktop keyword searches with a location and ten results
-   requested. An `ok` value cannot establish that the ranking stayed fixed.
+3. Check `search_metadata.serp_quality`. Review a `suspect` result before
+   recording a rank change. You still receive the rows and the usual
+   credit rules apply.
 4. If a page is missing, short or suspect, record the gap. A site you could
    not verify may still rank in that gap.
+
+### What the quality check covers
+
+For some English desktop keyword searches with a location, Light checks
+later pages for very little overlap with the query. Use offsets that are
+multiples of ten. For example, a search for a building repair can return a
+page about medical treatment.
+
+When you request several pages together, for example `num=30`, Light also
+flags missing rows, uneven page sizes and repeated direct URLs within that
+response. This check covers whole groups of ten from `num=20` to `num=100`.
+A short response may simply mean Google had fewer results.
+
+An `ok` value cannot confirm a fixed ranking. Check pending links after
+resolution. Compare separate responses yourself because the check has no
+history of your earlier searches.
