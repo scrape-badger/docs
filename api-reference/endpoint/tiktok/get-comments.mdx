@@ -1,5 +1,5 @@
 ---
-title: "Get Comments"
+title: "Get comments"
 openapi: "GET /v1/tiktok/videos/{video_id}/comments"
 description: "Top-level comments on a TikTok video, with cursor pagination."
 ---
@@ -7,3 +7,11 @@ description: "Top-level comments on a TikTok video, with cursor pagination."
 <Note>
   Each request costs **8 credits**. Failed requests are not charged.
 </Note>
+
+While `pagination.has_more` is `true`, pass the latest `pagination.cursor`
+unchanged as `cursor` with the same video ID and region.
+See [pagination and retries](/tiktok/overview#public-access-and-pagination).
+
+Each comment has its own `id`. When available, `author.id` identifies the commenter
+and `aweme_id` identifies the video. To check a thread, fetch its
+[comment replies](/api-reference/endpoint/tiktok/get-comment-replies) separately.

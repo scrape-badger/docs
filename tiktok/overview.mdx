@@ -17,7 +17,7 @@ Fetch full user profiles, posted videos, comments and replies, video transcripts
 
 <CardGroup cols={3}>
   <Card title="Profiles & Videos" icon="user">
-    Full user profiles with stats and verification, plus posted videos and reposts with cursor pagination.
+    Full user profiles with stats and verification. Page through posts, public likes and reposts.
   </Card>
   <Card title="Comments & Transcripts" icon="comments">
     Top-level comments, threaded replies, and ASR voice-to-text transcripts with subtitle tracks.
@@ -38,7 +38,7 @@ Fetch full user profiles, posted videos, comments and replies, video transcripts
 
 ## Supported Regions
 
-TikTok content is region-aware. Use the `region` query parameter (ISO 3166-1 alpha-2) on any endpoint to get results for that locale. It defaults to `US`.
+TikTok content is region-aware. Use the `region` query parameter (ISO 3166-1 alpha-2) to request a locale. It defaults to `US`.
 
 <Tip>
   Use the [`/v1/tiktok/regions`](/api-reference/endpoint/tiktok/list-regions) endpoint to get the full list of supported regions (with locale and country code) programmatically.
@@ -87,6 +87,7 @@ curl "https://scrapebadger.com/v1/tiktok/users/charlidamelio?region=US" \
 |----------|--------|-------------|
 | [`/v1/tiktok/users/{username}`](/api-reference/endpoint/tiktok/get-user-profile) | GET | Full user profile by @handle |
 | [`/v1/tiktok/users/{username}/videos`](/api-reference/endpoint/tiktok/get-user-videos) | GET | A user's posted videos |
+| [`/v1/tiktok/users/{username}/liked`](/api-reference/endpoint/tiktok/get-user-liked) | GET | A user's public liked videos |
 | [`/v1/tiktok/users/{username}/reposts`](/api-reference/endpoint/tiktok/get-user-reposts) | GET | Videos a user has reposted |
 | [`/v1/tiktok/videos/{video_id}`](/api-reference/endpoint/tiktok/get-video-detail) | GET | Full metadata for a single video |
 | [`/v1/tiktok/videos/{video_id}/comments`](/api-reference/endpoint/tiktok/get-comments) | GET | Top-level comments on a video |
@@ -176,17 +177,44 @@ curl "https://scrapebadger.com/v1/tiktok/users/charlidamelio" \
   -H "x-api-key: YOUR_API_KEY"
 ```
 
-## Reliability & Notes
+## Public access and pagination
 
-Blocks and retries are handled for you, and failed requests are not billed. There are no proxies or TikTok accounts to manage on your side, and results match the `region` you request.
+You can read public likes, reposts and top-level comments without a TikTok login.
+The same applies to public follower and following lists. Private profiles and hidden lists return `403`.
+
+1. Omit `cursor` on the first request. Keep the same endpoint, username or video ID, and `region` throughout.
+2. While `pagination.has_more` is `true`, pass the latest `pagination.cursor` unchanged as `cursor`. A short page can still have a next page.
+3. Stop when `pagination.has_more` is `false`. Each cursor lasts up to 15 minutes and can expire earlier.
+
+On `503`, wait before retrying the same request. Limit retries. On `410`, start
+again without a cursor and deduplicate by video or comment ID. Successful pages
+can cost credits again when you restart.
+
+ScrapeBadger can reuse profile details for up to a minute and carry extra items
+from an earlier response into the next page. TikTok can limit how far back you
+can go, and results can vary by region. Even after the last page, a missing
+video or comment cannot prove that someone did not like, repost or comment on a video.
+
+## Reliability and media links
+
+ScrapeBadger handles retries and does not bill failed requests.
 
 <Note>
   **Trending hashtags and trending songs** (`/v1/tiktok/trending/hashtags`, `/v1/tiktok/trending/songs`) are ranked by real usage (view counts, distinct-creator counts) rather than the deprecated Creative Center trend lists.
 </Note>
 
-<Warning>
-  Public followers, following and liked lists need no TikTok account. TikTok exposes only a subset; hidden/private data returns 403 and temporary failures return 503.
-</Warning>
+Some optional fields can be null. TikTok hosts the media and may reject
+even a fresh link with `403`. For trending hashtags and songs, omit `period`.
+Only US rankings have been verified.
+
+Video detail and every video list give each video its own `video.video.media_headers`.
+When set, that video's `play_addr`, `download_addr` and `download_no_watermark_addr` were
+verified downloadable with no cookie, login or API key. `media_headers` holds only a
+`Referer` you may send with them. When it is null, no downloadable link was obtained for
+that video and its media URLs are null. Fetch its video detail. Hashtag and sound video
+lists come with downloadable media. Search, related, reposts, liked, trending and user
+video lists can include videos whose media URLs are null. Refresh the response when links
+expire.
 
 ## Run this asynchronously
 
@@ -206,30 +234,3 @@ Blocks and retries are handled for you, and failed requests are not billed. Ther
 ---
 
 *ScrapeBadger is an independent tool and is not affiliated with, endorsed by, or sponsored by TikTok. "TikTok" is a trademark of TikTok Ltd. (a ByteDance company), used here only to describe the platform this scraper is designed to work with.*
-
-
-## Public access and pagination
-
-Public content needs no TikTok account. Public followers/following and reposts
-support pagination. Liked lists are available only when the profile exposes them
-publicly. Hidden/private data returns 403, temporarily unavailable data returns
-503, and an expired continuation cursor returns 410. Pass cursors unchanged with
-the same resource and region; a cursor stays valid for up to 15 minutes and can
-expire sooner. Social lists reflect the subset TikTok exposes to signed-out
-visitors; they are not a guaranteed complete follower export.
-
-All responses share the documented models, but some optional fields may be null.
-A populated metadata response does not guarantee that a media URL is
-downloadable: TikTok may reject even a fresh CDN URL with 403. Media links point
-to TikTok's own CDN; they are not a guaranteed download service. Trending
-hashtag/song rankings are not historical Creative Center rankings: omit `period`;
-only US is currently verified.
-
-Video detail and every video list give each video its own `video.video.media_headers`.
-When set, that video's `play_addr`, `download_addr` and `download_no_watermark_addr` were
-verified downloadable with no cookie, login or API key; `media_headers` holds only a
-`Referer` you may send with them. When it is null, no downloadable link was obtained for
-that video and its media URLs are null: fetch its video detail. Hashtag and sound video
-lists come with downloadable media; search, related, reposts, liked, trending and user
-video lists can include videos whose media URLs are null. Refresh the response when links
-expire.

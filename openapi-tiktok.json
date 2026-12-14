@@ -360,9 +360,8 @@
     "/v1/tiktok/users/{username}/liked": {
       "get": {
         "operationId": "getTikTokUserLiked",
-        "summary": "Get Liked Videos (Deprecated)",
-        "deprecated": true,
-        "description": "**Deprecated (HTTP 410 Gone).** This route is retained for contract discoverability but always returns 410. All other TikTok endpoints remain fully supported.",
+        "summary": "Get liked videos",
+        "description": "Videos the user has liked and made public. TikTok can show only part of the list.",
         "tags": [
           "TikTok Users"
         ],
@@ -394,25 +393,54 @@
               "minimum": 1,
               "maximum": 50
             },
-            "description": "Maximum number of items to return (1-50)."
+            "description": "Maximum number of videos to request (1-50). Follow pagination.has_more even when the page is shorter."
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Omit on the first request. When pagination.has_more is true, pass pagination.cursor unchanged with the same username and region. Cursors last up to 15 minutes and can expire earlier."
           }
         ],
         "responses": {
-          "410": {
-            "description": "Gone \u2014 endpoint deprecated",
+          "200": {
+            "description": "Public liked videos",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/DeprecatedError"
+                  "$ref": "#/components/schemas/VideoListResponse"
                 },
                 "example": {
-                  "error": "endpoint_deprecated",
-                  "endpoint": "users/charlidamelio/followers",
-                  "deprecated": true,
-                  "message": "This endpoint is deprecated and no longer available."
+                  "videos": [
+                    {
+                      "id": "7234567890123456789"
+                    }
+                  ],
+                  "pagination": {
+                    "has_more": false,
+                    "cursor": null,
+                    "count": 1,
+                    "search_id": null
+                  },
+                  "region": "US"
                 }
               }
             }
+          },
+          "400": {
+            "description": "The cursor is invalid or belongs to a different resource or region."
+          },
+          "403": {
+            "description": "The profile or list is private."
+          },
+          "410": {
+            "description": "The cursor expired. Restart from the first page without a cursor."
+          },
+          "503": {
+            "description": "Data is temporarily unavailable. Retry the same request after a delay."
           }
         },
         "x-availability": "active"
@@ -422,7 +450,7 @@
       "get": {
         "operationId": "getTikTokUserReposts",
         "summary": "Get User Reposts",
-        "description": "Videos a user has reposted to their profile.",
+        "description": "Videos the user has publicly reposted. Requests above 30 use a page size of 30.",
         "tags": [
           "TikTok Users"
         ],
@@ -454,7 +482,16 @@
               "minimum": 1,
               "maximum": 50
             },
-            "description": "Maximum number of items to return (1-50)."
+            "description": "Maximum number of videos to request (1-50). Follow pagination.has_more even when the page is shorter."
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Omit on the first request. When pagination.has_more is true, pass pagination.cursor unchanged with the same username and region. Cursors last up to 15 minutes and can expire earlier."
           }
         ],
         "responses": {
@@ -538,14 +575,26 @@
                   ],
                   "pagination": {
                     "has_more": true,
-                    "cursor": "30",
-                    "count": 30,
+                    "cursor": "tw1_0123456789abcdef0123456789abcdef",
+                    "count": 1,
                     "search_id": null
                   },
                   "region": "US"
                 }
               }
             }
+          },
+          "400": {
+            "description": "The cursor is invalid or belongs to a different resource or region."
+          },
+          "403": {
+            "description": "The profile or list is private."
+          },
+          "410": {
+            "description": "The cursor expired. Restart from the first page without a cursor."
+          },
+          "503": {
+            "description": "Data is temporarily unavailable. Retry the same request after a delay."
           }
         },
         "x-availability": "active"
@@ -720,7 +769,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Pagination cursor \u2014 pass the `pagination.cursor` value from a prior response to fetch the next page. Omit for the first page."
+            "description": "Omit on the first request. When pagination.has_more is true, pass pagination.cursor unchanged with the same video ID and region. Cursors last up to 15 minutes and can expire earlier."
           }
         ],
         "responses": {
@@ -766,14 +815,23 @@
                   ],
                   "pagination": {
                     "has_more": true,
-                    "cursor": "30",
-                    "count": 30,
+                    "cursor": "tw1_0123456789abcdef0123456789abcdef",
+                    "count": 1,
                     "search_id": null
                   },
                   "region": "US"
                 }
               }
             }
+          },
+          "400": {
+            "description": "The cursor is invalid or belongs to a different resource or region."
+          },
+          "410": {
+            "description": "The cursor expired. Restart from the first page without a cursor."
+          },
+          "503": {
+            "description": "Data is temporarily unavailable. Retry the same request after a delay."
           }
         },
         "x-availability": "active"
@@ -4432,11 +4490,17 @@
             "type": "string"
           },
           "aweme_id": {
-            "type": "string",
+            "type": [
+              "string",
+              "null"
+            ],
             "description": "Parent video id."
           },
           "parent_comment_id": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "digg_count": {
             "type": "integer"
@@ -4673,15 +4737,21 @@
             "description": "True when more pages are available."
           },
           "cursor": {
-            "type": "string",
-            "description": "Opaque cursor; pass back as ?cursor= for the next page."
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Pass this value unchanged as cursor when has_more is true. The final page can return null."
           },
           "count": {
             "type": "integer",
             "description": "Number of items in this page."
           },
           "search_id": {
-            "type": "string",
+            "type": [
+              "string",
+              "null"
+            ],
             "description": "Search endpoints chain rid \u2192 search_id across pages."
           }
         },
