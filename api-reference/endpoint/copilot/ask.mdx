@@ -203,11 +203,13 @@ The response `country` tells you where the question was asked. The response
 
 | Your goal | Parameters | What to expect |
 | --- | --- | --- |
-| Ask from South Korea | `country=KR`, `strict_country=true` | Copilot tries `ko-KR` first. If Bing's local page is missing, it can try `ko-US` from South Korea. |
-| Measure the Korean market only | `country=KR`, `market=ko-KR`, `strict_country=true` | Only `ko-KR` from South Korea qualifies. If unavailable, you get an unbilled `503 country_unavailable`. |
-| Allow another country | `country=KR`, `strict_country=false` | A Korean-language answer can come from the US. Check both fields. |
+| Get a Korean answer | A Korean prompt, `country=KR`, `strict_country=false` (default) | If the local page is unavailable, the answer can come from `country=US` with `market=ko-US`. |
+| Require a South Korean connection | `country=KR`, `strict_country=true` | Copilot tries `ko-KR` first. If that page is missing, it can try `ko-US` from South Korea. Both attempts can fail. |
+| Measure the Korean market only | `country=KR`, `market=ko-KR`, `strict_country=true` | Only `ko-KR` from South Korea qualifies. |
 
-When the required country or market is unavailable, you receive an unbilled error.
+Bing can be unavailable from a country even if you select a different market.
+A strict request then returns an unbilled `503 country_unavailable`. Do not
+count a US fallback as a local result when comparing regions.
 
 ```json 503 Response
 {

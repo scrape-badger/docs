@@ -158,12 +158,13 @@ print(data["market"], data["mentioned"], data["share_of_voice_pct"], data["citat
 
 ## Strict country
 
-For regional visibility tracking, specify both the country and the market.
-For example, send `country=KR`, `market=ko-KR` and `strict_country=true` to
-measure South Korean results. If Bing cannot serve them, you get an unbilled
-`503 country_unavailable`.
+For a Korean-language brand check, send a Korean prompt with `country=KR`.
+If Bing is unavailable from South Korea, the default allows a US connection
+with `market=ko-US`. Group results by both `country` and `market` so this
+sample stays separate from South Korean rankings.
 
-If you leave out `market`, the question still comes from South Korea with
-`strict_country=true`, but a missing local page can lead to a `ko-US` answer.
-Group results by both `country` and `market` to keep these samples separate.
+For a South Korean connection, add `strict_country=true`. With no explicit
+market, a missing `ko-KR` page can trigger a `ko-US` retry from South Korea.
+Add `market=ko-KR` to require the local market too. An unavailable strict
+request returns an unbilled `503 country_unavailable`.
 See [country and market examples](/api-reference/endpoint/copilot/ask#strict-country).

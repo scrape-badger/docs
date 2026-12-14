@@ -161,15 +161,18 @@ such as `it-trend.jp`.
     sources.
   </Accordion>
   <Accordion title="How do country and market interact?">
-    `country` selects the initial Bing market. With neither parameter, the
-    default is `en-US`. You can override the default with any well-formed
-    market code. Unless you also set `strict_country=true`, a missing page
-    can trigger a retry on the US market in the same language. See [List Markets](/api-reference/endpoint/copilot/list-markets).
+    `country` selects the connection and the initial Bing market. To choose a
+    different market, set `market` too. The default is `en-US` when you omit both.
 
-    For example, `country=KR` with `strict_country=true` asks from South Korea.
-    If Bing's `ko-KR` page is missing, Copilot can try `ko-US` in Korean from
-    the same country. Check the returned `market`. To require Korean regional
-    results, add `market=ko-KR`. See [strict country examples](/api-reference/endpoint/copilot/ask#strict-country).
+    For a Korean answer, send a Korean prompt with `country=KR`. If Bing is
+    unavailable from South Korea, the response can report `country=US` and
+    `market=ko-US`. Keep those results separate from South Korean rankings.
+
+    Set `strict_country=true` to require a South Korean connection. If you
+    omit `market`, Copilot can try `ko-US` on that connection when the regional
+    page is missing. Add `market=ko-KR` to require the local market too.
+    If Bing cannot serve the request, you get an unbilled
+    `503 country_unavailable`. See [country and market examples](/api-reference/endpoint/copilot/ask#strict-country).
   </Accordion>
   <Accordion title="Why does the response country differ from the one I sent?">
     `country` is best-effort: when that country can't be served at the moment,
