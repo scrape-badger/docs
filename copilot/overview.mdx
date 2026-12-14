@@ -13,8 +13,8 @@ Search in Bing)**, Microsoft's public Copilot answer engine at
 including the web sources Copilot retrieved and cited.
 
 Requests are **anonymous**: no Microsoft account and no billing relationship
-with Microsoft. You see what a logged-out user in your chosen country and Bing
-market sees.
+with Microsoft. Each answer includes the country the question came from and
+the Bing market that answered.
 
 <Info>
   All endpoints live under `https://scrapebadger.com/v1/copilot/*` and
@@ -47,10 +47,9 @@ market sees.
 - **Brand visibility (AEO/GEO) built in** — one call returns mention counts,
   position score, share of voice against named competitors, and whether and
   how highly your domain was cited.
-- **Country and market control** — `country` picks the country the question
-  is asked from and, by default, its Bing market (`JP`: `ja-JP`); `market`
-  overrides it. Set
-  `strict_country` to fail with an unbilled `503` instead of falling back.
+- **Country and market control** — `country` selects where to ask from and
+  which Bing market to try first. Set `strict_country=true` to stay in that
+  country. Specify `market` as well to require an exact Bing market.
 
 ## Honesty caveat
 
@@ -132,8 +131,8 @@ such as `it-trend.jp`.
     everything it retrieved; `cited` shows what made it into the answer.
   </Card>
   <Card title="Per-market research" icon="globe">
-    Compare the answer in `ja-JP` against `en-US` or `de-DE`. Use
-    `strict_country` when the country must be exact.
+    Compare `ja-JP`, `en-US` and `de-DE`. Set `country`, `market` and
+    `strict_country=true` for each regional sample.
   </Card>
   <Card title="Cross-engine comparison" icon="quote-left">
     Ask the same prompt on the [ChatGPT](/chatgpt/overview) and
@@ -160,9 +159,15 @@ such as `it-trend.jp`.
     sources.
   </Accordion>
   <Accordion title="How do country and market interact?">
-    `country` sets the country the question is asked from and, unless you pass `market`,
-    which Bing market answers (`JP`: `ja-JP`). With neither, the market is
-    `en-US`. See [List Markets](/api-reference/endpoint/copilot/list-markets).
+    `country` selects the initial Bing market. With neither parameter, the
+    default is `en-US`. You can override the default with any well-formed
+    market code. Unless you also set `strict_country=true`, a missing page
+    can trigger a retry on the US market in the same language. See [List Markets](/api-reference/endpoint/copilot/list-markets).
+
+    For example, `country=KR` with `strict_country=true` asks from South Korea.
+    If Bing's `ko-KR` page is missing, Copilot can try `ko-US` in Korean from
+    the same country. Check the returned `market`. To require Korean regional
+    results, add `market=ko-KR`. See [strict country examples](/api-reference/endpoint/copilot/ask#strict-country).
   </Accordion>
   <Accordion title="Why does the response country differ from the one I sent?">
     `country` is best-effort: when that country can't be served at the moment,
