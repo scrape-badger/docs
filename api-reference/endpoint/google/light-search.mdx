@@ -45,7 +45,10 @@ result keeps its position. When you track rankings, do not count `google.com`
 as the ranking website of a result whose `link` is a Google redirect. Resolve
 the link first.
 
-Light has a 12-second processing budget. If the budget expires, the response is `503` with `Retry-After`.
+If a search returns `503`, keep its ranking unknown. Follow `Retry-After` when
+the response includes it. If you receive `202` for an asynchronous search,
+wait for the polling interval and read the job at `Location`. Starting another
+search creates a new measurement.
 
 The CLI command is `scrapebadger google light-search "vinted api"`. The MCP tool
 is `google_light_search`, with `start` for pagination.
@@ -60,6 +63,11 @@ Light resolves `location` into Google UULE, like full Search. It also accepts
 Every request is fetched fresh. Its response includes `search_parameters`, which
 records the targeting you asked for and what was sent to Google, and `search_metadata`,
 which repeats the device you asked for.
+
+Use `gl` for the country and `hl` for the interface language. A city can
+already select the same country that you would set with `gl`. These settings
+do not guarantee the network location of the request or the results you see
+in a local browser.
 
 See [location and request controls](/api-reference/google/google-search/google-web-search#location-and-request-controls)
 for validation rules and examples. Light remains a web-only API and cannot enable
@@ -82,3 +90,23 @@ Search sends `oq=q`, `sourceid=chrome`, and `ie=UTF-8` by default. Override them
 </ParamField>
 
 The `udm=web` alias is accepted and sent to Google as `udm=14`. Inspect `search_parameters.google_parameters` to see the actual request. Matching these fields does not guarantee identical rankings across separate requests.
+
+## Tracking organic rankings
+
+Keep the query, device, location, language, country, filters and SafeSearch
+setting fixed. Compare `search_parameters.google_parameters` between runs.
+Save the time and the returned rows. Each offset is a separate search, so
+a URL can move or appear on more than one page.
+
+1. For a ten-result page, add `start` to the row's `position`. Position 3
+   with `start=10` is the 13th organic position in that observation.
+2. Resolve pending links before matching a domain. Compare final URLs
+   across pages. If the same URL repeats, flag the run for review. Removing
+   the repeat and renumbering later rows would change their observed positions.
+3. Check `search_metadata.serp_quality`. A later page marked `suspect` has
+   little wording in common with the query. Review it before recording a
+   rank change. You still receive the original rows. The check applies to
+   some English desktop keyword searches with a location and ten results
+   requested. An `ok` value cannot establish that the ranking stayed fixed.
+4. If a page is missing, short or suspect, record the gap. A site you could
+   not verify may still rank in that gap.

@@ -14363,6 +14363,28 @@
       },
       "GoogleLightSearchResponse": {
         "properties": {
+          "search_metadata": {
+            "type": "object",
+            "properties": {
+              "requested_device": {
+                "type": "string",
+                "description": "Device requested for this search."
+              },
+              "serp_quality": {
+                "type": "string",
+                "description": "Page quality signal. Review a suspect page before recording a rank change. An ok value does not guarantee consistent rankings across requests."
+              }
+            }
+          },
+          "search_parameters": {
+            "type": "object",
+            "properties": {
+              "google_parameters": {
+                "type": "object",
+                "description": "Effective parameters for this request. Compare these when investigating changes in rankings."
+              }
+            }
+          },
           "search_information": {
             "$ref": "#/components/schemas/SearchInformation"
           },
