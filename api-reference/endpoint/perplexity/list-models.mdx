@@ -4,6 +4,9 @@ api: "GET https://scrapebadger.com/v1/perplexity/models"
 description: "The models Perplexity offers, flagged by whether they need a signed-in account."
 ---
 
+<Warning>Deprecated — returns HTTP 410.</Warning>
+
+
 A static reference of the models Perplexity offers. Only `turbo` (Perplexity's
 default) is reachable by the anonymous [`/ask`](/api-reference/endpoint/perplexity/ask);
 the rest are listed with `requires_account: true`. You cannot pick a model on
