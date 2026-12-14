@@ -1,17 +1,19 @@
 ---
-title: "Get user liked"
+title: "Get liked videos"
 openapi: "GET /v1/tiktok/users/{username}/liked"
 description: "Retrieve the public liked list that TikTok shows without signing in."
 ---
 
 Each successful request costs **15 credits**. No TikTok account is required.
 
-Pass `pagination.cursor` unchanged with the same username and region to continue.
-Cursors last up to 15 minutes and may expire earlier.
-An expired cursor returns 410; restart from the first page.
+The user must make their likes public. A private profile or hidden list returns `403`.
+Even a public list can be incomplete. Match videos by `videos[].id`.
 
-Private or hidden data returns 403. Temporary TikTok failures return 503.
-Lists can be partial even when the profile reports a larger total.
+When `pagination.has_more` is `true`, pass the latest `pagination.cursor` unchanged
+as `cursor` with the same username and region. Cursors last up to 15 minutes
+and can expire earlier. On `410`, restart without a cursor. On `503`, wait before
+retrying the same request. See [pagination and retries](/tiktok/overview#public-access-and-pagination).
+
 A video's media URLs can be null, with a null `video.media_headers`, when no
 downloadable link was obtained for it: fetch its
 [video detail](/api-reference/endpoint/tiktok/get-video-detail) to download it.

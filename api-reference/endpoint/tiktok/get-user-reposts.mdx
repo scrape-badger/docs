@@ -1,5 +1,5 @@
 ---
-title: "Get User Reposts"
+title: "Get user reposts"
 openapi: "GET /v1/tiktok/users/{username}/reposts"
 description: "Videos a TikTok user has reposted to their profile."
 ---
@@ -7,6 +7,13 @@ description: "Videos a TikTok user has reposted to their profile."
 <Note>
   Each request costs **12 credits**. Failed requests are not charged.
 </Note>
+
+Set `count` from 1 to 50. ScrapeBadger requests at most 30 reposts per page
+from TikTok. You may receive fewer videos. While `pagination.has_more` is `true`, pass `pagination.cursor`
+unchanged as `cursor` with the same username and region.
+
+TikTok can show only part of a user's repost history. Match videos by `videos[].id`.
+See [pagination and retries](/tiktok/overview#public-access-and-pagination).
 
 A video's `video.play_addr` and `video.download_addr` can be null, with a null
 `video.media_headers`, when no downloadable link was obtained for it: fetch its
