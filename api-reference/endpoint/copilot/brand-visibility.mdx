@@ -51,30 +51,33 @@ Accepts `GET` (query params) or `POST` (JSON body).
 </ParamField>
 
 <ParamField query="country" type="string">
-  ISO-3166 alpha-2 country to ask from, e.g. `US`, `DE`, `JP`. Unless you set
-  `market`, the ask is answered in that country's Bing market (e.g. `JP`:
-  `ja-JP`).
+  ISO-3166 alpha-2 country to ask from, e.g. `US`, `DE`, `JP`. This also
+  selects the first Bing market to try, unless you specify `market`.
 
-  The country is **best-effort**: when that country is unavailable, the ask may
-  be answered from the `US` instead and the response `country` says so. Set
-  `strict_country` to forbid that.
+  By default a request can fall back to a US connection. Set
+  `strict_country=true` to stay in the requested country.
 </ParamField>
 
 <ParamField query="market" type="string">
-  Bing market code in `language-COUNTRY` form, e.g. `ja-JP`, `en-GB`. Defaults
-  to the market of `country`, otherwise `en-US`. See
+  The first Bing market to try. If you send only a market, its country
+  determines where the request starts. If you send only a country, Copilot
+  selects its default market. With neither, the default is `en-US`. Any
+  well-formed `language-COUNTRY` code is accepted. See
   [List Markets](/api-reference/endpoint/copilot/list-markets).
+
+  If Bing's regional page is missing, Copilot can try the US market in the
+  same language, even if you specified a market. To require an exact market,
+  send `country`, `market` and `strict_country=true` together.
 </ParamField>
 
 <ParamField query="strict_country" type="boolean" default="false">
-  Answer only from `country`, never from another country. When that country is
-  unavailable right now the call fails with **`503`** and
-  `detail.code = "country_unavailable"`. It is **not billed** (only `2xx`
-  responses are). Requires `country` — `400` otherwise. A JSON `boolean` on
-  `POST`.
-  `US` is where a non-strict call falls back to, so with `country=US` this
-  flag changes nothing: a failure is an upstream one (`503` with
-  `X-Upstream-Status: 502`), as without it.
+  Keep the request in the selected country. Requires `country` or the API
+  returns `400`. On POST, send a JSON boolean.
+
+  If a required non-US country is unavailable, you receive an unbilled
+  `503` with `detail.code = "country_unavailable"`. The US is already the
+  fallback country, so upstream failures there keep the usual upstream error
+  response. Only successful responses are billed.
 </ParamField>
 
 ## Response
@@ -125,6 +128,7 @@ curl -G "https://scrapebadger.com/v1/copilot/brand-visibility" \
   --data-urlencode "aliases=freee" \
   --data-urlencode "competitors=マネーフォワード クラウド会計,弥生会計 Next" \
   --data-urlencode "country=JP" \
+  --data-urlencode "market=ja-JP" \
   --data-urlencode "strict_country=true" \
   --max-time 120
 ```
@@ -141,6 +145,7 @@ res = requests.post(
         "domain": "scrapebadger.com",
         "competitors": ["Bright Data", "Oxylabs", "Zyte"],
         "country": "GB",
+        "market": "en-GB",
         "strict_country": True,
     },
     timeout=120,
@@ -153,8 +158,13 @@ print(data["market"], data["mentioned"], data["share_of_voice_pct"], data["citat
 
 ## Strict country
 
-By default `country` is best-effort, so the ask may be answered from the `US`.
-Check the response `country`. For per-country visibility tracking, set
-`strict_country=true`; if that country is unavailable you get a `503`
-`country_unavailable`, which is not billed. Retry later rather than dropping
-`strict_country`.
+For a Korean-language brand check, send a Korean prompt with `country=KR`.
+If Bing is unavailable from South Korea, the default allows a US connection
+with `market=ko-US`. Group results by both `country` and `market` so this
+sample stays separate from South Korean rankings.
+
+For a South Korean connection, add `strict_country=true`. With no explicit
+market, a missing `ko-KR` page can trigger a `ko-US` retry from South Korea.
+Add `market=ko-KR` to require the local market too. An unavailable strict
+request returns an unbilled `503 country_unavailable`.
+See [country and market examples](/api-reference/endpoint/copilot/ask#strict-country).
