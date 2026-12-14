@@ -89,7 +89,10 @@ Search sends `oq=q`, `sourceid=chrome`, and `ie=UTF-8` by default. Override them
   Google input encoding hint. Defaults to UTF-8; an empty string omits it.
 </ParamField>
 
-The `udm=web` alias is accepted and sent to Google as `udm=14`. Inspect `search_parameters.google_parameters` to see the actual request. Matching these fields does not guarantee identical rankings across separate requests.
+The `udm=web` alias is accepted and sent to Google as `udm=14`. Use
+`search_parameters.google_parameters` to check the search settings.
+Those fields do not show every upstream attempt. Separate searches with
+the same settings can return different rankings.
 
 ## Tracking organic rankings
 
@@ -123,10 +126,15 @@ Use a new key for each offset and each new measurement. If you receive
 
 ### What the quality check covers
 
-For some English desktop keyword searches with a location, Light checks
-later pages for very little overlap with the query. Use offsets that are
-multiples of ten. For example, a search for a building repair can return a
-page about medical treatment.
+For some English desktop keyword searches with a location, Light checks the
+query shown on the result page. If the page title or search box shows a
+different query and neither shows the requested one, Light flags the
+response as `suspect`. This can happen even on the first page. When both
+are missing, Light cannot verify the query from the page.
+
+Use offsets that are multiples of ten. Light also checks later pages for
+very little overlap with the query. For example, a search for a building
+repair can return a page about medical treatment.
 
 When you request several pages together, for example `num=30`, Light also
 flags missing rows, uneven page sizes and repeated direct URLs within that
