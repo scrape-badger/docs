@@ -3,7 +3,7 @@ title: Async requests and webhooks
 description: Run any call in the background, poll for the result for free or have it sent to your server as a signed webhook, and resend submits safely with an idempotency key.
 ---
 
-Most calls answer in a few seconds. Some render a live page or wait for an AI answer: ChatGPT, Gemini, Perplexity and Copilot asks usually take 15–40 s and sometimes over a minute. You can run any of these calls asynchronously. You get a `request_id` back, and then you either poll for the result or have it sent to your server.
+Most calls answer in a few seconds. Some render a live page or wait for an AI answer: ChatGPT, Gemini and Copilot asks usually take 15–40 s and sometimes over a minute. You can run any of these calls asynchronously. You get a `request_id` back, and then you either poll for the result or have it sent to your server.
 
 ## When to use async
 
@@ -60,7 +60,7 @@ curl -sG "https://scrapebadger.com/v1/gemini/ask" \
 ```
 
 ```bash POST with a JSON body
-curl -s "https://scrapebadger.com/v1/perplexity/ask?async=true" \
+curl -s "https://scrapebadger.com/v1/chatgpt/ask?async=true" \
   -H "X-API-Key: $SCRAPEBADGER_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"prompt": "best crm for startups", "country": "US"}'
@@ -400,7 +400,7 @@ Both endpoints are free.
   "deliveries": [
     {
       "request_id": "6ca4ab7a-…",
-      "endpoint": "/v1/perplexity/ask",
+      "endpoint": "/v1/chatgpt/ask",
       "state": "failed",
       "attempts": 4,
       "last_status": 503,
@@ -432,7 +432,7 @@ Send `Idempotency-Key: <key>` (or `idempotency_key=<key>`) with an async call. A
 <CodeGroup>
 
 ```bash cURL
-curl -s -i "https://scrapebadger.com/v1/perplexity/ask" \
+curl -s -i "https://scrapebadger.com/v1/chatgpt/ask" \
   -H "X-API-Key: $SCRAPEBADGER_API_KEY" \
   -H "Idempotency-Key: job-4815-try-1" \
   -H "X-Callback-URL: https://hooks.example.com/scrapebadger" \
@@ -443,7 +443,7 @@ curl -s -i "https://scrapebadger.com/v1/perplexity/ask" \
 
 ```python Python SDK
 req = await client.requests.submit(
-    "/v1/perplexity/ask",
+    "/v1/chatgpt/ask",
     method="POST",
     json={"prompt": "best crm for startups", "country": "US"},
     callback_url="https://hooks.example.com/scrapebadger",
@@ -453,7 +453,7 @@ print(req.request_id, req.replayed)
 ```
 
 ```typescript Node SDK
-const req = await client.requests.submit("/v1/perplexity/ask", {
+const req = await client.requests.submit("/v1/chatgpt/ask", {
   method: "POST",
   body: { prompt: "best crm for startups", country: "US" },
   callbackUrl: "https://hooks.example.com/scrapebadger",
