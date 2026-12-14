@@ -101,6 +101,13 @@ setting fixed. Compare `search_parameters.google_parameters` between runs.
 Save the time and the returned rows. Each offset is a separate search, so
 a URL can move or appear on more than one page.
 
+Check the optional `search_metadata.organic_results_source` field on
+each response. A value of `lightweight` indicates a fallback, even when
+`requested_device` is `desktop`. If one page has this marker and another
+doesn't, review the change before combining their positions. An absent
+field does not confirm a particular format. Matching markers cannot
+guarantee that two searches used the same session.
+
 For a list of keywords, finish the pages for one keyword together. This
 reduces the time between observations. If you only need the first position
 of a site, stop once you find it on a checked page and all earlier pages
