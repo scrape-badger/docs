@@ -98,6 +98,12 @@ setting fixed. Compare `search_parameters.google_parameters` between runs.
 Save the time and the returned rows. Each offset is a separate search, so
 a URL can move or appear on more than one page.
 
+For a list of keywords, finish the pages for one keyword together. This
+reduces the time between observations. If you only need the first position
+of a site, stop once you find it on a checked page and all earlier pages
+have passed the same checks. A later page cannot fill a gap in an earlier
+one.
+
 To retry after a dropped connection, send `Prefer: respond-async, wait=4`
 and a unique `Idempotency-Key` on the original request. Reuse that key
 only for an identical retry while the [saved result is available](/long-running-requests#resend-safely-with-an-idempotency-key).
