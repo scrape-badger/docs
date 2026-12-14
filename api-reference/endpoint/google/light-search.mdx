@@ -143,10 +143,15 @@ Use offsets that are multiples of ten. Light also checks later pages for
 very little overlap with the query. For example, a search for a building
 repair can return a page about medical treatment.
 
-When you request several pages together, for example `num=30`, Light also
-flags missing rows, uneven page sizes and repeated direct URLs within that
-response. This check covers whole groups of ten from `num=20` to `num=100`.
-A short response may simply mean Google had fewer results.
+For a ten-result request, Light flags a nonempty page as `suspect` if it
+has fewer than ten rows or contains a repeated or invalid direct URL.
+This includes the first page. For example, nine rows cannot establish
+that your site was absent from the top ten. Google may simply have
+returned fewer results.
+
+The same checks apply when you request whole groups of ten from `num=20`
+to `num=100`. Light also flags uneven page sizes within a combined response.
+For example, nine rows followed by eleven can hide a missing position.
 
 An `ok` value cannot confirm a fixed ranking. Check pending links after
 resolution. Compare separate responses yourself because the check has no
