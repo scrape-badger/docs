@@ -128,6 +128,7 @@ curl -G "https://scrapebadger.com/v1/copilot/brand-visibility" \
   --data-urlencode "aliases=freee" \
   --data-urlencode "competitors=マネーフォワード クラウド会計,弥生会計 Next" \
   --data-urlencode "country=JP" \
+  --data-urlencode "market=ja-JP" \
   --data-urlencode "strict_country=true" \
   --max-time 120
 ```
@@ -144,6 +145,7 @@ res = requests.post(
         "domain": "scrapebadger.com",
         "competitors": ["Bright Data", "Oxylabs", "Zyte"],
         "country": "GB",
+        "market": "en-GB",
         "strict_country": True,
     },
     timeout=120,

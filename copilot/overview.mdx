@@ -89,6 +89,7 @@ curl -G "https://scrapebadger.com/v1/copilot/ask" \
   -H "X-API-Key: YOUR_API_KEY" \
   --data-urlencode "prompt=法人向けクラウド会計ソフトの日本市場シェアランキングを教えてください" \
   --data-urlencode "country=JP" \
+  --data-urlencode "market=ja-JP" \
   --data-urlencode "strict_country=true" \
   --max-time 120
 ```
@@ -102,6 +103,7 @@ res = requests.post(
     json={
         "prompt": "法人向けクラウド会計ソフトの日本市場シェアランキングを教えてください",
         "country": "JP",
+        "market": "ja-JP",
         "strict_country": True,
     },
     timeout=120,
