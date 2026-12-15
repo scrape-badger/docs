@@ -11,6 +11,20 @@ entire party** (all passengers combined), **including mandatory taxes and
 fees**. Optional extras such as checked bags or seat selection are not
 included. `price_type` is always `total`.
 
+## Several airports in one search
+
+`departure_id` and `arrival_id` accept a comma-separated list of airports, such
+as `arrival_id=FCO,CIA` for both Rome airports or `departure_id=LHR,LGW,STN` for
+London. The search covers every listed airport, like Google Flights' own
+multi-airport picker. Each offer's `legs` show which airport that flight
+actually uses.
+
+## No flights found
+
+When Google Flights has no itineraries for the route, dates and filters, the
+endpoint returns **HTTP 502** and the call is **not billed**. It does not return
+a 200 with empty `best_flights` / `other_flights`.
+
 ## Full inventory: `sort_by=price`
 
 By default (`sort_by=top`) the endpoint returns Google's **"Top departing

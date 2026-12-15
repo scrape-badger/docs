@@ -4958,10 +4958,10 @@
             "required": true,
             "schema": {
               "type": "string",
-              "description": "Departure IATA (e.g. `JFK`) or airport ID.",
+              "description": "Departure IATA (e.g. `JFK`) or airport ID. Comma-separate several airports to search them together (e.g. `LHR,LGW,STN`).",
               "title": "Departure Id"
             },
-            "description": "Departure IATA (e.g. `JFK`) or airport ID."
+            "description": "Departure IATA (e.g. `JFK`) or airport ID. Comma-separate several airports to search them together (e.g. `LHR,LGW,STN`)."
           },
           {
             "name": "arrival_id",
@@ -4969,10 +4969,10 @@
             "required": true,
             "schema": {
               "type": "string",
-              "description": "Arrival IATA (e.g. `LHR`) or airport ID.",
+              "description": "Arrival IATA (e.g. `LHR`) or airport ID. Comma-separate several airports to search them together (e.g. `FCO,CIA`).",
               "title": "Arrival Id"
             },
-            "description": "Arrival IATA (e.g. `LHR`) or airport ID."
+            "description": "Arrival IATA (e.g. `LHR`) or airport ID. Comma-separate several airports to search them together (e.g. `FCO,CIA`)."
           },
           {
             "name": "outbound_date",
