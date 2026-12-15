@@ -4673,7 +4673,7 @@
           "Google Products"
         ],
         "summary": "Google immersive product detail",
-        "description": "Get deep product details from Google's immersive product page.\n\nPass the ``page_token`` of a ``/shopping/search`` result, or ``product_id``\ntogether with the ``q`` that surfaced it. With ``product_id``, the product\nmust appear in the Shopping results for ``q``: the response is 404 when\nit doesn't.\n\nResponse time: ~3-6 s.\nCredits: 5 per call (matches the Shopping product-detail cost).",
+        "description": "Get deep product details from Google's immersive product page.\n\nPass the ``page_token`` of a ``/shopping/search`` result, or ``product_id``\ntogether with the ``q`` that surfaced it. With ``product_id``, the product\nmust appear in the Shopping results for ``q``: the response is 404 when\nit doesn't.\n\nResults without a ``gpcid`` (single-shop listings such as OLX ads) work through\ntheir ``page_token``: the response has ``gpcid`` null and one offer, linked to\nthe shop's own page. Their ``product_id`` is ScrapeBadger's own id, so passing\nit gets an immediate, unbilled 400.\n\nResponse time: ~3-6 s.\nCredits: 5 per call (matches the Shopping product-detail cost).",
         "operationId": "get_product_detail_api_v1_products_detail_get",
         "parameters": [
           {
@@ -4707,10 +4707,10 @@
                   "type": "null"
                 }
               ],
-              "description": "Google Shopping product identifier (``gpcid``). Returned as ``product_id``/``gpcid`` on ``/shopping/search`` tiles. Required unless ``page_token`` is given.",
+              "description": "Google Shopping product identifier (``gpcid``). Returned as ``product_id``/``gpcid`` on ``/shopping/search`` tiles. Required unless ``page_token`` is given. A result whose ``gpcid`` is null has no Google id: use its ``page_token``.",
               "title": "Product Id"
             },
-            "description": "Google Shopping product identifier (``gpcid``). Returned as ``product_id``/``gpcid`` on ``/shopping/search`` tiles. Required unless ``page_token`` is given."
+            "description": "Google Shopping product identifier (``gpcid``). Returned as ``product_id``/``gpcid`` on ``/shopping/search`` tiles. Required unless ``page_token`` is given. A result whose ``gpcid`` is null has no Google id: use its ``page_token``."
           },
           {
             "name": "q",
@@ -10475,7 +10475,20 @@
           },
           "link": {
             "type": "string",
-            "title": "Link"
+            "title": "Link",
+            "description": "The publisher's article URL. On /news/search, when Google News can't resolve it, this is the news.google.com article link instead (the same value as `google_news_link`); /news/topics and /news/trending return the news.google.com link."
+          },
+          "google_news_link": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Google News Link",
+            "description": "The news.google.com article link from the feed, kept next to the publisher URL in `link`. `null` when the feed gave a non-Google link."
           },
           "snippet": {
             "anyOf": [
@@ -10538,7 +10551,20 @@
           },
           "link": {
             "type": "string",
-            "title": "Link"
+            "title": "Link",
+            "description": "The publisher's article URL on /news/search, or the news.google.com link when it can't be resolved."
+          },
+          "google_news_link": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Google News Link",
+            "description": "The news.google.com article link from the feed. `null` when the feed gave a non-Google link."
           },
           "source": {
             "anyOf": [
@@ -13091,6 +13117,35 @@
             ],
             "title": "Return Policy",
             "description": "The tile's returns line as Google shows it, in the page's language (\"30-day returns\", \"Se poate returna \u00een 14 zile\"). `null` when the tile shows none."
+          },
+          "condition": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "new",
+                  "used",
+                  "refurbished"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Condition",
+            "description": "The item's condition from the label Google prints next to the price, normalised: `new`, `used` (second-hand, pre-owned) or `refurbished`. `null` when the tile shows no condition label (most new items carry none) or a label we don't map, such as open box: `condition_label` still has its text then."
+          },
+          "condition_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Condition Label",
+            "description": "The condition label as Google prints it, in the page's language (\"Second-hand\", \"Recondi\u021bionat\", \"Refurbished\"). `null` when the tile shows none."
           },
           "extensions": {
             "items": {

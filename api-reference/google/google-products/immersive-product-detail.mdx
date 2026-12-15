@@ -20,3 +20,13 @@ curl "https://scrapebadger.com/v1/google/products/detail?product_id=123378420836
 <Tip>
   **Prefer `page_token` for new integrations.** Each `/v1/google/shopping/search` tile also returns a bundled `page_token` that encodes the `gpcid`, `q`, `gl`, `hl`, and `domain` for you. Passing `page_token` alone takes precedence over the legacy `product_id` + `q` form, so you don't have to track the original query yourself.
 </Tip>
+
+## Results without a `gpcid`
+
+Some Shopping results are single-shop listings Google keeps no product page for, such as OLX ads. Their `gpcid` is `null`, and their `product_id` is ScrapeBadger's own id, so Google can't look it up. Open them with their `page_token` (or `scrapebadger_product_detail_link`):
+
+- `gpcid` is `null`, and the listing has no rating or variants.
+- `offers` holds the one listing, linked to the shop's own page.
+- `price` comes from the listing itself when Google's panel shows none.
+
+Passing such a result's `product_id` returns an immediate `400` that is not billed.
