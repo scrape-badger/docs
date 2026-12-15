@@ -12,3 +12,12 @@ Videos come with downloadable media: when `video.media_headers` is set, the
 video's `play_addr` and `download_addr` were verified downloadable with no cookie,
 login or API key. A video whose media URLs are null can be downloaded through its
 [video detail](/api-reference/endpoint/tiktok/get-video-detail).
+
+## Choosing the feed with `source`
+
+By default (`source=auto`) this endpoint returns the newest videos with
+downloadable media, but **without** the web-only `anchors` (such as the CapCut
+"Try this template" anchor, type `54`) or `text_language`. Pass `source=web` to
+read the web feed instead: it carries those `anchors`, `text_language` and a
+broader ranked page, at the cost of withheld media URLs. Set `source` on the
+first page — a returned cursor keeps the same feed for later pages.

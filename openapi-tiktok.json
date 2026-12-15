@@ -1300,6 +1300,20 @@
               "type": "string"
             },
             "description": "Pagination cursor \u2014 pass the `pagination.cursor` value from a prior response to fetch the next page. Omit for the first page."
+          },
+          {
+            "name": "source",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "auto",
+                "web"
+              ],
+              "default": "auto"
+            },
+            "description": "Video source. `auto` (default) reads the guest app feed: its media URLs download with no cookie, but it returns the newest videos only and omits `anchors` (e.g. the CapCut \"Try this template\" anchor, type 54) and `text_language`. `web` reads the web feed: it carries those `anchors`, `text_language` and a broader ranked page, but its media URLs are withheld (they require a cookie). Set it on the first page; a returned cursor keeps the same source."
           }
         ],
         "responses": {
@@ -1503,6 +1517,20 @@
               "type": "string"
             },
             "description": "Pagination cursor \u2014 pass the `pagination.cursor` value from a prior response to fetch the next page. Omit for the first page."
+          },
+          {
+            "name": "source",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "auto",
+                "web"
+              ],
+              "default": "auto"
+            },
+            "description": "Video source. `auto` (default) reads the guest app feed: its media URLs download with no cookie, but it returns the newest videos only and omits `anchors` (e.g. the CapCut \"Try this template\" anchor, type 54) and `text_language`. `web` reads the web feed: it carries those `anchors`, `text_language` and a broader ranked page, but its media URLs are withheld (they require a cookie). Set it on the first page; a returned cursor keeps the same source."
           }
         ],
         "responses": {
