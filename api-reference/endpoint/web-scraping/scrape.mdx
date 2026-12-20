@@ -390,7 +390,24 @@ Common totals:
 
 The exact amount charged is always in the `X-Credits-Used` response header and
 the `credits_used` body field — trust those over any estimate. A request
-rejected before scraping (`400`, `422`) is charged **0**.
+rejected before scraping (`400`, `406`, `422`) is charged **0**.
+
+### Sites with their own API
+
+Some sites have a dedicated ScrapeBadger API, and `/v1/web/scrape` treats their pages differently:
+
+- **eBay and LinkedIn pages** may be fetched by that site's dedicated scraper. You get the same response shape and pay the same price as for any page: the price follows the options you chose (`render_js`, `engine`, `proxy_tier`, `ai_extract`), not the engine that fetched the page. `engine_used` still says which engine that was.
+- **X (Twitter), TikTok and Instagram pages** are answered `406` with `"error": "use_dedicated_api"` before anything is fetched. The request is never charged and retrying it gives the same answer: call the API named in `dedicated_api` (its docs are in `docs_url`). Other pages on those domains, such as TikTok Shop, are scraped as usual.
+
+```json
+{
+  "error": "use_dedicated_api",
+  "detail": "The Web Scraping API does not fetch x.com pages. Use the Twitter API instead: https://docs.scrapebadger.com/api-reference/introduction. This request was not charged.",
+  "dedicated_api": "twitter",
+  "docs_url": "https://docs.scrapebadger.com/api-reference/introduction",
+  "url": "https://x.com/someone"
+}
+```
 
 <Tip>
 Set [`max_cost`](#param-max-cost) to put a ceiling on a request. It is checked

@@ -94,7 +94,9 @@ Neither `/v1/web/detect` nor `/v1/web/scrape` caches results. Every detect call 
 
 ## Unsupported Sites
 
-Some sites with aggressive, account-gated bot detection are **not supported** and may return errors. In particular, walled social platforms such as **Facebook**, **Instagram**, and **LinkedIn** block automated access behind login and are out of scope for `/v1/web/scrape`. For supported social and marketplace data, use the dedicated source APIs (Twitter/X, Reddit, TikTok, YouTube, etc.).
+Some sites with aggressive, account-gated bot detection are **not supported** and may return errors. Walled social platforms such as **Facebook** block automated access behind login and are out of scope for `/v1/web/scrape`. For supported social and marketplace data, use the dedicated source APIs (Twitter/X, Reddit, TikTok, YouTube, etc.).
+
+Pages on **X (Twitter)**, **TikTok** and **Instagram** are answered `406` `use_dedicated_api`, never charged, with the API to use and its docs in the body. **eBay** and **LinkedIn** pages may be fetched by their dedicated scraper and cost what any page costs for the options you chose. See [Sites with their own API](/api-reference/endpoint/web-scraping/scrape#sites-with-their-own-api).
 
 ## Quick Example
 

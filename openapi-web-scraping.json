@@ -206,6 +206,71 @@
               }
             }
           },
+          "406": {
+            "description": "The page is on a site with its own ScrapeBadger API that reads the site's data (X/Twitter, TikTok, Instagram). It is answered before anything is fetched, is never charged, and retrying gives the same answer: call the API named in `dedicated_api` (see `docs_url`). Other pages on those domains, such as TikTok Shop, are scraped as usual.",
+            "headers": {
+              "X-Credits-Used": {
+                "description": "Credits charged for this request.",
+                "schema": {
+                  "type": "integer",
+                  "enum": [
+                    0
+                  ]
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error",
+                    "detail",
+                    "dedicated_api",
+                    "docs_url",
+                    "url"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "use_dedicated_api"
+                      ]
+                    },
+                    "detail": {
+                      "type": "string",
+                      "description": "Which API to use instead, with its docs link."
+                    },
+                    "dedicated_api": {
+                      "type": "string",
+                      "enum": [
+                        "twitter",
+                        "tiktok",
+                        "instagram"
+                      ],
+                      "description": "The API to call for this page."
+                    },
+                    "docs_url": {
+                      "type": "string",
+                      "format": "uri",
+                      "description": "That API's documentation."
+                    },
+                    "url": {
+                      "type": "string",
+                      "description": "The page that was requested."
+                    }
+                  }
+                },
+                "example": {
+                  "error": "use_dedicated_api",
+                  "detail": "The Web Scraping API does not fetch x.com pages. Use the Twitter API instead: https://docs.scrapebadger.com/api-reference/introduction. This request was not charged.",
+                  "dedicated_api": "twitter",
+                  "docs_url": "https://docs.scrapebadger.com/api-reference/introduction",
+                  "url": "https://x.com/someone"
+                }
+              }
+            }
+          },
           "200": {
             "description": "Successful scrape",
             "content": {
