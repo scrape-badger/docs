@@ -61,3 +61,34 @@ Each call is billed as a regular Flights search.
 
 For **one-way** searches the offer is already fully selected: `booking_url`
 opens the booking page directly and `departure_token` is `null`.
+
+## Multi-city: `legs`
+
+Pass `trip_type=multi_city` and `legs`, a JSON array of 2–5 slices:
+
+```
+GET /v1/google/flights/search?trip_type=multi_city&legs=[
+  {"departure_id":"JFK","arrival_id":"LAX","date":"2027-03-10"},
+  {"departure_id":"LAX","arrival_id":"SFO","date":"2027-03-15"}
+]
+```
+
+(URL-encode the JSON when sending it.) When `legs` is supplied, top-level
+`departure_id`, `arrival_id`, and `outbound_date` may be omitted: the response
+echoes `departure_id` = first slice origin, `arrival_id` = last slice
+destination, `outbound_date` = first slice date, `return_date` = `null`, and
+`legs` = the requested slices in order.
+
+Each offer is a **complete multi-city itinerary**: its `legs` array contains
+every selected segment across all slices, and its `price` is Google's total for
+the whole party across the entire itinerary (not just the first slice). Each
+fare option Google returns for that itinerary is a separate offer.
+`selection_token` / `booking_url` are the fully-selected `tfs` token and
+`/travel/flights/booking?tfs=...` link for the complete itinerary, and
+`booking_token` is the selected fare option's token.
+
+`legs` requires `trip_type=multi_city`. Malformed JSON, fewer than 2 or more
+than 5 slices, missing/empty fields, or invalid `YYYY-MM-DD` dates return
+`422`. Legacy multi-city calls without `legs` (top-level fields only) still
+work as before and return `legs: []`.
+

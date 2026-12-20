@@ -4949,41 +4949,41 @@
           "Google Flights"
         ],
         "summary": "Google Flights search",
-        "description": "Search Google Flights.\n\nReturns ``best_flights`` (Google's top 4 picks) and ``other_flights``\n(the rest of the result set), plus ``price_insights``\nwhen Google flags a typical-price range. Each offer carries a\n``booking_url`` deep link (built from the ``tfs`` token) that pre-selects\nthat flight, and the response carries a ``search_url`` for the whole\nsearch.\n\nFor round-trips, follow an outbound offer's ``departure_token`` back into\nthis endpoint to list the **return-leg** flights; each returned offer then\ncarries a fully-selected ``selection_token`` / ``booking_url`` for the\ncomplete itinerary.\n\nNote: by default Google Flights returns a \"best picks\" preview (~6-8\nflights per direction for round-trips, 3-4 for one-way); see ``sort_by``.",
+        "description": "Search Google Flights.\n\nReturns ``best_flights`` (Google's top 4 picks) and ``other_flights``\n(the rest of the result set), plus ``price_insights``\nwhen Google flags a typical-price range. Each offer carries a\n``booking_url`` deep link (built from the ``tfs`` token) that pre-selects\nthat flight, and the response carries a ``search_url`` for the whole\nsearch.\n\nFor round-trips, follow an outbound offer's ``departure_token`` back into\nthis endpoint to list the **return-leg** flights; each returned offer then\ncarries a fully-selected ``selection_token`` / ``booking_url`` for the\ncomplete itinerary.\n\nMulti-city searches accept `legs` as a JSON array of slices; each returned offer is a complete itinerary for all slices, priced as Google's total for the whole party, with `booking_url` pointing at the fully-selected booking page.\n\nNote: by default Google Flights returns a \"best picks\" preview (~6-8\nflights per direction for round-trips, 3-4 for one-way); see ``sort_by``.",
         "operationId": "googleFlightsSearch",
         "parameters": [
           {
             "name": "departure_id",
             "in": "query",
-            "required": true,
+            "required": false,
             "schema": {
               "type": "string",
-              "description": "Departure IATA (e.g. `JFK`) or airport ID. Comma-separate several airports to search them together (e.g. `LHR,LGW,STN`).",
+              "description": "Departure IATA (e.g. `JFK`) or airport ID. Comma-separate several airports to search them together (e.g. `LHR,LGW,STN`). Optional when `legs` is supplied for `trip_type=multi_city` (derived from the first leg).",
               "title": "Departure Id"
             },
-            "description": "Departure IATA (e.g. `JFK`) or airport ID. Comma-separate several airports to search them together (e.g. `LHR,LGW,STN`)."
+            "description": "Departure IATA (e.g. `JFK`) or airport ID. Comma-separate several airports to search them together (e.g. `LHR,LGW,STN`). Optional when `legs` is supplied for `trip_type=multi_city` (derived from the first leg)."
           },
           {
             "name": "arrival_id",
             "in": "query",
-            "required": true,
+            "required": false,
             "schema": {
               "type": "string",
-              "description": "Arrival IATA (e.g. `LHR`) or airport ID. Comma-separate several airports to search them together (e.g. `FCO,CIA`).",
+              "description": "Arrival IATA (e.g. `LHR`) or airport ID. Comma-separate several airports to search them together (e.g. `FCO,CIA`). Optional when `legs` is supplied for `trip_type=multi_city` (derived from the last leg).",
               "title": "Arrival Id"
             },
-            "description": "Arrival IATA (e.g. `LHR`) or airport ID. Comma-separate several airports to search them together (e.g. `FCO,CIA`)."
+            "description": "Arrival IATA (e.g. `LHR`) or airport ID. Comma-separate several airports to search them together (e.g. `FCO,CIA`). Optional when `legs` is supplied for `trip_type=multi_city` (derived from the last leg)."
           },
           {
             "name": "outbound_date",
             "in": "query",
-            "required": true,
+            "required": false,
             "schema": {
               "type": "string",
-              "description": "Outbound date \u2014 `YYYY-MM-DD`.",
+              "description": "Outbound date \u2014 `YYYY-MM-DD`. Optional when `legs` is supplied for `trip_type=multi_city` (derived from the first leg).",
               "title": "Outbound Date"
             },
-            "description": "Outbound date \u2014 `YYYY-MM-DD`."
+            "description": "Outbound date \u2014 `YYYY-MM-DD`. Optional when `legs` is supplied for `trip_type=multi_city` (derived from the first leg)."
           },
           {
             "name": "return_date",
@@ -5196,6 +5196,24 @@
               "title": "Departure Token"
             },
             "description": "A `departure_token` from a round-trip offer. When set, the search returns the **return-leg** flights for that selected outbound (pass the same `departure_id`/`arrival_id`/dates as the original search). Round-trip only."
+          },
+          {
+            "name": "legs",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Multi-city slices as a JSON array of `{departure_id, arrival_id, date}` objects (2-5 legs), e.g. [{\"departure_id\":\"JFK\",\"arrival_id\":\"LAX\",\"date\":\"2027-03-10\"},{\"departure_id\":\"LAX\",\"arrival_id\":\"SFO\",\"date\":\"2027-03-15\"}]. Requires `trip_type=multi_city`; invalid JSON, missing fields or bad dates return 422. When supplied, top-level `departure_id`/`arrival_id`/`outbound_date` may be omitted and are derived from `legs`.",
+              "title": "Legs"
+            },
+            "description": "Multi-city slices as a JSON array of `{departure_id, arrival_id, date}` objects (2-5 legs), e.g. [{\"departure_id\":\"JFK\",\"arrival_id\":\"LAX\",\"date\":\"2027-03-10\"},{\"departure_id\":\"LAX\",\"arrival_id\":\"SFO\",\"date\":\"2027-03-15\"}]. Requires `trip_type=multi_city`; invalid JSON, missing fields or bad dates return 422. When supplied, top-level `departure_id`/`arrival_id`/`outbound_date` may be omitted and are derived from `legs`."
           }
         ],
         "responses": {
@@ -7624,6 +7642,14 @@
             ],
             "title": "Search Url",
             "description": "Canonical Google Flights `tfs` URL for this search (in the requested language; market and prices follow `gl`/`currency`) \u2014 open to view and book the listed flights."
+          },
+          "legs": {
+            "items": {
+              "$ref": "#/components/schemas/FlightSearchLeg"
+            },
+            "type": "array",
+            "title": "Legs",
+            "description": "Requested multi-city slices, echoed back in order. Empty for one-way/round-trip searches and for legacy multi-city searches that pass `departure_id`/`arrival_id`/`outbound_date` without `legs`."
           }
         },
         "type": "object",
@@ -15003,6 +15029,33 @@
         ],
         "title": "GoogleResolveResponse",
         "description": "Response of `POST /v1/google/resolve`."
+      },
+      "FlightSearchLeg": {
+        "properties": {
+          "departure_id": {
+            "type": "string",
+            "title": "Departure Id",
+            "description": "Origin IATA / airport ID for this slice."
+          },
+          "arrival_id": {
+            "type": "string",
+            "title": "Arrival Id",
+            "description": "Destination IATA / airport ID for this slice."
+          },
+          "date": {
+            "type": "string",
+            "title": "Date",
+            "description": "Slice date \u2014 `YYYY-MM-DD`."
+          }
+        },
+        "type": "object",
+        "required": [
+          "departure_id",
+          "arrival_id",
+          "date"
+        ],
+        "title": "FlightSearchLeg",
+        "description": "One requested slice of a multi-city itinerary."
       }
     },
     "securitySchemes": {
