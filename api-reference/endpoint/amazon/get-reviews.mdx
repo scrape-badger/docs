@@ -1,8 +1,17 @@
 ---
 title: "Get Reviews"
 openapi: "GET /v1/amazon/products/{asin}/reviews"
-description: "Customer reviews for an ASIN (featured + paginated, with filters)."
+description: "Public customer reviews for an ASIN, filtered, sorted and paginated."
 ---
+
+This endpoint returns only public reviews: the reviews Amazon shows on the product page to visitors who are not signed in. These are the top reviews from the marketplace and, where Amazon shows them, top reviews from other countries (`is_global_review: true`).
+
+- On 2026-12-22, Amazon showed up to 8 reviews from the marketplace plus 5 from other countries, so at most 2 pages of 10. Some products show none from the marketplace, only the 5 from other countries.
+- `rating`, `ratings_total` and `rating_breakdown` cover all of the product's ratings, so `ratings_total` is usually far larger than the number of reviews you get.
+- `star`, `verified_only`, `media_only`, `sort_by` and `page` filter, sort and page the public reviews.
+- When Amazon shows a product's reviews only to signed-in visitors, you get an unbilled `422` `reviews_require_sign_in`. Amazon currently does this for most amazon.com products. See [Errors](#errors).
+
+Every successful response says so with `public_reviews_only: true` and a `note`.
 
 ## Path Parameters
 
@@ -19,9 +28,9 @@ description: "Customer reviews for an ASIN (featured + paginated, with filters).
 </ParamField>
 
 <ParamField query="page" type="integer" default={1}>
-  Page number for the reviews returned by the API. Each API page contains up to 10 reviews.
+  Page of the public reviews. Each page contains up to 10 reviews.
 
-  In `full` mode, the service first collects all accessible reviews up to `max_pages` and `limit`, then slices them into API pages. An API page beyond the collected set returns an empty list.
+  `pagination` gives the last page. A page past the last returns an empty `reviews` list.
 </ParamField>
 
 <ParamField query="sort_by" type="string" default="helpful">
@@ -52,41 +61,24 @@ description: "Customer reviews for an ASIN (featured + paginated, with filters).
 </ParamField>
 
 <ParamField query="mode" type="string" default="public">
-  Review collection mode.
+  `public` (the default) is the only mode: the reviews Amazon shows on the product page to visitors who are not signed in.
 
-  | Value | Description |
-  |-------|-------------|
-  | `public` | The reviews shown on the product page (fast; a subset) |
-  | `full` | The deeper review history, collected across Amazon's review pages (slower) |
-
-  Full mode is available for `com`, `de`, `fr`, `co.uk`, `it`, and `es`.
+  `mode=full` is no longer available. It answers an unbilled `422` `mode_unavailable`.
 </ParamField>
 
-<ParamField query="max_pages" type="integer" default={10}>
-  Full mode only: maximum Amazon review pages to fetch per star sweep. Maximum 50.
-</ParamField>
-
-<ParamField query="per_star" type="boolean" default={false}>
-  Full mode only: also sweep each star filter and merge and deduplicate the results.
-</ParamField>
-
-<ParamField query="limit" type="integer">
-  Full mode only: stop after collecting this many distinct reviews. Optional; maximum 1000.
-</ParamField>
-
-<ParamField query="woot_offer" type="string">
-  Full mode on `com` only: optional URL or slug of a current woot.com offer page for the same product. Its reviews are merged in, deduplicated by review id. Without it, the API tries to find a matching offer in Woot's public catalog itself.
-</ParamField>
+<Note>
+  `max_pages`, `per_star`, `limit` and `woot_offer` belonged to `mode=full`, which is no longer available. They are still accepted, with the same validation as before, and ignored.
+</Note>
 
 ## Response
 
 <ResponseField name="asin" type="string">The ASIN the reviews belong to.</ResponseField>
 <ResponseField name="domain" type="string">Marketplace domain.</ResponseField>
-<ResponseField name="rating" type="number">Overall average product rating.</ResponseField>
-<ResponseField name="ratings_total" type="integer">Total number of ratings for the product.</ResponseField>
-<ResponseField name="rating_breakdown" type="object">Percentage of ratings per star bucket (`five_star` ... `one_star`).</ResponseField>
+<ResponseField name="rating" type="number">Overall average rating, over all of the product's ratings.</ResponseField>
+<ResponseField name="ratings_total" type="integer">Number of all of the product's ratings. Usually far larger than the number of reviews returned.</ResponseField>
+<ResponseField name="rating_breakdown" type="object">Percentage of all of the product's ratings per star bucket (`five_star` ... `one_star`).</ResponseField>
 <ResponseField name="reviews" type="array">
-  Array of reviews.
+  The public reviews on this page, up to 10.
 
   <Expandable title="Review object">
     <ResponseField name="id" type="string">Review ID.</ResponseField>
@@ -95,7 +87,8 @@ description: "Customer reviews for an ASIN (featured + paginated, with filters).
     <ResponseField name="rating" type="integer">Star rating left by the reviewer (1-5).</ResponseField>
     <ResponseField name="date_raw" type="string">Raw date string as shown on Amazon.</ResponseField>
     <ResponseField name="date_at" type="string">ISO 8601 timestamp of the review.</ResponseField>
-    <ResponseField name="review_country" type="string">Country the review was written in.</ResponseField>
+    <ResponseField name="review_country" type="string">Country the review was written in, as Amazon names it in the marketplace's language (for example `Indien` on amazon.de).</ResponseField>
+    <ResponseField name="is_global_review" type="boolean">`true` for a top review from another country, `false` for a review from the marketplace's own country.</ResponseField>
     <ResponseField name="profile" type="object">Reviewer profile: `name`, `link`, `id`, `image`.</ResponseField>
     <ResponseField name="verified_purchase" type="boolean">Whether the review is from a verified purchase.</ResponseField>
     <ResponseField name="vine_program" type="boolean">Whether the review is part of the Vine program.</ResponseField>
@@ -105,8 +98,10 @@ description: "Customer reviews for an ASIN (featured + paginated, with filters).
   </Expandable>
 </ResponseField>
 <ResponseField name="pagination" type="object">
-  Pagination metadata with `current_page`, `total_pages`, `total_results`.
+  Pagination over the filtered public reviews: `current_page`, `total_pages` (the last page) and `total_results` (the filtered count).
 </ResponseField>
+<ResponseField name="public_reviews_only" type="boolean">Always `true`: the reviews are the public ones Amazon shows on the product page to visitors who are not signed in.</ResponseField>
+<ResponseField name="note" type="string">A fixed sentence that says the same, and that the rating fields cover all ratings while the filters apply to the public reviews.</ResponseField>
 
 ### Example Response
 
@@ -126,18 +121,70 @@ description: "Customer reviews for an ASIN (featured + paginated, with filters).
       "date_raw": "Reviewed in the United States on May 28, 2026",
       "date_at": "2026-05-28T00:00:00Z",
       "review_country": "United States",
+      "is_global_review": false,
       "profile": { "name": "Jane D.", "link": "https://www.amazon.com/gp/profile/amzn1.account.ABC", "id": "amzn1.account.ABC", "image": "https://m.media-amazon.com/images/S/amazon-avatars/abc.png" },
       "verified_purchase": true,
       "vine_program": false,
       "helpful_votes": 42,
       "variant": "Color: Charcoal",
       "images": ["https://m.media-amazon.com/images/I/71review1.jpg"]
+    },
+    {
+      "id": "R2GHIJKL789012",
+      "title": "Good value",
+      "body": "Clear sound for a small room. Setting it up in the app took a few minutes.",
+      "rating": 4,
+      "date_raw": "Reviewed in India on April 2, 2026",
+      "date_at": "2026-04-02T00:00:00Z",
+      "review_country": "India",
+      "is_global_review": true,
+      "profile": { "name": "Ravi K.", "link": "https://www.amazon.com/gp/profile/amzn1.account.DEF", "id": "amzn1.account.DEF", "image": "https://m.media-amazon.com/images/S/amazon-avatars/def.png" },
+      "verified_purchase": true,
+      "vine_program": false,
+      "helpful_votes": 3,
+      "variant": null,
+      "images": []
     }
   ],
-  "pagination": { "current_page": 1, "total_pages": 20, "total_results": 200 }
+  "pagination": { "current_page": 1, "total_pages": 2, "total_results": 13 },
+  "public_reviews_only": true,
+  "note": "Public reviews only: the reviews Amazon shows on the product page to visitors who are not signed in, which are the top reviews from this marketplace and, where Amazon shows them, top reviews from other countries (is_global_review: true). rating, ratings_total and rating_breakdown cover all of the product's ratings; star, verified_only, media_only, sort_by and page apply to the public reviews only."
 }
 ```
 
+## Errors
+
+These answers are not billed.
+
+| Answer | When |
+|--------|------|
+| `422` `reviews_require_sign_in` | Amazon shows this product's reviews only to signed-in visitors on this marketplace. It currently does this for most amazon.com products. This is not a temporary block, so retrying won't help. Another marketplace (`domain`) may show the reviews. |
+| `422` `mode_unavailable` | You sent `mode=full`, which is no longer available. Use `mode=public` (the default). |
+| `422` validation error | A parameter is invalid or out of range, such as an unknown `star` or `sort_by` value. |
+
+<CodeGroup>
+
+```json reviews_require_sign_in
+{
+  "detail": {
+    "error": "reviews_require_sign_in",
+    "message": "Amazon shows the customer reviews for B09B8V1LZ3 only to signed-in visitors on amazon.com, so they cannot be returned. This is not a temporary block; retrying will not help. The product's rating and number of ratings are still available from the product endpoint, and the reviews may be available on another Amazon marketplace (set domain)."
+  }
+}
+```
+
+```json mode_unavailable
+{
+  "detail": {
+    "error": "mode_unavailable",
+    "message": "mode=full is no longer available. This endpoint returns only the public reviews Amazon shows on the product page to visitors who are not signed in; use mode=public (the default).",
+    "valid_values": ["public"]
+  }
+}
+```
+
+</CodeGroup>
+
 <Note>
-  `public` mode returns only Amazon's featured subset. When Amazon shows a product's reviews only to signed-in visitors, `public` mode answers `422` `reviews_require_sign_in` (not billed) rather than an empty list. This is not a temporary block, so retrying will not help; on amazon.com Amazon currently does this for most products, and the reviews may be available on another marketplace (`domain`). Use `mode=full` to collect the deeper written-review history across Amazon's review pages; it is not available on every marketplace (an unsupported one answers `503`). `ratings_total` includes ratings without written text and can be higher than `pagination.total_results`. Full-mode credit usage depends on the number of Amazon review pages read and appears in the `X-Credits-Used` response header.
+  Each successful reviews request costs **13 credits**. `422` answers (`reviews_require_sign_in`, `mode_unavailable` and validation errors) and other failed requests are not charged.
 </Note>

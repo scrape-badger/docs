@@ -680,7 +680,7 @@
       "get": {
         "operationId": "getAmazonReviews",
         "summary": "Get Reviews",
-        "description": "Customer reviews for an ASIN (featured + paginated, with filters).",
+        "description": "Public customer reviews for an ASIN, filtered, sorted and paginated.\n\nOnly public reviews: the reviews Amazon shows on the product page to visitors who are not signed in. That is the top reviews from the marketplace and, where Amazon shows them, top reviews from other countries (`is_global_review` true, with `review_country`). Every answer says so with `public_reviews_only: true` and a `note`. `rating`, `ratings_total` and `rating_breakdown` cover all of the product's ratings, so `ratings_total` is usually far larger than the number of reviews returned. `star`, `verified_only`, `media_only`, `sort_by` and `page` apply to the public reviews; `pagination` gives the filtered count and the last page, so paging past it returns an empty list. When Amazon shows a product's reviews only to signed-in visitors the answer is an unbilled 422 `reviews_require_sign_in` (not a temporary block: retrying will not help), never an empty 200; on amazon.com Amazon currently does this for most products. An unrecognised `star` or `sort_by` is rejected with 422 rather than silently answered with unfiltered reviews.\n\n`mode=full`, the deeper review history, is no longer available: it answers an unbilled 422 `mode_unavailable`. `max_pages`, `per_star`, `limit` and `woot_offer` belonged to it and are ignored.",
         "tags": [
           "Amazon Products"
         ],
@@ -768,11 +768,10 @@
               "type": "string",
               "default": "public",
               "enum": [
-                "public",
-                "full"
+                "public"
               ]
             },
-            "description": "public: the reviews shown on the product page (fast; a subset) | full: the deeper review history, collected across Amazon's review pages (slower)"
+            "description": "public: the reviews Amazon shows on the product page to visitors who are not signed in | full: no longer available (an unbilled 422 mode_unavailable)"
           },
           {
             "name": "max_pages",
@@ -783,7 +782,7 @@
               "minimum": 1,
               "maximum": 50
             },
-            "description": "Full mode only: maximum Amazon review pages to fetch per star sweep."
+            "description": "Ignored (belonged to mode=full, no longer available)"
           },
           {
             "name": "per_star",
@@ -792,7 +791,7 @@
               "type": "boolean",
               "default": false
             },
-            "description": "Full mode only: sweep every star filter and merge and deduplicate the results."
+            "description": "Ignored (belonged to mode=full, no longer available)"
           },
           {
             "name": "limit",
@@ -802,7 +801,7 @@
               "minimum": 1,
               "maximum": 1000
             },
-            "description": "Full mode only: stop after collecting this many distinct reviews."
+            "description": "Ignored (belonged to mode=full, no longer available)"
           },
           {
             "name": "woot_offer",
@@ -810,7 +809,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Full mode, amazon.com only: optional URL (or slug) of a current woot.com offer page for the same product. Its reviews are merged in, deduplicated by review id. Without it, the API tries to find a matching offer itself."
+            "description": "Ignored (belonged to mode=full, no longer available)"
           }
         ],
         "responses": {
@@ -829,11 +828,11 @@
                     },
                     "rating": {
                       "type": "number",
-                      "description": "Overall average product rating."
+                      "description": "Overall average rating, over all of the product's ratings."
                     },
                     "ratings_total": {
                       "type": "integer",
-                      "description": "Total number of ratings for the product."
+                      "description": "Number of all of the product's ratings. Usually far larger than the number of reviews returned."
                     },
                     "rating_breakdown": {
                       "type": "object",
@@ -853,16 +852,27 @@
                         "one_star": {
                           "type": "integer"
                         }
-                      }
+                      },
+                      "description": "Percentage of all of the product's ratings per star."
                     },
                     "reviews": {
                       "type": "array",
                       "items": {
                         "$ref": "#/components/schemas/Review"
-                      }
+                      },
+                      "description": "The public reviews on this page, up to 10: top reviews from the marketplace and, where Amazon shows them, top reviews from other countries (`is_global_review: true`). `review_country` is the country as Amazon names it in the marketplace's language, such as `Indien` on amazon.de."
                     },
                     "pagination": {
                       "$ref": "#/components/schemas/Pagination"
+                    },
+                    "public_reviews_only": {
+                      "type": "boolean",
+                      "const": true,
+                      "description": "Always `true`: the reviews are the public ones Amazon shows on the product page to visitors who are not signed in."
+                    },
+                    "note": {
+                      "type": "string",
+                      "description": "A fixed sentence that says the same, and that the rating fields cover all ratings while the filters apply to the public reviews."
                     }
                   }
                 },
@@ -885,7 +895,7 @@
                       "body": "Sound quality is excellent for the size. Setup was quick and Alexa is responsive.",
                       "rating": 5,
                       "date_raw": "Reviewed in the United States on May 28, 2026",
-                      "date_utc": 1780012800.0,
+                      "date_utc": 1779926400.0,
                       "date_at": "2026-05-28T00:00:00Z",
                       "review_country": "United States",
                       "is_global_review": false,
@@ -902,12 +912,66 @@
                       "images": [
                         "https://m.media-amazon.com/images/I/71review1.jpg"
                       ]
+                    },
+                    {
+                      "id": "R2GHIJKL789012",
+                      "title": "Good value",
+                      "body": "Clear sound for a small room. Setting it up in the app took a few minutes.",
+                      "rating": 4,
+                      "date_raw": "Reviewed in India on April 2, 2026",
+                      "date_utc": 1775088000.0,
+                      "date_at": "2026-04-02T00:00:00Z",
+                      "review_country": "India",
+                      "is_global_review": true,
+                      "profile": {
+                        "name": "Ravi K.",
+                        "link": "https://www.amazon.com/gp/profile/amzn1.account.DEF",
+                        "id": "amzn1.account.DEF",
+                        "image": "https://m.media-amazon.com/images/S/amazon-avatars/def.png"
+                      },
+                      "verified_purchase": true,
+                      "vine_program": false,
+                      "helpful_votes": 3,
+                      "variant": null,
+                      "images": []
                     }
                   ],
                   "pagination": {
                     "current_page": 1,
-                    "total_pages": 100,
-                    "total_results": 1000
+                    "total_pages": 2,
+                    "total_results": 13
+                  },
+                  "public_reviews_only": true,
+                  "note": "Public reviews only: the reviews Amazon shows on the product page to visitors who are not signed in, which are the top reviews from this marketplace and, where Amazon shows them, top reviews from other countries (is_global_review: true). rating, ratings_total and rating_breakdown cover all of the product's ratings; star, verified_only, media_only, sort_by and page apply to the public reviews only."
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Not billed. `reviews_require_sign_in`: Amazon shows this product's reviews only to signed-in visitors on this marketplace (currently most amazon.com products). It is not a temporary block, so retrying will not help; another marketplace (`domain`) may show them. `mode_unavailable`: `mode=full` is no longer available; use `mode=public` (the default). An unrecognised `star` or `sort_by`, or another invalid parameter, is also a 422.",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "reviews_require_sign_in": {
+                    "summary": "Reviews shown only to signed-in visitors",
+                    "value": {
+                      "detail": {
+                        "error": "reviews_require_sign_in",
+                        "message": "Amazon shows the customer reviews for B09B8V1LZ3 only to signed-in visitors on amazon.com, so they cannot be returned. This is not a temporary block; retrying will not help. The product's rating and number of ratings are still available from the product endpoint, and the reviews may be available on another Amazon marketplace (set domain)."
+                      }
+                    }
+                  },
+                  "mode_unavailable": {
+                    "summary": "mode=full is no longer available",
+                    "value": {
+                      "detail": {
+                        "error": "mode_unavailable",
+                        "message": "mode=full is no longer available. This endpoint returns only the public reviews Amazon shows on the product page to visitors who are not signed in; use mode=public (the default).",
+                        "valid_values": [
+                          "public"
+                        ]
+                      }
+                    }
                   }
                 }
               }
