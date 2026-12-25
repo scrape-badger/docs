@@ -25,6 +25,13 @@ When Google Flights has no itineraries for the route, dates and filters, the
 endpoint returns **HTTP 502** and the call is **not billed**. It does not return
 a 200 with empty `best_flights` / `other_flights`.
 
+## Dates that cannot be searched
+
+Google Flights sells flights about **11 months ahead**. A date in the past or
+beyond that window returns **HTTP 400** and the call is **not billed**. The same
+applies to every slice of a multi-city search. Retrying the same dates will not
+help.
+
 ## Full inventory: `sort_by=price`
 
 By default (`sort_by=top`) the endpoint returns Google's **"Top departing
