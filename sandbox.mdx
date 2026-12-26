@@ -14,7 +14,7 @@ ScrapeBadger has no separate sandbox host. You test against the production API, 
 
 ## Scraping calls have no side effects
 
-Every scraping endpoint only reads public web data. Calling it changes nothing on the target site or in your account, apart from the credits it uses. Failed, blocked and empty results are not billed.
+Every scraping endpoint only reads public web data. Calling it changes nothing on the target site or in your account, apart from the credits it uses. Failed, blocked and empty results are not billed, except that a Twitter/X advanced search costs at least 15 credits, also when no tweet matches.
 
 Only these endpoints change account state:
 - Twitter stream monitors, filter rules and webhooks (`/v1/twitter/stream/...`): create, update and delete.

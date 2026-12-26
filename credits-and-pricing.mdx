@@ -40,7 +40,7 @@ ScrapeBadger uses a simple credit-based pricing model. Pay only for what you use
 
 | Category | Endpoints | Cost |
 |----------|-----------|------|
-| Tweets | 11 endpoints | 1 base credit + 1 credit per item returned |
+| Tweets | 11 endpoints | 1 base credit + 1 credit per item returned. Advanced search: at least 15 credits |
 | Users | 11 endpoints | 1 base credit + 1 credit per item returned |
 | Lists | 3 endpoints | 1 base credit + 1 credit per item returned |
 | Communities | 4 endpoints | 1 base credit + 1 credit per item returned |
@@ -49,7 +49,11 @@ ScrapeBadger uses a simple credit-based pricing model. Pay only for what you use
 | Spaces | 2 endpoints | 1 base credit + 1 credit per item returned |
 
 <Info>
-  **Twitter/X is billed per item.** Each request costs **1 base credit plus 1 credit for every item** (tweet, user, etc.) in the response — so a request that returns N items costs **N + 1** credits. For example, an `advanced_search` call returning 20 tweets costs **21 credits**. The exact amount charged for any request is returned in the **`X-Credits-Used`** response header.
+  **Twitter/X is billed per item.** Each request costs **1 base credit plus 1 credit for every item** (tweet, user, etc.) in the response — so a request that returns N items costs **N + 1** credits. For example, an `advanced_search` call returning 20 tweets costs **21 credits**.
+
+  **Advanced search has a minimum of 15 credits per search**, also when no tweet matches: 0 to 14 tweets cost 15 credits. Searches that fail are free.
+
+  The exact amount charged for any request is returned in the **`X-Credits-Used`** response header.
 </Info>
 
 <Info>
