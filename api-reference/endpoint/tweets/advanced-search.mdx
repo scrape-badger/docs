@@ -43,3 +43,7 @@ Pass `next_cursor` back unchanged, with the same query. A value that is not a cu
 <Note>
   The response has **no `meta` field**. Pagination state lives in the top-level `next_cursor` — don't read `data["meta"]`.
 </Note>
+
+## When search is busy
+
+At busy times the search capacity is shared equally between customers. A search over your share gets `429` with `"error": "twitter_search_capacity"`, how many searches a minute you can run right now, and `Retry-After`. It is not billed. See [Twitter search: a shared limit when it is busy](/concurrency#twitter-search-a-shared-limit-when-it-is-busy).

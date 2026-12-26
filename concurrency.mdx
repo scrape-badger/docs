@@ -3,7 +3,7 @@ title: Concurrency
 description: How many requests your account can run at the same time, what counts toward that limit, and how to handle a 429 when you reach it.
 ---
 
-Every ScrapeBadger account has a **max concurrency**: how many requests it can have in flight at the same time. There is no per-minute or per-day request limit. When a request finishes, its slot is free for the next one at once.
+Every ScrapeBadger account has a **max concurrency**: how many requests it can have in flight at the same time. There is no per-minute or per-day request limit, except on [Twitter search when it is busy](#twitter-search-a-shared-limit-when-it-is-busy). When a request finishes, its slot is free for the next one at once.
 
 ## How it works
 
@@ -66,7 +66,7 @@ Every response to a request that counts carries these headers:
 | `X-Concurrency-Remaining` | How many more requests you can start right now, with this one running | `24` |
 | `RateLimit-Policy` | The same limit as an [IETF RateLimit](https://datatracker.ietf.org/doc/draft-ietf-httpapi-ratelimit-headers/) policy: the `concurrency` quota, in concurrent requests | `"concurrency";q=25;qu="concurrent-requests"` |
 | `RateLimit` | How much of that quota is free right now. `a` is the available quota; `r` repeats it for clients built on earlier drafts | `"concurrency";a=24;r=24` |
-| `Retry-After` | On a `429` only: seconds to wait before you retry. Always `1`. | `1` |
+| `Retry-After` | On a `429` only: seconds to wait before you retry. `1` when you are over your max concurrency. | `1` |
 
 The `RateLimit` fields carry no window: a slot frees as soon as one of your requests ends, not after a fixed time. Clients that read the IETF headers can throttle on them directly.
 
@@ -95,8 +95,29 @@ The response also carries `Retry-After: 1`, `X-Concurrency-Limit: 5`, `X-Concurr
 | `concurrent_requests` | How many of your requests were running when this one arrived |
 
 <Tip>
-  Other `429` responses use a different `error`, for example `trial_concurrency` on a trial key or a target site's own limit. Check `error` before you treat a `429` as your max concurrency.
+  Other `429` responses use a different `error`, for example `trial_concurrency` on a trial key, `twitter_search_capacity` on Twitter search or a target site's own limit. Check `error` before you treat a `429` as your max concurrency.
 </Tip>
+
+## Twitter search: a shared limit when it is busy
+
+Twitter search has one more limit on top of your max concurrency. How many searches we can run depends on the live capacity behind it, which changes through the day.
+
+- **While there is enough capacity**, only your max concurrency applies.
+- **When all customers together ask for more than there is**, it is shared equally: every account can run the same number of searches a minute. What others don't use goes to the accounts that want more, so the number goes up and down by itself.
+
+A search over your share is refused with `429`. It doesn't run and isn't billed. Wait the `Retry-After` seconds and send it again.
+
+```json 429 twitter_search_capacity
+{
+  "error": "twitter_search_capacity",
+  "detail": "Twitter search is at full capacity right now, so it is shared equally between customers: each account can run up to 25 searches a minute, and yours has run 25. Retry after 8s. The limit goes up by itself as soon as others use less, and this call was not charged.",
+  "searches_per_minute": 25,
+  "searches_last_minute": 25,
+  "retry_after_seconds": 8
+}
+```
+
+It covers [advanced search](/api-reference/endpoint/tweets/advanced-search), user search, user mentions, tweet quotes and the search for posts in communities. Other Twitter endpoints and stream monitors are not affected. A higher plan doesn't raise this share.
 
 ## Check your account
 
@@ -312,7 +333,7 @@ See [Async requests and webhooks](/long-running-requests) for the details of eac
 
 <AccordionGroup>
   <Accordion title="Is there still a requests-per-minute limit?">
-    No. Your account has a max concurrency only. How many requests you can make per minute depends on how quickly your calls finish.
+    No. Your account has a max concurrency only. The one exception is [Twitter search when it is busy](#twitter-search-a-shared-limit-when-it-is-busy). How many requests you can make per minute depends on how quickly your calls finish.
   </Accordion>
   <Accordion title="How is max concurrency applied?">
     Per account. All of your API keys, and the keys of your team's members, share the same slots. One busy key can use every slot, so limit each application on your side if they must not block each other.
