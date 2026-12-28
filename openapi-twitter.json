@@ -381,7 +381,7 @@
             "name": "query",
             "in": "query",
             "required": true,
-            "description": "Search query string. Supports Twitter advanced search operators like `from:`, `to:`, `since:`, `until:`, `min_faves:`, `min_retweets:`, `lang:`, etc.",
+            "description": "Search query string. Supports Twitter advanced search operators like `from:`, `to:`, `since:`, `until:`, `min_faves:`, `min_retweets:`, `lang:`, etc. The days of `since:` and `until:` are UTC, and the `until:` day is not included.",
             "schema": {
               "type": "string",
               "example": "from:elonmusk lang:en"

@@ -21,6 +21,18 @@ Use `Latest` when you need a fresh, chronological feed (e.g. monitoring), and `T
 
 You can write either code. `lang:id` and `lang:in` return the same Indonesian tweets, and `lang:he` and `lang:iw` the same Hebrew tweets. The `lang` field of each returned tweet holds X's code, so Indonesian tweets come back with `"lang": "in"`.
 
+## Filtering by date
+
+`since:` and `until:` take a day, read as UTC. The `since:` day is included and the `until:` day is not:
+
+| Query | Tweets from |
+|-------|-------------|
+| `since:2026-12-20 until:2026-12-21` | 20 December |
+| `since:2026-12-20 until:2026-12-23` | 20, 21 and 22 December |
+| `since:2026-12-20 until:2026-12-20` | 20 December |
+
+For an exact time, use `since_time:` and `until_time:` with Unix seconds, such as `since_time:1797724800`.
+
 ## Pagination
 
 Paginate with the **`cursor`** parameter. Each response includes a top-level **`next_cursor`** — pass it back as `cursor` to fetch the next page.
