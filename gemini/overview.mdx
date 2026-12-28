@@ -68,9 +68,9 @@ sees, answered by the anonymous surface's **Gemini Flash-Lite** model.
   streaming, and **no image input or output** — `conversation_id` and
   `message_id` identify the one-shot exchange, they are not handles you can
   continue from. Attaching a picture returns 422; ChatGPT's `/ask` takes one. The
-  anonymous surface always answers with a **Gemini Flash-Lite** model; the
-  `model` field reports which build answered, it is **not** a request
-  parameter.
+  anonymous surface normally answers with a **Gemini Flash-Lite** model; the
+  `model` field reports which model answered (for example
+  `gemini-3.5-flash-lite`), it is **not** a request parameter.
 
   Gemini is non-deterministic: the same prompt asked twice can produce
   different wording and different sources. For monitoring use cases, sample

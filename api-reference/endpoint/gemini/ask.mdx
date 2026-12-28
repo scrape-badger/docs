@@ -120,7 +120,7 @@ Accepts `GET` (query params) or `POST` (JSON body) with identical fields.
 <ResponseField name="source_domains" type="string[]">Distinct hostnames across the cited sources — a quick view of who Gemini trusted.</ResponseField>
 <ResponseField name="web_search_triggered" type="boolean">Whether Gemini **actually** ran a web search for this answer. It can be `true` with an empty `citations` list: Gemini searched (the pages are in `search_results`, all `cited: false`) but did not use any of them.</ResponseField>
 <ResponseField name="truncated" type="boolean">`true` when the time limit expired while Gemini was still writing, so `answer` is the partial text produced so far.</ResponseField>
-<ResponseField name="model" type="string | null">Which model answered — a Gemini Flash-Lite build. Reported, not requestable.</ResponseField>
+<ResponseField name="model" type="string | null">The model that wrote the answer, as Gemini names it (for example `gemini-3.5-flash-lite`). It changes when Google changes the model. Null only when Gemini names none. Reported, not requestable.</ResponseField>
 <ResponseField name="conversation_id" type="string | null">Identifier of the one-shot exchange. Not a handle you can continue from.</ResponseField>
 <ResponseField name="message_id" type="string | null">Identifier of the answer message.</ResponseField>
 <ResponseField name="country" type="string">Echo of the country the question was asked from.</ResponseField>
@@ -238,9 +238,9 @@ for c in data["citations"]:
   "source_domains": ["research.example.com", "news.example.org"],
   "web_search_triggered": true,
   "truncated": false,
-  "model": "gemini-flash-lite",
-  "conversation_id": "6a1f2c9e-3d54-4b17-9f0a-2c7de51b8a44",
-  "message_id": "b03d7f18-5c2a-49e6-8f31-77d1c0a9e512",
+  "model": "gemini-3.5-flash-lite",
+  "conversation_id": "c_b3efaf5d0f694216",
+  "message_id": "r_ff1027148bd39356",
   "country": "US",
   "answer_length": 366,
   "citation_count": 2,

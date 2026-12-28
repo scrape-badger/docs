@@ -124,7 +124,7 @@ Accepts `GET` (query params) or `POST` (JSON body).
 </ResponseField>
 
 <ResponseField name="web_search_triggered" type="boolean">Whether Gemini actually grounded the answer with a web search.</ResponseField>
-<ResponseField name="model" type="string | null">Which model answered — a Gemini Flash-Lite build.</ResponseField>
+<ResponseField name="model" type="string | null">The model that wrote the answer, as Gemini names it (for example `gemini-3.5-flash-lite`). It changes when Google changes the model. Null only when Gemini names none.</ResponseField>
 <ResponseField name="country" type="string">Echo of the country the question was asked from.</ResponseField>
 <ResponseField name="latency_ms" type="integer">End-to-end time in milliseconds.</ResponseField>
 <ResponseField name="created_utc" type="number | null">Answer creation time as a Unix timestamp.</ResponseField>
@@ -258,7 +258,7 @@ print(data["mentioned"], data["share_of_voice_pct"], data["citation_rank"])
     }
   ],
   "web_search_triggered": true,
-  "model": "gemini-flash-lite",
+  "model": "gemini-3.5-flash-lite",
   "country": "US",
   "latency_ms": 27342,
   "created_utc": 1754323200.0,
