@@ -30,7 +30,13 @@ Credits apply to successful requests. Failed requests and empty result sets are 
 
 ## Markets
 
-Supported market codes: `US`, `DE`.
+Set `country` to a two-letter ship-to country and `currency` to a currency code, for example `country=MT&currency=EUR`. Product detail is checked against both: a response is returned only when AliExpress answered for that country and currency.
+
+A product that AliExpress does not sell in the requested country returns `404` with `AliExpress does not offer this product in {country}`. It can still be available in another country.
+
+### Delivery cost
+
+Product detail includes delivery to the requested country in `shipping.deliveryLayoutInfo[].bizData`: `displayAmount` and `displayCurrency` for the cost, `deliveryDayMin` and `deliveryDayMax` for the time, and `deliveryProviderName` for the service.
 
 Use the same market and location parameters across search, product and availability requests. Store availability and prices reflect the requested context at collection time.
 
