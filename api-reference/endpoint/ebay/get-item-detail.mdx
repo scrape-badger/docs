@@ -18,9 +18,25 @@ description: "Full detail for a single eBay listing (price, condition, specifics
   Examples: `com`, `co.uk`, `de`, `fr`
 </ParamField>
 
+<ParamField query="postal_code" type="string">
+  The buyer's postal code, in the marketplace's own country. `shipping_options`, `shipping_cost` and `free_shipping`
+  are for this location.
+
+  Omit it and delivery is priced for one fixed location per marketplace (`10001`, New York, for `domain=com`), the
+  same one [search](/api-reference/endpoint/ebay/search) uses.
+
+  A value that cannot be a postal code returns `400 invalid_postal_code`.
+</ParamField>
+
 ## Response
 
 <ResponseField name="domain" type="string">Marketplace domain the item was fetched from.</ResponseField>
+<ResponseField name="ship_to" type="object">
+  The buyer's location the delivery fields are for: `country` (ISO code) and `postal_code`. Usually the code you sent or
+  the marketplace's default. When eBay does not price that code in time, the fields can be for another postal code in the
+  same country, and `ship_to` names it. `null` when no location in the marketplace's country is known; delivery fields
+  priced for another country are left out.
+</ResponseField>
 <ResponseField name="item" type="object">
   Full item object.
 
@@ -67,7 +83,7 @@ description: "Full detail for a single eBay listing (price, condition, specifics
     <ResponseField name="item_specifics" type="object">Key-value map of item specifics (e.g. `{"Brand": "Nintendo"}`).</ResponseField>
     <ResponseField name="categories" type="array">Category breadcrumb path.</ResponseField>
     <ResponseField name="category_id" type="string">Primary category id (nullable).</ResponseField>
-    <ResponseField name="shipping_options" type="array">Shipping options with `cost`, `is_free`, `service`, `destination_country`, `delivery_estimate`.</ResponseField>
+    <ResponseField name="shipping_options" type="array">Shipping options with `cost`, `is_free`, `service`, `destination_country`, `delivery_estimate`, in eBay's order. Empty when the listing is collection only or does not ship to `ship_to`.</ResponseField>
     <ResponseField name="shipping_cost" type="object">Primary shipping cost (nullable).</ResponseField>
     <ResponseField name="free_shipping" type="boolean">Whether primary shipping is free (nullable).</ResponseField>
     <ResponseField name="item_location" type="string">Item location text.</ResponseField>
@@ -86,6 +102,7 @@ description: "Full detail for a single eBay listing (price, condition, specifics
 ```json
 {
   "domain": "com",
+  "ship_to": { "country": "US", "postal_code": "10001" },
   "item": {
     "item_id": "256123456789",
     "product_id": "20057872541",
