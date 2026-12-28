@@ -1,0 +1,136 @@
+---
+title: "Company People"
+api: "GET https://scrapebadger.com/v1/linkedin/companies/{universal_name}/people"
+description: "People who work at a company on LinkedIn, by job title and location, 10 per page."
+---
+
+List the people LinkedIn shows as working at a company, with name, headline,
+location, photo and profile link. Filter by job title and location. Pass a
+person's `public_id` to
+[`/profiles/{public_id}`](/api-reference/endpoint/linkedin/get-profile) for the
+public profile.
+
+**Credits:** 20 per page, also when nobody matches. Failed requests are not charged.
+
+<Warning>
+  The list is not complete. LinkedIn shows at most 1,000 people (100 pages) per
+  search and keeps no fixed order, so someone can appear on two pages and others
+  on none. Remove duplicates by `id`, and split a big company into several
+  searches by `title` or `location`.
+</Warning>
+
+## Authorization
+
+<ParamField header="X-API-Key" type="string" required>
+  Your ScrapeBadger API key.
+</ParamField>
+
+## Path Parameters
+
+<ParamField path="universal_name" type="string" required>
+  The company's name in its LinkedIn link: `microsoft` for
+  `linkedin.com/company/microsoft`.
+</ParamField>
+
+## Query Parameters
+
+<ParamField query="title" type="string">
+  Only people with this job title, e.g. `Engineer`. Up to 200 characters.
+</ParamField>
+<ParamField query="location" type="string">
+  Only people in this place. Write it out in full, e.g. `United Kingdom`:
+  LinkedIn takes its first suggestion for the text, so a short form such as `UK`
+  can match another place. Check `meta.matched_location`. A place LinkedIn does
+  not know returns `422`.
+</ParamField>
+<ParamField query="page" type="integer" default="1">
+  Page number, 1 to 100. Go on while `meta.has_more` is `true`, also after a page
+  with fewer than 10 people.
+</ParamField>
+
+## Response
+
+<ResponseField name="people" type="object[]">
+  <Expandable title="properties">
+    <ResponseField name="id" type="string">LinkedIn's id of the person. Use it to remove duplicates.</ResponseField>
+    <ResponseField name="public_id" type="string | null">The name in the profile link.</ResponseField>
+    <ResponseField name="name" type="string | null">Full name.</ResponseField>
+    <ResponseField name="headline" type="string | null">Text under the name, often the job title.</ResponseField>
+    <ResponseField name="location" type="string | null">Place on the profile.</ResponseField>
+    <ResponseField name="linkedin_url" type="string | null">Link to the profile.</ResponseField>
+    <ResponseField name="image" type="string | null">Profile photo. The link stops working after about 1 to 2 weeks.</ResponseField>
+  </Expandable>
+</ResponseField>
+<ResponseField name="meta" type="object">
+  <Expandable title="properties">
+    <ResponseField name="result_count" type="integer">People on this page.</ResponseField>
+    <ResponseField name="total_count" type="integer | null">People LinkedIn reports for this search. It can be more than the 1,000 you can read.</ResponseField>
+    <ResponseField name="page" type="integer">This page.</ResponseField>
+    <ResponseField name="has_more" type="boolean">Whether there are more pages.</ResponseField>
+    <ResponseField name="next_page" type="integer | null">The next page, `null` on the last one.</ResponseField>
+    <ResponseField name="matched_location" type="string | null">The place LinkedIn used for `location`.</ResponseField>
+  </Expandable>
+</ResponseField>
+
+An unknown company returns `404`.
+
+## Example
+
+<CodeGroup>
+
+```bash cURL
+curl "https://scrapebadger.com/v1/linkedin/companies/microsoft/people?title=Engineer&location=United%20Kingdom" \
+  -H "X-API-Key: YOUR_API_KEY"
+```
+
+```javascript Node.js
+import { ScrapeBadger } from "scrapebadger";
+
+const client = new ScrapeBadger({ apiKey: process.env.SCRAPEBADGER_API_KEY });
+const page = await client.linkedin.companyPeople("microsoft", {
+  title: "Engineer",
+  location: "United Kingdom",
+});
+console.log(page.people.length, page.meta.total_count);
+```
+
+```python Python
+import asyncio
+from scrapebadger import ScrapeBadger
+
+async def main():
+    async with ScrapeBadger(api_key="YOUR_API_KEY") as client:
+        page = await client.linkedin.company_people(
+            "microsoft", title="Engineer", location="United Kingdom"
+        )
+        for person in page.people:
+            print(person.name, person.headline)
+
+asyncio.run(main())
+```
+
+</CodeGroup>
+
+```json Response
+{
+  "people": [
+    {
+      "id": "ACoAAEXAMPLE1",
+      "public_id": "alex-example-1a2b3c",
+      "name": "Alex Example",
+      "headline": "Software Engineer at Microsoft",
+      "location": "London, England, United Kingdom",
+      "linkedin_url": "https://www.linkedin.com/in/alex-example-1a2b3c",
+      "image": "https://media.licdn.com/dms/image/v2/example/photo.jpg"
+    }
+  ],
+  "meta": {
+    "result_count": 10,
+    "total_count": 1052,
+    "page": 1,
+    "has_more": true,
+    "next_page": 2,
+    "matched_location": "United Kingdom"
+  }
+}
+```
