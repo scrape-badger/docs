@@ -16,7 +16,7 @@ courses, and a geo/company typeahead for resolving filter ids.
   All endpoints are `GET`, live under `https://scrapebadger.com/v1/linkedin/*`,
   and authenticate with the `X-API-Key` header. Credits are charged per request
   (see the table below) and reported on the `X-Credits-Used` response header.
-  Every endpoint accepts an optional `country` param (default `us`).
+  Every endpoint but company people accepts an optional `country` param (default `us`).
 </Info>
 
 <Card title="Code examples on GitHub" icon="github" href="https://github.com/scrape-badger/linkedin-scraper">
@@ -37,6 +37,8 @@ courses, and a geo/company typeahead for resolving filter ids.
 - **Company & school pages** — the public company / university page: about,
   website, industry, size, headquarters, specialties, follower and employee
   counts, by `universal_name` slug.
+- **Company people** — people who work at a company, by `title` and
+  `location`, 10 per page, by `universal_name` slug.
 - **Member profiles** — a public member's logged-out profile: headline,
   location, about, detailed experience and education, languages and awards,
   volunteering, recommendations, instructor courses, recent posts and articles,
@@ -51,11 +53,12 @@ courses, and a geo/company typeahead for resolving filter ids.
 ## Honesty caveat
 
 <Warning>
-  These endpoints read LinkedIn's **public, logged-out** surface only:
-  ScrapeBadger serves public LinkedIn data, never data behind a LinkedIn
-  sign-in. Public profiles include only the fields LinkedIn exposes to
-  signed-out visitors, which vary by profile and response variant. People
-  search, employee search, contact info and connection graphs are out of scope.
+  These endpoints read LinkedIn's **public, logged-out** surface, with one
+  exception: [company people](/api-reference/endpoint/linkedin/company-people)
+  lists people as LinkedIn's own search shows them to its members. Public
+  profiles include only the fields LinkedIn exposes to signed-out visitors,
+  which vary by profile and response variant. Contact info and connection graphs
+  are out of scope.
 </Warning>
 
 ## Coverage
@@ -77,6 +80,7 @@ courses, and a geo/company typeahead for resolving filter ids.
 | Get job | `GET /v1/linkedin/jobs/{job_id}` | 8 |
 | Company jobs | `GET /v1/linkedin/companies/{company_id}/jobs` | 8 |
 | Get company | `GET /v1/linkedin/companies/{universal_name}` | 9 |
+| Company people | `GET /v1/linkedin/companies/{universal_name}/people` | 20 |
 | Get school | `GET /v1/linkedin/schools/{universal_name}` | 9 |
 | Get profile | `GET /v1/linkedin/profiles/{public_id}` | 12 |
 | Get post | `GET /v1/linkedin/posts/{post_slug}` | 8 |
