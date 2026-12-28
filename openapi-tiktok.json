@@ -600,6 +600,123 @@
         "x-availability": "active"
       }
     },
+    "/v1/tiktok/videos/by_url": {
+      "get": {
+        "operationId": "getTikTokVideoByUrl",
+        "summary": "Get Video by URL",
+        "description": "Full metadata for a video from its link. Short share links work too.",
+        "tags": [
+          "TikTok Videos"
+        ],
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Video link, full (`https://www.tiktok.com/@user/video/...`) or short (`https://vm.tiktok.com/...`).",
+            "example": "https://www.tiktok.com/@tiktok/video/7658708164686171422"
+          },
+          {
+            "name": "region",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "US"
+            },
+            "description": "Content region (ISO 3166-1 alpha-2): results as TikTok shows them in that region."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Video detail",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VideoResponse"
+                },
+                "example": {
+                  "video": {
+                    "id": "7234567890123456789",
+                    "description": "new dance #fyp #dance",
+                    "create_time_utc": 1700000000,
+                    "create_time_at": "2023-11-14T22:13:20Z",
+                    "region": "US",
+                    "url": "https://www.tiktok.com/@charlidamelio/video/7234567890123456789",
+                    "share_url": "https://www.tiktok.com/@charlidamelio/video/7234567890123456789",
+                    "aweme_type": 0,
+                    "author": {
+                      "id": "6784129854561813509",
+                      "sec_uid": "MS4wLjABAAAA...",
+                      "unique_id": "charlidamelio",
+                      "nickname": "charli d'amelio",
+                      "avatar_thumb": "https://p16-sign.tiktokcdn-us.com/avatar.jpeg",
+                      "signature": "no bio yet",
+                      "verified": true,
+                      "follower_count": 155600000,
+                      "following_count": 1300,
+                      "heart_count": 11800000000,
+                      "video_count": 2700,
+                      "region": "US"
+                    },
+                    "music": {
+                      "id": "7011111111111111111",
+                      "title": "original sound",
+                      "author_name": "charli d'amelio",
+                      "duration": 15,
+                      "play_url": "https://sf16-sg.tiktokcdn.com/music.mp3",
+                      "original": true
+                    },
+                    "stats": {
+                      "play_count": 24000000,
+                      "digg_count": 3100000,
+                      "comment_count": 18000,
+                      "share_count": 42000,
+                      "collect_count": 99000
+                    },
+                    "video": {
+                      "height": 1024,
+                      "width": 576,
+                      "duration": 15,
+                      "ratio": "540p",
+                      "format": "mp4",
+                      "cover": "https://p16-sign.tiktokcdn-us.com/cover.jpeg",
+                      "play_addr": "https://v16m.tiktokcdn-us.com/video.mp4",
+                      "download_addr": "https://v16m.tiktokcdn-us.com/download.mp4",
+                      "has_watermark": true,
+                      "media_headers": {
+                        "Referer": "https://www.tiktok.com/"
+                      }
+                    },
+                    "hashtags": [
+                      "fyp",
+                      "dance"
+                    ],
+                    "mentions": [],
+                    "challenges": [
+                      {
+                        "id": "229207",
+                        "title": "fyp",
+                        "desc": "",
+                        "is_commerce": false
+                      }
+                    ],
+                    "is_slideshow": false,
+                    "image_urls": [],
+                    "is_ad": false,
+                    "is_pinned": false
+                  },
+                  "region": "US"
+                }
+              }
+            }
+          }
+        },
+        "x-availability": "active"
+      }
+    },
     "/v1/tiktok/videos/{video_id}": {
       "get": {
         "operationId": "getTikTokVideo",
@@ -1403,6 +1520,149 @@
                     "count": 30,
                     "search_id": null
                   },
+                  "region": "US"
+                }
+              }
+            }
+          }
+        },
+        "x-availability": "active"
+      }
+    },
+    "/v1/tiktok/hashtags/{name}/videos/new": {
+      "get": {
+        "operationId": "getTikTokNewHashtagVideos",
+        "summary": "Get New Hashtag Videos",
+        "description": "Poll a hashtag: only the videos earlier polls did not return.",
+        "tags": [
+          "TikTok Hashtags"
+        ],
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The hashtag text, without the leading '#'."
+          },
+          {
+            "name": "region",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "US"
+            },
+            "description": "Content region (ISO 3166-1 alpha-2): results as TikTok shows them in that region."
+          },
+          {
+            "name": "within_hours",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 48,
+              "minimum": 1,
+              "maximum": 720
+            },
+            "description": "First poll only: how far back a video counts as new, in hours."
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The `next_cursor` of the previous poll. Omit on the first poll."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "New videos and the cursor for the next poll",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HashtagNewVideosResponse"
+                },
+                "example": {
+                  "videos": [
+                    {
+                      "id": "7234567890123456789",
+                      "description": "new dance #fyp #dance",
+                      "create_time_utc": 1700000000,
+                      "create_time_at": "2023-11-14T22:13:20Z",
+                      "region": "US",
+                      "url": "https://www.tiktok.com/@charlidamelio/video/7234567890123456789",
+                      "share_url": "https://www.tiktok.com/@charlidamelio/video/7234567890123456789",
+                      "aweme_type": 0,
+                      "author": {
+                        "id": "6784129854561813509",
+                        "sec_uid": "MS4wLjABAAAA...",
+                        "unique_id": "charlidamelio",
+                        "nickname": "charli d'amelio",
+                        "avatar_thumb": "https://p16-sign.tiktokcdn-us.com/avatar.jpeg",
+                        "signature": "no bio yet",
+                        "verified": true,
+                        "follower_count": 155600000,
+                        "following_count": 1300,
+                        "heart_count": 11800000000,
+                        "video_count": 2700,
+                        "region": "US"
+                      },
+                      "music": {
+                        "id": "7011111111111111111",
+                        "title": "original sound",
+                        "author_name": "charli d'amelio",
+                        "duration": 15,
+                        "play_url": "https://sf16-sg.tiktokcdn.com/music.mp3",
+                        "original": true
+                      },
+                      "stats": {
+                        "play_count": 24000000,
+                        "digg_count": 3100000,
+                        "comment_count": 18000,
+                        "share_count": 42000,
+                        "collect_count": 99000
+                      },
+                      "video": {
+                        "height": 1024,
+                        "width": 576,
+                        "duration": 15,
+                        "ratio": "540p",
+                        "format": "mp4",
+                        "cover": "https://p16-sign.tiktokcdn-us.com/cover.jpeg",
+                        "play_addr": "https://v16m.tiktokcdn-us.com/video.mp4",
+                        "download_addr": "https://v16m.tiktokcdn-us.com/download.mp4",
+                        "has_watermark": true,
+                        "media_headers": {
+                          "Referer": "https://www.tiktok.com/"
+                        }
+                      },
+                      "hashtags": [
+                        "fyp",
+                        "dance"
+                      ],
+                      "mentions": [],
+                      "challenges": [
+                        {
+                          "id": "229207",
+                          "title": "fyp",
+                          "desc": "",
+                          "is_commerce": false
+                        }
+                      ],
+                      "is_slideshow": false,
+                      "image_urls": [],
+                      "is_ad": false,
+                      "is_pinned": false
+                    }
+                  ],
+                  "next_cursor": "hn1_AAAAAGsu...",
+                  "scanned": 58,
+                  "since_utc": 1699900000,
+                  "since_at": "2023-11-13T18:26:40Z",
                   "region": "US"
                 }
               }
@@ -4959,6 +5219,37 @@
         "required": [
           "region"
         ]
+      },
+      "HashtagNewVideosResponse": {
+        "type": "object",
+        "properties": {
+          "videos": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TikTokVideo"
+            }
+          },
+          "next_cursor": {
+            "type": "string",
+            "description": "Send it as `cursor` with the next poll. Always present."
+          },
+          "scanned": {
+            "type": "integer",
+            "description": "Videos looked at in this poll."
+          },
+          "since_utc": {
+            "type": "integer",
+            "description": "Older videos do not count as new (Unix seconds)."
+          },
+          "since_at": {
+            "type": "string",
+            "nullable": true,
+            "description": "`since_utc` as ISO 8601."
+          },
+          "region": {
+            "type": "string"
+          }
+        }
       },
       "CommentListResponse": {
         "type": "object",

@@ -1,0 +1,31 @@
+---
+title: "Get New Hashtag Videos"
+openapi: "GET /v1/tiktok/hashtags/{name}/videos/new"
+description: "Poll a TikTok hashtag and get only the videos your earlier polls did not return."
+---
+
+<Note>
+  Each request that returns videos costs **15 credits**. A poll without new videos and a failed request are not charged.
+</Note>
+
+## How to poll
+
+1. Call the endpoint without `cursor`. You get the hashtag's videos from the last
+   `within_hours` hours (48 by default) and a `next_cursor`.
+2. On the next poll, send that `next_cursor` as `cursor`. You get only videos you have not seen.
+3. Keep the newest `next_cursor` and repeat as often as you need.
+
+`next_cursor` is always present, also when `videos` is empty. If a poll fails, repeat it with
+the same cursor: nothing is lost. The cursor remembers about 120 videos, and does not expire.
+
+```bash
+curl "https://scrapebadger.com/v1/tiktok/hashtags/cooking/videos/new?within_hours=24" \
+  -H "x-api-key: YOUR_API_KEY"
+```
+
+## What counts as new
+
+TikTok has no list of a hashtag by date. Each poll reads up to about 60 of the hashtag's
+newest videos (`scanned`) and returns the ones posted after `since_utc` that you have not
+received. For a very busy hashtag this is a sample of the new videos, not all of them; poll
+more often to see more.
