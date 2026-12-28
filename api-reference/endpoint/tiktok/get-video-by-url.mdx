@@ -1,0 +1,18 @@
+---
+title: "Get Video by URL"
+openapi: "GET /v1/tiktok/videos/by_url"
+description: "Full metadata for a TikTok video from its link. Short share links work too."
+---
+
+<Note>
+  Each request costs **8 credits**. Failed requests are not charged.
+</Note>
+
+Pass the link as people share it: a full link
+(`https://www.tiktok.com/@user/video/7658708164686171422`) or a short one
+(`https://vm.tiktok.com/...`, `https://www.tiktok.com/t/...`). The answer is the same as
+[video detail](/api-reference/endpoint/tiktok/get-video-detail), so you do not need to
+find the video id first.
+
+A link that is not a TikTok video link returns `422`. A short link that leads nowhere
+returns `404`.
