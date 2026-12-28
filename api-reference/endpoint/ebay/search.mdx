@@ -155,11 +155,17 @@ description: "Search an eBay marketplace for active listings."
     <ResponseField name="seller_feedback_score" type="integer">Seller feedback score (nullable).</ResponseField>
     <ResponseField name="program_badge" type="string">Program badge, e.g. `eBay Refurbished` (nullable).</ResponseField>
     <ResponseField name="is_sponsored" type="boolean">Always `null`. eBay's result cards do not reliably mark sponsored placements, so promoted placements cannot be distinguished from organic results.</ResponseField>
+    <ResponseField name="exact_match" type="boolean">`true` for a listing that matches your whole query, `false` for one eBay added under "Results matching fewer words". `null` for listings in eBay's separate international sellers section, or when eBay shows no result count.</ResponseField>
   </Expandable>
 </ResponseField>
 <ResponseField name="facets" type="object">Available filter facets keyed by name, each a list of string values.</ResponseField>
 <ResponseField name="pagination" type="object">
-  Pagination metadata with `current_page`, `per_page`, `total_pages`, `total_results`.
+  Pagination metadata with `current_page`, `per_page`, `returned`, `total_results`, `total_pages`, `has_more`.
+
+  `total_results` is the count eBay shows above the results, for the location in `ship_to`. When few
+  listings match, eBay fills the page with "Results matching fewer words" and does not count them, so
+  `returned` can be higher than `total_results`. Keep the rows with `exact_match: true` to get only the
+  listings eBay counted. When nothing matches, `results` is empty, `total_results` is `0` and the call is free.
 </ResponseField>
 <ResponseField name="ship_to" type="object">
   The buyer's location the delivery prices and the listings are for: `country` (ISO code) and
