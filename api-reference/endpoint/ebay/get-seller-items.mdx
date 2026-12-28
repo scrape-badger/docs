@@ -62,6 +62,11 @@ description: "List the active listings of a single eBay seller."
   </Expandable>
 </ResponseField>
 <ResponseField name="pagination" type="object">Pagination metadata with `current_page`, `per_page`, `total_pages`, `total_results`.</ResponseField>
+<ResponseField name="ship_to" type="object">
+  The buyer's location the delivery prices and the listings are for: `country` (ISO code) and
+  `postal_code`. `postal_code` is `null` on marketplaces where eBay prices by country only (Ireland, Hong Kong,
+  Singapore, Malaysia). `null` when eBay's page does not state a location.
+</ResponseField>
 <ResponseField name="scraped_at" type="string">ISO 8601 timestamp when the results were scraped.</ResponseField>
 
 ### Example Response
