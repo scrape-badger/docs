@@ -116,19 +116,24 @@ places, top, reels, music, autocomplete).
 | Health / reference | `GET /v1/instagram/health` | 0 |
 | Standard read | `GET /v1/instagram/users/{username}` | 8 |
 | Paginated listings | `GET /v1/instagram/users/{username}/posts` | 12 |
-| Search suggestions | `GET /v1/instagram/search/hashtags` | 3 |
-| Followers / following | `GET /v1/instagram/users/{username}/followers` | 15 |
-| Stories / highlights | `GET /v1/instagram/users/{username}/stories` | 23 |
+| Search suggestions | `GET /v1/instagram/search/autocomplete` | 3 |
+| Highlights, single story | `GET /v1/instagram/users/{username}/highlights` | 23 |
+| Hashtag info | `GET /v1/instagram/hashtags/{tag}` | 30 |
+| Hashtag search | `GET /v1/instagram/search/hashtags` | 30 |
+| Location search | `GET /v1/instagram/locations/search` | 30 |
+| Likers of a post | `GET /v1/instagram/media/{code}/likers` | 30 |
+| Stories of a user | `GET /v1/instagram/users/{username}/stories` | 50 |
+| About this account | `GET /v1/instagram/users/{username}/about` | 70 |
+| Followers | `GET /v1/instagram/users/{username}/followers` | 130 |
+| Following | `GET /v1/instagram/users/{username}/following` | 130 |
 
 <Info>
-  Standard read (8) covers profile, `about`, `related`, media detail, hashtag and
-  location info, audio, and search `users`, `places`, `top`, `reels` and
-  `music`. Paginated listings (12) cover `posts`, `videos`, `reels`, `tagged`,
-  `pinned`, comments, replies, likers, and hashtag, location and audio feeds.
-  Search suggestions (3) cover search `hashtags`, `autocomplete` and media
-  `oembed`. Followers/following (15) include follower search; stories/highlights
-  (23) include single story and highlight lookups. The live per-endpoint price
-  is published at `GET /api/public/pricing`.
+  Standard read (8) covers profile, `related`, media detail, location info,
+  audio, and search `users`, `places`, `top`, `reels` and `music`. Paginated
+  listings (12) cover `posts`, `videos`, `reels`, `tagged`, `pinned`, comments,
+  replies, comment likers, and hashtag, location and audio feeds. Search
+  suggestions (3) cover search `autocomplete` and media `oembed`. Follower
+  search costs 15. The live per-endpoint price is published at `GET /api/public/pricing`.
 </Info>
 
 ## Quickstart
