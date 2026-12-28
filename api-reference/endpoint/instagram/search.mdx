@@ -6,7 +6,7 @@ description: "Search Instagram users, hashtags, places, top posts, reels, music 
 
 Search Instagram by keyword. Every search endpoint takes `query`.
 
-**Credits:** 8 (`users`, `places`, `top`, `reels`, `music`) · 3 (`hashtags`, `autocomplete`)
+**Credits:** 8 (`users`, `places`, `top`, `reels`, `music`) · 30 (`hashtags`) · 3 (`autocomplete`)
 
 ## Authorization
 
@@ -41,7 +41,7 @@ Search Instagram by keyword. Every search endpoint takes `query`.
 ## Paths
 
 - `GET /v1/instagram/search/users` — matching accounts (`UserShort[]`). **8 credits.**
-- `GET /v1/instagram/search/hashtags` — matching hashtags (`Hashtag[]`). **3 credits.**
+- `GET /v1/instagram/search/hashtags` — matching hashtags (`Hashtag[]`). **30 credits.**
 - `GET /v1/instagram/search/places` — matching places. **8 credits.**
 - `GET /v1/instagram/search/top` — the posts Instagram's search shows for the keyword. **8 credits.**
 - `GET /v1/instagram/search/reels` — reels matching the keyword. **8 credits.**
