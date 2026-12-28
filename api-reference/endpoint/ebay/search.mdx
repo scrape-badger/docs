@@ -56,6 +56,9 @@ description: "Search an eBay marketplace for active listings."
   | `graded` | Trading cards: slabbed (PSA / BGS / CGC) |
   | `ungraded` | Trading cards: raw |
 
+  `new` is brand new only. The "New" filter on ebay.com is wider: it also shows open box and
+  "New (other)" listings. Pass `condition=3`, eBay's own id for that filter, to get the same set.
+
   `graded` / `ungraded` are eBay's card-specific conditions. Pricing a raw card
   against sales that include slabs skews the average badly — price the two
   separately.
