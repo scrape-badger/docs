@@ -130,6 +130,11 @@ Identical shape to [`/v1/ebay/search`](/api-reference/endpoint/ebay/search), exc
 
   `total_results` is populated (the sold results page carries a match count). `total_pages` may be `null` — page with `has_more` rather than a fixed page total.
 </ResponseField>
+<ResponseField name="ship_to" type="object">
+  The buyer's location the delivery prices and the listings are for: `country` (ISO code) and
+  `postal_code`. `postal_code` is `null` on marketplaces where eBay prices by country only (Ireland, Hong Kong,
+  Singapore, Malaysia). `null` when eBay's page does not state a location.
+</ResponseField>
 <ResponseField name="scraped_at" type="string">ISO 8601 timestamp when the results were scraped.</ResponseField>
 
 ### Example Response

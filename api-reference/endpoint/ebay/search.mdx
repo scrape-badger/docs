@@ -100,6 +100,18 @@ description: "Search an eBay marketplace for active listings."
   Any other value returns `400 invalid_location` — it is never silently ignored.
 </ParamField>
 
+<ParamField query="postal_code" type="string">
+  The buyer's postal code, in the marketplace's own country. eBay prices delivery for
+  this location and leaves out sellers who do not ship there.
+
+  Omit it and every search is priced for one fixed location per marketplace
+  (`10001`, New York, for `domain=com`), so repeated calls are comparable. The answer's
+  `ship_to` tells you which location eBay used. eBay ignores a code it does not know and
+  picks a location in the same country, so check `ship_to` when you send your own.
+
+  A value that cannot be a postal code returns `400 invalid_postal_code`.
+</ParamField>
+
 ## Response
 
 <ResponseField name="query" type="string">The search query that was executed.</ResponseField>
@@ -148,6 +160,11 @@ description: "Search an eBay marketplace for active listings."
 <ResponseField name="facets" type="object">Available filter facets keyed by name, each a list of string values.</ResponseField>
 <ResponseField name="pagination" type="object">
   Pagination metadata with `current_page`, `per_page`, `total_pages`, `total_results`.
+</ResponseField>
+<ResponseField name="ship_to" type="object">
+  The buyer's location the delivery prices and the listings are for: `country` (ISO code) and
+  `postal_code`. `postal_code` is `null` on marketplaces where eBay prices by country only (Ireland, Hong Kong,
+  Singapore, Malaysia). `null` when eBay's page does not state a location.
 </ResponseField>
 <ResponseField name="scraped_at" type="string">ISO 8601 timestamp when the results were scraped.</ResponseField>
 
@@ -209,6 +226,7 @@ description: "Search an eBay marketplace for active listings."
   ],
   "facets": { "condition": ["New", "Used"], "buying_format": ["Buy It Now", "Auction"] },
   "pagination": { "current_page": 1, "per_page": 60, "total_pages": 100, "total_results": 6000 },
+  "ship_to": { "country": "US", "postal_code": "10001" },
   "scraped_at": "2026-06-21T12:00:00Z"
 }
 ```
