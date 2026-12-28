@@ -1659,6 +1659,15 @@
               "default": "com"
             },
             "description": "eBay marketplace domain TLD or alias (com, co.uk, de, fr, ...)."
+          },
+          {
+            "name": "postal_code",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Buyer's postal code, in the marketplace's own country, that delivery is priced for. Default: one fixed location per marketplace (10001 for com)."
           }
         ],
         "responses": {
