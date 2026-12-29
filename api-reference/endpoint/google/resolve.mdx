@@ -10,7 +10,8 @@ Send the `link_token` of a search result here to get the result's own URL.
 `link_token` on each `organic_results` item whose `link` is still a Google
 redirect (`https://www.google.com/goto?url=...`). Search also sets one on the
 sources of an AI Overview (`ai_overview.references`) and of an opened People Also
-Ask question. One call takes 1 to 25
+Ask question, and [AI Mode](/api-reference/google/google-ai-mode/google-ai-mode-search)
+on its `references`. One call takes 1 to 25
 results. Each result comes back with its own URL in `link`, with the time to
 wait before you send it again, or with an `error`.
 
