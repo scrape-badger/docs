@@ -52,7 +52,7 @@
                   },
                   "request_body": {
                     "type": "string",
-                    "description": "Raw body for POST/PUT/PATCH, as a string. There is no form_data parameter — set content_type to match."
+                    "description": "Raw body for POST/PUT/PATCH, as a string. There is no form_data parameter \u2014 set content_type to match."
                   },
                   "content_type": {
                     "type": "string",
@@ -796,7 +796,8 @@
           "401": {
             "description": "Invalid API key"
           }
-        }
+        },
+        "x-availability": "active"
       }
     }
   },
