@@ -130,7 +130,7 @@ Once the key has spent its limit, its requests are rejected **before** any credi
 The official SDKs raise `InsufficientCreditsError` for this response.
 
 <Note>
-  Requests already running when the limit is reached still finish and are billed, so a key can end slightly over its limit. Twitter [stream monitors and filter rules](/twitter-streams/overview) bill your account by the minute and don't count towards a key's limit. A key with a limit can't create or change them: it gets `403` with `error: "credit_limit_not_supported"`.
+  Requests already running when the limit is reached still finish and are billed, so a key can end slightly over its limit. Twitter [stream monitors and filter rules](/twitter-streams/overview) bill your account by the minute and don't count towards a key's limit. Ones the key already has keep running and billing. A key with a limit can pause, rename or delete them, but creating, resuming or resizing them gets `403` with `error: "credit_limit_not_supported"`.
 </Note>
 
 ## Security Best Practices
