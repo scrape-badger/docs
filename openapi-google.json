@@ -3102,6 +3102,18 @@
             "description": "On sale filter"
           },
           {
+            "name": "include_ads",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "When the results page has no sponsored products, read them from Google's ad preview for the same search and country. ads_status then says present, absent (Google sent the preview and it had none) or unavailable (a retry may return them). Adds a few seconds when the preview is needed. First page only.",
+              "default": false,
+              "title": "Include Ads"
+            },
+            "description": "When the results page has no sponsored products, read them from Google's ad preview for the same search and country. ads_status then says present, absent (Google sent the preview and it had none) or unavailable (a retry may return them). Adds a few seconds when the preview is needed. First page only."
+          },
+          {
             "name": "start",
             "in": "query",
             "required": false,
