@@ -47,7 +47,7 @@ If authentication fails, the API returns one of these status codes:
 | Status | Name | Description |
 |--------|------|-------------|
 | `401` | Unauthorized | Missing, invalid, disabled or expired API key. Check that you're including the key correctly. |
-| `402` | Payment Required | Insufficient credits. Purchase more credits to continue making requests. |
+| `402` | Payment Required | Your account is out of credits (`insufficient_credits`): purchase more to continue. Or the key has spent its own [credit limit](#credit-limits) (`api_key_credit_limit_reached`). |
 | `403` | Forbidden | The key is not permitted to call this API (`insufficient_scope`), the request came from an IP address the key doesn't allow (`ip_not_allowed`), or the account is restricted. See below. |
 
 Other failures (`429` over your max concurrency, `503` when the service or the target site is unavailable) are listed under [Error handling](/api-reference/introduction#error-handling). The API never answers `502` or `504`: a failed or timed-out call is a `503` with an `X-Upstream-Status` header that says `502` or `504`. No failed request is billed.
@@ -106,6 +106,33 @@ The official SDKs (0.53.0+) raise `IPNotAllowedError`, a subclass of `Permission
   The address is taken from the network connection as it reaches Cloudflare — it can't be set with headers such as `X-Forwarded-For`. Keys with IP restrictions don't work through the hosted [MCP server](/mcp/overview): its requests come from your AI assistant's provider, not your servers. Use a separate, unrestricted key there.
 </Note>
 
+## Credit Limits
+
+By default a key can spend your account's whole credit balance. To cap it, open **Edit → Credit limit** on the [API Keys](https://scrapebadger.com/dashboard/api-keys) page, choose **Limited** and enter the credits the key may spend. You can also set the limit when you create the key.
+
+- The count starts at 0 when you set the limit. What the key used before doesn't count.
+- Changing the amount keeps the count, so raising a limit from 1,000 to 1,500 gives the key 500 more credits. To start again from 0, remove the limit, save, and set it again.
+- The limit doesn't reserve credits: the key still draws from the account's shared balance.
+
+Once the key has spent its limit, its requests are rejected **before** any credits are charged, with `402` and `error: "api_key_credit_limit_reached"`. Your other keys keep working:
+
+```json 402 api_key_credit_limit_reached
+{
+  "error": "api_key_credit_limit_reached",
+  "detail": "This API key has reached its credit limit: 1000 of 1000 credits used. Your account still has credits.",
+  "credit_limit": 1000,
+  "credit_limit_used": 1000,
+  "help": "Raise or remove this key's credit limit at https://scrapebadger.com/dashboard/api-keys, or use another key.",
+  "manage_url": "https://scrapebadger.com/dashboard/api-keys"
+}
+```
+
+The official SDKs raise `InsufficientCreditsError` for this response.
+
+<Note>
+  Requests already running when the limit is reached still finish and are billed, so a key can end slightly over its limit. Twitter [stream monitors and filter rules](/twitter-streams/overview) bill your account by the minute and don't count towards a key's limit. Ones the key already has keep running and billing. A key with a limit can pause, rename or delete them, but creating, resuming or resizing them gets `403` with `error: "credit_limit_not_supported"`.
+</Note>
+
 ## Security Best Practices
 
 <CardGroup cols={1}>
@@ -128,6 +155,7 @@ From the [API Keys](https://scrapebadger.com/dashboard/api-keys) page you can:
 - Add notes describing what uses each key
 - Restrict each key to specific APIs, or allow all APIs
 - Limit each key to specific IP addresses or CIDR ranges
+- Limit the credits each key can spend
 - Set an expiry date after which the key stops working
 - Rename keys and enable or disable them without deleting them
 - View and copy a key again later, and see usage per key
