@@ -39,6 +39,8 @@ Scrape any public webpage and get back clean HTML, Markdown, or plain text. The 
 3. **Anti-bot detection runs automatically** — if a block is detected, the request retries with more powerful methods
 4. **Get clean content back** in your preferred format (HTML, Markdown, or plain text)
 
+For many sites we already know the cheapest setup that gets through. It is applied for you as the site's [preset](/api-reference/endpoint/web-scraping/scrape#site-presets-and-automatic-unblocking), and parameters you set yourself win over it unless the preset is enforced. Look one up for free with `GET /v1/web/presets/{host}`.
+
 ## Scraping Tiers
 
 ScrapeBadger uses a tiered system. When `engine` is set to `"auto"` (the default), the most cost-effective method is tried first and the system escalates automatically if needed.
@@ -153,6 +155,7 @@ console.log(data.content);
 |----------|--------|-------------|
 | [`/v1/web/scrape`](/api-reference/endpoint/web-scraping/scrape) | POST | Scrape a URL and return content |
 | [`/v1/web/detect`](/api-reference/endpoint/web-scraping/detect) | POST | Detect anti-bot and CAPTCHA systems on a URL |
+| [`/v1/web/presets/{host}`](/api-reference/endpoint/web-scraping/preset) | GET | Look up the settings recommended for a site (free) |
 
 ## Run this asynchronously
 
