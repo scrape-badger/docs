@@ -51,6 +51,7 @@ For a test suite or CI, create a separate key in the [dashboard](https://scrapeb
 
 - **API permissions:** allow only the APIs the tests call. A call to any other API gets `403 insufficient_scope` and is not billed. See [API key permissions](/authentication#api-key-permissions).
 - **IP restrictions:** allow only your CI runners' addresses. See [IP restrictions](/authentication#ip-restrictions).
+- **Credit limit:** cap what the tests can spend. Past it the key gets `402 api_key_credit_limit_reached`. See [Credit limits](/authentication#credit-limits).
 - **Expiry date:** let the key stop working on its own after the test period.
 
 Every account starts with 1,000 free credits, enough for a few hundred test calls on most APIs.
