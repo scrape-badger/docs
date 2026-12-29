@@ -498,12 +498,16 @@ curl "https://scrapebadger.com/v1/web/presets/www.example.com" \
     "anti_bot": false,
     "credits": 4
   },
+  "rendering": null,
   "success_rate": 0.97,
   "requests": 412
 }
 ```
 
-`mode` is `none` for a site without a preset. `success_rate` is the share of
+`mode` is `none` for a site without a preset. `rendering` holds the settings a
+request that renders (`render_js`, `wait_for`, `screenshot`, ...) uses instead,
+when a site's preset is a plain request and rendering needs another setup.
+`success_rate` is the share of
 recent requests with the preset that returned the page, or `null` when there
 were too few. `locked` names what is enforced: `engine`, `proxy`, `country`, `headers`.
 

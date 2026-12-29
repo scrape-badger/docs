@@ -715,6 +715,64 @@
                       ],
                       "description": "The recommended settings, or null when there is no preset."
                     },
+                    "rendering": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "description": "The settings recommended for a host.",
+                          "required": [
+                            "engine",
+                            "proxy_tier",
+                            "country",
+                            "anti_bot",
+                            "credits"
+                          ],
+                          "properties": {
+                            "engine": {
+                              "type": "string",
+                              "enum": [
+                                "auto",
+                                "http",
+                                "browser"
+                              ],
+                              "description": "http is a plain request; browser renders the page."
+                            },
+                            "proxy_tier": {
+                              "type": "string",
+                              "enum": [
+                                "simple",
+                                "premium",
+                                "ultra"
+                              ],
+                              "description": "Proxy tier."
+                            },
+                            "country": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ],
+                              "description": "ISO 3166-1 alpha-2 proxy country, or null when any works."
+                            },
+                            "anti_bot": {
+                              "type": "boolean",
+                              "description": "Whether anti-bot bypass is on."
+                            },
+                            "credits": {
+                              "type": "integer",
+                              "description": "What a plain request with these settings usually costs."
+                            }
+                          }
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "The settings a request that renders uses instead, on a host whose preset is a plain request; null when nothing special is known."
+                    },
                     "success_rate": {
                       "anyOf": [
                         {
