@@ -74,10 +74,6 @@ description: "Customer reviews for an ASIN (featured + paginated, with filters).
   Full mode only: stop after collecting this many distinct reviews. Optional; maximum 1000.
 </ParamField>
 
-<ParamField query="woot_offer" type="string">
-  Full mode on `com` only: optional URL or slug of a current woot.com offer page for the same product. Its reviews are merged in, deduplicated by review id. Without it, the API tries to find a matching offer in Woot's public catalog itself.
-</ParamField>
-
 ## Response
 
 <ResponseField name="asin" type="string">The ASIN the reviews belong to.</ResponseField>

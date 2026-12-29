@@ -1,0 +1,91 @@
+---
+title: "Following"
+api: "GET https://scrapebadger.com/v1/instagram/users/{username}/following"
+description: "Paginated accounts a public user follows, wrapped in the standard list envelope."
+---
+
+Page through the full list of accounts a public user follows.
+
+**Credits:** 130 per request
+
+## Authorization
+
+<ParamField header="X-API-Key" type="string" required>
+  Your ScrapeBadger API key.
+</ParamField>
+
+## Path Parameters
+
+<ParamField path="username" type="string" required>
+  Instagram handle without the `@`.
+</ParamField>
+
+## Query Parameters
+
+<ParamField query="amount" type="integer" default="50">
+  Page size, `1`–`100`.
+</ParamField>
+
+<ParamField query="cursor" type="string">
+  Opaque next-page token from a previous response's `next_cursor`. Omit for the
+  first page.
+</ParamField>
+
+## Response
+
+<ResponseField name="items" type="UserShort[]">
+  Accounts, each with `pk`, `username`, `full_name`, `profile_pic_url`,
+  `is_private` and `is_verified`. Call
+  [Get User](/api-reference/endpoint/instagram/get-user) for the full profile.
+</ResponseField>
+<ResponseField name="count" type="integer">Items in this page.</ResponseField>
+<ResponseField name="next_cursor" type="string">Pass back unchanged as `cursor` for the next page (`null` when exhausted).</ResponseField>
+<ResponseField name="has_more" type="boolean">Whether more pages remain.</ResponseField>
+
+## Example
+
+<CodeGroup>
+
+```bash cURL
+curl "https://scrapebadger.com/v1/instagram/users/nasa/following?amount=50" \
+  -H "X-API-Key: YOUR_API_KEY"
+```
+
+```javascript Node.js
+const res = await fetch(
+  "https://scrapebadger.com/v1/instagram/users/nasa/following?amount=50",
+  { headers: { "X-API-Key": process.env.SCRAPEBADGER_API_KEY } },
+);
+const data = await res.json();
+```
+
+```python Python
+import requests
+
+res = requests.get(
+    "https://scrapebadger.com/v1/instagram/users/nasa/following",
+    headers={"X-API-Key": "YOUR_API_KEY"},
+    params={"amount": 50},
+)
+data = res.json()
+```
+
+</CodeGroup>
+
+```json Response
+{
+  "items": [
+    {
+      "pk": "25025320",
+      "username": "instagram",
+      "full_name": "Instagram",
+      "profile_pic_url": "https://scontent.cdninstagram.com/v/avatar.jpg",
+      "is_private": false,
+      "is_verified": true
+    }
+  ],
+  "count": 1,
+  "next_cursor": "QVFE...==",
+  "has_more": true
+}
+```

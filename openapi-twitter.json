@@ -809,6 +809,50 @@
         "x-availability": "active"
       }
     },
+    "/v1/twitter/users/{username}/about": {
+      "get": {
+        "operationId": "getUserAbout",
+        "summary": "Get about this account",
+        "description": "Get what X shows under \"About this account\": where the account is based, how it connects, its username changes and its verification. Fields X does not show for the account are null.",
+        "tags": [
+          "Users"
+        ],
+        "parameters": [
+          {
+            "name": "username",
+            "in": "path",
+            "required": true,
+            "description": "The username (screen name) of the user, without the @.",
+            "schema": {
+              "type": "string",
+              "example": "nasa"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved the account information.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AboutAccountData"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "429": {
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
+          }
+        },
+        "x-availability": "active"
+      }
+    },
     "/v1/twitter/users/{username}/latest_tweets": {
       "get": {
         "operationId": "getUserLatestTweets",
@@ -1074,6 +1118,165 @@
         "x-availability": "active"
       }
     },
+    "/v1/twitter/users/{user_id}/verified_followers": {
+      "get": {
+        "operationId": "getUserVerifiedFollowers",
+        "summary": "Get verified followers",
+        "description": "Get the verified accounts that follow a user. Pass the numeric user ID, not a username. Returns full user profile data; pass `next_cursor` back as `cursor` for the next page.",
+        "tags": [
+          "Users"
+        ],
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "description": "The unique numeric ID of the user.",
+            "schema": {
+              "type": "string",
+              "example": "11348282"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "description": "Pagination cursor for fetching the next page of results.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved verified followers.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UsersResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "429": {
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
+          }
+        },
+        "x-availability": "active"
+      }
+    },
+    "/v1/twitter/users/{username}/follower_ids": {
+      "get": {
+        "operationId": "getUserFollowerIds",
+        "summary": "Get follower IDs",
+        "description": "Get only the numeric IDs of a user's followers, up to 5,000 per page. Pass `next_cursor` back as `cursor` for the next page; `\"0\"` means there are no more pages.",
+        "tags": [
+          "Users"
+        ],
+        "parameters": [
+          {
+            "name": "username",
+            "in": "path",
+            "required": true,
+            "description": "The username (screen name) of the user, without the @.",
+            "schema": {
+              "type": "string",
+              "example": "nasa"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "description": "Pagination cursor for fetching the next page of results.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved follower IDs.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserIdsResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "429": {
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
+          }
+        },
+        "x-availability": "active"
+      }
+    },
+    "/v1/twitter/users/{username}/following_ids": {
+      "get": {
+        "operationId": "getUserFollowingIds",
+        "summary": "Get following IDs",
+        "description": "Get only the numeric IDs of the accounts a user follows, up to 5,000 per page. Pass `next_cursor` back as `cursor` for the next page; `\"0\"` means there are no more pages.",
+        "tags": [
+          "Users"
+        ],
+        "parameters": [
+          {
+            "name": "username",
+            "in": "path",
+            "required": true,
+            "description": "The username (screen name) of the user, without the @.",
+            "schema": {
+              "type": "string",
+              "example": "nasa"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "description": "Pagination cursor for fetching the next page of results.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved following IDs.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserIdsResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "429": {
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
+          }
+        },
+        "x-availability": "active"
+      }
+    },
     "/v1/twitter/users/{user_id}/subscriptions": {
       "get": {
         "operationId": "getUserSubscriptions",
@@ -1272,6 +1475,18 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "count",
+            "in": "query",
+            "required": false,
+            "description": "Most results to return per page (1-100).",
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "minimum": 1,
+              "maximum": 100
+            }
           }
         ],
         "responses": {
@@ -1281,6 +1496,59 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ArticlesResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "429": {
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
+          }
+        },
+        "x-availability": "active"
+      }
+    },
+    "/v1/twitter/users/{user_id}/highlights": {
+      "get": {
+        "operationId": "getUserHighlights",
+        "summary": "Get user highlights",
+        "description": "Get the posts a user shows on the Highlights tab of their profile. Pass the numeric user ID, not a username. The page is empty when the user has no highlights.",
+        "tags": [
+          "Users"
+        ],
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "description": "The unique numeric ID of the user.",
+            "schema": {
+              "type": "string",
+              "example": "11348282"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "description": "Pagination cursor for fetching the next page of results.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved highlights.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TweetsResponse"
                 }
               }
             }
@@ -1432,6 +1700,18 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "count",
+            "in": "query",
+            "required": false,
+            "description": "Most results to return per page (1-100).",
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "minimum": 1,
+              "maximum": 100
+            }
           }
         ],
         "responses": {
@@ -1441,6 +1721,165 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/TweetsResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "429": {
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
+          }
+        },
+        "x-availability": "active"
+      }
+    },
+    "/v1/twitter/lists/{list_id}/members": {
+      "get": {
+        "operationId": "getListMembers",
+        "summary": "Get list members",
+        "description": "Get the accounts on a list. Returns full user profile data for each member.",
+        "tags": [
+          "Lists"
+        ],
+        "parameters": [
+          {
+            "name": "list_id",
+            "in": "path",
+            "required": true,
+            "description": "The unique numeric ID of the list.",
+            "schema": {
+              "type": "string",
+              "example": "1580582120482430976"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "description": "Pagination cursor for fetching the next page of results.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved list members.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UsersResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "429": {
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
+          }
+        },
+        "x-availability": "active"
+      }
+    },
+    "/v1/twitter/lists/{list_id}/subscribers": {
+      "get": {
+        "operationId": "getListSubscribers",
+        "summary": "Get list subscribers",
+        "description": "Get the accounts that follow a list. Returns full user profile data for each subscriber.",
+        "tags": [
+          "Lists"
+        ],
+        "parameters": [
+          {
+            "name": "list_id",
+            "in": "path",
+            "required": true,
+            "description": "The unique numeric ID of the list.",
+            "schema": {
+              "type": "string",
+              "example": "1580582120482430976"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "description": "Pagination cursor for fetching the next page of results.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved list subscribers.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UsersResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "429": {
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
+          }
+        },
+        "x-availability": "active"
+      }
+    },
+    "/v1/twitter/lists/search": {
+      "get": {
+        "operationId": "searchLists",
+        "summary": "Search lists",
+        "description": "Search public lists by keyword. Pass the `id` of a result to the other list endpoints.",
+        "tags": [
+          "Lists"
+        ],
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "description": "Search text.",
+            "schema": {
+              "type": "string",
+              "example": "space"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "description": "Pagination cursor for fetching the next page of results.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved lists.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListsResponse"
                 }
               }
             }
@@ -1543,6 +1982,18 @@
             "description": "Pagination cursor for fetching the next page of results.",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "count",
+            "in": "query",
+            "required": false,
+            "description": "Most results to return per page (1-100).",
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "minimum": 1,
+              "maximum": 100
             }
           }
         ],
@@ -1705,6 +2156,211 @@
         "x-availability": "active"
       }
     },
+    "/v1/twitter/communities/{community_id}/search_tweets": {
+      "get": {
+        "operationId": "searchCommunityTweets",
+        "summary": "Search tweets in a community",
+        "description": "Search the tweets of one community. To search all communities at once, use Search tweets across communities.",
+        "tags": [
+          "Communities"
+        ],
+        "parameters": [
+          {
+            "name": "community_id",
+            "in": "path",
+            "required": true,
+            "description": "The unique numeric ID of the community.",
+            "schema": {
+              "type": "string",
+              "example": "1234567890"
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "description": "Search text.",
+            "schema": {
+              "type": "string",
+              "example": "launch"
+            }
+          },
+          {
+            "name": "count",
+            "in": "query",
+            "required": false,
+            "description": "Most results to return per page (1-100).",
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "description": "Pagination cursor for fetching the next page of results.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved tweets.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TweetsResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "429": {
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
+          }
+        },
+        "x-availability": "active"
+      }
+    },
+    "/v1/twitter/communities/{community_id}/members": {
+      "get": {
+        "operationId": "getCommunityMembers",
+        "summary": "Get community members",
+        "description": "Get the members of a community with their role.",
+        "tags": [
+          "Communities"
+        ],
+        "parameters": [
+          {
+            "name": "community_id",
+            "in": "path",
+            "required": true,
+            "description": "The unique numeric ID of the community.",
+            "schema": {
+              "type": "string",
+              "example": "1234567890"
+            }
+          },
+          {
+            "name": "count",
+            "in": "query",
+            "required": false,
+            "description": "Most results to return per page (1-100).",
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "description": "Pagination cursor for fetching the next page of results.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved community members.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommunityMembersResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "429": {
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
+          }
+        },
+        "x-availability": "active"
+      }
+    },
+    "/v1/twitter/communities/{community_id}/moderators": {
+      "get": {
+        "operationId": "getCommunityModerators",
+        "summary": "Get community moderators",
+        "description": "Get the moderators of a community.",
+        "tags": [
+          "Communities"
+        ],
+        "parameters": [
+          {
+            "name": "community_id",
+            "in": "path",
+            "required": true,
+            "description": "The unique numeric ID of the community.",
+            "schema": {
+              "type": "string",
+              "example": "1234567890"
+            }
+          },
+          {
+            "name": "count",
+            "in": "query",
+            "required": false,
+            "description": "Most results to return per page (1-100).",
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "description": "Pagination cursor for fetching the next page of results.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved community moderators.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommunityMembersResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "429": {
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
+          }
+        },
+        "x-availability": "active"
+      }
+    },
     "/v1/twitter/trends/": {
       "get": {
         "operationId": "getTrends",
@@ -1812,6 +2468,39 @@
         "x-availability": "active"
       }
     },
+    "/v1/twitter/trends/locations": {
+      "get": {
+        "operationId": "getTrendLocations",
+        "summary": "Get trend locations",
+        "description": "Get the places X has trends for. Pass the `woeid` of a place to Get trends by location.",
+        "tags": [
+          "Trends"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved trend locations.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrendLocationsResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "$ref": "#/components/responses/PaymentRequired"
+          },
+          "429": {
+            "$ref": "#/components/responses/ConcurrencyLimitExceeded"
+          }
+        },
+        "x-availability": "active"
+      }
+    },
     "/v1/twitter/geo/search": {
       "get": {
         "operationId": "searchPlaces",
@@ -1851,6 +2540,41 @@
               "type": "number",
               "format": "double",
               "example": -122.4194
+            }
+          },
+          {
+            "name": "ip",
+            "in": "query",
+            "required": false,
+            "description": "Find places near this IP address.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "granularity",
+            "in": "query",
+            "required": false,
+            "description": "Smallest kind of place to return.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "neighborhood",
+                "city",
+                "admin",
+                "country"
+              ]
+            }
+          },
+          {
+            "name": "max_results",
+            "in": "query",
+            "required": false,
+            "description": "Most places to return (1-100).",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
             }
           }
         ],
@@ -2624,40 +3348,7 @@
         "tags": [
           "Stream Logs"
         ],
-        "parameters": [
-          {
-            "name": "monitor_id",
-            "in": "query",
-            "required": false,
-            "description": "Filter logs by stream monitor ID.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "page",
-            "in": "query",
-            "required": false,
-            "description": "Page number for pagination.",
-            "schema": {
-              "type": "integer",
-              "default": 1,
-              "minimum": 1
-            }
-          },
-          {
-            "name": "page_size",
-            "in": "query",
-            "required": false,
-            "description": "Number of logs per page.",
-            "schema": {
-              "type": "integer",
-              "default": 20,
-              "minimum": 1,
-              "maximum": 100
-            }
-          }
-        ],
+        "parameters": [],
         "responses": {
           "410": {
             "description": "Gone: delivery logs were removed.",
@@ -3211,29 +3902,6 @@
             "description": "The unique ID of the filter rule.",
             "schema": {
               "type": "string"
-            }
-          },
-          {
-            "name": "page",
-            "in": "query",
-            "required": false,
-            "description": "Page number for pagination.",
-            "schema": {
-              "type": "integer",
-              "default": 1,
-              "minimum": 1
-            }
-          },
-          {
-            "name": "page_size",
-            "in": "query",
-            "required": false,
-            "description": "Number of logs per page.",
-            "schema": {
-              "type": "integer",
-              "default": 20,
-              "minimum": 1,
-              "maximum": 100
             }
           }
         ],
@@ -5303,6 +5971,406 @@
             "type": "string",
             "format": "date-time",
             "description": "Timestamp when the webhook was created."
+          }
+        }
+      },
+      "AboutAccountData": {
+        "type": "object",
+        "description": "What X shows under \"About this account\".",
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Internal X id of the account."
+          },
+          "rest_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Numeric ID of the user."
+          },
+          "screen_name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Username, without the @.",
+            "example": "nasa"
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Display name.",
+            "example": "NASA"
+          },
+          "account_based_in": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Country or region the account is based in, as X shows it."
+          },
+          "location_accurate": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether X treats that location as accurate."
+          },
+          "affiliate_username": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Username of the organization the account is affiliated with."
+          },
+          "source": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "How the account connects to X, as X shows it."
+          },
+          "username_changes": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Number of times the username was changed."
+          },
+          "username_last_changed_at": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Time of the last username change, in Unix milliseconds."
+          },
+          "username_last_changed_at_datetime": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Time of the last username change."
+          },
+          "is_identity_verified": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether the account verified its identity with X."
+          },
+          "verified_since_msec": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Time the account was verified, in Unix milliseconds."
+          },
+          "verified_since_datetime": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Time the account was verified."
+          }
+        }
+      },
+      "UserIdsResponse": {
+        "type": "object",
+        "description": "One page of numeric user IDs.",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "user_ids": {
+                "type": "array",
+                "description": "Numeric user IDs, up to 5,000 per page. Read them as 64-bit integers.",
+                "items": {
+                  "type": "integer",
+                  "format": "int64",
+                  "example": 11348282
+                }
+              }
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Cursor for fetching the next page. `\"0\"` when there are no more results."
+          }
+        }
+      },
+      "ListSearchResult": {
+        "type": "object",
+        "description": "A list found by search.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique list identifier.",
+            "example": "1580582120482430976"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the list.",
+            "example": "Tech Leaders"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Description of the list."
+          },
+          "member_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Number of members in the list."
+          },
+          "subscriber_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Number of subscribers to the list."
+          },
+          "is_member": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether the viewer is a member of the list."
+          },
+          "mode": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Visibility mode of the list."
+          },
+          "created_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Timestamp when the list was created."
+          },
+          "facepile_urls": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "description": "Profile image URLs X shows next to the list.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "followers_context": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Follower summary X shows, as text."
+          },
+          "members_context": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Member summary X shows, as text."
+          },
+          "owner_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Numeric ID of the list owner."
+          },
+          "owner_username": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Username of the list owner."
+          },
+          "owner_name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Display name of the list owner."
+          }
+        }
+      },
+      "ListsResponse": {
+        "type": "object",
+        "description": "Paginated list of lists.",
+        "properties": {
+          "data": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "description": "Array of list objects.",
+            "items": {
+              "$ref": "#/components/schemas/ListSearchResult"
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Cursor for fetching the next page. Null if no more results."
+          }
+        }
+      },
+      "CommunityMemberData": {
+        "type": "object",
+        "description": "A member of a community.",
+        "properties": {
+          "user_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Numeric ID of the user.",
+            "example": "11348282"
+          },
+          "username": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Username, without the @.",
+            "example": "nasa"
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Display name.",
+            "example": "NASA"
+          },
+          "profile_image_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Profile image URL."
+          },
+          "verified": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether the account has a legacy verified badge."
+          },
+          "is_blue_verified": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether the account has a blue checkmark."
+          },
+          "role": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Role in the community, for example `Member`, `Moderator` or `Admin`."
+          },
+          "actions": {
+            "description": "Always null."
+          }
+        }
+      },
+      "CommunityMembersResponse": {
+        "type": "object",
+        "description": "Paginated list of community members.",
+        "properties": {
+          "data": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "description": "Array of member objects.",
+            "items": {
+              "$ref": "#/components/schemas/CommunityMemberData"
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Cursor for fetching the next page. Null if no more results."
+          }
+        }
+      },
+      "TrendLocationData": {
+        "type": "object",
+        "description": "A place X has trends for.",
+        "properties": {
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Name of the place.",
+            "example": "San Francisco"
+          },
+          "woeid": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Where On Earth ID. Pass it to `/trends/place/{woeid}`.",
+            "example": 2487956
+          },
+          "country": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Country name.",
+            "example": "United States"
+          },
+          "country_code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Two-letter country code.",
+            "example": "US"
+          },
+          "place_type": {
+            "description": "Always null."
+          }
+        }
+      },
+      "TrendLocationsResponse": {
+        "type": "object",
+        "description": "Places X has trends for.",
+        "properties": {
+          "data": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "description": "Array of place objects.",
+            "items": {
+              "$ref": "#/components/schemas/TrendLocationData"
+            }
           }
         }
       }

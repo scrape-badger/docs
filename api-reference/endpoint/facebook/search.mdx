@@ -1,0 +1,129 @@
+---
+title: "Search Facebook"
+api: "GET https://scrapebadger.com/v1/facebook/search"
+description: "Keyword search across Facebook Pages, people, groups, posts, places and events."
+---
+
+Search Facebook by keyword. `/search` returns the mixed top results; the other paths
+return one kind of result. All of them take the same parameters and return the same
+shape.
+
+| Endpoint | Returns |
+| -------- | ------- |
+| `GET /v1/facebook/search` | top results of every kind |
+| `GET /v1/facebook/search/pages` | Pages |
+| `GET /v1/facebook/search/people` | profiles |
+| `GET /v1/facebook/search/groups` | groups |
+| `GET /v1/facebook/search/posts` | public posts |
+| `GET /v1/facebook/search/places` | places |
+| `GET /v1/facebook/search/events` | events |
+
+<Warning>
+  Keyword search is **temporarily unavailable** and currently returns
+  `503 {"error": "temporarily_unavailable"}` (not billed). To find a Page by name,
+  use [`/v1/facebook/ads/pages/search`](/api-reference/endpoint/facebook/ad-pages).
+</Warning>
+
+**Credits:** 10 (each)
+
+## Authorization
+
+<ParamField header="X-API-Key" type="string" required>
+  Your ScrapeBadger API key.
+</ParamField>
+
+## Query Parameters
+
+<ParamField query="q" type="string" required>
+  Search text.
+</ParamField>
+
+<ParamField query="after" type="string">
+  Pagination cursor: the `end_cursor` from a previous response.
+</ParamField>
+
+## Response
+
+<ResponseField name="results" type="SearchResult[]">
+  Results in Facebook's order.
+
+  <Expandable title="SearchResult">
+    <ResponseField name="type" type="string">Kind of result, e.g. `page` or `group`.</ResponseField>
+    <ResponseField name="id" type="string">Facebook id. Pass it to the matching detail endpoint.</ResponseField>
+    <ResponseField name="name" type="string" />
+    <ResponseField name="url" type="string" />
+    <ResponseField name="profile_picture" type="string" />
+    <ResponseField name="is_verified" type="boolean" />
+    <ResponseField name="category" type="string" />
+    <ResponseField name="followers_text" type="string">Follower count as Facebook shows it.</ResponseField>
+    <ResponseField name="subtitle" type="string">Line under the name.</ResponseField>
+    <ResponseField name="snippet" type="string">Text excerpt.</ResponseField>
+    <ResponseField name="price" type="string" />
+    <ResponseField name="image" type="string" />
+    <ResponseField name="raw_role" type="string">Facebook's own label for the result.</ResponseField>
+  </Expandable>
+</ResponseField>
+<ResponseField name="count" type="integer">Number of results in this page.</ResponseField>
+<ResponseField name="end_cursor" type="string">Pass as `after` for the next page.</ResponseField>
+<ResponseField name="has_next_page" type="boolean">Whether more results are reachable.</ResponseField>
+<ResponseField name="query" type="string">The text that was searched.</ResponseField>
+<ResponseField name="tab" type="string">Which search it was, e.g. `all` or `pages`.</ResponseField>
+
+Fields a kind of result does not have are `null`.
+
+## Example
+
+<CodeGroup>
+
+```bash cURL
+curl "https://scrapebadger.com/v1/facebook/search/pages?q=nasa" \
+  -H "X-API-Key: YOUR_API_KEY"
+```
+
+```javascript Node.js
+const res = await fetch(
+  "https://scrapebadger.com/v1/facebook/search/pages?q=nasa",
+  { headers: { "X-API-Key": process.env.SCRAPEBADGER_API_KEY } },
+);
+const data = await res.json();
+```
+
+```python Python
+import requests
+
+res = requests.get(
+    "https://scrapebadger.com/v1/facebook/search/pages",
+    headers={"X-API-Key": "YOUR_API_KEY"},
+    params={"q": "nasa"},
+)
+data = res.json()
+```
+
+</CodeGroup>
+
+```json Response
+{
+  "results": [
+    {
+      "type": "page",
+      "id": "100044561550831",
+      "name": "NASA - National Aeronautics and Space Administration",
+      "url": "https://www.facebook.com/NASA",
+      "profile_picture": "https://scontent.xx.fbcdn.net/v/t39.30808-1/nasa.jpg",
+      "is_verified": true,
+      "category": "Government Organization",
+      "followers_text": "28M followers",
+      "subtitle": null,
+      "snippet": null,
+      "price": null,
+      "image": null,
+      "raw_role": null
+    }
+  ],
+  "count": 1,
+  "end_cursor": "AbqK...",
+  "has_next_page": true,
+  "query": "nasa",
+  "tab": "pages"
+}
+```

@@ -1,0 +1,88 @@
+---
+title: "Get Location"
+api: "GET https://scrapebadger.com/v1/instagram/locations/{location_pk}"
+description: "Detail of an Instagram location: name, address, coordinates and category."
+---
+
+Fetch one Instagram location by its `pk`. Take the `pk` from `location` on a
+[media item](/api-reference/endpoint/instagram/get-media) or from
+`GET /v1/instagram/locations/search`.
+
+**Credits:** 8 per request
+
+## Authorization
+
+<ParamField header="X-API-Key" type="string" required>
+  Your ScrapeBadger API key.
+</ParamField>
+
+## Path Parameters
+
+<ParamField path="location_pk" type="integer" required>
+  Numeric location id.
+</ParamField>
+
+## Response
+
+<ResponseField name="pk" type="integer">Location id.</ResponseField>
+<ResponseField name="name" type="string" />
+<ResponseField name="category" type="string">Kind of place, as Instagram names it.</ResponseField>
+<ResponseField name="address" type="string" />
+<ResponseField name="city" type="string" />
+<ResponseField name="zip" type="string" />
+<ResponseField name="lat" type="number" />
+<ResponseField name="lng" type="number" />
+<ResponseField name="phone" type="string" />
+<ResponseField name="website" type="string" />
+<ResponseField name="hours" type="object">Opening hours, when the place lists them.</ResponseField>
+<ResponseField name="external_id" type="integer">Id of the place in the external source, when known.</ResponseField>
+<ResponseField name="external_id_source" type="string">Name of that source.</ResponseField>
+
+Fields Instagram does not show for the place are empty or `null`.
+
+## Example
+
+<CodeGroup>
+
+```bash cURL
+curl "https://scrapebadger.com/v1/instagram/locations/213385402" \
+  -H "X-API-Key: YOUR_API_KEY"
+```
+
+```javascript Node.js
+const res = await fetch(
+  "https://scrapebadger.com/v1/instagram/locations/213385402",
+  { headers: { "X-API-Key": process.env.SCRAPEBADGER_API_KEY } },
+);
+const data = await res.json();
+```
+
+```python Python
+import requests
+
+res = requests.get(
+    "https://scrapebadger.com/v1/instagram/locations/213385402",
+    headers={"X-API-Key": "YOUR_API_KEY"},
+)
+data = res.json()
+```
+
+</CodeGroup>
+
+```json Response
+{
+  "pk": 213385402,
+  "name": "New York, New York",
+  "phone": "",
+  "website": "",
+  "category": "City",
+  "hours": {},
+  "address": "",
+  "city": "",
+  "zip": "",
+  "lng": -74.006,
+  "lat": 40.7128,
+  "external_id": null,
+  "external_id_source": null
+}
+```

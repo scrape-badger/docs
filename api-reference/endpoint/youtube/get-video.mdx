@@ -148,12 +148,14 @@ description: "Full detail for a single YouTube video (metadata, engagement, chap
 
 ## Related Endpoints
 
-| Endpoint | Description |
-|----------|-------------|
-| `GET /v1/youtube/videos/{video_id}/related` | Related / recommended videos (returns `results` + `continuation`). |
-| `GET /v1/youtube/videos/{video_id}/streams` | Streaming formats (muxed + adaptive); `client` selects `IOS` (default), `ANDROID`, or `WEB`. **15 credits.** |
-| `GET /v1/youtube/videos/{video_id}/live_chat` | Live chat / chat replay messages (`continuation` paginated). |
-| `POST /v1/youtube/videos/batch` | Up to 50 video ids in one request (body `{ "video_ids": [...] }`); billed **15 credits per video**. |
+| Endpoint | Query parameters | Description |
+|----------|------------------|-------------|
+| `GET /v1/youtube/videos/{video_id}/related` | `gl`, `hl`, `continuation` | Related / recommended videos (returns `results` + `continuation`). **8 credits.** |
+| `GET /v1/youtube/videos/{video_id}/streams` | `client`, `gl` | Streaming formats (muxed + adaptive). `client` selects `IOS` (default), `ANDROID`, or `WEB`. **23 credits.** |
+| `GET /v1/youtube/videos/{video_id}/live_chat` | `replay`, `continuation`, `gl`, `hl` | Live chat messages. Set `replay=true` for the chat replay of a finished stream (default `false`). **8 credits.** |
+| `POST /v1/youtube/videos/batch` | none | Up to 50 video ids in one request (body `{ "video_ids": [...] }`); billed **15 credits per video**. |
+
+Pass the `continuation` of a response back as the `continuation` query parameter to get its next page.
 
 <Note>
   A video-detail request costs **15 credits**. The `/streams` sub-endpoint costs **23 credits**; `/related` and `/live_chat` cost **8 credits** each. Failed requests are not charged.

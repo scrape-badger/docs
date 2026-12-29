@@ -1,0 +1,101 @@
+---
+title: "User Reels"
+api: "GET https://scrapebadger.com/v1/instagram/users/{username}/reels"
+description: "Paginated reels of a user, wrapped in the standard list envelope."
+---
+
+Page through the Reels tab of a public user.
+
+**Credits:** 12 per request
+
+## Authorization
+
+<ParamField header="X-API-Key" type="string" required>
+  Your ScrapeBadger API key.
+</ParamField>
+
+## Path Parameters
+
+<ParamField path="username" type="string" required>
+  Instagram handle without the `@`.
+</ParamField>
+
+## Query Parameters
+
+<ParamField query="amount" type="integer" default="20">
+  Page size, `1`–`100`.
+</ParamField>
+
+<ParamField query="cursor" type="string">
+  Opaque next-page token from a previous response's `next_cursor`. Omit for the
+  first page.
+</ParamField>
+
+## Response
+
+<ResponseField name="items" type="Media[]">
+  Media cards. See the [Get Media](/api-reference/endpoint/instagram/get-media)
+  field reference (`pk`, `id`, `code`, `taken_at`/`_utc`, `media_type`,
+  `product_type`, `caption_text`, `like_count`, `comment_count`, `play_count`,
+  `thumbnail_url`, `video_url`, `url`, `user`, `resources`, …).
+</ResponseField>
+<ResponseField name="count" type="integer">Items in this page.</ResponseField>
+<ResponseField name="next_cursor" type="string">Pass back unchanged as `cursor` for the next page (`null` when exhausted).</ResponseField>
+<ResponseField name="has_more" type="boolean">Whether more pages remain.</ResponseField>
+
+## Example
+
+<CodeGroup>
+
+```bash cURL
+curl "https://scrapebadger.com/v1/instagram/users/nasa/reels?amount=20" \
+  -H "X-API-Key: YOUR_API_KEY"
+```
+
+```javascript Node.js
+const res = await fetch(
+  "https://scrapebadger.com/v1/instagram/users/nasa/reels?amount=20",
+  { headers: { "X-API-Key": process.env.SCRAPEBADGER_API_KEY } },
+);
+const data = await res.json();
+```
+
+```python Python
+import requests
+
+res = requests.get(
+    "https://scrapebadger.com/v1/instagram/users/nasa/reels",
+    headers={"X-API-Key": "YOUR_API_KEY"},
+    params={"amount": 20},
+)
+data = res.json()
+```
+
+</CodeGroup>
+
+```json Response
+{
+  "items": [
+    {
+      "pk": "3401234567890123456",
+      "id": "3401234567890123456_528817151",
+      "code": "C8xYzAbCdE1",
+      "taken_at": "2026-07-30T18:04:11Z",
+      "taken_at_utc": 1785434651,
+      "media_type": 2,
+      "product_type": "clips",
+      "caption_text": "Liftoff from Kennedy Space Center.",
+      "like_count": 214053,
+      "comment_count": 1842,
+      "play_count": 3820114,
+      "thumbnail_url": "https://scontent.cdninstagram.com/v/thumb.jpg",
+      "video_url": "https://scontent.cdninstagram.com/v/reel.mp4",
+      "url": "https://www.instagram.com/p/C8xYzAbCdE1/",
+      "user": { "pk": "528817151", "username": "nasa", "is_verified": true }
+    }
+  ],
+  "count": 1,
+  "next_cursor": "QVFE...==",
+  "has_more": true
+}
+```

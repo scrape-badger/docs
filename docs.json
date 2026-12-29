@@ -68,11 +68,14 @@
             "group": "Account",
             "pages": [
               "api-reference/endpoint/account/get-account-info",
+              "api-reference/endpoint/account/quote-a-call",
               "api-reference/endpoint/account/poll-async-request",
               "api-reference/endpoint/account/get-callback-status",
+              "api-reference/endpoint/account/submit-a-batch",
               "api-reference/endpoint/account/list-webhook-deliveries",
               "api-reference/endpoint/account/get-webhook-secret",
               "api-reference/endpoint/account/rotate-webhook-secret",
+              "api-reference/endpoint/account/send-feedback",
               "delete-account"
             ]
           }
@@ -206,7 +209,8 @@
           {
             "group": "AI Mode",
             "pages": [
-              "api-reference/google/google-ai-mode/google-ai-mode-search"
+              "api-reference/google/google-ai-mode/google-ai-mode-search",
+              "api-reference/google/google-ai-mode/google-ai-overview"
             ]
           },
           {
@@ -225,6 +229,7 @@
             "group": "Flights",
             "pages": [
               "api-reference/google/google-flights/flights-search",
+              "api-reference/google/google-flights/flights-calendar",
               "api-reference/google/google-flights/flights-booking-options"
             ]
           },
@@ -1001,7 +1006,8 @@
             "group": "Reference",
             "pages": [
               "api-reference/endpoint/immobiliare/autocomplete",
-              "api-reference/endpoint/immobiliare/list-markets"
+              "api-reference/endpoint/immobiliare/list-markets",
+              "api-reference/endpoint/immobiliare/list-filters"
             ]
           }
         ]
@@ -1261,10 +1267,18 @@
             "pages": [
               "api-reference/endpoint/instagram/get-user",
               "api-reference/endpoint/instagram/user-posts",
+              "api-reference/endpoint/instagram/user-reels",
+              "api-reference/endpoint/instagram/user-tagged",
+              "api-reference/endpoint/instagram/user-followers",
+              "api-reference/endpoint/instagram/user-following",
+              "api-reference/endpoint/instagram/user-stories",
+              "api-reference/endpoint/instagram/user-highlights",
               "api-reference/endpoint/instagram/get-media",
               "api-reference/endpoint/instagram/media-comments",
               "api-reference/endpoint/instagram/get-hashtag",
-              "api-reference/endpoint/instagram/search"
+              "api-reference/endpoint/instagram/search",
+              "api-reference/endpoint/instagram/get-location",
+              "api-reference/endpoint/instagram/get-audio"
             ]
           }
         ]
@@ -1284,11 +1298,15 @@
               "api-reference/endpoint/facebook/marketplace-search",
               "api-reference/endpoint/facebook/marketplace-category",
               "api-reference/endpoint/facebook/marketplace-item",
+              "api-reference/endpoint/facebook/marketplace-categories",
+              "api-reference/endpoint/facebook/marketplace-locations",
+              "api-reference/endpoint/facebook/marketplace-resolve-location",
               "api-reference/endpoint/facebook/get-page",
               "api-reference/endpoint/facebook/get-page-posts",
               "api-reference/endpoint/facebook/get-group",
               "api-reference/endpoint/facebook/get-post",
               "api-reference/endpoint/facebook/get-post-comments",
+              "api-reference/endpoint/facebook/search",
               "api-reference/endpoint/facebook/ads-search",
               "api-reference/endpoint/facebook/ad-pages"
             ]
@@ -1363,8 +1381,10 @@
             "group": "Shop",
             "pages": [
               "api-reference/endpoint/tiktok/shop-bestsellers",
+              "api-reference/endpoint/tiktok/shop-ranking",
               "api-reference/endpoint/tiktok/shop-categories",
               "api-reference/endpoint/tiktok/shop-category",
+              "api-reference/endpoint/tiktok/shop-category-products",
               "api-reference/endpoint/tiktok/shop-search",
               "api-reference/endpoint/tiktok/shop-mall",
               "api-reference/endpoint/tiktok/shop-store",
@@ -1421,15 +1441,20 @@
               "api-reference/endpoint/users/batch-get-users-by-usernames",
               "api-reference/endpoint/users/get-user-by-id",
               "api-reference/endpoint/users/get-user-by-username",
+              "api-reference/endpoint/users/get-user-about",
               "api-reference/endpoint/users/get-user-tweets",
               "api-reference/endpoint/users/get-user-followers",
               "api-reference/endpoint/users/get-user-following",
               "api-reference/endpoint/users/get-user-latest-followers",
               "api-reference/endpoint/users/get-user-latest-following",
+              "api-reference/endpoint/users/get-user-verified-followers",
+              "api-reference/endpoint/users/get-user-follower-ids",
+              "api-reference/endpoint/users/get-user-following-ids",
               "api-reference/endpoint/users/get-user-subscriptions",
               "api-reference/endpoint/users/search-users",
               "api-reference/endpoint/users/get-user-mentions",
-              "api-reference/endpoint/users/get-user-articles"
+              "api-reference/endpoint/users/get-user-articles",
+              "api-reference/endpoint/users/get-user-highlights"
             ]
           },
           {
@@ -1437,7 +1462,10 @@
             "pages": [
               "api-reference/endpoint/lists/get-list-details",
               "api-reference/endpoint/lists/get-list-tweets",
-              "api-reference/endpoint/lists/search-list-tweets"
+              "api-reference/endpoint/lists/search-list-tweets",
+              "api-reference/endpoint/lists/get-list-members",
+              "api-reference/endpoint/lists/get-list-subscribers",
+              "api-reference/endpoint/lists/search-lists"
             ]
           },
           {
@@ -1446,14 +1474,18 @@
               "api-reference/endpoint/communities/get-community-details",
               "api-reference/endpoint/communities/get-community-tweets",
               "api-reference/endpoint/communities/search-communities",
-              "api-reference/endpoint/communities/search-tweets-across-communities"
+              "api-reference/endpoint/communities/search-tweets-across-communities",
+              "api-reference/endpoint/communities/search-community-tweets",
+              "api-reference/endpoint/communities/get-community-members",
+              "api-reference/endpoint/communities/get-community-moderators"
             ]
           },
           {
             "group": "Trends",
             "pages": [
               "api-reference/endpoint/trends/get-trending-topics",
-              "api-reference/endpoint/trends/get-trends-by-location"
+              "api-reference/endpoint/trends/get-trends-by-location",
+              "api-reference/endpoint/trends/get-trend-locations"
             ]
           },
           {

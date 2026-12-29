@@ -1,0 +1,99 @@
+---
+title: "User Highlights"
+api: "GET https://scrapebadger.com/v1/instagram/users/{username}/highlights"
+description: "The story highlights on a public user's profile."
+---
+
+List the story highlights a public user keeps on their profile. All of them come
+in one response.
+
+**Credits:** 23 per request
+
+## Authorization
+
+<ParamField header="X-API-Key" type="string" required>
+  Your ScrapeBadger API key.
+</ParamField>
+
+## Path Parameters
+
+<ParamField path="username" type="string" required>
+  Instagram handle without the `@`.
+</ParamField>
+
+## Response
+
+<ResponseField name="items" type="Highlight[]">
+  Highlights.
+
+  <Expandable title="Highlight">
+    <ResponseField name="pk" type="string">Highlight id. Pass it to `GET /v1/instagram/highlights/{highlight_pk}` for its stories.</ResponseField>
+    <ResponseField name="id" type="string">`highlight:` followed by the `pk`.</ResponseField>
+    <ResponseField name="title" type="string">Name of the highlight.</ResponseField>
+    <ResponseField name="created_at" type="string">ISO 8601 UTC.</ResponseField>
+    <ResponseField name="created_at_utc" type="number">Unix seconds.</ResponseField>
+    <ResponseField name="media_count" type="integer">Number of stories in it.</ResponseField>
+    <ResponseField name="media_ids" type="integer[]">Ids of its stories, when Instagram sends them.</ResponseField>
+    <ResponseField name="latest_reel_media" type="integer">Time of its newest story, Unix seconds.</ResponseField>
+    <ResponseField name="is_pinned_highlight" type="boolean" />
+    <ResponseField name="cover_media" type="object">Cover image, as Instagram sends it.</ResponseField>
+    <ResponseField name="user" type="object">Owner `UserShort`.</ResponseField>
+    <ResponseField name="items" type="Story[]">Its stories, when Instagram sends them in the list. Otherwise read the single highlight.</ResponseField>
+  </Expandable>
+</ResponseField>
+<ResponseField name="count" type="integer">Items in this page.</ResponseField>
+<ResponseField name="next_cursor" type="string">Always `null`: there is only one page.</ResponseField>
+<ResponseField name="has_more" type="boolean">Whether more pages remain.</ResponseField>
+
+## Example
+
+<CodeGroup>
+
+```bash cURL
+curl "https://scrapebadger.com/v1/instagram/users/nasa/highlights" \
+  -H "X-API-Key: YOUR_API_KEY"
+```
+
+```javascript Node.js
+const res = await fetch(
+  "https://scrapebadger.com/v1/instagram/users/nasa/highlights",
+  { headers: { "X-API-Key": process.env.SCRAPEBADGER_API_KEY } },
+);
+const data = await res.json();
+```
+
+```python Python
+import requests
+
+res = requests.get(
+    "https://scrapebadger.com/v1/instagram/users/nasa/highlights",
+    headers={"X-API-Key": "YOUR_API_KEY"},
+)
+data = res.json()
+```
+
+</CodeGroup>
+
+```json Response
+{
+  "items": [
+    {
+      "pk": "17912345678901234",
+      "id": "highlight:17912345678901234",
+      "title": "Artemis",
+      "created_at": "2024-11-16T06:47:00Z",
+      "created_at_utc": 1731739620.0,
+      "media_count": 42,
+      "media_ids": [],
+      "latest_reel_media": 1785434651,
+      "is_pinned_highlight": false,
+      "cover_media": {},
+      "user": { "pk": "528817151", "username": "nasa", "is_verified": true },
+      "items": []
+    }
+  ],
+  "count": 1,
+  "next_cursor": null,
+  "has_more": false
+}
+```

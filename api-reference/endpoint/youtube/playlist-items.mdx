@@ -16,6 +16,14 @@ description: "A continuation page of items within a YouTube playlist."
   Continuation token from a previous [playlist](/api-reference/endpoint/youtube/playlist) or playlist-items response. Omit it to fetch the first page.
 </ParamField>
 
+<ParamField query="gl" type="string" default="US">
+  Content region (ISO 3166-1 alpha-2). Examples: `US`, `GB`, `DE`, `JP`.
+</ParamField>
+
+<ParamField query="hl" type="string" default="en">
+  UI / interface language (BCP-47). Examples: `en`, `de`, `fr`, `ja`.
+</ParamField>
+
 ## Response
 
 <ResponseField name="playlist_id" type="string">The playlist id the items belong to.</ResponseField>

@@ -238,9 +238,8 @@
     "/v1/tiktok/users/{username}/followers": {
       "get": {
         "operationId": "getTikTokUserFollowers",
-        "summary": "Get Followers (Deprecated)",
-        "deprecated": true,
-        "description": "**Deprecated (HTTP 410 Gone).** This route is retained for contract discoverability but always returns 410. All other TikTok endpoints remain fully supported.",
+        "summary": "Get Followers",
+        "description": "Public followers of a user, as TikTok shows them without signing in. Private or hidden lists return 403.",
         "tags": [
           "TikTok Users"
         ],
@@ -273,24 +272,33 @@
               "maximum": 50
             },
             "description": "Maximum number of items to return (1-50)."
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Omit on the first request. When pagination.has_more is true, pass pagination.cursor unchanged with the same username and region. Cursors last up to 15 minutes and can expire earlier."
           }
         ],
         "responses": {
-          "410": {
-            "description": "Gone \u2014 endpoint deprecated",
+          "200": {
+            "description": "Followers list",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/DeprecatedError"
-                },
-                "example": {
-                  "error": "endpoint_deprecated",
-                  "endpoint": "users/charlidamelio/followers",
-                  "deprecated": true,
-                  "message": "This endpoint is deprecated and no longer available."
+                  "$ref": "#/components/schemas/UserSearchResponse"
                 }
               }
             }
+          },
+          "403": {
+            "description": "The list is private or hidden."
+          },
+          "410": {
+            "description": "The cursor expired. Restart from the first page."
           }
         },
         "x-availability": "active"
@@ -299,9 +307,8 @@
     "/v1/tiktok/users/{username}/following": {
       "get": {
         "operationId": "getTikTokUserFollowing",
-        "summary": "Get Following (Deprecated)",
-        "deprecated": true,
-        "description": "**Deprecated (HTTP 410 Gone).** This route is retained for contract discoverability but always returns 410. All other TikTok endpoints remain fully supported.",
+        "summary": "Get Following",
+        "description": "Public accounts a user follows, as TikTok shows them without signing in. Private or hidden lists return 403.",
         "tags": [
           "TikTok Users"
         ],
@@ -334,24 +341,33 @@
               "maximum": 50
             },
             "description": "Maximum number of items to return (1-50)."
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Omit on the first request. When pagination.has_more is true, pass pagination.cursor unchanged with the same username and region. Cursors last up to 15 minutes and can expire earlier."
           }
         ],
         "responses": {
-          "410": {
-            "description": "Gone \u2014 endpoint deprecated",
+          "200": {
+            "description": "Following list",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/DeprecatedError"
-                },
-                "example": {
-                  "error": "endpoint_deprecated",
-                  "endpoint": "users/charlidamelio/followers",
-                  "deprecated": true,
-                  "message": "This endpoint is deprecated and no longer available."
+                  "$ref": "#/components/schemas/UserSearchResponse"
                 }
               }
             }
+          },
+          "403": {
+            "description": "The list is private or hidden."
+          },
+          "410": {
+            "description": "The cursor expired. Restart from the first page."
           }
         },
         "x-availability": "active"
@@ -887,6 +903,24 @@
               "type": "string"
             },
             "description": "Omit on the first request. When pagination.has_more is true, pass pagination.cursor unchanged with the same video ID and region. Cursors last up to 15 minutes and can expire earlier."
+          },
+          {
+            "name": "username",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Username of the video's author; makes the lookup faster and more reliable.",
+              "title": "Username"
+            },
+            "description": "Username of the video's author; makes the lookup faster and more reliable."
           }
         ],
         "responses": {
@@ -991,6 +1025,33 @@
               "maximum": 50
             },
             "description": "Maximum number of items to return (1-50)."
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Omit on the first request. When pagination.has_more is true, pass pagination.cursor unchanged with the same video_id and region. Cursors last up to 15 minutes and can expire earlier."
+          },
+          {
+            "name": "username",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Username of the video's author; makes the lookup faster and more reliable.",
+              "title": "Username"
+            },
+            "description": "Username of the video's author; makes the lookup faster and more reliable."
           }
         ],
         "responses": {
@@ -1113,6 +1174,24 @@
               "default": "US"
             },
             "description": "Content region (ISO 3166-1 alpha-2): results as TikTok shows them in that region."
+          },
+          {
+            "name": "username",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Username of the video's author; makes the lookup faster and more reliable.",
+              "title": "Username"
+            },
+            "description": "Username of the video's author; makes the lookup faster and more reliable."
           }
         ],
         "responses": {
@@ -1199,6 +1278,24 @@
               "type": "string"
             },
             "description": "Pagination cursor \u2014 pass the `pagination.cursor` value from a prior response to fetch the next page. Omit for the first page."
+          },
+          {
+            "name": "username",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Username of the video's author; makes the lookup faster and more reliable.",
+              "title": "Username"
+            },
+            "description": "Username of the video's author; makes the lookup faster and more reliable."
           }
         ],
         "responses": {
@@ -3191,6 +3288,156 @@
         "x-availability": "active"
       }
     },
+    "/v1/tiktok/shop/categories/{category_id}/products": {
+      "get": {
+        "operationId": "getTikTokShopCategoryProducts",
+        "summary": "Shop Category Feed",
+        "description": "Page through the products TikTok Shop recommends in a category. The order is TikTok's recommendation, not a sales ranking. For the next page, repeat `exclude_product_ids` for every value of `next_exclude_product_ids`.",
+        "tags": [
+          "TikTok Shop"
+        ],
+        "parameters": [
+          {
+            "name": "category_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Category id from a previous response (e.g. 700645 = Health)."
+          },
+          {
+            "name": "region",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "US"
+            },
+            "description": "Market: US, GB, ID, JP, MX, SG, MY, PH, TH, VN. Coverage varies by market."
+          },
+          {
+            "name": "count",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "minimum": 1,
+              "maximum": 40
+            },
+            "description": "Products per page (1-40)."
+          },
+          {
+            "name": "exclude_product_ids",
+            "in": "query",
+            "required": false,
+            "style": "form",
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "default": []
+            },
+            "description": "Products already returned. Repeat the parameter for every value of the previous page's next_exclude_product_ids."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Shop Category Feed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShopCategoryProductsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Unsupported market or feature for the market"
+          }
+        },
+        "x-availability": "active"
+      }
+    },
+    "/v1/tiktok/shop/rankings/{rank_id}": {
+      "get": {
+        "operationId": "getTikTokShopRanking",
+        "summary": "Shop Ranking",
+        "description": "One of TikTok Shop's own category or theme rankings. Which rankings exist varies by market and category; `available_rankings` lists the ones shown next to it.",
+        "tags": [
+          "TikTok Shop"
+        ],
+        "parameters": [
+          {
+            "name": "rank_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Ranking id, e.g. a rank_id from available_rankings."
+          },
+          {
+            "name": "region",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": "US"
+            },
+            "description": "Market: US, GB, ID, JP, MX, SG, MY, PH, TH, VN. Coverage varies by market."
+          },
+          {
+            "name": "rank_type",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "minimum": 1,
+              "maximum": 3
+            },
+            "description": "1 = best sellers, 2 = trending, 3 = top rated."
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 0,
+              "minimum": 0
+            },
+            "description": "Pass back the previous page's next_cursor."
+          },
+          {
+            "name": "count",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "minimum": 1,
+              "maximum": 20
+            },
+            "description": "Products per page (1-20)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Shop Ranking",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShopRankingResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Unsupported market or feature for the market"
+          }
+        },
+        "x-availability": "active"
+      }
+    },
     "/v1/tiktok/shop/search": {
       "get": {
         "operationId": "searchTikTokShop",
@@ -3227,6 +3474,24 @@
               "minimum": 0
             },
             "description": "Pass back the previous page's pagination.next_offset."
+          },
+          {
+            "name": "page_token",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{32}$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Page Token"
+            },
+            "description": "Pass back pagination.next_page_token for the next page (SG, MY, PH, TH, VN and JP). US uses offset."
           }
         ],
         "responses": {
@@ -6166,6 +6431,18 @@
             ],
             "default": null,
             "title": "Next Offset"
+          },
+          "next_page_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Next Page Token"
           }
         },
         "title": "ShopOffsetPage",
@@ -7098,6 +7375,210 @@
           "price_display"
         ],
         "title": "ShopMallProduct"
+      },
+      "ShopCategoryProductsResponse": {
+        "type": "object",
+        "required": [
+          "category_id",
+          "region"
+        ],
+        "properties": {
+          "products": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ShopProduct"
+            }
+          },
+          "category_id": {
+            "type": "string"
+          },
+          "region": {
+            "type": "string"
+          },
+          "has_more": {
+            "type": "boolean",
+            "default": false
+          },
+          "next_exclude_product_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Send each value back as exclude_product_ids for the next page."
+          }
+        }
+      },
+      "ShopRankedProduct": {
+        "type": "object",
+        "required": [
+          "product_id",
+          "title",
+          "position"
+        ],
+        "properties": {
+          "product_id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "position": {
+            "type": "integer",
+            "description": "Place in the ranking."
+          },
+          "seller_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "images": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "price_display": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Price as TikTok shows it."
+          },
+          "rank_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Why the product ranks, as TikTok shows it."
+          }
+        }
+      },
+      "ShopRankingReference": {
+        "type": "object",
+        "required": [
+          "rank_id",
+          "rank_type"
+        ],
+        "properties": {
+          "rank_id": {
+            "type": "string"
+          },
+          "rank_type": {
+            "type": "integer"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "explanation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        }
+      },
+      "ShopRankingResponse": {
+        "type": "object",
+        "required": [
+          "rank_id",
+          "rank_type",
+          "region",
+          "cursor",
+          "has_more"
+        ],
+        "properties": {
+          "rank_id": {
+            "type": "string"
+          },
+          "rank_type": {
+            "type": "integer"
+          },
+          "region": {
+            "type": "string"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "explanation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "How TikTok describes the ranking."
+          },
+          "available_rankings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ShopRankingReference"
+            }
+          },
+          "products": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ShopRankedProduct"
+            }
+          },
+          "cursor": {
+            "type": "integer"
+          },
+          "has_more": {
+            "type": "boolean"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Pass as cursor for the next page. null on the last page."
+          }
+        }
       }
     }
   }

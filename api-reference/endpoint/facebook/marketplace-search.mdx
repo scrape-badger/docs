@@ -158,8 +158,10 @@ whenever they differ, so you are never billed for wrong-country inventory:
 
 Only places Facebook itself has created a slug for resolve: `london` and
 `newcastleupontyne` do, `durham` and `sunderland` do not. To cover a town with
-no slug, search a nearby location that does have one and read `city_page_id`
-off the listings — those numeric place ids are valid `location` values:
+no slug, get its place id from
+[`/marketplace/locations/resolve`](/api-reference/endpoint/facebook/marketplace-resolve-location). You can also search
+a nearby location that does have a slug and read `city_page_id` off the listings:
+those numeric place ids are valid `location` values:
 
 ```bash
 # 1. search from a slug that resolves

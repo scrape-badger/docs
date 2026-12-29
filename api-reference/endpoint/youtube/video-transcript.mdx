@@ -12,12 +12,16 @@ description: "Timed transcript for a YouTube video, with ready-to-use SRT, VTT, 
 
 ## Query Parameters
 
-<ParamField query="lang" type="string">
+<ParamField query="language" type="string">
   Preferred transcript language code (e.g. `en`, `de`). Falls back to the default available track.
 </ParamField>
 
-<ParamField query="type" type="string">
-  Track type preference: `manual` (human-authored) or `asr` (auto-generated).
+<ParamField query="gl" type="string" default="US">
+  Content region (ISO 3166-1 alpha-2). Examples: `US`, `GB`, `DE`, `JP`.
+</ParamField>
+
+<ParamField query="hl" type="string" default="en">
+  UI / interface language (BCP-47). Examples: `en`, `de`, `fr`, `ja`.
 </ParamField>
 
 ## Response
@@ -69,14 +73,14 @@ description: "Timed transcript for a YouTube video, with ready-to-use SRT, VTT, 
 
 ## Available Caption Tracks
 
-To list the caption tracks for a video without downloading the full transcript, call:
+To list the caption tracks for a video without downloading the full transcript, call `GET /v1/youtube/videos/{video_id}/captions`:
 
 ```bash
 curl "https://scrapebadger.com/v1/youtube/videos/dQw4w9WgXcQ/captions" \
   -H "X-API-Key: YOUR_API_KEY"
 ```
 
-This returns a `CaptionsResponse` with `video_id`, a `tracks` array (each with `language`, `language_name`, `type`, `is_translatable`, `base_url`), and `translation_languages`. The captions endpoint costs **3 credits**.
+This returns a `CaptionsResponse` with `video_id`, a `tracks` array (each with `language`, `language_name`, `type`, `is_translatable`, `base_url`), and `translation_languages`. It takes the same `gl` and `hl` parameters. The captions endpoint costs **3 credits**.
 
 <Note>
   A transcript request costs **8 credits**; the `/captions` listing costs **3 credits**. Failed requests are not charged.

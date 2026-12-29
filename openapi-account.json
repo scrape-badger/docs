@@ -388,6 +388,411 @@
         ],
         "title": "WebhookSecret",
         "description": "Signs every X-Callback-URL / batch webhook of this account."
+      },
+      "QuoteRequest": {
+        "properties": {
+          "method": {
+            "type": "string",
+            "enum": [
+              "GET",
+              "POST",
+              "PUT",
+              "PATCH",
+              "DELETE"
+            ],
+            "title": "Method",
+            "default": "GET",
+            "description": "HTTP method of the call."
+          },
+          "path": {
+            "type": "string",
+            "maxLength": 500,
+            "title": "Path",
+            "examples": [
+              "/v1/google/search"
+            ],
+            "description": "Path of the call."
+          },
+          "params": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Params",
+            "description": "Query parameters of the call."
+          },
+          "body": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Body",
+            "description": "JSON body of the call, for POST endpoints."
+          }
+        },
+        "type": "object",
+        "required": [
+          "path"
+        ],
+        "title": "QuoteRequest"
+      },
+      "FeedbackRequest": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "bug",
+              "feedback"
+            ],
+            "title": "Type",
+            "description": "`bug` for a wrong or empty result, a misleading error or a wrong charge. `feedback` for an API or field you needed and could not find."
+          },
+          "summary": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 3,
+            "title": "Summary",
+            "description": "What happened, in one line (3-200 characters)."
+          },
+          "details": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 5000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Details",
+            "description": "More detail, up to 5,000 characters."
+          },
+          "request_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Request Id",
+            "description": "The failing call's `X-Request-ID`."
+          },
+          "endpoint": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 255
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Endpoint",
+            "description": "The endpoint it is about, e.g. `/v1/google/search`."
+          },
+          "contact": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 255
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contact",
+            "description": "How to reach you, if we have questions."
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "summary"
+        ],
+        "title": "FeedbackRequest"
+      },
+      "BatchRequest": {
+        "properties": {
+          "requests": {
+            "items": {
+              "$ref": "#/components/schemas/BatchItem"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Requests",
+            "description": "1-100 calls to run.",
+            "maxItems": 100
+          },
+          "callback_url": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2048
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Callback Url",
+            "description": "Webhook that receives the result of every item. See Async requests and webhooks."
+          }
+        },
+        "type": "object",
+        "required": [
+          "requests"
+        ],
+        "title": "BatchRequest"
+      },
+      "BatchItem": {
+        "properties": {
+          "method": {
+            "type": "string",
+            "const": "GET",
+            "title": "Method",
+            "default": "GET",
+            "description": "Only `GET`."
+          },
+          "path": {
+            "type": "string",
+            "maxLength": 500,
+            "title": "Path",
+            "examples": [
+              "/v1/google/search"
+            ],
+            "description": "Path of the call."
+          },
+          "query": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "items": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "boolean"
+                          }
+                        ]
+                      },
+                      "type": "array"
+                    }
+                  ]
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Query",
+            "description": "Query parameters of the call."
+          }
+        },
+        "type": "object",
+        "required": [
+          "path"
+        ],
+        "title": "BatchItem"
+      },
+      "QuoteResponse": {
+        "type": "object",
+        "title": "QuoteResponse",
+        "properties": {
+          "method": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "scraper": {
+            "type": "string",
+            "description": "The API the endpoint belongs to."
+          },
+          "endpoint_pattern": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The endpoint the path matched."
+          },
+          "valid": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Whether the parameters are valid. `null` when this endpoint's parameters are not checked here."
+          },
+          "errors": {
+            "type": "array",
+            "items": {},
+            "description": "What is wrong with the parameters, with each bad field named."
+          },
+          "billing": {
+            "description": "How the endpoint is billed."
+          },
+          "credits": {
+            "type": "object",
+            "properties": {
+              "min": {
+                "type": "integer",
+                "description": "Lowest cost of the call."
+              },
+              "max": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Highest cost of the call. `null` when it has no fixed limit."
+              },
+              "base": {
+                "type": "integer",
+                "description": "Base cost."
+              },
+              "per_item": {
+                "description": "Cost per returned item, for endpoints billed per item."
+              }
+            }
+          },
+          "usd": {
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The cost in USD, at the list rate and at the best plan rate."
+          },
+          "latency": {
+            "anyOf": [
+              {
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "How long the endpoint usually takes."
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "FeedbackResponse": {
+        "type": "object",
+        "title": "FeedbackResponse",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Id of the report."
+          },
+          "status": {
+            "type": "string",
+            "description": "Always `received`."
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "BatchResponse": {
+        "type": "object",
+        "title": "BatchResponse",
+        "properties": {
+          "batch_id": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "description": "Items in the batch."
+          },
+          "accepted": {
+            "type": "integer",
+            "description": "Items that were accepted."
+          },
+          "requests": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "index": {
+                  "type": "integer",
+                  "description": "Position of the item in `requests`, starting at 0."
+                },
+                "accepted": {
+                  "type": "boolean"
+                },
+                "status": {
+                  "type": "integer",
+                  "description": "`202` for an accepted item, otherwise the error status."
+                },
+                "request_id": {
+                  "type": "string",
+                  "description": "Set on accepted items."
+                },
+                "poll_url": {
+                  "type": "string",
+                  "description": "Where to poll for the result. Set on accepted items."
+                },
+                "error": {
+                  "type": "string",
+                  "description": "Error code of an item that was not accepted."
+                }
+              }
+            }
+          }
+        }
       }
     }
   },
@@ -560,6 +965,53 @@
         }
       }
     },
+    "/v1/quote": {
+      "post": {
+        "tags": [
+          "Agent",
+          "Agent"
+        ],
+        "summary": "Quote a call",
+        "description": "Check a call and price it without running it. Free: nothing runs and nothing is charged.",
+        "operationId": "quote_call_v1_quote_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuoteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuoteResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "`unknown_endpoint`: no such endpoint. `suggestions` lists close matches."
+          }
+        },
+        "x-availability": "active"
+      }
+    },
     "/v1/requests/{request_id}": {
       "get": {
         "tags": [
@@ -700,6 +1152,100 @@
                 }
               }
             }
+          }
+        },
+        "x-availability": "active"
+      }
+    },
+    "/v1/batch": {
+      "post": {
+        "tags": [
+          "Agent",
+          "Agent"
+        ],
+        "summary": "Submit a batch",
+        "description": "Submit up to 100 GET calls at once. Each one runs as its own async call and returns a `request_id` to poll, or posts its result to `callback_url`. Submitting is free; each item is billed as if you had sent it alone.",
+        "operationId": "submit_batch_v1_batch_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "`batch_too_large`: more than 100 items."
+          }
+        },
+        "x-availability": "active"
+      }
+    },
+    "/v1/feedback": {
+      "post": {
+        "tags": [
+          "Agent",
+          "Agent"
+        ],
+        "summary": "Report a bug or send feedback",
+        "description": "Report a bug or send feedback. Free.",
+        "operationId": "send_feedback_v1_feedback_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FeedbackRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedbackResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`rate_limited`: too many reports from this key. Try again later."
           }
         },
         "x-availability": "active"

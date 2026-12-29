@@ -1,0 +1,26 @@
+---
+title: "Shop Category Feed"
+openapi: "GET /v1/tiktok/shop/categories/{category_id}/products"
+description: "Page through the products TikTok Shop recommends in a category."
+---
+
+[Shop Category Products](/api-reference/endpoint/tiktok/shop-category) returns the top
+products of a category once. This endpoint pages further into the category.
+
+The order is TikTok's recommendation, not a sales ranking. For sales order, use
+[Shop Bestsellers](/api-reference/endpoint/tiktok/shop-bestsellers) with a `category_id`.
+
+## Next page
+
+While `has_more` is `true`, send every value of `next_exclude_product_ids` back as
+`exclude_product_ids`, repeating the parameter:
+
+```bash
+curl "https://scrapebadger.com/v1/tiktok/shop/categories/601450/products?count=20&exclude_product_ids=1729731676182387423&exclude_product_ids=1729448464509734958" \
+  -H "x-api-key: YOUR_API_KEY"
+```
+
+<Note>
+  Failed requests are not charged. The cost of each request is in the `X-Credits-Used`
+  response header.
+</Note>

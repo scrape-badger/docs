@@ -25,6 +25,14 @@ description: "Top-level comments for a YouTube video, paginated by continuation 
   Continuation token from a previous response to fetch the next page of comments.
 </ParamField>
 
+<ParamField query="gl" type="string" default="US">
+  Content region (ISO 3166-1 alpha-2). Examples: `US`, `GB`, `DE`, `JP`.
+</ParamField>
+
+<ParamField query="hl" type="string" default="en">
+  UI / interface language (BCP-47). Examples: `en`, `de`, `fr`, `ja`.
+</ParamField>
+
 ## Response
 
 <ResponseField name="video_id" type="string">The video the comments belong to.</ResponseField>
@@ -90,14 +98,20 @@ description: "Top-level comments for a YouTube video, paginated by continuation 
 
 ## Replies
 
-To fetch replies to a specific comment, call:
+To fetch replies to a specific comment, call `GET /v1/youtube/videos/{video_id}/comments/{comment_id}/replies`:
 
 ```bash
-curl "https://scrapebadger.com/v1/youtube/videos/dQw4w9WgXcQ/comments/UgxKREWxIgDrw8w2e_Z4AaABAg/replies" \
+curl "https://scrapebadger.com/v1/youtube/videos/dQw4w9WgXcQ/comments/UgxKREWxIgDrw8w2e_Z4AaABAg/replies?continuation=TOKEN" \
   -H "X-API-Key: YOUR_API_KEY"
 ```
 
-This returns a `RepliesResponse` with `comment_id`, a `replies` array (same `Comment` shape), and a `continuation` token. You can also pass the `replies_continuation` value from a comment directly as the `continuation` query parameter.
+This returns a `RepliesResponse` with `comment_id`, a `replies` array (same `Comment` shape), and a `continuation` token.
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `continuation` | string, required | The `replies_continuation` value of the comment, or the `continuation` of the previous replies page. |
+| `gl` | string | Content region, as above. |
+| `hl` | string | Interface language, as above. |
 
 <Note>
   Each comments page and each replies page costs **8 credits**. Failed requests are not charged.

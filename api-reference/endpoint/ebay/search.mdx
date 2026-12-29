@@ -103,6 +103,12 @@ description: "Search an eBay marketplace for active listings."
   Any other value returns `400 invalid_location` — it is never silently ignored.
 </ParamField>
 
+<ParamField query="language" type="string">
+  Only listings in one language: `english`, `japanese`, `chinese` or `korean`. For example, trading cards printed in Japanese.
+
+  Any other value returns `400 unsupported_language`.
+</ParamField>
+
 <ParamField query="postal_code" type="string">
   The buyer's postal code, in the marketplace's own country. eBay prices delivery for
   this location and leaves out sellers who do not ship there.

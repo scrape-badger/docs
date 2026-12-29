@@ -709,7 +709,8 @@
             "schema": {
               "type": "integer",
               "default": 1,
-              "minimum": 1
+              "minimum": 1,
+              "maximum": 100
             },
             "description": "Page number for paginated reviews."
           },
@@ -803,14 +804,6 @@
               "maximum": 1000
             },
             "description": "Full mode only: stop after collecting this many distinct reviews."
-          },
-          {
-            "name": "woot_offer",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            },
-            "description": "Full mode, amazon.com only: optional URL (or slug) of a current woot.com offer page for the same product. Its reviews are merged in, deduplicated by review id. Without it, the API tries to find a matching offer itself."
           }
         ],
         "responses": {

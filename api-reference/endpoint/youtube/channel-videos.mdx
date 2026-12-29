@@ -14,14 +14,12 @@ description: "List a YouTube channel's uploaded videos, paginated by continuatio
 
 ## Query Parameters
 
-<ParamField query="sort_by" type="string" default="newest">
-  Sort order for the channel's videos.
+<ParamField query="gl" type="string" default="US">
+  Content region (ISO 3166-1 alpha-2). Examples: `US`, `GB`, `DE`, `JP`.
+</ParamField>
 
-  | Value | Description |
-  |-------|-------------|
-  | `newest` | Most recent first (default) |
-  | `oldest` | Oldest first |
-  | `popular` | Most popular first |
+<ParamField query="hl" type="string" default="en">
+  UI / interface language (BCP-47). Examples: `en`, `de`, `fr`, `ja`.
 </ParamField>
 
 <ParamField query="continuation" type="string">
@@ -82,11 +80,13 @@ The same paginated shape powers every channel sub-surface — swap the path segm
 
 | Endpoint | Returns |
 |----------|---------|
-| `GET /v1/youtube/channels/{channel_id}/shorts` | The channel's Shorts |
+| `GET /v1/youtube/channels/{channel_id}/shorts` | The channel's Shorts. Set `include_published_at=true` to also look up when each Short was published; this is slower (default `false`). |
 | `GET /v1/youtube/channels/{channel_id}/streams` | The channel's live streams |
 | `GET /v1/youtube/channels/{channel_id}/playlists` | The channel's playlists |
 | `GET /v1/youtube/channels/{channel_id}/community` | The channel's community posts (`posts` array of `CommunityPost`) |
-| `GET /v1/youtube/channels/{channel_id}/search?query=...` | Search within the channel (returns a `SearchResponse`) |
+| `GET /v1/youtube/channels/{channel_id}/search?query=...` | Search within the channel (`query` is required; returns a `SearchResponse`) |
+
+All of them take the `gl`, `hl` and `continuation` parameters above.
 
 <Note>
   Each channel-tab page costs **8 credits**. Failed requests are not charged.

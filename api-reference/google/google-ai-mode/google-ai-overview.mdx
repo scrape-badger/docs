@@ -1,0 +1,22 @@
+---
+title: "Google AI Overview"
+description: "Get the AI Overview Google shows at the top of the results for a query."
+openapi: "GET /v1/google/ai-overview"
+---
+
+Returns only the AI Overview, as `text_blocks` in reading order and the `references`
+it cites. To get it together with the rest of the results page, use
+[Google Search](/api-reference/google/google-search/google-web-search) with
+`ai_overview=true`.
+
+Google does not show an AI Overview for every query, and it depends on the country.
+
+| Status | Meaning |
+| --- | --- |
+| `404` | Google shows no AI Overview for this query. |
+| `503` | Google has an AI Overview for this query, but it could not be fetched in time. Retry shortly. |
+
+A `link` can be a Google redirect (`https://www.google.com/goto?url=…`). It then comes
+with a `link_token` that
+[`POST /v1/google/resolve`](/api-reference/endpoint/google/resolve) turns into the
+real URL.

@@ -1,0 +1,5 @@
+---
+openapi: post /v1/batch
+---
+
+Submit up to 100 GET calls at once. Each one runs as its own async call, with its own price. Submitting is free. An item that can't start comes back with `"accepted": false`, its `status` and `error`, and is not billed. See [Submit a batch](/long-running-requests#submit-a-batch).

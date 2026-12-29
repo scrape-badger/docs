@@ -142,6 +142,21 @@ description: "Search YouTube for videos, channels, playlists, or movies."
 }
 ```
 
+## Autocomplete
+
+`GET /v1/youtube/autocomplete` returns YouTube's keyword suggestions for a partial query, as `query` and a `suggestions` array of strings. It costs **2 credits**.
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `query` | string, required | Partial query. |
+| `gl` | string | Content region, as above. |
+| `hl` | string | Interface language, as above. |
+
+```bash
+curl "https://scrapebadger.com/v1/youtube/autocomplete?query=lofi" \
+  -H "X-API-Key: YOUR_API_KEY"
+```
+
 <Note>
   Each search request costs **8 credits**. Failed requests are not charged.
 </Note>

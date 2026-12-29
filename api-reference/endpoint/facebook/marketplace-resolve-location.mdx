@@ -1,0 +1,93 @@
+---
+title: "Resolve Marketplace Location"
+api: "GET https://scrapebadger.com/v1/facebook/marketplace/locations/resolve"
+description: "Turn a town, postcode or point on the map into the Facebook place id that Marketplace takes as location."
+---
+
+Marketplace search works by Facebook place, not by coordinates, and accepts only a
+location slug or a numeric place id. This endpoint finds the place id for a town,
+postcode, address or point.
+
+Pass the returned `place_id` as `location` on
+[`/marketplace/search`](/api-reference/endpoint/facebook/marketplace-search) or
+[`/marketplace/category/{category}`](/api-reference/endpoint/facebook/marketplace-category)
+to centre the results there.
+
+## Authorization
+
+<ParamField header="X-API-Key" type="string" required>
+  Your ScrapeBadger API key.
+</ParamField>
+
+## Query Parameters
+
+Send `query`, or `latitude` and `longitude` together. Without either, the answer is
+`400 invalid_location`.
+
+<ParamField query="query" type="string">
+  Town, city, postcode or address, e.g. `Durham` or `DH1 3LE`.
+</ParamField>
+
+<ParamField query="country" type="string">
+  ISO 3166-1 alpha-2 country code, e.g. `gb`. Use it when the name exists in more
+  than one country.
+</ParamField>
+
+<ParamField query="latitude" type="number">
+  Latitude of the point, `-90` to `90`. With `longitude`, it is used instead of
+  `query`.
+</ParamField>
+
+<ParamField query="longitude" type="number">
+  Longitude of the point, `-180` to `180`.
+</ParamField>
+
+## Response
+
+<ResponseField name="query" type="string">The query, or the coordinates, you sent.</ResponseField>
+<ResponseField name="matched" type="boolean">Whether a Facebook place was found.</ResponseField>
+<ResponseField name="place_id" type="string">Facebook place id. Pass it as `location`. `null` when nothing matched.</ResponseField>
+<ResponseField name="name" type="string">Name of the place on Facebook.</ResponseField>
+<ResponseField name="latitude" type="number">Latitude that was looked up.</ResponseField>
+<ResponseField name="longitude" type="number">Longitude that was looked up.</ResponseField>
+
+## Example
+
+<CodeGroup>
+
+```bash cURL
+curl "https://scrapebadger.com/v1/facebook/marketplace/locations/resolve?query=Durham&country=gb" \
+  -H "X-API-Key: YOUR_API_KEY"
+```
+
+```javascript Node.js
+const res = await fetch(
+  "https://scrapebadger.com/v1/facebook/marketplace/locations/resolve?query=Durham&country=gb",
+  { headers: { "X-API-Key": process.env.SCRAPEBADGER_API_KEY } },
+);
+const data = await res.json();
+```
+
+```python Python
+import requests
+
+res = requests.get(
+    "https://scrapebadger.com/v1/facebook/marketplace/locations/resolve",
+    headers={"X-API-Key": "YOUR_API_KEY"},
+    params={"query": "Durham", "country": "gb"},
+)
+data = res.json()
+```
+
+</CodeGroup>
+
+```json Response
+{
+  "query": "Durham",
+  "matched": true,
+  "place_id": "112233445566778",
+  "name": "Durham, United Kingdom",
+  "latitude": 54.7761,
+  "longitude": -1.5733
+}
+```

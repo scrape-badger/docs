@@ -1,0 +1,27 @@
+---
+title: "Google Flights Calendar"
+description: "Get the cheapest fare for every departure date in a range, in one call."
+openapi: "GET /v1/google/flights/calendar"
+---
+
+Use this to find the cheapest days to fly. It prices a whole range of dates in one
+call, where [Flights Search](/api-reference/google/google-flights/flights-search)
+prices one date. To see the flights behind a price, search that date.
+
+## Which dates are priced
+
+| Trip | Parameters | Result |
+| --- | --- | --- |
+| One way | `outbound_date_from`, `outbound_date_to` | One price per outbound date, up to 200 days apart. |
+| Round trip, fixed stay | `trip_type=round_trip` and `trip_length_days` (default 7) | One price per outbound date, up to 200 days apart. |
+| Round trip, date grid | `trip_type=round_trip`, `return_date_from` and `return_date_to` | One price per outbound and return date pair, up to 14 days apart on each side. |
+
+`trip_length_days` and the two return dates can't be used together.
+
+`price` is `null` for a date Google shows no fare for. `cheapest_dates` lists the
+outbound dates that have `lowest_price`.
+
+## Dates that cannot be searched
+
+A range that is too long, or dates outside the window Google sells flights for
+(about 11 months ahead), return **HTTP 400** and are **not billed**.
