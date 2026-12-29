@@ -17,7 +17,10 @@ description: "Search Vinted catalog items with filters."
 </ParamField>
 
 <ParamField query="page" type="integer" default={1}>
-  Page number for paginated results. Starts at `1`.
+  Page number for paginated results. Starts at `1`. Vinted only returns the
+  first 960 results of a search: 48 pages at the default page size, 10 pages at
+  `per_page=96`. A page past them returns a `422`. To get more, split the search
+  by price, brand or category.
 </ParamField>
 
 <ParamField query="per_page" type="integer" default={20}>
@@ -263,6 +266,13 @@ results = client.vinted.search(
 <Note>
   A search costs **5 credits**, whatever filters you pass — including `seller_country`, whose seller lookups are not billed on top. Failed requests are not charged. The exact charge for any call is returned in the `X-Credits-Used` response header.
 </Note>
+
+## Invalid searches
+
+A search that Vinted refuses as invalid returns a `422` whose `detail` says what
+to change: a page past the first 960 results, a `price_from` higher than
+`price_to`, or a filter ID that does not exist. Do not retry it unchanged. It is
+not charged.
 
 ## Mobile search additions
 
