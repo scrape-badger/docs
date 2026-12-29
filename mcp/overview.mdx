@@ -184,7 +184,7 @@ Clients that support MCP OAuth can connect without any key handling: add the ser
 | **Bearer header** | `Authorization: Bearer sb_live_...` | Cursor, Windsurf, VS Code, Cline, mcp-remote (`--header`) |
 | **Environment variable** | `SCRAPEBADGER_API_KEY=sb_live_...` | Local/stdio installations |
 
-Do not put the key in the URL (`?api_key=`). URLs end up in logs and shell history, so this old form is being switched off. Use the Bearer header or OAuth.
+An API key in the URL (`?api_key=`) is no longer accepted and returns a `401`, because URLs end up in logs and shell history. Use the Bearer header or OAuth.
 
 ## Protocol & Standards
 
