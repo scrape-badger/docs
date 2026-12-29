@@ -3,3 +3,31 @@ title: "Search products"
 description: "Search products"
 openapi: "GET /v1/google/shopping/search"
 ---
+
+## Sponsored products
+
+`ads` holds the sponsored products Google shows with a search: `title`, `price`,
+`source` (the seller) and `link`. Google leaves them out of most Shopping pages, so
+`ads` is often empty for a search that has advertisers. Pass `include_ads=true` to
+look further: when the page has none, they are read from Google's ad preview for
+the same search and country.
+
+`ads_status` tells you how to read the answer:
+
+- `present`: `ads` holds the sponsored products.
+- `absent`: Google sent the ad preview and it had none for this search.
+- `unavailable`: the ad preview could not be loaded. A retry may return them.
+
+When they come from the preview, `ads_source` is `ad_preview`. Your price, sale and
+shipping filters apply to them too, and only ads priced in the currency of the
+searched country are returned.
+
+Not every search has sponsored products, and Google shows them more often in some
+countries than in others, so `include_ads` does not guarantee any. The search can
+take a few seconds longer when the preview is needed. The price does not change.
+`include_ads` works on the first page.
+
+```bash
+curl "https://scrapebadger.com/v1/google/shopping/search?q=cafea+boabe+1kg&gl=ro&hl=ro&include_ads=true" \
+  -H "x-api-key: YOUR_API_KEY"
+```
