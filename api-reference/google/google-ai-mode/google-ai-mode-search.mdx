@@ -153,6 +153,18 @@ requests can return `503` where the same question without a location would
 have been answered. They are not
 billed; retry as described below.
 
+## Sources
+
+`references` lists the pages the answer cites. Most `link` values are the page's
+own URL. If Google has not opened a source yet, `link` is a Google redirect and
+the source has a `link_token`:
+
+| Field | Meaning |
+|---|---|
+| `domain` | The site of the cited page. `null` when it is not known yet. |
+| `link_token` | Send it to [`POST /v1/google/resolve`](/api-reference/endpoint/google/resolve) to get the page's own URL, free of charge. `null` when `link` is already that URL. |
+| `retry_after_seconds` | How long to wait before you send the token. `null` without a token. |
+
 ## Temporary unavailability
 
 If the service cannot obtain a complete AI Mode answer, it returns `503 Service

@@ -6797,6 +6797,42 @@
               }
             ],
             "title": "Source"
+          },
+          "domain": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Domain",
+            "description": "The site of the cited page. Null when it is not known yet."
+          },
+          "link_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Link Token",
+            "description": "Set while `link` is still a Google redirect: send it to POST /v1/google/resolve to get the page's own URL. Null when `link` is already that URL."
+          },
+          "retry_after_seconds": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retry After Seconds",
+            "description": "How long to wait before sending `link_token`. Null without a token."
           }
         },
         "type": "object",
