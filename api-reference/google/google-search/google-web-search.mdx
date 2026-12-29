@@ -116,6 +116,32 @@ about a minute.
 Links in other blocks of the response can also be Google redirects. They have no
 `link_token`.
 
+## Text ads
+
+Google often leaves the ads out of a results page, so `ads` can be empty for a
+search that has advertisers. Pass `include_ads=true` to look further: when the
+page has no text ads, they are read from Google's ad preview for the same
+search, country and location.
+
+`search_metadata.ads_status` tells you how to read the answer:
+
+- `present`: `ads` holds the ads.
+- `absent`: Google sent the ad preview and it had no ads.
+- `unavailable`: the ad preview could not be loaded. A retry may return the ads.
+
+When the ads come from the preview, `search_metadata.ads_source` is `ad_preview`
+and each ad's `link` is the advertiser's website, not the exact landing page.
+
+Some searches have no ads to show, and Google shows them more often in some
+countries than in others, so `include_ads` does not guarantee ads. The search can
+take a few seconds longer when the preview is needed. `include_ads` works on the
+first page of JSON results and implies `mode=full`. For the ads of one city, also pass `location` or `uule`.
+
+```bash
+curl "https://scrapebadger.com/v1/google/search?q=crm+software&gl=us&include_ads=true" \
+  -H "x-api-key: YOUR_API_KEY"
+```
+
 ## People Also Ask answers
 
 Google loads each People Also Ask answer only when the question is clicked, so a
