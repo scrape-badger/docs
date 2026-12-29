@@ -1,0 +1,13 @@
+---
+title: Site preset
+description: Look up the settings recommended for a site, what they cost, and which of them are fixed.
+openapi: GET /v1/web/presets/{host}
+---
+
+A preset is the cheapest setup we know that gets through a site: engine, proxy
+tier and country. The [scrape endpoint](/api-reference/endpoint/web-scraping/scrape#site-presets-and-automatic-unblocking)
+applies it for you, and parameters you set yourself win over it unless the
+preset is enforced. This lookup is free and doesn't count toward your
+[max concurrency](/concurrency).
+
+A host with no preset answers `200` with `mode: "none"`.

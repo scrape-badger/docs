@@ -52,7 +52,7 @@
                   },
                   "request_body": {
                     "type": "string",
-                    "description": "Raw body for POST/PUT/PATCH, as a string. There is no form_data parameter \u2014 set content_type to match."
+                    "description": "Raw body for POST/PUT/PATCH, as a string. There is no form_data parameter — set content_type to match."
                   },
                   "content_type": {
                     "type": "string",
@@ -170,6 +170,36 @@
                   "ai_prompt": {
                     "type": "string",
                     "description": "Natural language instruction for AI extraction."
+                  },
+                  "wait_until": {
+                    "type": "string",
+                    "enum": [
+                      "commit",
+                      "domcontentloaded",
+                      "load",
+                      "networkidle"
+                    ],
+                    "description": "Browser rendering only (set render_js: true): the page event to wait for before reading the page. networkidle waits until the page has made no network request for 500 ms, for pages that load their content late; it is the slowest. Default: domcontentloaded."
+                  },
+                  "follow_redirects": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "false returns the target's first answer (a 301 or 302 with its Location header) instead of following it. It is always an HTTP fetch, so it cannot be combined with render_js or other browser options. Default: true."
+                  },
+                  "block_detection": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "false returns whatever the target answered, including a page that looks blocked or empty, as a normal billed result. Use it for a site whose real pages are mistaken for a block. Default: true."
+                  },
+                  "preset": {
+                    "type": "string",
+                    "enum": [
+                      "auto",
+                      "prefer",
+                      "off"
+                    ],
+                    "default": "auto",
+                    "description": "How to use the host's preset, the settings we found to work best there (GET /v1/web/presets/{host} shows them). auto: parameters you set to something other than their default win, the preset fills in the rest. prefer: the preset wins over your engine, render_js, proxy_tier, country and headers. off: only your own parameters. On a host whose preset is enforced the enforced settings always apply; the response's preset.ignored lists the parameters that were not used. Default: auto."
                   }
                 }
               }
@@ -349,6 +379,139 @@
                     "ai_error": {
                       "type": "string",
                       "nullable": true
+                    },
+                    "requested_url": {
+                      "type": "string",
+                      "description": "The URL as you sent it."
+                    },
+                    "initial_status_code": {
+                      "type": "integer",
+                      "description": "Status of the first answer, before any redirect."
+                    },
+                    "redirects": {
+                      "type": "array",
+                      "description": "The redirects before the page, in order.",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "url": {
+                            "type": "string"
+                          },
+                          "status_code": {
+                            "type": "integer"
+                          }
+                        }
+                      }
+                    },
+                    "preset": {
+                      "type": "object",
+                      "description": "What the site's preset did to this request.",
+                      "properties": {
+                        "mode": {
+                          "type": "string",
+                          "enum": [
+                            "none",
+                            "recommended",
+                            "enforced"
+                          ]
+                        },
+                        "applied": {
+                          "type": "boolean",
+                          "description": "Whether the whole preset was used."
+                        },
+                        "used": {
+                          "type": "object",
+                          "properties": {
+                            "engine": {
+                              "type": "string"
+                            },
+                            "proxy_tier": {
+                              "type": "string"
+                            },
+                            "country": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          }
+                        },
+                        "ignored": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "param": {
+                                "type": "string"
+                              },
+                              "reason": {
+                                "type": "string",
+                                "enum": [
+                                  "enforced_for_host",
+                                  "preset_preferred"
+                                ]
+                              }
+                            }
+                          }
+                        },
+                        "recommended": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "description": "The settings recommended for a host.",
+                              "required": [
+                                "engine",
+                                "proxy_tier",
+                                "country",
+                                "anti_bot",
+                                "credits"
+                              ],
+                              "properties": {
+                                "engine": {
+                                  "type": "string",
+                                  "enum": [
+                                    "auto",
+                                    "http",
+                                    "browser"
+                                  ],
+                                  "description": "http is a plain request; browser renders the page."
+                                },
+                                "proxy_tier": {
+                                  "type": "string",
+                                  "enum": [
+                                    "simple",
+                                    "premium",
+                                    "ultra"
+                                  ],
+                                  "description": "Proxy tier."
+                                },
+                                "country": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ],
+                                  "description": "ISO 3166-1 alpha-2 proxy country, or null when any works."
+                                },
+                                "anti_bot": {
+                                  "type": "boolean",
+                                  "description": "Whether anti-bot bypass is on."
+                                },
+                                "credits": {
+                                  "type": "integer",
+                                  "description": "What a plain request with these settings usually costs."
+                                }
+                              }
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      }
                     }
                   }
                 }
@@ -433,6 +596,149 @@
           }
         },
         "x-availability": "active"
+      }
+    },
+    "/v1/web/presets/{host}": {
+      "get": {
+        "operationId": "getWebPreset",
+        "summary": "Site preset",
+        "description": "Look up the settings recommended for a host. Free.",
+        "parameters": [
+          {
+            "name": "host",
+            "in": "path",
+            "required": true,
+            "description": "The site's host, e.g. www.example.com",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The host's preset",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "A host's preset.",
+                  "required": [
+                    "host",
+                    "mode",
+                    "locked",
+                    "preset",
+                    "success_rate",
+                    "requests"
+                  ],
+                  "properties": {
+                    "host": {
+                      "type": "string",
+                      "description": "The host the preset is for."
+                    },
+                    "mode": {
+                      "type": "string",
+                      "enum": [
+                        "none",
+                        "recommended",
+                        "enforced"
+                      ],
+                      "description": "none: no preset. recommended: your own parameters win over it. enforced: the settings in locked always apply."
+                    },
+                    "locked": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "engine",
+                          "proxy",
+                          "country",
+                          "headers"
+                        ]
+                      },
+                      "description": "The groups of settings a request cannot change on this host."
+                    },
+                    "preset": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "description": "The settings recommended for a host.",
+                          "required": [
+                            "engine",
+                            "proxy_tier",
+                            "country",
+                            "anti_bot",
+                            "credits"
+                          ],
+                          "properties": {
+                            "engine": {
+                              "type": "string",
+                              "enum": [
+                                "auto",
+                                "http",
+                                "browser"
+                              ],
+                              "description": "http is a plain request; browser renders the page."
+                            },
+                            "proxy_tier": {
+                              "type": "string",
+                              "enum": [
+                                "simple",
+                                "premium",
+                                "ultra"
+                              ],
+                              "description": "Proxy tier."
+                            },
+                            "country": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ],
+                              "description": "ISO 3166-1 alpha-2 proxy country, or null when any works."
+                            },
+                            "anti_bot": {
+                              "type": "boolean",
+                              "description": "Whether anti-bot bypass is on."
+                            },
+                            "credits": {
+                              "type": "integer",
+                              "description": "What a plain request with these settings usually costs."
+                            }
+                          }
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "The recommended settings, or null when there is no preset."
+                    },
+                    "success_rate": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Share of recent requests with this preset that returned the page (0 to 1), or null when there were too few."
+                    },
+                    "requests": {
+                      "type": "integer",
+                      "description": "How many recent requests success_rate is over; 0 when it is null."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid API key"
+          }
+        }
       }
     }
   },

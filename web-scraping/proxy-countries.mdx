@@ -22,9 +22,10 @@ how it behaves and lists which countries had exits on each
   somewhere else. `/v1/web/scrape` returns HTTP `200` with `success: false` and
   `error: "fetch_failed"`. Failed requests are **not billed**.
 - **Default.** Without `country`, requests exit from the US.
-- **Per-host overrides.** A host with a
-  [per-host override](/api-reference/endpoint/web-scraping/scrape#per-host-overrides-and-automatic-unblocking)
-  that pins a country uses the override's country instead of yours.
+- **Site presets.** Without `country`, a site with a
+  [preset](/api-reference/endpoint/web-scraping/scrape#site-presets-and-automatic-unblocking)
+  that names a country uses that one. Your `country` replaces it, unless the
+  preset's country is enforced. `preset.used.country` in the response is the country used.
 
 ## Proxy tiers
 

@@ -136,6 +136,21 @@ openapi: POST /v1/web/scrape
   Maximum time in milliseconds to wait for the `wait_for` selector to appear. Range: `1000` – `120000`.
 </ParamField>
 
+<ParamField body="wait_until" type="string" default="domcontentloaded">
+  When a rendered page counts as loaded. Needs `render_js: true`.
+
+  | Value | The page is ready when |
+  |-------|------------------------|
+  | `commit` | the first bytes of the page have arrived |
+  | `domcontentloaded` | the HTML is parsed (default) |
+  | `load` | images, styles and scripts have loaded too |
+  | `networkidle` | there were no network requests for 500 ms |
+
+  `networkidle` suits pages that fetch their content after loading. A page that
+  never stops sending requests (ads, analytics, live prices) never becomes
+  idle, so prefer [`wait_for`](#param-wait-for) when you know which element you need.
+</ParamField>
+
 <ParamField body="wait_after_load" type="integer">
   Additional milliseconds to wait after the page has finished loading, before extracting content. Useful for pages with animations or delayed rendering. Only works with browser engines. Range: `0` – `30000`.
 </ParamField>
@@ -218,6 +233,32 @@ openapi: POST /v1/web/scrape
   Whether to automatically retry when a blocking page is detected. Set to `false` to get the blocked response immediately.
 </ParamField>
 
+<ParamField body="block_detection" type="boolean" default={true}>
+  `false` returns whatever the site answered, including a page that looks
+  blocked or empty, as a normal result. It is billed. Use it for a site whose
+  real pages are mistaken for a block, such as one that only shows
+  "Please enable JavaScript".
+</ParamField>
+
+<ParamField body="follow_redirects" type="boolean" default={true}>
+  `false` returns the site's first answer, such as a `301` with its `location`
+  in `headers`, instead of following it. It is always a plain HTTP request, so
+  together with `render_js` or another browser option it is refused with `422`.
+
+  When redirects are followed, the response lists them in
+  [`redirects`](#response-redirects) and gives the first status in
+  `initial_status_code`.
+</ParamField>
+
+<ParamField body="preset" type="string" default="auto">
+  How to use the settings we recommend for the site. See
+  [Site presets](#site-presets-and-automatic-unblocking).
+
+  - `auto`: your own parameters win, and the preset fills in the rest
+  - `prefer`: the preset wins over your parameters
+  - `off`: do not use the preset. On a site whose preset is enforced this has no effect
+</ParamField>
+
 <ParamField body="country" type="string">
   ISO 3166-1 alpha-2 country code for the proxy exit. The request goes out from
   an IP in that country. Without it, requests exit from the US.
@@ -230,9 +271,10 @@ openapi: POST /v1/web/scrape
   country-level, not city-level: the exit's city varies between requests. If no
   exit is available in the country (for example `KP`), the scrape fails instead
   of falling back to another country: HTTP `200` with `success: false` and
-  `error: "fetch_failed"`, charged **0 credits**. A
-  [per-host override](#per-host-overrides-and-automatic-unblocking) that pins a
-  country takes precedence over yours. See
+  `error: "fetch_failed"`, charged **0 credits**. Where a
+  [site preset](#site-presets-and-automatic-unblocking) sets a country, yours
+  replaces it, unless the preset's country is enforced. The country that was used
+  is in `preset.used.country`. See
   [Proxy countries](/web-scraping/proxy-countries) for which countries had exits
   on each `proxy_tier` when we last measured.
 </ParamField>
@@ -411,31 +453,97 @@ Some sites have a dedicated ScrapeBadger API, and `/v1/web/scrape` treats their 
 
 <Tip>
 Set [`max_cost`](#param-max-cost) to put a ceiling on a request. It is checked
-against the engine's cost, plus anything a per-host override adds (a higher
+against the engine's cost, plus anything the site's preset adds (a higher
 proxy tier than you asked for, or a browser engine). The proxy tier you chose
 yourself is not part of the check, so compare `max_cost` with the engine price.
 </Tip>
 
-## Per-host overrides and automatic unblocking
+## Site presets and automatic unblocking
 
 Some sites only answer a specific setup: a particular proxy tier or country, a
-warm-up visit, or a real browser. ScrapeBadger keeps a working configuration
-per host and applies it for you:
+warm-up visit, or a real browser. When we know one that gets through at the
+lowest price, it is the site's **preset**.
 
-- **On a host with an override**, its access settings (engine chain, proxy
-  tier/type/country, warm-up and injected headers) are used instead of yours.
-  Your output settings (`render_js`, `wait_for`, `js_scenario`, `format`,
-  `screenshot`, …) are still honoured. You are billed for the configuration
-  actually used; the `X-Proxy-Tier-Effective` response header names the tier.
-- **On a host without one**, your parameters are used as sent. If the host keeps
-  blocking requests, ScrapeBadger starts searching in the background for the
-  cheapest configuration that reliably gets through, and applies it to later
-  requests automatically. The blocked request still returns its `422` straight
-  away, with the search state in the `X-Unblock` header and the `unblock` body
-  field: `discovering` (a search is running), `cooldown` (a recent search found
-  nothing; retried later) or `none`.
-- **When an override stops working**, the search runs again and replaces it only
-  if the new configuration does measurably better.
+- **Recommended** (most presets): it fills in what you leave out. A parameter
+  you set yourself wins, one at a time: with `country: "DE"` you keep the
+  preset's engine and proxy tier. A value equal to the API's default
+  (`render_js: false`, `proxy_tier: "simple"`) counts as not set, because many
+  clients send those with every request.
+- **Enforced** (some sites that only one setup gets through): the settings in `locked` always
+  apply, and yours are listed in `preset.ignored`. What you ask for as output
+  still works: `wait_for`, `js_scenario`, `eval_js`, `screenshot` and `video`
+  run in a browser.
+
+You pay for the settings that were used. Send [`preset`](#param-preset) to let the
+preset win (`prefer`) or to run without it (`off`).
+
+### Look up a site's preset
+
+Free, and it doesn't count toward your [max concurrency](/concurrency):
+
+```bash
+curl "https://scrapebadger.com/v1/web/presets/www.example.com" \
+  -H "x-api-key: YOUR_API_KEY"
+```
+
+```json
+{
+  "host": "www.example.com",
+  "mode": "recommended",
+  "locked": [],
+  "preset": {
+    "engine": "http",
+    "proxy_tier": "premium",
+    "country": "GB",
+    "anti_bot": false,
+    "credits": 4
+  },
+  "success_rate": 0.97,
+  "requests": 412
+}
+```
+
+`mode` is `none` for a site without a preset. `success_rate` is the share of
+recent requests with the preset that returned the page, or `null` when there
+were too few. `locked` names what is enforced: `engine`, `proxy`, `country`, `headers`.
+
+### What a request used
+
+Every response has a `preset` member, and a blocked request (`422`) that replaced
+part of a preset says so and recommends it:
+
+```json
+{
+  "preset": {
+    "mode": "recommended",
+    "applied": false,
+    "used": { "engine": "http", "proxy_tier": "premium", "country": "DE" },
+    "ignored": [],
+    "recommended": {
+      "engine": "http",
+      "proxy_tier": "premium",
+      "country": "GB",
+      "anti_bot": false,
+      "credits": 4
+    }
+  }
+}
+```
+
+With `raw_content: true` the same is in the headers `X-Preset-Mode`,
+`X-Preset-Applied`, `X-Preset-Ignored`, `X-Preset-Recommended`,
+`X-Scrape-Proxy-Tier` and `X-Scrape-Country`.
+
+### Sites without a preset
+
+Your parameters are used as sent. If the site keeps blocking requests,
+ScrapeBadger starts searching in the background for the cheapest setup that
+reliably gets through, and saves it as the site's preset. The blocked request
+still returns its `422` straight away, with the search state in the `X-Unblock`
+header and the `unblock` body field: `discovering` (a search is running),
+`cooldown` (a recent search found nothing; retried later) or `none`. When a
+preset stops working, the search runs again and replaces it only if the new
+setup does measurably better.
 
 ### Waiting for a search to finish
 
@@ -468,7 +576,7 @@ curl "https://scrapebadger.com/v1/web/unblock/d1b44a702e16a753" \
 | `status` | Meaning | What to do |
 |---|---|---|
 | `running` | The search is still trying configurations | Poll again in a few seconds |
-| `unblocked` | A working configuration was saved for the host | Send your request again, a few seconds later |
+| `unblocked` | A working configuration was saved as the host's preset | Send your request again, a few seconds later |
 | `kept` | The host already had a configuration; it was re-checked and nothing better was found | Send your request again: the existing configuration does not get through every time |
 | `failed` | Nothing got through | The host goes on `cooldown`; contact support if you need it |
 
@@ -491,6 +599,26 @@ after the `422`, until the search has started: keep polling.
   answer as it is: a `200` response with `success: true`, the target's
   `status_code`, and its body in `content` (which can be empty). It is charged
   like any other page. Only a block by the site's bot protection is a `422`.
+</ResponseField>
+
+<ResponseField name="requested_url" type="string">
+  The URL as you sent it.
+</ResponseField>
+
+<ResponseField name="initial_status_code" type="integer">
+  Status of the site's first answer, before any redirect: `301` for a URL that
+  redirects, whose page has its own status in `status_code`.
+</ResponseField>
+
+<ResponseField name="redirects" type="array">
+  The redirects between your URL and the page, in order, each with its `url` and
+  `status_code`. Empty when there were none.
+</ResponseField>
+
+<ResponseField name="preset" type="object">
+  What the site's preset did to this request: `mode`, `applied`, `used`,
+  `ignored` and `recommended`. See
+  [What a request used](#what-a-request-used).
 </ResponseField>
 
 <ResponseField name="content" type="string">
@@ -548,7 +676,7 @@ after the `422`, until the search has started: keep polling.
 </ResponseField>
 
 <ResponseField name="headers" type="object">
-  HTTP response headers from the target URL.
+  HTTP response headers from the target URL, for plain and browser requests.
 </ResponseField>
 
 <ResponseField name="blocking_detected" type="boolean">

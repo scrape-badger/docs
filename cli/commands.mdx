@@ -176,6 +176,7 @@ scrapebadger web scrape <url> # Scrape a URL
 scrapebadger web detect <url> # Detect anti-bot protection
 scrapebadger web screenshot <url> # Take screenshot
 scrapebadger web extract <url> # Extract structured data
+scrapebadger web preset <host> # Settings recommended for a site (free)
 scrapebadger web batch <url1> <url2>... # Batch scraping
 scrapebadger web batch-status <job_id> # Check batch status
 ```
@@ -186,7 +187,13 @@ scrapebadger web batch-status <job_id> # Check batch status
 | `--wait-for` | CSS selector to wait for |
 | `--timeout` | Timeout in milliseconds |
 | `--proxy` | Proxy country code |
-| `--format` | Response format: html, markdown, text | ### Web Extract Options | Option | Description |
+| `--format` | Response format: html, markdown, text |
+| `--preset` | Site preset: auto (your options win), prefer (the preset wins) or off |
+| `--wait-until` | With `--js`: domcontentloaded, load or networkidle |
+| `--no-follow-redirects` | Return the first answer, such as a 301 |
+| `--no-block-detection` | Return the page even if it looks blocked or empty |
+
+### Web Extract Options | Option | Description |
 |--------|-------------|
 | `--rules` | CSS/XPath extraction rules as JSON |
 | `--ai-rules` | AI extraction rules as JSON |
