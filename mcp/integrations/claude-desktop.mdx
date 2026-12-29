@@ -59,9 +59,8 @@ If you prefer API-key auth via a config file:
     }
     ```
 
-    Replace `YOUR_API_KEY` with your ScrapeBadger API key. (The older
-    `?api_key=` query parameter still works but is deprecated — URLs leak
-    into logs and shell history; prefer the header.)
+    Replace `YOUR_API_KEY` with your ScrapeBadger API key. Always send the key in
+    this header, never in the URL.
   </Step>
   <Step title="Restart Claude Desktop">
     Fully quit and restart Claude Desktop. The ScrapeBadger tools will appear in the tools menu.
@@ -69,12 +68,12 @@ If you prefer API-key auth via a config file:
 </Steps>
 
 <Note>
-Claude Desktop uses stdio transport only. The `npx mcp-remote` package bridges between Claude Desktop's stdio and our hosted HTTP server.
+The config file only starts local (stdio) servers, so the `npx mcp-remote` package bridges to our hosted server. The one-click setup above connects to it directly and needs no bridge.
 </Note>
 
 ## Verify
 
-After restarting, click the tools icon (hammer) in Claude Desktop. You should see 344 ScrapeBadger tools listed (Twitter/X, Google, YouTube, TikTok, Amazon, eBay, Reddit, real estate, and web scraping).
+Open the connector's tool list in Claude. You should see nine ScrapeBadger tools, such as `search_endpoints` and `call_endpoint`. They reach every ScrapeBadger endpoint; see [Tool discovery and toolsets](/mcp/overview#tool-discovery-and-toolsets).
 
 ## Examples
 
@@ -82,8 +81,20 @@ Try asking Claude:
 
 > "Search Twitter for recent posts about AI agents"
 
-Claude will call the `twitter_advanced_search` tool automatically.
+Claude finds and runs `twitter_advanced_search`.
 
 > "Find the top 3 laptops on Google Shopping under $1500 and list the stores selling each"
 
-Claude will chain `google_shopping_search` with `google_shopping_offers` for each result.
+Claude runs `google_shopping_search`, then `google_shopping_offers` for each result.
+
+> "Get the Google Maps reviews of the Eiffel Tower and list the most common complaints"
+
+Claude runs `google_maps_search`, then `google_maps_reviews`.
+
+## Troubleshooting
+
+- **The connection or sign-in fails:** remove the connector, add it again with exactly `https://mcp.scrapebadger.com/mcp`, and approve the consent screen.
+- **`401` with the config file:** check that the key is active in the dashboard and that the header reads `Authorization: Bearer YOUR_API_KEY`.
+- **The server does not appear after editing the config file:** check that the JSON is valid and Node.js 18+ is installed, then fully quit and reopen Claude Desktop.
+
+More fixes: [MCP troubleshooting](/mcp/overview#troubleshooting).

@@ -159,6 +159,16 @@ Google MCP tools are prefixed with `google_` — highlights:
 
 **Using another AI tool?** Sign up at [scrapebadger.com](https://scrapebadger.com), create an API key from the dashboard, and grab the config snippet from the [integration guides](/mcp/integrations/claude-desktop).
 
+## Example prompts
+
+Try these after connecting:
+
+1. "Search Google for the best CRM for small teams in Germany and summarize the top 5 results." Runs `google_search`.
+2. "Get the Google Maps reviews of the Eiffel Tower and list the most common complaints." Runs `google_maps_search`, then `google_maps_reviews`.
+3. "Compare the price and rating of the top 5 noise-cancelling headphones on Amazon US." Runs `amazon_search`.
+4. "Fetch https://example.com as markdown and tell me what the page is about." Runs `web_scrape`.
+5. "How many ScrapeBadger credits do I have, and what would 100 Google searches cost?" Runs `get_account_info` and `quote_call`, both free.
+
 ## Authentication
 
 Two authentication modes are supported:
@@ -173,7 +183,8 @@ Clients that support MCP OAuth can connect without any key handling: add the ser
 |--------|---------|----------|
 | **Bearer header** | `Authorization: Bearer sb_live_...` | Cursor, Windsurf, VS Code, Cline, mcp-remote (`--header`) |
 | **Environment variable** | `SCRAPEBADGER_API_KEY=sb_live_...` | Local/stdio installations |
-| **Query parameter** (deprecated) | `?api_key=sb_live_...` | Legacy configs only — URLs end up in logs and history; switch to the Bearer header or OAuth |
+
+Do not put the key in the URL (`?api_key=`). URLs end up in logs and shell history, so this old form is being switched off. Use the Bearer header or OAuth.
 
 ## Protocol & Standards
 
@@ -197,7 +208,7 @@ Listing every tool up front would put ~115k tokens of tool schemas into your age
 
 1. `search_endpoints("google maps reviews")` finds the tool.
 2. `describe_endpoint("google_maps_reviews")` returns its parameters, the response shape (keys and types of a real response), credit cost and latency.
-3. `call_endpoint("google_maps_reviews", {...})` runs it. Use `jq`, `fields` or `max_items` to trim the response.
+3. `call_endpoint("google_maps_reviews", {...})` runs it. It runs endpoints that read data; tools that change your account (Twitter stream monitors and filter rules) are called directly. Use `jq`, `fields` or `max_items` to trim the response.
 4. `call_endpoints([...])` runs up to 50 calls in one tool call, in parallel.
 
 The other helpers are `quote_call`, `get_request`, `get_account_info`, `report_bug` and `send_feedback`. The helpers are free; `call_endpoint` and `call_endpoints` bill the calls they run.
@@ -233,6 +244,21 @@ Some clients have the model write code that calls MCP tools instead of calling t
 - **Batches.** `call_endpoints` takes up to 50 `{name, params, jq, fields, max_items}` calls and runs as many at once as your account's [max concurrency](/concurrency) allows (at most 10). `jq`, `fields` and `max_items` given at the top apply to every call that sets none. Each call is billed as if made alone. The answer fits in about 25k tokens, split evenly across the calls, so trim each result. A call still running after about 45 seconds comes back with its `request_id` for `get_request`; calls not started by then come back `not_started` and are not billed.
 - **Bursts.** When a script sends more calls at once than your max concurrency allows, the server waits up to 30 seconds for a free slot before it returns the `429`. Those waits are not billed.
 
+
+## Troubleshooting
+
+| Problem | What to do |
+|---------|------------|
+| **The sign-in window closes or the connection fails** | Remove the connector, add it again with exactly `https://mcp.scrapebadger.com/mcp`, and approve the consent screen while signed in to the ScrapeBadger account you want to use. |
+| **`401` or "Authentication required"** | The sign-in expired or was revoked: reconnect. With an API key, check that it is active in the dashboard and sent as `Authorization: Bearer sb_live_...`. |
+| **Only nine tools are listed** | This is the default: the nine helpers reach every endpoint. To list an API's own tools, see [Tool discovery and toolsets](#tool-discovery-and-toolsets). |
+| **`402` or "insufficient credits"** | Ask for your balance (`get_account_info`), then top up in the dashboard. Failed calls are not billed. |
+| **`429`** | You reached your account's [max concurrency](/concurrency). Retry after a moment, or run fewer calls at once. |
+| **A call returns `status: "running"`** | It is still in progress. Fetch it with `get_request` and its `request_id`. Running the same call again is billed again. |
+| **The result is cut or comes back as a preview** | It was too large for one answer. Ask for fewer items, or use `fields`, `jq` or `max_items`. |
+| **Old tools or descriptions are shown** | Your client keeps the tool list for a while. Start a new conversation, or reconnect. |
+
+Still stuck? Email [support@scrapebadger.com](mailto:support@scrapebadger.com) with the `request_id` from the error message.
 
 ## Vinted mobile reads
 
