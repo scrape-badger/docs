@@ -114,6 +114,11 @@ including identifiers used to select an item, seller or category.
 
 ### Filter by category and build a brand list
 
+`catalog-search` returns the first 960 results of a search, which is 10 pages at
+the default `per_page` of 96. A later page, or any other search that Vinted
+refuses as invalid, returns a `422` that says what to change. Do not retry it
+unchanged.
+
 Filter `catalog-search`, `filters`, `filter-facets` and `filter-search` with
 `attribute_ids`. It takes the category ID as `catalog`, and brand, size, status
 (condition), color and material IDs the same way. A comma-separated string or a
