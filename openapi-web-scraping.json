@@ -160,7 +160,7 @@
                   },
                   "max_cost": {
                     "type": "integer",
-                    "description": "Maximum credits budget for this request."
+                    "description": "Maximum credits budget for this request. A recommended site preset that costs more is not applied; the request is refused with a 400 if your own settings cost more too, or if the site's preset is enforced."
                   },
                   "ai_extract": {
                     "type": "boolean",

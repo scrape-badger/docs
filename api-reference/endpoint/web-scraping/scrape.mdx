@@ -372,7 +372,7 @@ openapi: POST /v1/web/scrape
 </ParamField>
 
 <ParamField body="max_cost" type="integer">
-  Maximum credits to spend on this request. The request fails with a `400` error if the estimated cost would exceed this budget. Useful for controlling costs when using `escalate` or `anti_bot`. Minimum: `1`.
+  Maximum credits to spend on this request. A recommended [site preset](#site-presets-and-automatic-unblocking) that costs more is not applied, and your own settings run instead. The request fails with a `400` error if they would exceed the budget too, or if the site's preset is enforced. Useful for controlling costs when using `escalate` or `anti_bot`. Minimum: `1`.
 </ParamField>
 
 <ParamField body="raw_content" type="boolean" default={false}>
@@ -475,7 +475,9 @@ lowest price, it is the site's **preset**.
   run in a browser.
 
 You pay for the settings that were used. Send [`preset`](#param-preset) to let the
-preset win (`prefer`) or to run without it (`off`).
+preset win (`prefer`) or to run without it (`off`). A recommended preset that would
+take the request over your [`max_cost`](#param-max-cost) is not applied:
+`preset.applied` is `false`, and `preset.recommended.credits` is what it costs.
 
 ### Look up a site's preset
 

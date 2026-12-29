@@ -87,7 +87,7 @@ The anti-bot solver and video recording are not billed on top — they force the
 | HTTP page, `ultra` proxy | 9 credits |
 
 <Tip>
-  Use the `max_cost` parameter to set a credit budget per request. The request will fail rather than exceed your budget. The exact charge is returned in `credits_used` and the `X-Credits-Used` response header.
+  Use the `max_cost` parameter to set a credit budget per request. A site's recommended [preset](/api-reference/endpoint/web-scraping/scrape#site-presets-and-automatic-unblocking) that costs more is not applied: your own settings run instead. If those cost more too, or the site's preset is enforced, the request is refused with a `400` and is not charged. The exact charge is returned in `credits_used` and the `X-Credits-Used` response header.
 </Tip>
 
 ## No caching
