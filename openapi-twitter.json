@@ -1175,7 +1175,7 @@
       "get": {
         "operationId": "getUserFollowerIds",
         "summary": "Get follower IDs",
-        "description": "Get only the numeric IDs of a user's followers, up to 5,000 per page. Pass `next_cursor` back as `cursor` for the next page; `\"0\"` means there are no more pages.",
+        "description": "Get only the numeric IDs of a user's followers, up to 5,000 per page. Pass `next_cursor` back as `cursor` for the next page; it is `null` on the last page. Costs 1 credit per ID plus 1 per call, so a full page costs 5,001 credits.",
         "tags": [
           "Users"
         ],
@@ -1228,7 +1228,7 @@
       "get": {
         "operationId": "getUserFollowingIds",
         "summary": "Get following IDs",
-        "description": "Get only the numeric IDs of the accounts a user follows, up to 5,000 per page. Pass `next_cursor` back as `cursor` for the next page; `\"0\"` means there are no more pages.",
+        "description": "Get only the numeric IDs of the accounts a user follows, up to 5,000 per page. Pass `next_cursor` back as `cursor` for the next page; it is `null` on the last page. Costs 1 credit per ID plus 1 per call, so a full page costs 5,001 credits.",
         "tags": [
           "Users"
         ],
