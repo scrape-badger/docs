@@ -6,7 +6,7 @@ description: "Search for Vinted brand IDs by name."
 
 ## Query Parameters
 
-<ParamField query="query" type="string" required>
+<ParamField query="keyword" type="string" required>
   Brand name to search for. Partial matches are supported.
 
   Examples: `Nike`, `Adidas`, `Zara`
@@ -14,6 +14,10 @@ description: "Search for Vinted brand IDs by name."
 
 <ParamField query="market" type="string" default="fr">
   Vinted market to search brands in. Brand availability may vary by market.
+</ParamField>
+
+<ParamField query="per_page" type="integer" default="20">
+  Most brands to return, `1`–`50`.
 </ParamField>
 
 ## Response

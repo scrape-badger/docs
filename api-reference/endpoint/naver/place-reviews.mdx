@@ -24,6 +24,16 @@ owner has replied.
   [`/local`](/api-reference/endpoint/naver/local) result.
 </ParamField>
 
+## Query Parameters
+
+<ParamField query="cursor" type="string">
+  `next_cursor` from the previous page. Omit it for the first page.
+</ParamField>
+
+<ParamField query="size" type="integer" default="20">
+  Reviews per page, `1`–`50`.
+</ParamField>
+
 ## Response
 
 <ResponseField name="place_id" type="string" />
@@ -47,6 +57,8 @@ owner has replied.
     <ResponseField name="has_reply" type="boolean">Whether the owner has replied.</ResponseField>
   </Expandable>
 </ResponseField>
+<ResponseField name="next_cursor" type="string">Pass as `cursor` for the next page. `null` on the last page.</ResponseField>
+<ResponseField name="has_more" type="boolean">Whether there is a next page.</ResponseField>
 
 ## Example
 
@@ -97,6 +109,8 @@ data = res.json()
       "images": ["https://pup-review.example.net/5f3a9b2c7d1e_1.jpg"],
       "has_reply": true
     }
-  ]
+  ],
+  "next_cursor": "5f3a9b2c7d1e",
+  "has_more": true
 }
 ```

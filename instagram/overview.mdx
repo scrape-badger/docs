@@ -55,11 +55,11 @@ places, top, reels, music, autocomplete).
 | `/users/{username}/related` | Similar accounts, in the standard list envelope |
 | `/users/{username}/posts` | Feed posts, paginated |
 | `/users/{username}/videos` | Video posts from the user's feed, paginated |
-| `/users/{username}/reels` · `/tagged` | Reels tab · posts the user is tagged in, paginated |
+| [`/users/{username}/reels`](/api-reference/endpoint/instagram/user-reels) · [`/tagged`](/api-reference/endpoint/instagram/user-tagged) | Reels tab · posts the user is tagged in, paginated |
 | `/users/{username}/pinned` | Pinned posts |
-| `/users/{username}/followers` · `/following` | Social graph, paginated (`order` on followers) |
+| [`/users/{username}/followers`](/api-reference/endpoint/instagram/user-followers) · [`/following`](/api-reference/endpoint/instagram/user-following) | Social graph, paginated (`order` on followers) |
 | `/users/{username}/followers/search` | Followers matching `query` |
-| `/users/{username}/stories` · `/highlights` | Active stories · highlight trays |
+| [`/users/{username}/stories`](/api-reference/endpoint/instagram/user-stories) · [`/highlights`](/api-reference/endpoint/instagram/user-highlights) | Active stories · highlight trays |
 | `/stories/{story_pk}` · `/highlights/{highlight_pk}` | One story · one highlight |
 | `/media/{code}` · `/media/{code}/oembed` | Media detail · oEmbed payload |
 | `/media/{code}/likers` | Users who liked the media |
@@ -67,8 +67,8 @@ places, top, reels, music, autocomplete).
 | `/media/{code}/comments/{comment_id}/replies` · `/likers` | Replies to · likers of a comment |
 | `/hashtags/{tag}` · `/top` · `/recent` · `/reels` | Hashtag info · its feeds |
 | `/locations/search` | Locations by `query`, or by `lat`/`lng` |
-| `/locations/{location_pk}` · `/top` · `/recent` | Location detail · its feeds |
-| `/audio/trending` · `/audio/{audio_id}` · `/audio/{audio_id}/media` | Trending audio · track info · media using the track |
+| [`/locations/{location_pk}`](/api-reference/endpoint/instagram/get-location) · `/top` · `/recent` | Location detail · its feeds |
+| `/audio/trending` · [`/audio/{audio_id}`](/api-reference/endpoint/instagram/get-audio) · `/audio/{audio_id}/media` | Trending audio · track info · media using the track |
 | `/search/users` · `/hashtags` · `/places` · `/top` · `/reels` · `/music` · `/autocomplete` | Search by `query` |
 
 - **`/users/{username}/videos`** pages the user's main feed and keeps the video

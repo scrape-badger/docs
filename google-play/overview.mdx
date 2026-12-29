@@ -121,10 +121,10 @@ print(app["title"], app["score"], app["installs"])
   `page` parameter: Play's search has no page number, and results past the
   first ~30 can't be fetched. Widen a result set with `/apps/{id}/similar` and
   `/developers/{id}`.
-- **`/developers/{developer}`** returns the first rail Play renders — around
-  10 apps for a publisher with dozens.
-- **`/categories/{category_id}`** returns every app across all of the category
-  page's editorial rails, deduped — around 100 apps for a broad category.
+- **`/developers/{developer}`** returns up to `num` of the developer's apps:
+  100 by default, up to 500.
+- **`/categories/{category_id}`** returns up to `num` apps across all of the
+  category page's editorial rails, deduped: 100 by default, up to 500.
 - **`/apps/{id}/similar`** returns the detail page's rail, capped by Play at
   roughly a dozen; `similar_apps_url` on the detail response is the "see more"
   cluster page.

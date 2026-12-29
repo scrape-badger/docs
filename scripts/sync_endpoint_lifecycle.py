@@ -37,7 +37,8 @@ METHODS = {"get", "post", "put", "patch", "delete", "head", "options"}
 # gateway plumbing that is never switched per product, so for them "absent from the catalog"
 # means "not managed", not "hidden". Without this the two async pages
 # (/v1/requests/{request_id} and its /callback) were deleted on every run.
-UNMANAGED = ("/v1/account/", "/v1/requests/")
+# /v1/quote, /v1/feedback and /v1/batch are the same kind of endpoint.
+UNMANAGED = ("/v1/account/", "/v1/requests/", "/v1/quote", "/v1/feedback", "/v1/batch")
 UNMANAGED_APIS = {prefix.split("/")[2] for prefix in UNMANAGED}
 
 LABELS = {

@@ -1,0 +1,52 @@
+---
+title: "List Filter Values"
+openapi: "GET /v1/immobiliare/reference"
+description: "List the contract, category and sort values that Immobiliare search accepts."
+---
+
+The values you can pass as `contract`, `category` and `sort` on
+[`/search`](/api-reference/endpoint/immobiliare/search). They are the same on all
+four markets. This endpoint takes no parameters.
+
+## Response
+
+<ResponseField name="contracts" type="string[]">Values for `contract`.</ResponseField>
+<ResponseField name="categories" type="string[]">Values for `category`.</ResponseField>
+<ResponseField name="sorts" type="string[]">Values for the sort order.</ResponseField>
+
+## Example
+
+<CodeGroup>
+
+```bash cURL
+curl "https://scrapebadger.com/v1/immobiliare/reference" \
+  -H "X-API-Key: YOUR_API_KEY"
+```
+
+```javascript Node.js
+const res = await fetch(
+  "https://scrapebadger.com/v1/immobiliare/reference",
+  { headers: { "X-API-Key": process.env.SCRAPEBADGER_API_KEY } },
+);
+const filters = await res.json();
+```
+
+```python Python
+import requests
+
+res = requests.get(
+    "https://scrapebadger.com/v1/immobiliare/reference",
+    headers={"X-API-Key": "YOUR_API_KEY"},
+)
+filters = res.json()
+```
+
+</CodeGroup>
+
+```json Response
+{
+  "contracts": ["rent", "sale"],
+  "categories": ["buildings", "commercial", "garages", "land", "offices", "residential", "warehouses"],
+  "sorts": ["newest", "oldest", "price_asc", "price_desc", "relevance", "surface_asc", "surface_desc"]
+}
+```

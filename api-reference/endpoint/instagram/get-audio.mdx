@@ -1,0 +1,92 @@
+---
+title: "Get Audio"
+api: "GET https://scrapebadger.com/v1/instagram/audio/{audio_id}"
+description: "Detail of an Instagram audio track: title, artist, duration and cover art."
+---
+
+Fetch one audio track by its id. Take the track's `music_canonical_id` from
+`GET /v1/instagram/audio/trending` or `GET /v1/instagram/search/music`. To list the
+media that use the track, call `GET /v1/instagram/audio/{audio_id}/media`.
+
+**Credits:** 8 per request
+
+## Authorization
+
+<ParamField header="X-API-Key" type="string" required>
+  Your ScrapeBadger API key.
+</ParamField>
+
+## Path Parameters
+
+<ParamField path="audio_id" type="string" required>
+  The track's `music_canonical_id`.
+</ParamField>
+
+## Response
+
+<ResponseField name="id" type="string">Track id.</ResponseField>
+<ResponseField name="title" type="string" />
+<ResponseField name="subtitle" type="string" />
+<ResponseField name="display_artist" type="string">Artist name as shown.</ResponseField>
+<ResponseField name="artist_id" type="integer" />
+<ResponseField name="audio_cluster_id" type="integer" />
+<ResponseField name="audio_asset_id" type="integer" />
+<ResponseField name="music_canonical_id" type="string" />
+<ResponseField name="duration_in_ms" type="integer">Track length in milliseconds.</ResponseField>
+<ResponseField name="is_explicit" type="boolean" />
+<ResponseField name="has_lyrics" type="boolean" />
+<ResponseField name="allows_saving" type="boolean" />
+<ResponseField name="cover_artwork_uri" type="string" />
+<ResponseField name="cover_artwork_thumbnail_uri" type="string" />
+<ResponseField name="progressive_download_url" type="string">Audio file URL, when Instagram gives one.</ResponseField>
+<ResponseField name="highlight_start_times_in_ms" type="integer[]">Suggested start points in the track.</ResponseField>
+
+## Example
+
+<CodeGroup>
+
+```bash cURL
+curl "https://scrapebadger.com/v1/instagram/audio/18123456789012345" \
+  -H "X-API-Key: YOUR_API_KEY"
+```
+
+```javascript Node.js
+const res = await fetch(
+  "https://scrapebadger.com/v1/instagram/audio/18123456789012345",
+  { headers: { "X-API-Key": process.env.SCRAPEBADGER_API_KEY } },
+);
+const data = await res.json();
+```
+
+```python Python
+import requests
+
+res = requests.get(
+    "https://scrapebadger.com/v1/instagram/audio/18123456789012345",
+    headers={"X-API-Key": "YOUR_API_KEY"},
+)
+data = res.json()
+```
+
+</CodeGroup>
+
+```json Response
+{
+  "id": "1234567890123456",
+  "title": "Example Track",
+  "subtitle": "",
+  "display_artist": "Example Artist",
+  "audio_cluster_id": 1234567890123456,
+  "music_canonical_id": "18123456789012345",
+  "artist_id": 9876543210,
+  "cover_artwork_uri": "https://scontent.cdninstagram.com/v/cover.jpg",
+  "cover_artwork_thumbnail_uri": "https://scontent.cdninstagram.com/v/cover_thumb.jpg",
+  "progressive_download_url": "https://scontent.cdninstagram.com/v/track.m4a",
+  "highlight_start_times_in_ms": [32000, 58500],
+  "is_explicit": false,
+  "has_lyrics": true,
+  "audio_asset_id": 1234567890123457,
+  "duration_in_ms": 187000,
+  "allows_saving": true
+}
+```

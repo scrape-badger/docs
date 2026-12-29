@@ -14,9 +14,9 @@ returns a `400 invalid_location` for those rather than silently searching a
 different place (the place varies — San Francisco, Maryland and Delaware have
 all been observed for the same bad input).
 
-To cover a town that has no slug, search a nearby location that does have one
-and read `city_page_id` off the listings — those numeric Facebook place ids are
-valid `location` values. See
+To cover a town that has no slug, get its place id from
+[`/marketplace/locations/resolve`](/api-reference/endpoint/facebook/marketplace-resolve-location) and pass that as
+`location`. The `city_page_id` of any listing is such a place id too. See
 [Location targeting](/api-reference/endpoint/facebook/marketplace-search#location-targeting).
 
 **Credits:** 0 (free)

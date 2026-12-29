@@ -1,0 +1,100 @@
+---
+title: "Followers"
+api: "GET https://scrapebadger.com/v1/instagram/users/{username}/followers"
+description: "The followers Instagram shows for a public account, wrapped in the standard list envelope."
+---
+
+List the followers of a public account.
+
+Instagram shows a viewer only about the first 50 followers of another account, so
+the list stops there with `has_more: false`. For the full count, read
+`follower_count` from [Get User](/api-reference/endpoint/instagram/get-user).
+
+**Credits:** 130 per request
+
+## Authorization
+
+<ParamField header="X-API-Key" type="string" required>
+  Your ScrapeBadger API key.
+</ParamField>
+
+## Path Parameters
+
+<ParamField path="username" type="string" required>
+  Instagram handle without the `@`.
+</ParamField>
+
+## Query Parameters
+
+<ParamField query="amount" type="integer" default="50">
+  Page size, `1`–`100`.
+</ParamField>
+
+<ParamField query="cursor" type="string">
+  Opaque next-page token from a previous response's `next_cursor`. Omit for the
+  first page.
+</ParamField>
+
+<ParamField query="order" type="string">
+  `date_followed_latest` (newest followers first) or `date_followed_earliest`
+  (oldest first). Leave out for Instagram's own order.
+</ParamField>
+
+## Response
+
+<ResponseField name="items" type="UserShort[]">
+  Accounts, each with `pk`, `username`, `full_name`, `profile_pic_url`,
+  `is_private` and `is_verified`. Call
+  [Get User](/api-reference/endpoint/instagram/get-user) for the full profile.
+</ResponseField>
+<ResponseField name="count" type="integer">Items in this page.</ResponseField>
+<ResponseField name="next_cursor" type="string">Pass back unchanged as `cursor` for the next page (`null` when exhausted).</ResponseField>
+<ResponseField name="has_more" type="boolean">Whether more pages remain.</ResponseField>
+
+## Example
+
+<CodeGroup>
+
+```bash cURL
+curl "https://scrapebadger.com/v1/instagram/users/nasa/followers?amount=50&order=date_followed_latest" \
+  -H "X-API-Key: YOUR_API_KEY"
+```
+
+```javascript Node.js
+const res = await fetch(
+  "https://scrapebadger.com/v1/instagram/users/nasa/followers?amount=50&order=date_followed_latest",
+  { headers: { "X-API-Key": process.env.SCRAPEBADGER_API_KEY } },
+);
+const data = await res.json();
+```
+
+```python Python
+import requests
+
+res = requests.get(
+    "https://scrapebadger.com/v1/instagram/users/nasa/followers",
+    headers={"X-API-Key": "YOUR_API_KEY"},
+    params={"amount": 50, "order": "date_followed_latest"},
+)
+data = res.json()
+```
+
+</CodeGroup>
+
+```json Response
+{
+  "items": [
+    {
+      "pk": "25025320",
+      "username": "instagram",
+      "full_name": "Instagram",
+      "profile_pic_url": "https://scontent.cdninstagram.com/v/avatar.jpg",
+      "is_private": false,
+      "is_verified": true
+    }
+  ],
+  "count": 1,
+  "next_cursor": null,
+  "has_more": false
+}
+```

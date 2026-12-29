@@ -1,0 +1,21 @@
+---
+title: "Shop Ranking"
+openapi: "GET /v1/tiktok/shop/rankings/{rank_id}"
+description: "One of TikTok Shop's own category or theme rankings: best sellers, trending or top rated."
+---
+
+`rank_type` picks the kind of ranking: `1` best sellers, `2` trending, `3` top rated.
+Which rankings exist varies by market and category. `available_rankings` in the
+response lists the ones TikTok shows next to this one; pass their `rank_id` and
+`rank_type` to read them.
+
+`rank_reason` on a product is TikTok's own text on why it ranks.
+
+For markets where TikTok shows no ranking, use
+[Shop Bestsellers](/api-reference/endpoint/tiktok/shop-bestsellers), which works in
+every market.
+
+<Note>
+  Pass `next_cursor` back as `cursor` while `has_more` is `true`. Failed requests are
+  not charged. The cost of each request is in the `X-Credits-Used` response header.
+</Note>

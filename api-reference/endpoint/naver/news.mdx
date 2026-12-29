@@ -23,7 +23,11 @@ raw displayed date, plus a thumbnail when one is shown.
 </ParamField>
 
 <ParamField query="page" type="integer" default="1">
-  1-based result page for pagination.
+  1-based result page for pagination, `1`–`40`.
+</ParamField>
+
+<ParamField query="sort" type="string" default="relevance">
+  `relevance` or `recent` (newest first). `old` is accepted, but currently returns the relevance order.
 </ParamField>
 
 ## Response

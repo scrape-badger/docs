@@ -6,8 +6,8 @@ description: "Every app across a Google Play category page's editorial rails, de
 
 Browse a Play category. Returns every app across all of the category page's
 editorial rails ("Popular", "Be the first to play", genre spotlights), deduped
-and in the order Play ranked them — around 100 apps for a broad category like
-`GAME`.
+and in the order Play ranked them. `num` sets the most apps to return: 100 by
+default, up to 500.
 
 **Credits:** 5
 
@@ -41,6 +41,10 @@ and in the order Play ranked them — around 100 apps for a broad category like
 
 <ParamField query="lang" type="string" default="en">
   Play content language (`hl`).
+</ParamField>
+
+<ParamField query="num" type="integer" default="100">
+  Most apps to return, `1`–`500`.
 </ParamField>
 
 ## Response

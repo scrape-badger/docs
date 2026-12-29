@@ -846,6 +846,18 @@
               ],
               "default": "UTF-8"
             }
+          },
+          {
+            "name": "require_resolved_links",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Require direct organic result URLs: Google redirect links are resolved before the response is sent. JSON only. Returns HTTP 503 (not billed) when the links cannot all be resolved in time; retry, or leave it off and resolve them later with `POST /v1/google/resolve`.",
+              "default": false,
+              "title": "Require Resolved Links"
+            },
+            "description": "Require direct organic result URLs: Google redirect links are resolved before the response is sent. JSON only. Returns HTTP 503 (not billed) when the links cannot all be resolved in time; retry, or leave it off and resolve them later with `POST /v1/google/resolve`."
           }
         ],
         "responses": {
@@ -1267,6 +1279,23 @@
               "title": "Gl"
             },
             "description": "Country code"
+          },
+          {
+            "name": "next_page_token",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Next Page Token"
+            },
+            "description": "Accepted, but currently has no effect. There is no further page to request."
           }
         ],
         "responses": {
@@ -1355,6 +1384,23 @@
               "title": "Gl"
             },
             "description": "Country code"
+          },
+          {
+            "name": "next_page_token",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Next Page Token"
+            },
+            "description": "Accepted, but currently has no effect. There is no further page to request."
           }
         ],
         "responses": {
@@ -1892,7 +1938,9 @@
             "schema": {
               "type": "integer",
               "default": 2,
-              "title": "Adults"
+              "title": "Adults",
+              "minimum": 1,
+              "maximum": 10
             }
           },
           {
@@ -2230,20 +2278,6 @@
               "default": "en-US",
               "title": "Hl"
             }
-          },
-          {
-            "name": "hours",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "maximum": 168,
-              "minimum": 1,
-              "description": "Hours-back window for the trending list. Google supports 24, 48, 168 (= 1 week).",
-              "default": 24,
-              "title": "Hours"
-            },
-            "description": "Hours-back window for the trending list. Google supports 24, 48, 168 (= 1 week)."
           }
         ],
         "responses": {
@@ -3067,6 +3101,117 @@
               "title": "Start"
             },
             "description": "Pagination offset"
+          },
+          {
+            "name": "domain",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "google.com",
+              "description": "Google domain to search.",
+              "title": "Domain"
+            },
+            "description": "Google domain to search."
+          },
+          {
+            "name": "lr",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only results in these languages, e.g. `lang_en`.",
+              "title": "Lr"
+            },
+            "description": "Only results in these languages, e.g. `lang_en`."
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Page number, starting at 0.",
+              "title": "Page"
+            },
+            "description": "Page number, starting at 0."
+          },
+          {
+            "name": "safe",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "off",
+              "description": "SafeSearch: `active` or `off`.",
+              "title": "Safe"
+            },
+            "description": "SafeSearch: `active` or `off`."
+          },
+          {
+            "name": "nfpr",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1,
+              "default": 0,
+              "description": "`1` turns off results for a corrected spelling.",
+              "title": "Nfpr"
+            },
+            "description": "`1` turns off results for a corrected spelling."
+          },
+          {
+            "name": "tbs",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Google's own advanced filter string.",
+              "title": "Tbs"
+            },
+            "description": "Google's own advanced filter string."
+          },
+          {
+            "name": "shoprs",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Google's own token for a set of filters, from a filter link.",
+              "title": "Shoprs"
+            },
+            "description": "Google's own token for a set of filters, from a filter link."
           }
         ],
         "responses": {
@@ -4151,6 +4296,20 @@
               "title": "Page"
             },
             "description": "Page number (0-based, each page = 20 results)"
+          },
+          {
+            "name": "results",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500,
+              "default": 100,
+              "description": "Most images to return, 1-500.",
+              "title": "Results"
+            },
+            "description": "Most images to return, 1-500."
           }
         ],
         "responses": {
@@ -4264,6 +4423,86 @@
               "title": "Page"
             },
             "description": "Page number (0-based, each page = 10 results)"
+          },
+          {
+            "name": "domain",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "google.com",
+              "description": "Google domain to search.",
+              "title": "Domain"
+            },
+            "description": "Google domain to search."
+          },
+          {
+            "name": "location",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Place to search from.",
+              "title": "Location"
+            },
+            "description": "Place to search from."
+          },
+          {
+            "name": "uule",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Google's own encoded location.",
+              "title": "Uule"
+            },
+            "description": "Google's own encoded location."
+          },
+          {
+            "name": "lr",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only results in these languages, e.g. `lang_en`.",
+              "title": "Lr"
+            },
+            "description": "Only results in these languages, e.g. `lang_en`."
+          },
+          {
+            "name": "nfpr",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1,
+              "default": 0,
+              "description": "`1` turns off results for a corrected spelling.",
+              "title": "Nfpr"
+            },
+            "description": "`1` turns off results for a corrected spelling."
           }
         ],
         "responses": {
@@ -4322,6 +4561,24 @@
               "title": "Hl"
             },
             "description": "Language code"
+          },
+          {
+            "name": "gl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Country of the answer, a two-letter code.",
+              "title": "Gl"
+            },
+            "description": "Country of the answer, a two-letter code."
           }
         ],
         "responses": {
@@ -4492,6 +4749,82 @@
                 }
               }
             }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-availability": "active"
+      }
+    },
+    "/v1/google/ai-overview": {
+      "get": {
+        "tags": [
+          "Google AI Mode"
+        ],
+        "summary": "Google AI Overview",
+        "description": "Get the AI Overview that Google shows at the top of the results for a query.\n\nAn overview that Google loads after the page is fetched too.\n\nReturns 404 when Google shows no AI Overview for the query: it does not show one for every query and country. Returns 503 when Google has an overview but it could not be fetched in time; retry shortly.",
+        "operationId": "googleAiOverview",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Search query \u2014 same shape as a Google Search query",
+              "title": "Q"
+            },
+            "description": "Search query \u2014 same shape as a Google Search query"
+          },
+          {
+            "name": "gl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Country code",
+              "default": "us",
+              "title": "Gl"
+            },
+            "description": "Country code"
+          },
+          {
+            "name": "hl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Language code",
+              "default": "en",
+              "title": "Hl"
+            },
+            "description": "Language code"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AiOverviewResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Google shows no AI Overview for this query."
+          },
+          "503": {
+            "description": "The AI Overview could not be fetched in time. Retry shortly."
           },
           "422": {
             "description": "Validation Error",
@@ -4807,6 +5140,78 @@
               "title": "Resolve Deep Urls"
             },
             "description": "When true (only meaningful with ``include_offers=true``), every offer whose ``link`` is still Google's redirect (``https://www.google.com/goto?url=...``) gets the merchant's own product URL, read from the product's seller pages. Usually adds 10\u201330 s. An offer whose merchant is not on those pages keeps the redirect, which still opens the store in a browser."
+          },
+          {
+            "name": "catalog_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Optional ``catalogid`` from the Shopping tile (more complete results).",
+              "title": "Catalog Id"
+            },
+            "description": "Optional ``catalogid`` from the Shopping tile (more complete results)."
+          },
+          {
+            "name": "image_docid",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Accepted, but currently has no effect.",
+              "title": "Image Docid"
+            },
+            "description": "Accepted, but currently has no effect."
+          },
+          {
+            "name": "headline_offer_docid",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Accepted, but currently has no effect.",
+              "title": "Headline Offer Docid"
+            },
+            "description": "Accepted, but currently has no effect."
+          },
+          {
+            "name": "mid",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Accepted, but currently has no effect.",
+              "title": "Mid"
+            },
+            "description": "Accepted, but currently has no effect."
           }
         ],
         "responses": {
@@ -4916,6 +5321,50 @@
               "title": "Start"
             },
             "description": "Pagination offset"
+          },
+          {
+            "name": "safe",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "off",
+              "description": "SafeSearch: `active` or `off`.",
+              "title": "Safe"
+            },
+            "description": "SafeSearch: `active` or `off`."
+          },
+          {
+            "name": "nfpr",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1,
+              "default": 0,
+              "description": "`1` turns off results for a corrected spelling.",
+              "title": "Nfpr"
+            },
+            "description": "`1` turns off results for a corrected spelling."
+          },
+          {
+            "name": "tbs",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Google's own advanced filter string.",
+              "title": "Tbs"
+            },
+            "description": "Google's own advanced filter string."
           }
         ],
         "responses": {
@@ -5223,6 +5672,257 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/GoogleFlightsResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-availability": "active"
+      }
+    },
+    "/v1/google/flights/calendar": {
+      "get": {
+        "tags": [
+          "Google Flights"
+        ],
+        "summary": "Cheapest fare per date",
+        "description": "Get the cheapest fare for every departure date in a range, in one call.\n\nCovers up to 200 outbound dates. For round trips set `trip_length_days`, or pass `return_date_from` and `return_date_to` to price every outbound and return date pair (up to 14 days each).",
+        "operationId": "googleFlightsCalendar",
+        "parameters": [
+          {
+            "name": "departure_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Departure airport IATA code or location ID",
+              "title": "Departure Id"
+            },
+            "description": "Departure airport IATA code or location ID"
+          },
+          {
+            "name": "arrival_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Arrival airport IATA code or location ID",
+              "title": "Arrival Id"
+            },
+            "description": "Arrival airport IATA code or location ID"
+          },
+          {
+            "name": "outbound_date_from",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "First outbound date to price (YYYY-MM-DD)",
+              "title": "Outbound Date From"
+            },
+            "description": "First outbound date to price (YYYY-MM-DD)"
+          },
+          {
+            "name": "outbound_date_to",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Last outbound date to price (YYYY-MM-DD). At most 200 days from outbound_date_from, or 14 in date-grid mode.",
+              "title": "Outbound Date To"
+            },
+            "description": "Last outbound date to price (YYYY-MM-DD). At most 200 days from outbound_date_from, or 14 in date-grid mode."
+          },
+          {
+            "name": "trip_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "`one_way` or `round_trip`.",
+              "default": "one_way",
+              "title": "Trip Type"
+            },
+            "description": "`one_way` or `round_trip`."
+          },
+          {
+            "name": "trip_length_days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 60,
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Length of the stay in nights, for `trip_type=round_trip`. Defaults to 7. Not allowed together with `return_date_from` / `return_date_to`.",
+              "title": "Trip Length Days"
+            },
+            "description": "Length of the stay in nights, for `trip_type=round_trip`. Defaults to 7. Not allowed together with `return_date_from` / `return_date_to`."
+          },
+          {
+            "name": "return_date_from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "First return date (YYYY-MM-DD). With `return_date_to` it switches to the date grid: every outbound date is priced with every return date. Round trips only.",
+              "title": "Return Date From"
+            },
+            "description": "First return date (YYYY-MM-DD). With `return_date_to` it switches to the date grid: every outbound date is priced with every return date. Round trips only."
+          },
+          {
+            "name": "return_date_to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Last return date (YYYY-MM-DD), at most 14 days from `return_date_from`.",
+              "title": "Return Date To"
+            },
+            "description": "Last return date (YYYY-MM-DD), at most 14 days from `return_date_from`."
+          },
+          {
+            "name": "adults",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 9,
+              "minimum": 1,
+              "default": 1,
+              "title": "Adults",
+              "description": "Adult passengers."
+            },
+            "description": "Adult passengers."
+          },
+          {
+            "name": "children",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 8,
+              "minimum": 0,
+              "default": 0,
+              "title": "Children",
+              "description": "Child passengers."
+            },
+            "description": "Child passengers."
+          },
+          {
+            "name": "infants_in_seat",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 4,
+              "minimum": 0,
+              "default": 0,
+              "title": "Infants In Seat",
+              "description": "Infants with their own seat."
+            },
+            "description": "Infants with their own seat."
+          },
+          {
+            "name": "infants_on_lap",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 4,
+              "minimum": 0,
+              "default": 0,
+              "title": "Infants On Lap",
+              "description": "Infants on an adult's lap."
+            },
+            "description": "Infants on an adult's lap."
+          },
+          {
+            "name": "travel_class",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "economy",
+              "title": "Travel Class",
+              "description": "Cabin class."
+            },
+            "description": "Cabin class."
+          },
+          {
+            "name": "currency",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "ISO-4217 currency code.",
+              "default": "USD",
+              "title": "Currency"
+            },
+            "description": "ISO-4217 currency code."
+          },
+          {
+            "name": "gl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "us",
+              "title": "Gl",
+              "description": "Country code."
+            },
+            "description": "Country code."
+          },
+          {
+            "name": "hl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "en",
+              "title": "Hl",
+              "description": "Language code."
+            },
+            "description": "Language code."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FlightsCalendarResponse"
                 }
               }
             }
@@ -6136,6 +6836,18 @@
               ],
               "default": "UTF-8"
             }
+          },
+          {
+            "name": "require_resolved_links",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Accepted for compatibility with `GET /v1/google/search`. It does not apply to Light: a Light result whose link is still a Google redirect carries a `link_token` for `POST /v1/google/resolve`.",
+              "default": false,
+              "title": "Require Resolved Links"
+            },
+            "description": "Accepted for compatibility with `GET /v1/google/search`. It does not apply to Light: a Light result whose link is still a Google redirect carries a `link_token` for `POST /v1/google/resolve`."
           }
         ],
         "responses": {
@@ -15092,6 +15804,296 @@
         ],
         "title": "FlightSearchLeg",
         "description": "One requested slice of a multi-city itinerary."
+      },
+      "FlightsCalendarEntry": {
+        "type": "object",
+        "title": "FlightsCalendarEntry",
+        "properties": {
+          "outbound_date": {
+            "type": "string",
+            "description": "Outbound date (YYYY-MM-DD)."
+          },
+          "return_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Return date (YYYY-MM-DD). `null` for one-way trips."
+          },
+          "price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Cheapest fare for the date, in `currency`. `null` when Google shows no fare for it."
+          },
+          "booking_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Google's token for the fare."
+          },
+          "search_url": {
+            "type": "string",
+            "description": "Google Flights search page for these dates."
+          }
+        }
+      },
+      "FlightsCalendarResponse": {
+        "type": "object",
+        "title": "FlightsCalendarResponse",
+        "properties": {
+          "calendar": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FlightsCalendarEntry"
+            },
+            "description": "One entry per date, or per outbound and return date pair."
+          },
+          "lowest_price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Lowest price in `calendar`."
+          },
+          "cheapest_dates": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Outbound dates with the lowest price."
+          },
+          "departure_id": {
+            "type": "string"
+          },
+          "arrival_id": {
+            "type": "string"
+          },
+          "trip_type": {
+            "type": "string"
+          },
+          "trip_length_days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Nights used for the return date. `null` for one-way trips and for the date grid."
+          },
+          "currency": {
+            "type": "string"
+          }
+        }
+      },
+      "AiOverviewResponseItem": {
+        "type": "object",
+        "title": "AiOverviewResponseItem",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Always `list_item`."
+          },
+          "snippet": {
+            "type": "string",
+            "description": "Text of the item. A bold lead-in comes first, followed by `: `."
+          },
+          "links": {
+            "type": "array",
+            "description": "Links in the item.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "anchor": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Link text."
+                },
+                "link": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Link URL."
+                }
+              }
+            }
+          }
+        }
+      },
+      "AiOverviewResponseBlock": {
+        "type": "object",
+        "title": "AiOverviewResponseBlock",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Block type, e.g. `paragraph`, `heading` or `list`."
+          },
+          "snippet": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Text of the block."
+          },
+          "items": {
+            "type": "array",
+            "description": "Items of a `list` block.",
+            "items": {
+              "$ref": "#/components/schemas/AiOverviewResponseItem"
+            }
+          }
+        }
+      },
+      "AiOverviewResponseReference": {
+        "type": "object",
+        "title": "AiOverviewResponseReference",
+        "properties": {
+          "index": {
+            "type": "integer",
+            "description": "Position of the source, starting at 1."
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Page title."
+          },
+          "link": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Link to the source."
+          },
+          "snippet": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Text Google shows for the source."
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Site name."
+          },
+          "domain": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Website of the source."
+          },
+          "link_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Set when `link` is a Google redirect. Send it to `POST /v1/google/resolve` to get the real URL."
+          },
+          "retry_after_seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "How long to wait before resolving `link_token`."
+          }
+        }
+      },
+      "AiOverviewResponse": {
+        "type": "object",
+        "title": "AiOverviewResponse",
+        "properties": {
+          "text_blocks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AiOverviewResponseBlock"
+            },
+            "description": "The overview in reading order."
+          },
+          "references": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AiOverviewResponseReference"
+            },
+            "description": "Sources the overview cites."
+          },
+          "query": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          }
+        }
       }
     },
     "securitySchemes": {

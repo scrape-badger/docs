@@ -25,10 +25,6 @@ description: "YouTube trending feed for a region — Now, Music, Gaming, or Movi
   | `movies` | Trending movies |
 </ParamField>
 
-<ParamField query="continuation" type="string">
-  Continuation token from a previous response to fetch the next page.
-</ParamField>
-
 ## Response
 
 <ResponseField name="gl" type="string">The region the feed was fetched for (nullable).</ResponseField>
@@ -95,6 +91,8 @@ description: "YouTube trending feed for a region — Now, Music, Gaming, or Movi
 |----------|---------|
 | `GET /v1/youtube/trending/shorts` | The trending Shorts shelf (`items` of Shorts). |
 | `GET /v1/youtube/home` | The non-personalised home / recommendations feed (`HomeResponse`). |
+
+Both take `gl`, `hl` and `continuation` (the token of the previous page).
 
 <Note>
   Each trending or home request costs **8 credits**. Failed requests are not charged.

@@ -36,6 +36,10 @@ from the id shape rather than making you know which one you hold.
   Play content language (`hl`).
 </ParamField>
 
+<ParamField query="num" type="integer" default="100">
+  Most apps to return, `1`–`500`.
+</ParamField>
+
 ## Response
 
 <ResponseField name="query" type="string">The developer id or name requested.</ResponseField>
@@ -107,11 +111,6 @@ apps = res.json()["apps"]
   ]
 }
 ```
-
-<Warning>
-  Play shows only the first rail of a large catalogue — around 10 apps for a
-  publisher with dozens. The rest are not reachable.
-</Warning>
 
 ## Errors
 

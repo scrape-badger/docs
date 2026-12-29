@@ -10,6 +10,16 @@ description: "Detail for a single YouTube community post (text, poll, image, or 
   The community post id (the `lc=`/`Ug…` value from a `/post/{id}` URL).
 </ParamField>
 
+## Query Parameters
+
+<ParamField query="gl" type="string" default="US">
+  Content region (ISO 3166-1 alpha-2). Examples: `US`, `GB`, `DE`, `JP`.
+</ParamField>
+
+<ParamField query="hl" type="string" default="en">
+  UI / interface language (BCP-47). Examples: `en`, `de`, `fr`, `ja`.
+</ParamField>
+
 ## Response
 
 <ResponseField name="post_id" type="string">The community post id.</ResponseField>
@@ -68,14 +78,14 @@ description: "Detail for a single YouTube community post (text, poll, image, or 
 
 ## Post Comments
 
-To page the comments on a community post, call:
+To page the comments on a community post, call `GET /v1/youtube/posts/{post_id}/comments`:
 
 ```bash
 curl "https://scrapebadger.com/v1/youtube/posts/UgkxAbCdEfGhIjKlMnOpQrStUvWxYz/comments" \
   -H "X-API-Key: YOUR_API_KEY"
 ```
 
-This returns a `CommentsResponse` (the same `comments` + `continuation` shape as [video comments](/api-reference/endpoint/youtube/video-comments)).
+This returns a `CommentsResponse` (the same `comments` + `continuation` shape as [video comments](/api-reference/endpoint/youtube/video-comments)). It takes `gl`, `hl` and `continuation` (the token of the previous page).
 
 <Note>
   A community-post request and a post-comments page each cost **8 credits**. Failed requests are not charged.

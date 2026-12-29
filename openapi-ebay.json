@@ -167,6 +167,21 @@
               "type": "string"
             },
             "description": "Buyer's postal code, in the marketplace's own country, that delivery is priced for. Default: one fixed location per marketplace (10001 for com)."
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "english",
+                "japanese",
+                "chinese",
+                "korean"
+              ]
+            },
+            "description": "Only listings in this language."
           }
         ],
         "responses": {
@@ -1220,6 +1235,21 @@
                 "worldwide"
               ]
             }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "english",
+                "japanese",
+                "chinese",
+                "korean"
+              ]
+            },
+            "description": "Only listings in this language."
           }
         ],
         "responses": {

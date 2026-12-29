@@ -1,0 +1,111 @@
+---
+title: "User Stories"
+api: "GET https://scrapebadger.com/v1/instagram/users/{username}/stories"
+description: "The stories a public user has up right now."
+---
+
+Get the active stories of a public user. All of them come in one response. The
+list is empty when the user has no story up.
+
+**Credits:** 50 per request
+
+## Authorization
+
+<ParamField header="X-API-Key" type="string" required>
+  Your ScrapeBadger API key.
+</ParamField>
+
+## Path Parameters
+
+<ParamField path="username" type="string" required>
+  Instagram handle without the `@`.
+</ParamField>
+
+## Response
+
+<ResponseField name="items" type="Story[]">
+  Active stories.
+
+  <Expandable title="Story">
+    <ResponseField name="pk" type="string">Story id. Pass it to `GET /v1/instagram/stories/{story_pk}`.</ResponseField>
+    <ResponseField name="id" type="string">Story id and owner id, joined by `_`.</ResponseField>
+    <ResponseField name="code" type="string">Shortcode.</ResponseField>
+    <ResponseField name="taken_at" type="string">ISO 8601 UTC.</ResponseField>
+    <ResponseField name="taken_at_utc" type="number">Unix seconds.</ResponseField>
+    <ResponseField name="media_type" type="integer">1 = photo, 2 = video.</ResponseField>
+    <ResponseField name="product_type" type="string">e.g. `story`.</ResponseField>
+    <ResponseField name="thumbnail_url" type="string" />
+    <ResponseField name="video_url" type="string">`null` on photos.</ResponseField>
+    <ResponseField name="video_duration" type="number">Video length in seconds; `0` on photos.</ResponseField>
+    <ResponseField name="user" type="object">Author `UserShort`.</ResponseField>
+    <ResponseField name="is_paid_partnership" type="boolean" />
+    <ResponseField name="mentions" type="object[]">Accounts mentioned on the story, each with `user` and position.</ResponseField>
+    <ResponseField name="links" type="object[]">Link stickers, each with `webUri` and position.</ResponseField>
+    <ResponseField name="hashtags" type="object[]">Hashtag stickers.</ResponseField>
+    <ResponseField name="locations" type="object[]">Location stickers.</ResponseField>
+    <ResponseField name="stickers" type="object[]">Other stickers.</ResponseField>
+    <ResponseField name="polls" type="object[]">Poll stickers.</ResponseField>
+  </Expandable>
+</ResponseField>
+<ResponseField name="count" type="integer">Items in this page.</ResponseField>
+<ResponseField name="next_cursor" type="string">Always `null`: there is only one page.</ResponseField>
+<ResponseField name="has_more" type="boolean">Whether more pages remain.</ResponseField>
+
+## Example
+
+<CodeGroup>
+
+```bash cURL
+curl "https://scrapebadger.com/v1/instagram/users/nasa/stories" \
+  -H "X-API-Key: YOUR_API_KEY"
+```
+
+```javascript Node.js
+const res = await fetch(
+  "https://scrapebadger.com/v1/instagram/users/nasa/stories",
+  { headers: { "X-API-Key": process.env.SCRAPEBADGER_API_KEY } },
+);
+const data = await res.json();
+```
+
+```python Python
+import requests
+
+res = requests.get(
+    "https://scrapebadger.com/v1/instagram/users/nasa/stories",
+    headers={"X-API-Key": "YOUR_API_KEY"},
+)
+data = res.json()
+```
+
+</CodeGroup>
+
+```json Response
+{
+  "items": [
+    {
+      "pk": "3412345678901234567",
+      "id": "3412345678901234567_528817151",
+      "code": "C9aBcDeFgH2",
+      "taken_at": "2026-08-14T09:12:40Z",
+      "taken_at_utc": 1786698760.0,
+      "media_type": 2,
+      "product_type": "story",
+      "thumbnail_url": "https://scontent.cdninstagram.com/v/story.jpg",
+      "video_url": "https://scontent.cdninstagram.com/v/story.mp4",
+      "video_duration": 14.8,
+      "user": { "pk": "528817151", "username": "nasa", "is_verified": true },
+      "is_paid_partnership": false,
+      "mentions": [],
+      "links": [{ "webUri": "https://www.nasa.gov/live", "x": 0.5, "y": 0.8 }],
+      "hashtags": [],
+      "locations": [],
+      "stickers": [],
+      "polls": []
+    }
+  ],
+  "count": 1,
+  "next_cursor": null,
+  "has_more": false
+}
+```
