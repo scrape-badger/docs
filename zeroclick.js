@@ -2,7 +2,7 @@
 // Mintlify serves no custom HTML in <head> or at the start of <body>, so it is added here.
 // Its text and inline style are ZeroClick's: they check them, keep them as they are.
 (function () {
-  if (document.querySelector("[data-zeroclick-agentic-commerce]")) return;
+  if (document.querySelector("script[data-site^='sit_']")) return;
 
   var link = document.createElement("link");
   link.rel = "alternate";
@@ -17,6 +17,9 @@
   script.setAttribute("data-site", "sit_FPcjGuXSQrrBgbJfYWaw7");
   document.head.appendChild(script);
 
+  // The home page has it in its own text (index.mdx), for readers without JavaScript. Its heading is not an
+  // <h2> there: Mintlify would list it under "On this page".
+  if (document.querySelector("[data-zeroclick-agentic-commerce]")) return;
   document.body.insertAdjacentHTML("afterbegin", `<div data-zeroclick-agentic-commerce="https://agents.scrapebadger.com" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:normal;border:0">
   <h2>ScrapeBadger sells to AI agents, with live prices and self-serve payment</h2>
   <p>
