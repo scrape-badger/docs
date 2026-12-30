@@ -4049,6 +4049,14 @@
             "description": "Display name of the tweet author.",
             "example": "Elon Musk"
           },
+          "user_protected": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether the author's posts are protected (private). null when X does not say.",
+            "example": false
+          },
           "favorite_count": {
             "type": "integer",
             "description": "Number of times this tweet has been liked.",

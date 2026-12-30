@@ -33,6 +33,12 @@ You can write either code. `lang:id` and `lang:in` return the same Indonesian tw
 
 For an exact time, write it as `until:2026-12-20_18:30:00_UTC`. X also takes `since_time:` and `until_time:` with Unix seconds, but it can add a few posts from the last half hour to `Top` and `Media` results then.
 
+## Protected accounts
+
+X shows the posts of a protected (private) account only to its approved followers, so they are not expected in search results. An account can still become protected after a post was returned to you.
+
+Every tweet has a `user_protected` field: `true` when the author's account is protected, `false` when it is not, and `null` when X does not say. To keep only posts known to be public, keep the ones where `user_protected` is `false`.
+
 ## Pagination
 
 Paginate with the **`cursor`** parameter. Each response includes a top-level **`next_cursor`** — pass it back as `cursor` to fetch the next page.
