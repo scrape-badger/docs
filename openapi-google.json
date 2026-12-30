@@ -4870,7 +4870,7 @@
           "Google Lens"
         ],
         "summary": "Google Lens visual search",
-        "description": "Google Lens visual search.\n\nResponse carries ``lens_results`` with\n``title`` / ``source`` / ``source_favicon`` / ``thumbnail`` /\n``original_thumbnail`` / ``rating`` / ``reviews`` / ``in_stock``, plus\n``price`` (``{value, currency, extracted}``) and the raw ``tag`` chip it\nis parsed from, on shoppable matches. ``related_searches`` chips come\nalongside. Legacy ``results`` alias kept for backwards compat.\n\n``query`` refines the grid with text. ``exact_matches=true`` returns just\nthe pages hosting the image, each flagged ``exact_match: true``, instead\nof the broad grid \u2014 available for most images (8 of 10 in sampling) and\nfalling back to the grid otherwise. ``product=true`` narrows the grid to\nthe tiles Google marked buyable. ``visual_matches=false`` cannot be\nhonoured: visual matches are the only grid served. Anything that could not\nbe applied \u2014 including an exact-match lookup that came back empty \u2014 is\nnamed in the ``warnings`` array rather than silently dropped.\n\nWhen Google has no matches for an image \u2014 it filters explicit images and\nmatches removed under DMCA \u2014 the response is ``404`` with\n``error: lens_no_visual_matches``. That is Google's final answer for the\nimage: it is not charged, and retrying will not change it.",
+        "description": "Google Lens visual search.\n\nResponse carries ``lens_results`` with\n``title`` / ``source`` / ``source_favicon`` / ``thumbnail`` /\n``original_thumbnail`` / ``rating`` / ``reviews`` / ``in_stock``, plus\n``price`` (``{value, currency, extracted}``) and the raw ``tag`` chip it\nis parsed from, on shoppable matches. ``related_searches`` chips come\nalongside. Legacy ``results`` alias kept for backwards compat.\n\n``query`` refines the grid with text. ``exact_matches=true`` returns just\nthe pages hosting the image, each flagged ``exact_match: true``, instead\nof the broad grid \u2014 available for most images (8 of 10 in sampling) and\nfalling back to the grid otherwise. ``product=true`` narrows the grid to\nthe tiles Google marked buyable. ``visual_matches=false`` cannot be\nhonoured: visual matches are the only grid served. Anything that could not\nbe applied \u2014 including an exact-match lookup that came back empty \u2014 is\nnamed in the ``warnings`` array rather than silently dropped.\n\n``image_only_fallback=true`` is for texts Google does not answer, whatever\nthe image: the matches for the image alone come back instead of an error,\nwith ``query_applied: false`` and a warning.\n\nWhen Google has no matches for an image \u2014 it filters explicit images and\nmatches removed under DMCA \u2014 the response is ``404`` with\n``error: lens_no_visual_matches``. That is Google's final answer for the\nimage: it is not charged, and retrying will not change it.",
         "operationId": "search_lens_api_v1_lens_search_get",
         "parameters": [
           {
@@ -4997,6 +4997,18 @@
               "title": "Exact Matches"
             },
             "description": "Return only the pages hosting this image, flagged exact_match. Available for most images (8/10 in sampling); falls back to the full grid otherwise, saying so in warnings"
+          },
+          {
+            "name": "image_only_fallback",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "When Google does not answer the image together with `query`, return the matches for the image alone instead of an error, after about 15 seconds. `query_applied` in the response says whether the text was used, and `warnings` says when it was not. No effect without `query`.",
+              "default": false,
+              "title": "Image Only Fallback"
+            },
+            "description": "When Google does not answer the image together with `query`, return the matches for the image alone instead of an error, after about 15 seconds. `query_applied` in the response says whether the text was used, and `warnings` says when it was not. No effect without `query`."
           }
         ],
         "responses": {
@@ -9788,6 +9800,19 @@
           "image_url": {
             "type": "string",
             "title": "Image Url"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings",
+            "description": "Parameters that could not be applied, and why."
+          },
+          "query_applied": {
+            "type": "boolean",
+            "title": "Query Applied",
+            "description": "Only with `image_only_fallback=true` and a `query`: whether the text was used."
           }
         },
         "type": "object",

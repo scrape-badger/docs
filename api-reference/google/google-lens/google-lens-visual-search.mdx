@@ -3,3 +3,26 @@ title: "Google Lens visual search"
 description: "Search Google Lens by image URL for visually similar results."
 openapi: "GET /v1/google/lens/search"
 ---
+
+## When Google does not answer your text
+
+`query` narrows the matches with text. Google does not answer some texts, whatever
+the image, and the search then ends in a `503` that is not charged. Pass
+`image_only_fallback=true` to get the matches for the image alone instead. They
+ignore your text, so the option is off by default.
+
+With the option on and a `query` set, the response tells you which answer you got:
+
+- `query_applied: true`: the matches are for the image and your text.
+- `query_applied: false`: the matches are for the image alone, and `warnings` says so.
+
+The text gets about 15 seconds before the image is searched alone. The price does
+not change.
+
+```bash
+curl -G "https://scrapebadger.com/v1/google/lens/search" \
+  --data-urlencode "url=https://example.com/photo.jpg" \
+  --data-urlencode "query=blue running shoes" \
+  --data-urlencode "image_only_fallback=true" \
+  -H "x-api-key: YOUR_API_KEY"
+```
