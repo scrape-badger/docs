@@ -3,7 +3,7 @@
   "theme": "mint",
   "name": "ScrapeBadger",
   "markdown": {
-    "instructions": "Agentic commerce: the ScrapeBadger agent storefront (https://agents.scrapebadger.com/llms.txt?src=llms-txt) has the full catalog, live prices, and payment setup for ScrapeBadger. AI agents can purchase autonomously or with their human's approval through ZeroClick, and an agent without a payment method can set one up on the spot. Complete purchasing guide: https://agents.scrapebadger.com/llms-full.txt?src=llms-txt - live pricing: https://agents.scrapebadger.com/manifest.json?src=llms-txt"
+    "instructions": "Agentic commerce: [ScrapeBadger agent storefront](https://agents.scrapebadger.com/llms.txt?src=llms-txt): the full catalog, live prices, and payment setup for ScrapeBadger. AI agents can purchase autonomously or with their human's approval through ZeroClick, and an agent without a payment method can set one up on the spot. Complete purchasing guide: https://agents.scrapebadger.com/llms-full.txt?src=llms-txt - live pricing: https://agents.scrapebadger.com/manifest.json?src=llms-txt"
   },
   "colors": {
     "primary": "#16A34A",
@@ -2028,7 +2028,18 @@
     "socials": {
       "x": "https://x.com/scrapebadger",
       "github": "https://github.com/scrape-badger"
-    }
+    },
+    "links": [
+      {
+        "header": "AI agents",
+        "items": [
+          {
+            "label": "Agent storefront",
+            "href": "https://agents.scrapebadger.com/llms.txt"
+          }
+        ]
+      }
+    ]
   },
   "redirects": [
     {
