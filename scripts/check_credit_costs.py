@@ -43,13 +43,16 @@ def fetch_pricing(url: str = PRICING_URL) -> dict[str, dict]:
 
 
 def resolve_cost(scraper: dict, endpoint: str) -> int | None:
-    """Cost production charges for `endpoint`, or None if nothing matches."""
+    """Cost production charges for `endpoint`, or None if nothing matches.
+
+    An endpoint with only a price per item (a batch) costs that price.
+    """
     endpoint = endpoint.rstrip("/")
     endpoints = scraper["endpoints"]
 
     for ep in endpoints:
         if ep["endpoint_pattern"].rstrip("/") == endpoint:
-            return ep["base_cost"]
+            return ep["base_cost"] or ep.get("per_item_cost") or 0
 
     # `*` is a SQL `%`: it spans `/`, so `users/*` also matches `users/1/items`.
     matches = [
@@ -62,7 +65,8 @@ def resolve_cost(scraper: dict, endpoint: str) -> int | None:
     ]
     if not matches:
         return None
-    return max(matches, key=lambda ep: len(ep["endpoint_pattern"]))["base_cost"]
+    best = max(matches, key=lambda ep: len(ep["endpoint_pattern"]))
+    return best["base_cost"] or best.get("per_item_cost") or 0
 
 
 def parse_endpoint_page(path: Path) -> tuple[str, str, list[int]] | None:
@@ -177,10 +181,12 @@ def selftest() -> None:
         "endpoints": [
             {"endpoint_pattern": "videos/*", "base_cost": 10},
             {"endpoint_pattern": "videos/*/transcript", "base_cost": 5},
+            {"endpoint_pattern": "videos/batch", "base_cost": 0, "per_item_cost": 10},
         ]
     }
     assert resolve_cost(youtube, "videos/abc/transcript") == 5, "longest pattern wins"
     assert resolve_cost(youtube, "videos/abc") == 10
+    assert resolve_cost(youtube, "videos/batch") == 10, "a price per item"
 
     # The transcript page prices /captions alongside itself; quoting a sibling's
     # cost must not read as drift (regression: it did, on first run).
