@@ -1,0 +1,13 @@
+---
+title: "Top Hashtag Posts"
+openapi: "GET /v1/instagram/hashtags/{tag}/top"
+description: "The posts Instagram shows for a hashtag, in Instagram's order."
+---
+
+The posts are in `items`, with the fields of [Get Media](/api-reference/endpoint/instagram/get-media). Pass `next_cursor` back as `cursor`, with the same `tag`, for the next page.
+
+When the posts can't be read right now, the answer is a `503` that is not charged. Retry later.
+
+<Note>
+  Each request costs **12 credits**. Failed requests are not charged.
+</Note>

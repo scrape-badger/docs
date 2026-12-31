@@ -588,6 +588,296 @@
         ],
         "x-availability": "active"
       }
+    },
+    "/v1/facebook/groups/{group_id}/posts": {
+      "get": {
+        "tags": [
+          "Facebook",
+          "Facebook Groups"
+        ],
+        "summary": "Get group posts",
+        "description": "Get a public Facebook group's post feed.\n\n`sort` is `newest` (newest first by post time, the default) or\n`relevance` (Facebook's \"top posts\" ranking, which moves posts with fresh\ncomments up). Facebook serves 3 posts per page to logged-out visitors; follow\n`end_cursor` while `has_next_page` for older posts.",
+        "operationId": "get_group_posts_v1_facebook_groups__group_id__posts_get",
+        "parameters": [
+          {
+            "name": "group_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Group Id"
+            }
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "After"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "newest",
+                "relevance"
+              ],
+              "type": "string",
+              "description": "newest | relevance",
+              "default": "newest",
+              "title": "Sort"
+            },
+            "description": "newest | relevance"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Get Group Posts V1 Facebook Groups  Group Id  Posts Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/facebook/profiles/{identifier}": {
+      "get": {
+        "tags": [
+          "Facebook",
+          "Facebook Pages"
+        ],
+        "summary": "Get profile detail",
+        "description": "Get a Facebook profile's details.",
+        "operationId": "get_profile_v1_facebook_profiles__identifier__get",
+        "parameters": [
+          {
+            "name": "identifier",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Identifier"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Get Profile V1 Facebook Profiles  Identifier  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/facebook/profiles/{identifier}/posts": {
+      "get": {
+        "tags": [
+          "Facebook",
+          "Facebook Pages"
+        ],
+        "summary": "Get profile posts",
+        "description": "Get a Facebook profile's timeline posts.",
+        "operationId": "get_profile_posts_v1_facebook_profiles__identifier__posts_get",
+        "parameters": [
+          {
+            "name": "identifier",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Identifier"
+            }
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "After"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Get Profile Posts V1 Facebook Profiles  Identifier  Posts Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/facebook/ads/pages/{page_id}": {
+      "get": {
+        "tags": [
+          "Facebook",
+          "Facebook Ad Library"
+        ],
+        "summary": "Get advertiser page info",
+        "description": "Get advertiser page info: category, followers, page transparency (creation\ndate, name history, managing organization, admin-account locations), related\npages, and ad spend (for political/issue advertisers).",
+        "operationId": "get_ad_page_v1_facebook_ads_pages__page_id__get",
+        "parameters": [
+          {
+            "name": "page_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Page Id"
+            }
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "US",
+              "title": "Country"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Get Ad Page V1 Facebook Ads Pages  Page Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/facebook/ads/{ad_archive_id}": {
+      "get": {
+        "tags": [
+          "Facebook",
+          "Facebook Ad Library"
+        ],
+        "summary": "Get an ad",
+        "description": "Get a single Ad Library ad by its archive id. For EU/UK-targeted ads the\nresponse also includes transparency insights (payer/beneficiary, total EU\nreach, and age/gender/country reach breakdowns).",
+        "operationId": "get_ad_v1_facebook_ads__ad_archive_id__get",
+        "parameters": [
+          {
+            "name": "ad_archive_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Ad Archive Id"
+            }
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "ISO country code (an EU code returns EU transparency)",
+              "default": "US",
+              "title": "Country"
+            },
+            "description": "ISO country code (an EU code returns EU transparency)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Get Ad V1 Facebook Ads  Ad Archive Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {

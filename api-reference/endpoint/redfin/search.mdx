@@ -1,0 +1,15 @@
+---
+title: "Search Properties"
+openapi: "GET /v1/redfin/search"
+description: "Search homes for sale: active and coming-soon listings."
+---
+
+Rentals and sold homes are not returned.
+
+<Tip>
+  For dense metros, split the area into smaller tiles. Take the `map_bounds` box of a response, subdivide it, and pass each tile's `north`, `south`, `east` and `west`.
+</Tip>
+
+<Note>
+  Each request costs **8 credits**. Failed requests are not charged.
+</Note>

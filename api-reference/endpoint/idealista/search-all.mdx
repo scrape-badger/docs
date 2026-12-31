@@ -1,0 +1,11 @@
+---
+title: "Search All Listings"
+openapi: "GET /v1/idealista/search/all"
+description: "A location's whole inventory, past Idealista's cap of about 1,800 results."
+---
+
+`location` is a location code from [Location Suggest](/api-reference/endpoint/idealista/suggest). [The overview](/idealista/overview#rich-datapoints) lists the fields of a listing.
+
+<Note>
+  Each page fetched costs **8 credits**, for at most 10 pages per call. `X-Credits-Used` has the total. Failed requests are not charged.
+</Note>

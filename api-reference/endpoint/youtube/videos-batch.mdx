@@ -1,0 +1,17 @@
+---
+title: "Batch Videos"
+openapi: "POST /v1/youtube/videos/batch"
+description: "Full detail for up to 50 videos in one request."
+---
+
+Send the ids in the body:
+
+```json
+{ "video_ids": ["dQw4w9WgXcQ", "9bZkp7q19f0"], "gl": "US", "hl": "en" }
+```
+
+Each video has the fields of [Get Video](/api-reference/endpoint/youtube/get-video).
+
+<Note>
+  Each video costs **15 credits**. Failed requests are not charged.
+</Note>

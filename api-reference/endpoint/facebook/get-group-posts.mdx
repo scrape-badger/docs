@@ -1,0 +1,11 @@
+---
+title: "Get Group Posts"
+openapi: "GET /v1/facebook/groups/{group_id}/posts"
+description: "A public Facebook group's posts."
+---
+
+Facebook serves 3 posts per page. Follow `end_cursor` while `has_next_page` is true, and keep the same `sort` for every page. [Get Group & Group Posts](/api-reference/endpoint/facebook/get-group) describes the fields.
+
+<Note>
+  Each request costs **10 credits**. Failed requests are not charged. A page without posts is free.
+</Note>

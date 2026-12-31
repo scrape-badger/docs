@@ -1,0 +1,13 @@
+---
+title: "Comment Replies"
+openapi: "GET /v1/youtube/videos/{video_id}/comments/{comment_id}/replies"
+description: "The replies to one comment on a video."
+---
+
+`continuation` is required: pass the comment's `replies_continuation` from [Video Comments](/api-reference/endpoint/youtube/video-comments), or the `continuation` of the previous replies page.
+
+Returns `comment_id`, `replies` (the same fields as a comment) and `continuation`.
+
+<Note>
+  Each request costs **8 credits**. Failed requests are not charged.
+</Note>

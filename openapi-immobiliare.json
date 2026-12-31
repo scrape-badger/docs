@@ -1,0 +1,762 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ScrapeBadger Immobiliare API",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://scrapebadger.com"
+    }
+  ],
+  "security": [
+    {
+      "ApiKeyAuth": []
+    }
+  ],
+  "paths": {
+    "/v1/immobiliare/autocomplete": {
+      "get": {
+        "tags": [
+          "Immobiliare",
+          "Immobiliare Reference"
+        ],
+        "summary": "Location autocomplete",
+        "description": "Resolve a place name to region/province/city ids usable in search.",
+        "operationId": "autocomplete_v1_immobiliare_autocomplete_get",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Free-text place name, e.g. 'Milano'",
+              "title": "Query"
+            },
+            "description": "Free-text place name, e.g. 'Milano'"
+          },
+          {
+            "name": "market",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "it | es | gr | lu",
+              "default": "it",
+              "title": "Market"
+            },
+            "description": "it | es | gr | lu"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Autocomplete V1 Immobiliare Autocomplete Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/immobiliare/search": {
+      "get": {
+        "tags": [
+          "Immobiliare",
+          "Immobiliare Search"
+        ],
+        "summary": "Search listings",
+        "description": "Search Immobiliare-group listings (scope by location + contract + filters).",
+        "operationId": "search_v1_immobiliare_search_get",
+        "parameters": [
+          {
+            "name": "market",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "it | es | gr | lu",
+              "default": "it",
+              "title": "Market"
+            },
+            "description": "it | es | gr | lu"
+          },
+          {
+            "name": "location",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Free-text place (auto-resolved)",
+              "title": "Location"
+            },
+            "description": "Free-text place (auto-resolved)"
+          },
+          {
+            "name": "region_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "fkRegione (from /autocomplete)",
+              "title": "Region Id"
+            },
+            "description": "fkRegione (from /autocomplete)"
+          },
+          {
+            "name": "province_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "idProvincia (from /autocomplete)",
+              "title": "Province Id"
+            },
+            "description": "idProvincia (from /autocomplete)"
+          },
+          {
+            "name": "city_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "idComune (from /autocomplete)",
+              "title": "City Id"
+            },
+            "description": "idComune (from /autocomplete)"
+          },
+          {
+            "name": "contract",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "sale | rent",
+              "default": "sale",
+              "title": "Contract"
+            },
+            "description": "sale | rent"
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "see /reference",
+              "default": "residential",
+              "title": "Category"
+            },
+            "description": "see /reference"
+          },
+          {
+            "name": "price_min",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Price Min"
+            }
+          },
+          {
+            "name": "price_max",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Price Max"
+            }
+          },
+          {
+            "name": "surface_min",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Surface Min"
+            }
+          },
+          {
+            "name": "surface_max",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Surface Max"
+            }
+          },
+          {
+            "name": "rooms_min",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Rooms Min"
+            }
+          },
+          {
+            "name": "rooms_max",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Rooms Max"
+            }
+          },
+          {
+            "name": "bathrooms_min",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Bathrooms Min"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "see /reference",
+              "default": "relevance",
+              "title": "Sort"
+            },
+            "description": "see /reference"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Search V1 Immobiliare Search Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/immobiliare/listings/{listing_id}": {
+      "get": {
+        "tags": [
+          "Immobiliare",
+          "Immobiliare Listings"
+        ],
+        "summary": "Get listing detail",
+        "description": "Full detail for a single listing.",
+        "operationId": "get_listing_v1_immobiliare_listings__listing_id__get",
+        "parameters": [
+          {
+            "name": "listing_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Listing Id"
+            }
+          },
+          {
+            "name": "market",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "it | es | gr | lu",
+              "default": "it",
+              "title": "Market"
+            },
+            "description": "it | es | gr | lu"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Get Listing V1 Immobiliare Listings  Listing Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/immobiliare/agencies/{agency_id}": {
+      "get": {
+        "tags": [
+          "Immobiliare",
+          "Immobiliare Agencies"
+        ],
+        "summary": "Get agency profile",
+        "description": "Public agency/advertiser profile.",
+        "operationId": "get_agency_v1_immobiliare_agencies__agency_id__get",
+        "parameters": [
+          {
+            "name": "agency_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Agency Id"
+            }
+          },
+          {
+            "name": "market",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "it | es | gr | lu",
+              "default": "it",
+              "title": "Market"
+            },
+            "description": "it | es | gr | lu"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Get Agency V1 Immobiliare Agencies  Agency Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/immobiliare/agencies/{agency_id}/listings": {
+      "get": {
+        "tags": [
+          "Immobiliare",
+          "Immobiliare Agencies"
+        ],
+        "summary": "Get an agency's listings",
+        "description": "An agency's active listings.",
+        "operationId": "get_agency_listings_v1_immobiliare_agencies__agency_id__listings_get",
+        "parameters": [
+          {
+            "name": "agency_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Agency Id"
+            }
+          },
+          {
+            "name": "market",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "it | es | gr | lu",
+              "default": "it",
+              "title": "Market"
+            },
+            "description": "it | es | gr | lu"
+          },
+          {
+            "name": "contract",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "sale | rent",
+              "default": "sale",
+              "title": "Contract"
+            },
+            "description": "sale | rent"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Get Agency Listings V1 Immobiliare Agencies  Agency Id  Listings Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/immobiliare/market-insights/prices": {
+      "get": {
+        "tags": [
+          "Immobiliare",
+          "Immobiliare Insights"
+        ],
+        "summary": "Price \u20ac/m\u00b2 time series",
+        "description": "Historical \u20ac/m\u00b2 price statistics for an area.",
+        "operationId": "price_stats_v1_immobiliare_market_insights_prices_get",
+        "parameters": [
+          {
+            "name": "market",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "it | es | gr | lu",
+              "default": "it",
+              "title": "Market"
+            },
+            "description": "it | es | gr | lu"
+          },
+          {
+            "name": "region_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Region id, e.g. 'lom'",
+              "title": "Region Id"
+            },
+            "description": "Region id, e.g. 'lom'"
+          },
+          {
+            "name": "province_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Province id, e.g. 'MI'",
+              "title": "Province Id"
+            },
+            "description": "Province id, e.g. 'MI'"
+          },
+          {
+            "name": "city_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "City id (idComune)",
+              "title": "City Id"
+            },
+            "description": "City id (idComune)"
+          },
+          {
+            "name": "contract",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "sale | rent",
+              "default": "sale",
+              "title": "Contract"
+            },
+            "description": "sale | rent"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Price Stats V1 Immobiliare Market Insights Prices Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/immobiliare/markets": {
+      "get": {
+        "tags": [
+          "Immobiliare",
+          "Immobiliare Reference"
+        ],
+        "summary": "List markets",
+        "operationId": "list_markets_v1_immobiliare_markets_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response List Markets V1 Immobiliare Markets Get"
+                }
+              }
+            }
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/v1/immobiliare/reference": {
+      "get": {
+        "tags": [
+          "Immobiliare",
+          "Immobiliare Reference"
+        ],
+        "summary": "List filter enums",
+        "operationId": "reference_v1_immobiliare_reference_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Reference V1 Immobiliare Reference Get"
+                }
+              }
+            }
+          }
+        },
+        "parameters": []
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key"
+      }
+    },
+    "schemas": {
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

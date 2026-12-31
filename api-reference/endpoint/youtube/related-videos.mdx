@@ -1,0 +1,11 @@
+---
+title: "Related Videos"
+openapi: "GET /v1/youtube/videos/{video_id}/related"
+description: "The videos YouTube recommends next to a video."
+---
+
+Returns `results` and `continuation`. Pass `continuation` back to get the next page. [Get Video](/api-reference/endpoint/youtube/get-video) describes the video itself.
+
+<Note>
+  Each request costs **8 credits**. Failed requests are not charged.
+</Note>

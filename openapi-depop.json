@@ -1,0 +1,562 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ScrapeBadger Depop API",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://scrapebadger.com"
+    }
+  ],
+  "security": [
+    {
+      "ApiKeyAuth": []
+    }
+  ],
+  "paths": {
+    "/v1/depop/search": {
+      "get": {
+        "tags": [
+          "Depop",
+          "Depop Search"
+        ],
+        "summary": "Search Depop products",
+        "description": "Search the Depop catalog with filters.\n\nPage with `cursor` (the previous page's `meta.next_cursor`) while `meta.has_more` is true.\nSearch results carry no seller: `seller_username` is null; get the seller from product\ndetail.",
+        "operationId": "search_v1_depop_search_get",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Search text, e.g. 'nike vintage'",
+              "title": "Query"
+            },
+            "description": "Search text, e.g. 'nike vintage'"
+          },
+          {
+            "name": "market",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Market code (us, gb, au, it, fr, ...)",
+              "default": "us",
+              "title": "Market"
+            },
+            "description": "Market code (us, gb, au, it, fr, ...)"
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 24,
+              "minimum": 1,
+              "description": "Results per page (at most 24)",
+              "default": 24,
+              "title": "Per Page"
+            },
+            "description": "Results per page (at most 24)"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Page number; or page with `cursor`",
+              "default": 1,
+              "title": "Page"
+            },
+            "description": "Page number; or page with `cursor`"
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "`meta.next_cursor` of the previous page, to get the next one",
+              "title": "Cursor"
+            },
+            "description": "`meta.next_cursor` of the previous page, to get the next one"
+          },
+          {
+            "name": "price_min",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Minimum price",
+              "title": "Price Min"
+            },
+            "description": "Minimum price"
+          },
+          {
+            "name": "price_max",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Maximum price",
+              "title": "Price Max"
+            },
+            "description": "Maximum price"
+          },
+          {
+            "name": "brands",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Comma-separated brand IDs",
+              "title": "Brands"
+            },
+            "description": "Comma-separated brand IDs"
+          },
+          {
+            "name": "colours",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Comma-separated colour slugs, e.g. 'black,red'",
+              "title": "Colours"
+            },
+            "description": "Comma-separated colour slugs, e.g. 'black,red'"
+          },
+          {
+            "name": "sizes",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Comma-separated size IDs",
+              "title": "Sizes"
+            },
+            "description": "Comma-separated size IDs"
+          },
+          {
+            "name": "conditions",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Comma-separated condition slugs (brand_new, used_excellent, ...)",
+              "title": "Conditions"
+            },
+            "description": "Comma-separated condition slugs (brand_new, used_excellent, ...)"
+          },
+          {
+            "name": "gender",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "male | female",
+              "title": "Gender"
+            },
+            "description": "male | female"
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "relevance (default) | priceAscending | priceDescending",
+              "title": "Sort"
+            },
+            "description": "relevance (default) | priceAscending | priceDescending"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Search V1 Depop Search Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/depop/products/{product_id}": {
+      "get": {
+        "tags": [
+          "Depop",
+          "Depop Products"
+        ],
+        "summary": "Get product detail",
+        "description": "Full detail for a single product (by numeric id or slug).",
+        "operationId": "get_product_v1_depop_products__product_id__get",
+        "parameters": [
+          {
+            "name": "product_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Product Id"
+            }
+          },
+          {
+            "name": "market",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Market code",
+              "default": "us",
+              "title": "Market"
+            },
+            "description": "Market code"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Get Product V1 Depop Products  Product Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/depop/users/{username}": {
+      "get": {
+        "tags": [
+          "Depop",
+          "Depop Users"
+        ],
+        "summary": "Get shop/user profile",
+        "description": "Public shop/user profile by username.",
+        "operationId": "get_user_v1_depop_users__username__get",
+        "parameters": [
+          {
+            "name": "username",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Username"
+            }
+          },
+          {
+            "name": "market",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Market code",
+              "default": "us",
+              "title": "Market"
+            },
+            "description": "Market code"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Get User V1 Depop Users  Username  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/depop/users/{username}/products": {
+      "get": {
+        "tags": [
+          "Depop",
+          "Depop Users"
+        ],
+        "summary": "Get a user's products",
+        "description": "A user's active listings. Page with `cursor` (the previous page's `meta.next_cursor`).",
+        "operationId": "get_user_products_v1_depop_users__username__products_get",
+        "parameters": [
+          {
+            "name": "username",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Username"
+            }
+          },
+          {
+            "name": "market",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Market code",
+              "default": "us",
+              "title": "Market"
+            },
+            "description": "Market code"
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 24,
+              "minimum": 1,
+              "description": "Results per page (at most 24)",
+              "default": 24,
+              "title": "Per Page"
+            },
+            "description": "Results per page (at most 24)"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Page number; or page with `cursor`",
+              "default": 1,
+              "title": "Page"
+            },
+            "description": "Page number; or page with `cursor`"
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "`meta.next_cursor` of the previous page, to get the next one",
+              "title": "Cursor"
+            },
+            "description": "`meta.next_cursor` of the previous page, to get the next one"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Get User Products V1 Depop Users  Username  Products Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/depop/markets": {
+      "get": {
+        "tags": [
+          "Depop",
+          "Depop Reference"
+        ],
+        "summary": "List markets",
+        "description": "List supported Depop markets (country + currency).",
+        "operationId": "list_markets_v1_depop_markets_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response List Markets V1 Depop Markets Get"
+                }
+              }
+            }
+          }
+        },
+        "parameters": []
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key"
+      }
+    },
+    "schemas": {
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

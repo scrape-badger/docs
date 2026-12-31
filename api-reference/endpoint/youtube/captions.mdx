@@ -1,0 +1,11 @@
+---
+title: "Caption Tracks"
+openapi: "GET /v1/youtube/videos/{video_id}/captions"
+description: "The caption tracks a video has, without their text."
+---
+
+Returns `video_id`, `tracks` (each with `language`, `language_name`, `type`, `is_translatable` and `base_url`) and `translation_languages`. For the text, use [Video Transcript](/api-reference/endpoint/youtube/video-transcript).
+
+<Note>
+  Each request costs **3 credits**. Failed requests are not charged.
+</Note>
