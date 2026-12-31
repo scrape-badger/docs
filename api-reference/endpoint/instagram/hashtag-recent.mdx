@@ -1,0 +1,15 @@
+---
+title: "Recent Hashtag Posts"
+openapi: "GET /v1/instagram/hashtags/{tag}/recent"
+description: "The posts Instagram shows for a hashtag, each page sorted newest first."
+---
+
+Instagram no longer lists a hashtag's posts by date. These are the posts of [Top Hashtag Posts](/api-reference/endpoint/instagram/hashtag-top), each page sorted by `taken_at`.
+
+The posts are in `items`, with the fields of [Get Media](/api-reference/endpoint/instagram/get-media). Pass `next_cursor` back as `cursor`, with the same `tag`, for the next page.
+
+When the posts can't be read right now, the answer is a `503` that is not charged. Retry later.
+
+<Note>
+  Each request costs **12 credits**. Failed requests are not charged.
+</Note>

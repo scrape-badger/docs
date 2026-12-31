@@ -1,0 +1,11 @@
+---
+title: "Location Suggest"
+openapi: "GET /v1/idealista/suggest"
+description: "Turn free text into the location codes that the searches take."
+---
+
+Entries of type `location` carry a `locationId`. Pass it as `location` to [Search Listings](/api-reference/endpoint/idealista/search).
+
+<Note>
+  Each request costs **3 credits**. Failed requests are not charged.
+</Note>

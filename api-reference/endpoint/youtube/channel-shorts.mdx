@@ -1,0 +1,11 @@
+---
+title: "Channel Shorts"
+openapi: "GET /v1/youtube/channels/{channel_id}/shorts"
+description: "A channel's Shorts."
+---
+
+Set `include_published_at=true` to also look up when each Short was published. This is slower. The items have the fields listed on [Channel Videos](/api-reference/endpoint/youtube/channel-videos).
+
+<Note>
+  Each request costs **8 credits**. Failed requests are not charged.
+</Note>

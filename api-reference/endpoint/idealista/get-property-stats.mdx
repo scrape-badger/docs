@@ -1,0 +1,11 @@
+---
+title: "Get Property Stats"
+openapi: "GET /v1/idealista/properties/{property_code}/stats"
+description: "A listing's views, contact mails, shares and favorites."
+---
+
+Idealista shows these counters only to the listing's own advertiser. For other listings the answer is a `404` that is not charged.
+
+<Note>
+  Each request costs **3 credits**. Failed requests are not charged.
+</Note>

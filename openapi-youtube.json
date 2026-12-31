@@ -1,0 +1,3260 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ScrapeBadger YouTube API",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://scrapebadger.com"
+    }
+  ],
+  "security": [
+    {
+      "ApiKeyAuth": []
+    }
+  ],
+  "paths": {
+    "/v1/youtube/search": {
+      "get": {
+        "tags": [
+          "YouTube",
+          "YouTube Search"
+        ],
+        "summary": "Search YouTube",
+        "description": "Search videos / channels / playlists with the full filter matrix.",
+        "operationId": "search_v1_youtube_search_get",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Search keywords",
+              "title": "Query"
+            },
+            "description": "Search keywords"
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "video|channel|playlist|movie|all",
+              "title": "Type"
+            },
+            "description": "video|channel|playlist|movie|all"
+          },
+          {
+            "name": "sort_by",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "relevance|views (YouTube's Popularity order). YouTube no longer sorts search by upload date or rating: date and rating return the relevance order; use upload_date for recent uploads",
+              "title": "Sort By"
+            },
+            "description": "relevance|views (YouTube's Popularity order). YouTube no longer sorts search by upload date or rating: date and rating return the relevance order; use upload_date for recent uploads"
+          },
+          {
+            "name": "upload_date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "hour|today|week|month|year",
+              "title": "Upload Date"
+            },
+            "description": "hour|today|week|month|year"
+          },
+          {
+            "name": "duration",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "short|medium|long",
+              "title": "Duration"
+            },
+            "description": "short|medium|long"
+          },
+          {
+            "name": "features",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "hd,4k,360,vr180,3d,hdr,cc,subtitles,live",
+              "title": "Features"
+            },
+            "description": "hd,4k,360,vr180,3d,hdr,cc,subtitles,live"
+          },
+          {
+            "name": "gl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Content region (US, GB, DE\u2026)",
+              "title": "Gl"
+            },
+            "description": "Content region (US, GB, DE\u2026)"
+          },
+          {
+            "name": "hl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "UI language",
+              "title": "Hl"
+            },
+            "description": "UI language"
+          },
+          {
+            "name": "continuation",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Continuation"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Search V1 Youtube Search Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/youtube/autocomplete": {
+      "get": {
+        "tags": [
+          "YouTube",
+          "YouTube Search"
+        ],
+        "summary": "Keyword suggestions",
+        "description": "Return YouTube keyword autocomplete suggestions.",
+        "operationId": "autocomplete_v1_youtube_autocomplete_get",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Partial query prefix",
+              "title": "Query"
+            },
+            "description": "Partial query prefix"
+          },
+          {
+            "name": "gl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Gl"
+            }
+          },
+          {
+            "name": "hl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Hl"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Autocomplete V1 Youtube Autocomplete Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/youtube/videos/{video_id}": {
+      "get": {
+        "tags": [
+          "YouTube",
+          "YouTube Video"
+        ],
+        "summary": "Get video detail",
+        "description": "Full video detail \u2014 merged player + next (likes, comments, chapters, related).",
+        "operationId": "get_video_v1_youtube_videos__video_id__get",
+        "parameters": [
+          {
+            "name": "video_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Video Id"
+            }
+          },
+          {
+            "name": "gl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Gl"
+            }
+          },
+          {
+            "name": "hl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Hl"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Get Video V1 Youtube Videos  Video Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/youtube/videos/{video_id}/related": {
+      "get": {
+        "tags": [
+          "YouTube",
+          "YouTube Video"
+        ],
+        "summary": "Related videos",
+        "operationId": "video_related_v1_youtube_videos__video_id__related_get",
+        "parameters": [
+          {
+            "name": "video_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Video Id"
+            }
+          },
+          {
+            "name": "gl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Country of the answer, a two-letter code, e.g. `us`.",
+              "title": "Gl"
+            },
+            "description": "Country of the answer, a two-letter code, e.g. `us`."
+          },
+          {
+            "name": "hl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Language of the answer, e.g. `en`.",
+              "title": "Hl"
+            },
+            "description": "Language of the answer, e.g. `en`."
+          },
+          {
+            "name": "continuation",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Token of the next page, from the previous answer.",
+              "title": "Continuation"
+            },
+            "description": "Token of the next page, from the previous answer."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Video Related V1 Youtube Videos  Video Id  Related Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/youtube/videos/{video_id}/comments": {
+      "get": {
+        "tags": [
+          "YouTube",
+          "YouTube Video"
+        ],
+        "summary": "Video comments",
+        "operationId": "video_comments_v1_youtube_videos__video_id__comments_get",
+        "parameters": [
+          {
+            "name": "video_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Video Id"
+            }
+          },
+          {
+            "name": "sort_by",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "top|newest",
+              "default": "top",
+              "title": "Sort By"
+            },
+            "description": "top|newest"
+          },
+          {
+            "name": "continuation",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Continuation"
+            }
+          },
+          {
+            "name": "gl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Country of the answer, a two-letter code, e.g. `us`.",
+              "title": "Gl"
+            },
+            "description": "Country of the answer, a two-letter code, e.g. `us`."
+          },
+          {
+            "name": "hl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Language of the answer, e.g. `en`.",
+              "title": "Hl"
+            },
+            "description": "Language of the answer, e.g. `en`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Video Comments V1 Youtube Videos  Video Id  Comments Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/youtube/videos/{video_id}/comments/{comment_id}/replies": {
+      "get": {
+        "tags": [
+          "YouTube",
+          "YouTube Video"
+        ],
+        "summary": "Comment replies",
+        "operationId": "video_replies_v1_youtube_videos__video_id__comments__comment_id__replies_get",
+        "parameters": [
+          {
+            "name": "video_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Video Id"
+            }
+          },
+          {
+            "name": "comment_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Comment Id"
+            }
+          },
+          {
+            "name": "continuation",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Replies continuation token",
+              "title": "Continuation"
+            },
+            "description": "Replies continuation token"
+          },
+          {
+            "name": "gl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Country of the answer, a two-letter code, e.g. `us`.",
+              "title": "Gl"
+            },
+            "description": "Country of the answer, a two-letter code, e.g. `us`."
+          },
+          {
+            "name": "hl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Language of the answer, e.g. `en`.",
+              "title": "Hl"
+            },
+            "description": "Language of the answer, e.g. `en`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Video Replies V1 Youtube Videos  Video Id  Comments  Comment Id  Replies Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/youtube/videos/{video_id}/transcript": {
+      "get": {
+        "tags": [
+          "YouTube",
+          "YouTube Video"
+        ],
+        "summary": "Video transcript",
+        "operationId": "video_transcript_v1_youtube_videos__video_id__transcript_get",
+        "parameters": [
+          {
+            "name": "video_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Video Id"
+            }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "BCP-47 language code",
+              "title": "Language"
+            },
+            "description": "BCP-47 language code"
+          },
+          {
+            "name": "gl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Country of the answer, a two-letter code, e.g. `us`.",
+              "title": "Gl"
+            },
+            "description": "Country of the answer, a two-letter code, e.g. `us`."
+          },
+          {
+            "name": "hl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Language of the answer, e.g. `en`.",
+              "title": "Hl"
+            },
+            "description": "Language of the answer, e.g. `en`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Video Transcript V1 Youtube Videos  Video Id  Transcript Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/youtube/videos/{video_id}/captions": {
+      "get": {
+        "tags": [
+          "YouTube",
+          "YouTube Video"
+        ],
+        "summary": "List caption tracks",
+        "operationId": "video_captions_v1_youtube_videos__video_id__captions_get",
+        "parameters": [
+          {
+            "name": "video_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Video Id"
+            }
+          },
+          {
+            "name": "gl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Country of the answer, a two-letter code, e.g. `us`.",
+              "title": "Gl"
+            },
+            "description": "Country of the answer, a two-letter code, e.g. `us`."
+          },
+          {
+            "name": "hl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Language of the answer, e.g. `en`.",
+              "title": "Hl"
+            },
+            "description": "Language of the answer, e.g. `en`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Video Captions V1 Youtube Videos  Video Id  Captions Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/youtube/videos/{video_id}/streams": {
+      "get": {
+        "tags": [
+          "YouTube",
+          "YouTube Video"
+        ],
+        "summary": "Stream formats",
+        "description": "Stream/format metadata (best-effort; YouTube may refuse direct downloads of some media\nURLs).",
+        "operationId": "video_streams_v1_youtube_videos__video_id__streams_get",
+        "parameters": [
+          {
+            "name": "video_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Video Id"
+            }
+          },
+          {
+            "name": "client",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "IOS|ANDROID|WEB",
+              "default": "IOS",
+              "title": "Client"
+            },
+            "description": "IOS|ANDROID|WEB"
+          },
+          {
+            "name": "gl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Country of the answer, a two-letter code, e.g. `us`.",
+              "title": "Gl"
+            },
+            "description": "Country of the answer, a two-letter code, e.g. `us`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Video Streams V1 Youtube Videos  Video Id  Streams Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/youtube/videos/{video_id}/live_chat": {
+      "get": {
+        "tags": [
+          "YouTube",
+          "YouTube Video"
+        ],
+        "summary": "Live chat messages",
+        "operationId": "video_live_chat_v1_youtube_videos__video_id__live_chat_get",
+        "parameters": [
+          {
+            "name": "video_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Video Id"
+            }
+          },
+          {
+            "name": "continuation",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Continuation"
+            }
+          },
+          {
+            "name": "replay",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Replay"
+            }
+          },
+          {
+            "name": "gl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Country of the answer, a two-letter code, e.g. `us`.",
+              "title": "Gl"
+            },
+            "description": "Country of the answer, a two-letter code, e.g. `us`."
+          },
+          {
+            "name": "hl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Language of the answer, e.g. `en`.",
+              "title": "Hl"
+            },
+            "description": "Language of the answer, e.g. `en`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Video Live Chat V1 Youtube Videos  Video Id  Live Chat Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/youtube/videos/batch": {
+      "post": {
+        "tags": [
+          "YouTube",
+          "YouTube Video"
+        ],
+        "summary": "Batch video detail",
+        "operationId": "videos_batch_v1_youtube_videos_batch_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "type": "object",
+                "title": "Body",
+                "description": "{\"video_ids\": [...\u226450], \"gl\": \"US\", \"hl\": \"en\"}"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Videos Batch V1 Youtube Videos Batch Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/v1/youtube/channels/{channel_id}": {
+      "get": {
+        "tags": [
+          "YouTube",
+          "YouTube Channel"
+        ],
+        "summary": "Get channel detail",
+        "description": "Channel detail (accepts a UC id, @handle, or custom URL).",
+        "operationId": "get_channel_v1_youtube_channels__channel_id__get",
+        "parameters": [
+          {
+            "name": "channel_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Channel Id"
+            }
+          },
+          {
+            "name": "gl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Gl"
+            }
+          },
+          {
+            "name": "hl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Hl"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Get Channel V1 Youtube Channels  Channel Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/youtube/channels/{channel_id}/videos": {
+      "get": {
+        "tags": [
+          "YouTube",
+          "YouTube Channel"
+        ],
+        "summary": "Channel videos",
+        "operationId": "channel_videos_v1_youtube_channels__channel_id__videos_get",
+        "parameters": [
+          {
+            "name": "channel_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Channel Id"
+            }
+          },
+          {
+            "name": "gl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Country of the answer, a two-letter code, e.g. `us`.",
+              "title": "Gl"
+            },
+            "description": "Country of the answer, a two-letter code, e.g. `us`."
+          },
+          {
+            "name": "hl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Language of the answer, e.g. `en`.",
+              "title": "Hl"
+            },
+            "description": "Language of the answer, e.g. `en`."
+          },
+          {
+            "name": "continuation",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Token of the next page, from the previous answer.",
+              "title": "Continuation"
+            },
+            "description": "Token of the next page, from the previous answer."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Channel Videos V1 Youtube Channels  Channel Id  Videos Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/youtube/channels/{channel_id}/shorts": {
+      "get": {
+        "tags": [
+          "YouTube",
+          "YouTube Channel"
+        ],
+        "summary": "Channel shorts",
+        "operationId": "channel_shorts_v1_youtube_channels__channel_id__shorts_get",
+        "parameters": [
+          {
+            "name": "channel_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Channel Id"
+            }
+          },
+          {
+            "name": "include_published_at",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "description": "Also look up when each Short was published. Slower.",
+              "title": "Include Published At"
+            },
+            "description": "Also look up when each Short was published. Slower."
+          },
+          {
+            "name": "gl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Country of the answer, a two-letter code, e.g. `us`.",
+              "title": "Gl"
+            },
+            "description": "Country of the answer, a two-letter code, e.g. `us`."
+          },
+          {
+            "name": "hl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Language of the answer, e.g. `en`.",
+              "title": "Hl"
+            },
+            "description": "Language of the answer, e.g. `en`."
+          },
+          {
+            "name": "continuation",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Token of the next page, from the previous answer.",
+              "title": "Continuation"
+            },
+            "description": "Token of the next page, from the previous answer."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Channel Shorts V1 Youtube Channels  Channel Id  Shorts Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/youtube/channels/{channel_id}/streams": {
+      "get": {
+        "tags": [
+          "YouTube",
+          "YouTube Channel"
+        ],
+        "summary": "Channel streams",
+        "operationId": "channel_streams_v1_youtube_channels__channel_id__streams_get",
+        "parameters": [
+          {
+            "name": "channel_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Channel Id"
+            }
+          },
+          {
+            "name": "gl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Country of the answer, a two-letter code, e.g. `us`.",
+              "title": "Gl"
+            },
+            "description": "Country of the answer, a two-letter code, e.g. `us`."
+          },
+          {
+            "name": "hl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Language of the answer, e.g. `en`.",
+              "title": "Hl"
+            },
+            "description": "Language of the answer, e.g. `en`."
+          },
+          {
+            "name": "continuation",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Token of the next page, from the previous answer.",
+              "title": "Continuation"
+            },
+            "description": "Token of the next page, from the previous answer."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Channel Streams V1 Youtube Channels  Channel Id  Streams Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/youtube/channels/{channel_id}/playlists": {
+      "get": {
+        "tags": [
+          "YouTube",
+          "YouTube Channel"
+        ],
+        "summary": "Channel playlists",
+        "operationId": "channel_playlists_v1_youtube_channels__channel_id__playlists_get",
+        "parameters": [
+          {
+            "name": "channel_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Channel Id"
+            }
+          },
+          {
+            "name": "gl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Country of the answer, a two-letter code, e.g. `us`.",
+              "title": "Gl"
+            },
+            "description": "Country of the answer, a two-letter code, e.g. `us`."
+          },
+          {
+            "name": "hl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Language of the answer, e.g. `en`.",
+              "title": "Hl"
+            },
+            "description": "Language of the answer, e.g. `en`."
+          },
+          {
+            "name": "continuation",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Token of the next page, from the previous answer.",
+              "title": "Continuation"
+            },
+            "description": "Token of the next page, from the previous answer."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Channel Playlists V1 Youtube Channels  Channel Id  Playlists Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/youtube/channels/{channel_id}/community": {
+      "get": {
+        "tags": [
+          "YouTube",
+          "YouTube Channel"
+        ],
+        "summary": "Community posts",
+        "operationId": "channel_community_v1_youtube_channels__channel_id__community_get",
+        "parameters": [
+          {
+            "name": "channel_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Channel Id"
+            }
+          },
+          {
+            "name": "gl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Country of the answer, a two-letter code, e.g. `us`.",
+              "title": "Gl"
+            },
+            "description": "Country of the answer, a two-letter code, e.g. `us`."
+          },
+          {
+            "name": "hl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Language of the answer, e.g. `en`.",
+              "title": "Hl"
+            },
+            "description": "Language of the answer, e.g. `en`."
+          },
+          {
+            "name": "continuation",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Token of the next page, from the previous answer.",
+              "title": "Continuation"
+            },
+            "description": "Token of the next page, from the previous answer."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Channel Community V1 Youtube Channels  Channel Id  Community Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/youtube/channels/{channel_id}/about": {
+      "get": {
+        "tags": [
+          "YouTube",
+          "YouTube Channel"
+        ],
+        "summary": "Channel about",
+        "operationId": "channel_about_v1_youtube_channels__channel_id__about_get",
+        "parameters": [
+          {
+            "name": "channel_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Channel Id"
+            }
+          },
+          {
+            "name": "gl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Country of the answer, a two-letter code, e.g. `us`.",
+              "title": "Gl"
+            },
+            "description": "Country of the answer, a two-letter code, e.g. `us`."
+          },
+          {
+            "name": "hl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Language of the answer, e.g. `en`.",
+              "title": "Hl"
+            },
+            "description": "Language of the answer, e.g. `en`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Channel About V1 Youtube Channels  Channel Id  About Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/youtube/channels/{channel_id}/subscriber_count": {
+      "get": {
+        "tags": [
+          "YouTube",
+          "YouTube Channel"
+        ],
+        "summary": "Subscriber count (fast)",
+        "operationId": "channel_subscriber_count_v1_youtube_channels__channel_id__subscriber_count_get",
+        "parameters": [
+          {
+            "name": "channel_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Channel Id"
+            }
+          },
+          {
+            "name": "gl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Country of the answer, a two-letter code, e.g. `us`.",
+              "title": "Gl"
+            },
+            "description": "Country of the answer, a two-letter code, e.g. `us`."
+          },
+          {
+            "name": "hl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Language of the answer, e.g. `en`.",
+              "title": "Hl"
+            },
+            "description": "Language of the answer, e.g. `en`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Channel Subscriber Count V1 Youtube Channels  Channel Id  Subscriber Count Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/youtube/channels/{channel_id}/search": {
+      "get": {
+        "tags": [
+          "YouTube",
+          "YouTube Channel"
+        ],
+        "summary": "Search within a channel",
+        "operationId": "channel_search_v1_youtube_channels__channel_id__search_get",
+        "parameters": [
+          {
+            "name": "channel_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Channel Id"
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Search keywords",
+              "title": "Query"
+            },
+            "description": "Search keywords"
+          },
+          {
+            "name": "gl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Country of the answer, a two-letter code, e.g. `us`.",
+              "title": "Gl"
+            },
+            "description": "Country of the answer, a two-letter code, e.g. `us`."
+          },
+          {
+            "name": "hl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Language of the answer, e.g. `en`.",
+              "title": "Hl"
+            },
+            "description": "Language of the answer, e.g. `en`."
+          },
+          {
+            "name": "continuation",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Token of the next page, from the previous answer.",
+              "title": "Continuation"
+            },
+            "description": "Token of the next page, from the previous answer."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Channel Search V1 Youtube Channels  Channel Id  Search Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/youtube/channels/resolve": {
+      "get": {
+        "tags": [
+          "YouTube",
+          "YouTube Channel"
+        ],
+        "summary": "Resolve handle/URL to id",
+        "operationId": "channels_resolve_v1_youtube_channels_resolve_get",
+        "parameters": [
+          {
+            "name": "handle",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Handle"
+            }
+          },
+          {
+            "name": "url",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Url"
+            }
+          },
+          {
+            "name": "gl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Country of the answer, a two-letter code, e.g. `us`.",
+              "title": "Gl"
+            },
+            "description": "Country of the answer, a two-letter code, e.g. `us`."
+          },
+          {
+            "name": "hl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Language of the answer, e.g. `en`.",
+              "title": "Hl"
+            },
+            "description": "Language of the answer, e.g. `en`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Channels Resolve V1 Youtube Channels Resolve Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/youtube/playlists/{playlist_id}": {
+      "get": {
+        "tags": [
+          "YouTube",
+          "YouTube Playlist"
+        ],
+        "summary": "Get playlist detail",
+        "operationId": "get_playlist_v1_youtube_playlists__playlist_id__get",
+        "parameters": [
+          {
+            "name": "playlist_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Playlist Id"
+            }
+          },
+          {
+            "name": "gl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Country of the answer, a two-letter code, e.g. `us`.",
+              "title": "Gl"
+            },
+            "description": "Country of the answer, a two-letter code, e.g. `us`."
+          },
+          {
+            "name": "hl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Language of the answer, e.g. `en`.",
+              "title": "Hl"
+            },
+            "description": "Language of the answer, e.g. `en`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Get Playlist V1 Youtube Playlists  Playlist Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/youtube/playlists/{playlist_id}/items": {
+      "get": {
+        "tags": [
+          "YouTube",
+          "YouTube Playlist"
+        ],
+        "summary": "Playlist items page",
+        "operationId": "playlist_items_v1_youtube_playlists__playlist_id__items_get",
+        "parameters": [
+          {
+            "name": "playlist_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Playlist Id"
+            }
+          },
+          {
+            "name": "gl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Country of the answer, a two-letter code, e.g. `us`.",
+              "title": "Gl"
+            },
+            "description": "Country of the answer, a two-letter code, e.g. `us`."
+          },
+          {
+            "name": "hl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Language of the answer, e.g. `en`.",
+              "title": "Hl"
+            },
+            "description": "Language of the answer, e.g. `en`."
+          },
+          {
+            "name": "continuation",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Token of the next page, from the previous answer.",
+              "title": "Continuation"
+            },
+            "description": "Token of the next page, from the previous answer."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Playlist Items V1 Youtube Playlists  Playlist Id  Items Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/youtube/mixes/{playlist_id}": {
+      "get": {
+        "tags": [
+          "YouTube",
+          "YouTube Playlist"
+        ],
+        "summary": "Get a mix / radio queue",
+        "operationId": "get_mix_v1_youtube_mixes__playlist_id__get",
+        "parameters": [
+          {
+            "name": "playlist_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Playlist Id"
+            }
+          },
+          {
+            "name": "gl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Country of the answer, a two-letter code, e.g. `us`.",
+              "title": "Gl"
+            },
+            "description": "Country of the answer, a two-letter code, e.g. `us`."
+          },
+          {
+            "name": "hl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Language of the answer, e.g. `en`.",
+              "title": "Hl"
+            },
+            "description": "Language of the answer, e.g. `en`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Get Mix V1 Youtube Mixes  Playlist Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/youtube/trending": {
+      "get": {
+        "tags": [
+          "YouTube",
+          "YouTube Trending"
+        ],
+        "summary": "Trending videos",
+        "operationId": "trending_v1_youtube_trending_get",
+        "parameters": [
+          {
+            "name": "gl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Gl"
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "now|music|gaming|movies",
+              "default": "now",
+              "title": "Type"
+            },
+            "description": "now|music|gaming|movies"
+          },
+          {
+            "name": "hl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Language of the answer, e.g. `en`.",
+              "title": "Hl"
+            },
+            "description": "Language of the answer, e.g. `en`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Trending V1 Youtube Trending Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/youtube/trending/shorts": {
+      "get": {
+        "tags": [
+          "YouTube",
+          "YouTube Trending"
+        ],
+        "summary": "Trending shorts",
+        "operationId": "trending_shorts_v1_youtube_trending_shorts_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Trending Shorts V1 Youtube Trending Shorts Get"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "gl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Country of the answer, a two-letter code, e.g. `us`.",
+              "title": "Gl"
+            },
+            "description": "Country of the answer, a two-letter code, e.g. `us`."
+          },
+          {
+            "name": "hl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Language of the answer, e.g. `en`.",
+              "title": "Hl"
+            },
+            "description": "Language of the answer, e.g. `en`."
+          },
+          {
+            "name": "continuation",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Token of the next page, from the previous answer.",
+              "title": "Continuation"
+            },
+            "description": "Token of the next page, from the previous answer."
+          }
+        ]
+      }
+    },
+    "/v1/youtube/hashtags/{tag}": {
+      "get": {
+        "tags": [
+          "YouTube",
+          "YouTube Hashtag"
+        ],
+        "summary": "Videos under a hashtag",
+        "operationId": "hashtag_v1_youtube_hashtags__tag__get",
+        "parameters": [
+          {
+            "name": "tag",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Tag"
+            }
+          },
+          {
+            "name": "gl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Country of the answer, a two-letter code, e.g. `us`.",
+              "title": "Gl"
+            },
+            "description": "Country of the answer, a two-letter code, e.g. `us`."
+          },
+          {
+            "name": "hl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Language of the answer, e.g. `en`.",
+              "title": "Hl"
+            },
+            "description": "Language of the answer, e.g. `en`."
+          },
+          {
+            "name": "continuation",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Token of the next page, from the previous answer.",
+              "title": "Continuation"
+            },
+            "description": "Token of the next page, from the previous answer."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Hashtag V1 Youtube Hashtags  Tag  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/youtube/shorts/{video_id}": {
+      "get": {
+        "tags": [
+          "YouTube",
+          "YouTube Shorts"
+        ],
+        "summary": "Get a Short",
+        "operationId": "get_short_v1_youtube_shorts__video_id__get",
+        "parameters": [
+          {
+            "name": "video_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Video Id"
+            }
+          },
+          {
+            "name": "gl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Country of the answer, a two-letter code, e.g. `us`.",
+              "title": "Gl"
+            },
+            "description": "Country of the answer, a two-letter code, e.g. `us`."
+          },
+          {
+            "name": "hl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Language of the answer, e.g. `en`.",
+              "title": "Hl"
+            },
+            "description": "Language of the answer, e.g. `en`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Get Short V1 Youtube Shorts  Video Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/youtube/shorts/by_sound/{sound_id}": {
+      "get": {
+        "tags": [
+          "YouTube",
+          "YouTube Shorts"
+        ],
+        "summary": "Shorts by sound",
+        "operationId": "shorts_by_sound_v1_youtube_shorts_by_sound__sound_id__get",
+        "parameters": [
+          {
+            "name": "sound_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Sound Id"
+            }
+          },
+          {
+            "name": "gl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Country of the answer, a two-letter code, e.g. `us`.",
+              "title": "Gl"
+            },
+            "description": "Country of the answer, a two-letter code, e.g. `us`."
+          },
+          {
+            "name": "hl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Language of the answer, e.g. `en`.",
+              "title": "Hl"
+            },
+            "description": "Language of the answer, e.g. `en`."
+          },
+          {
+            "name": "continuation",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Token of the next page, from the previous answer.",
+              "title": "Continuation"
+            },
+            "description": "Token of the next page, from the previous answer."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Shorts By Sound V1 Youtube Shorts By Sound  Sound Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/youtube/posts/{post_id}": {
+      "get": {
+        "tags": [
+          "YouTube",
+          "YouTube Community"
+        ],
+        "summary": "Get a community post",
+        "operationId": "get_post_v1_youtube_posts__post_id__get",
+        "parameters": [
+          {
+            "name": "post_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Post Id"
+            }
+          },
+          {
+            "name": "gl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Country of the answer, a two-letter code, e.g. `us`.",
+              "title": "Gl"
+            },
+            "description": "Country of the answer, a two-letter code, e.g. `us`."
+          },
+          {
+            "name": "hl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Language of the answer, e.g. `en`.",
+              "title": "Hl"
+            },
+            "description": "Language of the answer, e.g. `en`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Get Post V1 Youtube Posts  Post Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/youtube/posts/{post_id}/comments": {
+      "get": {
+        "tags": [
+          "YouTube",
+          "YouTube Community"
+        ],
+        "summary": "Community post comments",
+        "operationId": "post_comments_v1_youtube_posts__post_id__comments_get",
+        "parameters": [
+          {
+            "name": "post_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Post Id"
+            }
+          },
+          {
+            "name": "gl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Country of the answer, a two-letter code, e.g. `us`.",
+              "title": "Gl"
+            },
+            "description": "Country of the answer, a two-letter code, e.g. `us`."
+          },
+          {
+            "name": "hl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Language of the answer, e.g. `en`.",
+              "title": "Hl"
+            },
+            "description": "Language of the answer, e.g. `en`."
+          },
+          {
+            "name": "continuation",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Token of the next page, from the previous answer.",
+              "title": "Continuation"
+            },
+            "description": "Token of the next page, from the previous answer."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Post Comments V1 Youtube Posts  Post Id  Comments Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/youtube/home": {
+      "get": {
+        "tags": [
+          "YouTube",
+          "YouTube Feed"
+        ],
+        "summary": "Guest home feed",
+        "operationId": "home_v1_youtube_home_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Home V1 Youtube Home Get"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "gl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Country of the answer, a two-letter code, e.g. `us`.",
+              "title": "Gl"
+            },
+            "description": "Country of the answer, a two-letter code, e.g. `us`."
+          },
+          {
+            "name": "hl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Language of the answer, e.g. `en`.",
+              "title": "Hl"
+            },
+            "description": "Language of the answer, e.g. `en`."
+          },
+          {
+            "name": "continuation",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Token of the next page, from the previous answer.",
+              "title": "Continuation"
+            },
+            "description": "Token of the next page, from the previous answer."
+          }
+        ]
+      }
+    },
+    "/v1/youtube/music/search": {
+      "get": {
+        "tags": [
+          "YouTube",
+          "YouTube Music"
+        ],
+        "summary": "Search YouTube Music",
+        "operationId": "music_search_v1_youtube_music_search_get",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Search keywords",
+              "title": "Query"
+            },
+            "description": "Search keywords"
+          },
+          {
+            "name": "gl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Country of the answer, a two-letter code, e.g. `us`.",
+              "title": "Gl"
+            },
+            "description": "Country of the answer, a two-letter code, e.g. `us`."
+          },
+          {
+            "name": "hl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Language of the answer, e.g. `en`.",
+              "title": "Hl"
+            },
+            "description": "Language of the answer, e.g. `en`."
+          },
+          {
+            "name": "continuation",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Token of the next page, from the previous answer.",
+              "title": "Continuation"
+            },
+            "description": "Token of the next page, from the previous answer."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Music Search V1 Youtube Music Search Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/youtube/oembed": {
+      "get": {
+        "tags": [
+          "YouTube",
+          "YouTube Video"
+        ],
+        "summary": "oEmbed metadata",
+        "operationId": "oembed_v1_youtube_oembed_get",
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "A YouTube URL",
+              "title": "Url"
+            },
+            "description": "A YouTube URL"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Oembed V1 Youtube Oembed Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/youtube/categories": {
+      "get": {
+        "tags": [
+          "YouTube",
+          "YouTube Reference"
+        ],
+        "summary": "Video categories",
+        "operationId": "categories_v1_youtube_categories_get",
+        "parameters": [
+          {
+            "name": "gl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "US",
+              "title": "Gl"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Categories V1 Youtube Categories Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/youtube/languages": {
+      "get": {
+        "tags": [
+          "YouTube",
+          "YouTube Reference"
+        ],
+        "summary": "UI languages",
+        "operationId": "languages_v1_youtube_languages_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Languages V1 Youtube Languages Get"
+                }
+              }
+            }
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/v1/youtube/regions": {
+      "get": {
+        "tags": [
+          "YouTube",
+          "YouTube Reference"
+        ],
+        "summary": "Content regions",
+        "operationId": "regions_v1_youtube_regions_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Regions V1 Youtube Regions Get"
+                }
+              }
+            }
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/v1/youtube/markets": {
+      "get": {
+        "tags": [
+          "YouTube",
+          "YouTube Reference"
+        ],
+        "summary": "Supported markets",
+        "operationId": "markets_v1_youtube_markets_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Markets V1 Youtube Markets Get"
+                }
+              }
+            }
+          }
+        },
+        "parameters": []
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key"
+      }
+    },
+    "schemas": {
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

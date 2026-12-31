@@ -1,0 +1,11 @@
+---
+title: "Get Profile"
+openapi: "GET /v1/facebook/profiles/{identifier}"
+description: "The public details of a Facebook profile."
+---
+
+The response has the fields of [Get Page](/api-reference/endpoint/facebook/get-page). Personal profiles show far less than Pages, so many fields are `null`.
+
+<Note>
+  Each request costs **10 credits**. Failed requests are not charged.
+</Note>

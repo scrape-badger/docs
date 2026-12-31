@@ -1,0 +1,11 @@
+---
+title: "Stream Formats"
+openapi: "GET /v1/youtube/videos/{video_id}/streams"
+description: "The streaming formats of a video, muxed and adaptive."
+---
+
+YouTube may refuse a direct download of some media URLs, so a valid URL can still answer `403`. Fetch it promptly and request the streams again on a `403`. See the note on [Get Video](/api-reference/endpoint/youtube/get-video).
+
+<Note>
+  Each request costs **23 credits**. Failed requests are not charged.
+</Note>

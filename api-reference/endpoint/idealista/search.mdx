@@ -1,0 +1,11 @@
+---
+title: "Search Listings"
+openapi: "GET /v1/idealista/search"
+description: "Search sale and rent listings in one location."
+---
+
+`location` is a location code from [Location Suggest](/api-reference/endpoint/idealista/suggest), not a place name. The listings are in `elementList`, with `total` and `totalPages` for paging. [The overview](/idealista/overview#rich-datapoints) lists their fields.
+
+<Note>
+  Each request costs **8 credits**. Failed requests are not charged.
+</Note>

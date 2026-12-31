@@ -118,7 +118,27 @@
             }
           }
         },
-        "x-availability": "active"
+        "x-availability": "active",
+        "parameters": [
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "ISO-3166 alpha-2 country to ask from.",
+              "title": "Country"
+            },
+            "description": "ISO-3166 alpha-2 country to ask from."
+          }
+        ]
       }
     }
   },

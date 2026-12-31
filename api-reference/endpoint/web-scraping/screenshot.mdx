@@ -1,6 +1,7 @@
 ---
 title: Screenshot
 description: Render a URL in a real browser and get a PNG screenshot back.
+api: "POST https://scrapebadger.com/v1/web/screenshot"
 ---
 
 Loads the page in the browser engine and returns a PNG of the viewport, or of the whole scrollable page with `full_page`. It is billed like a browser scrape plus the proxy tier, the same as `POST /v1/web/scrape` with `screenshot: true`. If the page loads but no screenshot comes back, the call returns `503` (`X-Upstream-Status: 502`) and costs **0 credits**.

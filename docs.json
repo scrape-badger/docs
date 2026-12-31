@@ -35,7 +35,16 @@
       "openapi-yelp.json",
       "openapi-facebook.json",
       "openapi-allegro.json",
-      "openapi-trustpilot.json"
+      "openapi-trustpilot.json",
+      "openapi-apartments.json",
+      "openapi-depop.json",
+      "openapi-idealista.json",
+      "openapi-immobiliare.json",
+      "openapi-instagram.json",
+      "openapi-leboncoin.json",
+      "openapi-loopnet.json",
+      "openapi-redfin.json",
+      "openapi-youtube.json"
     ],
     "baseUrl": "https://scrapebadger.com",
     "auth": {
@@ -1024,6 +1033,19 @@
             "pages": [
               "idealista/overview"
             ]
+          },
+          {
+            "group": "Endpoints",
+            "pages": [
+              "api-reference/endpoint/idealista/suggest",
+              "api-reference/endpoint/idealista/search",
+              "api-reference/endpoint/idealista/search-all",
+              "api-reference/endpoint/idealista/get-property",
+              "api-reference/endpoint/idealista/get-property-stats",
+              "api-reference/endpoint/idealista/get-agency-by-phone",
+              "api-reference/endpoint/idealista/get-agency",
+              "api-reference/endpoint/idealista/list-markets"
+            ]
           }
         ]
       },
@@ -1129,7 +1151,8 @@
           {
             "group": "Properties",
             "pages": [
-              "api-reference/endpoint/apartments/get-property"
+              "api-reference/endpoint/apartments/get-property",
+              "api-reference/endpoint/apartments/get-property-by-id"
             ]
           }
         ]
@@ -1184,6 +1207,7 @@
             "group": "Properties",
             "pages": [
               "api-reference/endpoint/zillow/get-property",
+              "api-reference/endpoint/zillow/get-property-by-url",
               "api-reference/endpoint/zillow/get-building"
             ]
           },
@@ -1209,6 +1233,17 @@
             "pages": [
               "redfin/overview"
             ]
+          },
+          {
+            "group": "Endpoints",
+            "pages": [
+              "api-reference/endpoint/redfin/search",
+              "api-reference/endpoint/redfin/get-property",
+              "api-reference/endpoint/redfin/get-property-by-url",
+              "api-reference/endpoint/redfin/get-agent",
+              "api-reference/endpoint/redfin/autocomplete",
+              "api-reference/endpoint/redfin/list-markets"
+            ]
           }
         ]
       },
@@ -1225,7 +1260,10 @@
             "group": "Search & Discovery",
             "pages": [
               "api-reference/endpoint/youtube/search",
+              "api-reference/endpoint/youtube/autocomplete",
               "api-reference/endpoint/youtube/trending",
+              "api-reference/endpoint/youtube/trending-shorts",
+              "api-reference/endpoint/youtube/home",
               "api-reference/endpoint/youtube/hashtag",
               "api-reference/endpoint/youtube/music-search"
             ]
@@ -1235,8 +1273,15 @@
             "pages": [
               "api-reference/endpoint/youtube/get-video",
               "api-reference/endpoint/youtube/video-comments",
+              "api-reference/endpoint/youtube/comment-replies",
               "api-reference/endpoint/youtube/video-transcript",
-              "api-reference/endpoint/youtube/short"
+              "api-reference/endpoint/youtube/related-videos",
+              "api-reference/endpoint/youtube/captions",
+              "api-reference/endpoint/youtube/streams",
+              "api-reference/endpoint/youtube/live-chat",
+              "api-reference/endpoint/youtube/videos-batch",
+              "api-reference/endpoint/youtube/short",
+              "api-reference/endpoint/youtube/shorts-by-sound"
             ]
           },
           {
@@ -1244,6 +1289,13 @@
             "pages": [
               "api-reference/endpoint/youtube/channel",
               "api-reference/endpoint/youtube/channel-videos",
+              "api-reference/endpoint/youtube/channel-shorts",
+              "api-reference/endpoint/youtube/channel-streams",
+              "api-reference/endpoint/youtube/channel-playlists",
+              "api-reference/endpoint/youtube/channel-community",
+              "api-reference/endpoint/youtube/channel-about",
+              "api-reference/endpoint/youtube/subscriber-count",
+              "api-reference/endpoint/youtube/channel-search",
               "api-reference/endpoint/youtube/resolve-channel"
             ]
           },
@@ -1252,7 +1304,19 @@
             "pages": [
               "api-reference/endpoint/youtube/playlist",
               "api-reference/endpoint/youtube/playlist-items",
-              "api-reference/endpoint/youtube/community-post"
+              "api-reference/endpoint/youtube/mix",
+              "api-reference/endpoint/youtube/community-post",
+              "api-reference/endpoint/youtube/community-post-comments"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "api-reference/endpoint/youtube/oembed",
+              "api-reference/endpoint/youtube/categories",
+              "api-reference/endpoint/youtube/languages",
+              "api-reference/endpoint/youtube/regions",
+              "api-reference/endpoint/youtube/markets"
             ]
           }
         ]
@@ -1277,10 +1341,17 @@
               "api-reference/endpoint/instagram/user-following",
               "api-reference/endpoint/instagram/user-stories",
               "api-reference/endpoint/instagram/user-highlights",
+              "api-reference/endpoint/instagram/user-about",
+              "api-reference/endpoint/instagram/user-related",
               "api-reference/endpoint/instagram/get-media",
               "api-reference/endpoint/instagram/media-comments",
+              "api-reference/endpoint/instagram/media-likers",
               "api-reference/endpoint/instagram/get-hashtag",
+              "api-reference/endpoint/instagram/hashtag-top",
+              "api-reference/endpoint/instagram/hashtag-recent",
               "api-reference/endpoint/instagram/search",
+              "api-reference/endpoint/instagram/search-users",
+              "api-reference/endpoint/instagram/search-hashtags",
               "api-reference/endpoint/instagram/get-location",
               "api-reference/endpoint/instagram/get-audio"
             ]
@@ -1306,13 +1377,18 @@
               "api-reference/endpoint/facebook/marketplace-locations",
               "api-reference/endpoint/facebook/marketplace-resolve-location",
               "api-reference/endpoint/facebook/get-page",
+              "api-reference/endpoint/facebook/get-profile",
               "api-reference/endpoint/facebook/get-page-posts",
+              "api-reference/endpoint/facebook/get-profile-posts",
               "api-reference/endpoint/facebook/get-group",
+              "api-reference/endpoint/facebook/get-group-posts",
               "api-reference/endpoint/facebook/get-post",
               "api-reference/endpoint/facebook/get-post-comments",
               "api-reference/endpoint/facebook/search",
               "api-reference/endpoint/facebook/ads-search",
-              "api-reference/endpoint/facebook/ad-pages"
+              "api-reference/endpoint/facebook/get-ad",
+              "api-reference/endpoint/facebook/ad-pages",
+              "api-reference/endpoint/facebook/get-ad-page"
             ]
           }
         ]
