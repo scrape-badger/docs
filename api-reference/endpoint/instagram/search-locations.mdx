@@ -7,6 +7,9 @@ description: "Places near a point: name, address, category and coordinates."
 The places are in `items`. Their `pk` is `null`: the id that
 [Get Location](/api-reference/endpoint/instagram/get-location) and the location feeds take is `location.pk` of a post.
 
+Instagram no longer finds places by name. A request without `lat` and `lng` gets a `422`, and the old
+`/v1/instagram/search/places` a `410`. Neither is charged.
+
 <Note>
   Each request costs **30 credits**. Failed requests are not charged.
 </Note>
