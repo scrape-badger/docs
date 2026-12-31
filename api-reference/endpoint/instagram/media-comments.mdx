@@ -1,12 +1,12 @@
 ---
-title: "Comments, Replies & Likers"
+title: "Comments & Replies"
 api: "GET https://scrapebadger.com/v1/instagram/media/{code}/comments"
-description: "Paginated comments on a media, plus the replies to and likers of a comment."
+description: "Paginated comments on a media, plus the replies to a comment."
 ---
 
-Page through a media's `comments`, or list the `replies` to or `likers` of a comment.
+Page through a media's `comments`, or the `replies` to a comment.
 
-**Credits:** 12 (`comments`, `comments/{comment_id}/replies`, `comments/{comment_id}/likers`)
+**Credits:** 12 (`comments`, `comments/{comment_id}/replies`)
 
 ## Authorization
 
@@ -21,7 +21,7 @@ Page through a media's `comments`, or list the `replies` to or `likers` of a com
 </ParamField>
 
 <ParamField path="comment_id" type="string">
-  **Reply and comment-liker paths only** — the parent comment's `pk`.
+  **Reply path only** — the parent comment's `pk`.
 </ParamField>
 
 ## Query Parameters
@@ -33,14 +33,11 @@ Page through a media's `comments`, or list the `replies` to or `likers` of a com
 
 - `GET /v1/instagram/media/{code}/comments` — top-level comments.
 - `GET /v1/instagram/media/{code}/comments/{comment_id}/replies` — replies to a comment.
-- `GET /v1/instagram/media/{code}/comments/{comment_id}/likers` — likers of a comment.
 
 ## Response
 
-<ResponseField name="items" type="Comment[] | UserShort[]">
-  For the comment and reply paths a `Comment`: `pk`, `text`, `user`,
-  `created_at`, `created_at_utc`, `like_count`, `has_liked`. For the
-  comment-liker path a `UserShort`.
+<ResponseField name="items" type="Comment[]">
+  `pk`, `text`, `user`, `created_at`, `created_at_utc`, `like_count`, `has_liked`.
 </ResponseField>
 <ResponseField name="count" type="integer" />
 <ResponseField name="next_cursor" type="string">Null when exhausted.</ResponseField>

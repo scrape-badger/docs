@@ -1,0 +1,12 @@
+---
+title: "Search Followers"
+openapi: "GET /v1/instagram/users/{username}/followers/search"
+description: "Followers of a user whose username or name matches a keyword."
+---
+
+The accounts are in `items`, all in one page. To page through every follower Instagram
+shows, use [User Followers](/api-reference/endpoint/instagram/user-followers).
+
+<Note>
+  Each request costs **15 credits**. Failed requests are not charged.
+</Note>

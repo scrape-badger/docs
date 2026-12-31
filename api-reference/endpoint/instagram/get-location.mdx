@@ -4,9 +4,9 @@ api: "GET https://scrapebadger.com/v1/instagram/locations/{location_pk}"
 description: "Detail of an Instagram location: name, address, coordinates and category."
 ---
 
-Fetch one Instagram location by its `pk`. Take the `pk` from `location` on a
-[media item](/api-reference/endpoint/instagram/get-media) or from
-`GET /v1/instagram/locations/search`.
+Fetch one Instagram location by its `pk`. Take it from `location.pk` of a
+[media item](/api-reference/endpoint/instagram/get-media). The places of
+[Search Locations](/api-reference/endpoint/instagram/search-locations) have no `pk`.
 
 **Credits:** 8 per request
 

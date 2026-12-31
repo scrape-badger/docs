@@ -10,9 +10,9 @@ import AsyncRequests from "/snippets/async-requests.mdx";
 The ScrapeBadger **Instagram API** turns `instagram.com` into a clean JSON feed:
 user profiles with their `about`, `related` accounts, `posts`, `videos`,
 `reels`, `tagged` and `pinned` media, followers/following, stories and
-highlights; media detail with `oembed`, likers, comments, comment replies and
-comment likers; hashtag, location and audio feeds; and search (users, hashtags,
-places, top, reels, music, autocomplete).
+highlights; media detail with `oembed`, likers, comments and comment replies;
+hashtag, location and audio feeds; and search (users, hashtags, top, reels,
+music, autocomplete).
 
 <Info>
   All endpoints are `GET`, live under `https://scrapebadger.com/v1/instagram/*`,
@@ -37,13 +37,13 @@ places, top, reels, music, autocomplete).
 - **Social graph** — paginated `followers` and `following`, and search within
   a user's followers.
 - **Media** — media detail by shortcode `code`, oEmbed, `likers`, paginated
-  `comments`, comment `replies` and per-comment `likers`.
+  `comments` and comment `replies`.
 - **Hashtags** — hashtag info by `tag`, plus `top`, `recent` and `reels` feeds
   of the posts Instagram shows for `#tag` (`recent` is the same posts, newest
   first).
-- **Locations** — search, location detail by `pk`, plus `top` and `recent` feeds.
+- **Locations** — the places near a point, location detail by `pk`, plus `top` and `recent` feeds.
 - **Audio** — trending audio, track info and the media using a track.
-- **Search** — `users`, `hashtags`, `places`, `top` posts, `reels`, `music`
+- **Search** — `users`, `hashtags`, `top` posts, `reels`, `music`
   and `autocomplete`.
 
 ## Endpoints
@@ -54,28 +54,26 @@ places, top, reels, music, autocomplete).
 | `/users/{username}/about` | "About this account": country, join date, former usernames |
 | `/users/{username}/related` | Similar accounts, in the standard list envelope |
 | `/users/{username}/posts` | Feed posts, paginated |
-| `/users/{username}/videos` | Video posts from the user's feed, paginated |
+| [`/users/{username}/videos`](/api-reference/endpoint/instagram/get-user-videos) | Video posts from the user's feed, paginated |
 | [`/users/{username}/reels`](/api-reference/endpoint/instagram/user-reels) · [`/tagged`](/api-reference/endpoint/instagram/user-tagged) | Reels tab · posts the user is tagged in, paginated |
-| `/users/{username}/pinned` | Pinned posts |
+| [`/users/{username}/pinned`](/api-reference/endpoint/instagram/get-pinned-posts) | Pinned posts |
 | [`/users/{username}/followers`](/api-reference/endpoint/instagram/user-followers) · [`/following`](/api-reference/endpoint/instagram/user-following) | Social graph, paginated (`order` on followers) |
-| `/users/{username}/followers/search` | Followers matching `query` |
+| [`/users/{username}/followers/search`](/api-reference/endpoint/instagram/search-followers) | Followers matching `query` |
 | [`/users/{username}/stories`](/api-reference/endpoint/instagram/user-stories) · [`/highlights`](/api-reference/endpoint/instagram/user-highlights) | Active stories · highlight trays |
-| `/stories/{story_pk}` · `/highlights/{highlight_pk}` | One story · one highlight |
-| `/media/{code}` · `/media/{code}/oembed` | Media detail · oEmbed payload |
+| [`/stories/{story_pk}`](/api-reference/endpoint/instagram/get-story) · [`/highlights/{highlight_pk}`](/api-reference/endpoint/instagram/get-highlight) | One story · one highlight |
+| `/media/{code}` · [`/media/{code}/oembed`](/api-reference/endpoint/instagram/get-oembed) | Media detail · oEmbed payload |
 | `/media/{code}/likers` | Users who liked the media |
 | `/media/{code}/comments` | Top-level comments, paginated |
-| `/media/{code}/comments/{comment_id}/replies` · `/likers` | Replies to · likers of a comment |
-| `/hashtags/{tag}` · `/top` · `/recent` · `/reels` | Hashtag info · its feeds |
-| `/locations/search` | Locations by `query`, or by `lat`/`lng` |
-| [`/locations/{location_pk}`](/api-reference/endpoint/instagram/get-location) · `/top` · `/recent` | Location detail · its feeds |
-| `/audio/trending` · [`/audio/{audio_id}`](/api-reference/endpoint/instagram/get-audio) · `/audio/{audio_id}/media` | Trending audio · track info · media using the track |
-| `/search/users` · `/hashtags` · `/places` · `/top` · `/reels` · `/music` · `/autocomplete` | Search by `query` |
+| [`/media/{code}/comments/{comment_id}/replies`](/api-reference/endpoint/instagram/get-comment-replies) | Replies to a comment, paginated |
+| `/hashtags/{tag}` · `/top` · `/recent` · [`/reels`](/api-reference/endpoint/instagram/hashtag-reels) | Hashtag info · its feeds |
+| [`/locations/search`](/api-reference/endpoint/instagram/search-locations) | Places near a point (`lat`, `lng`) |
+| [`/locations/{location_pk}`](/api-reference/endpoint/instagram/get-location) · [`/top`](/api-reference/endpoint/instagram/top-location-posts) · [`/recent`](/api-reference/endpoint/instagram/recent-location-posts) | Location detail · its feeds |
+| [`/audio/trending`](/api-reference/endpoint/instagram/trending-audio) · [`/audio/{audio_id}`](/api-reference/endpoint/instagram/get-audio) · [`/audio/{audio_id}/media`](/api-reference/endpoint/instagram/media-using-an-audio-track) | Trending audio · track info · media using the track |
+| `/search/users` · `/hashtags` · `/top` · [`/reels`](/api-reference/endpoint/instagram/search-reels) · [`/music`](/api-reference/endpoint/instagram/search-music) · [`/autocomplete`](/api-reference/endpoint/instagram/search-suggestions) | Search by `query` |
 
 - **`/users/{username}/videos`** pages the user's main feed and keeps the video
   posts, so a page can hold slightly more than `amount` items; pass
   `next_cursor` back as `cursor` to continue the feed.
-- **`/search/places`** takes optional `lat` and `lng` to bias the ranking
-  toward a point; without them the ranking is global.
 - **`/search/top`** returns the posts Instagram's search shows for `query`
   (under `media_grid.sections[].layout_content.fill_items[].media`), and
   **`/search/reels`** its reels; both page with `next_cursor` → `cursor`. An
@@ -129,9 +127,9 @@ places, top, reels, music, autocomplete).
 
 <Info>
   Standard read (8) covers profile, `related`, media detail, location info,
-  audio, and search `users`, `places`, `top`, `reels` and `music`. Paginated
+  audio, and search `users`, `top`, `reels` and `music`. Paginated
   listings (12) cover `posts`, `videos`, `reels`, `tagged`, `pinned`, comments,
-  replies, comment likers, and hashtag, location and audio feeds. Search
+  replies, and hashtag, location and audio feeds. Search
   suggestions (3) cover search `autocomplete` and media `oembed`. Follower
   search costs 15. The live per-endpoint price is published at `GET /api/public/pricing`.
 </Info>

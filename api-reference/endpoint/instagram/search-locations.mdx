@@ -1,0 +1,12 @@
+---
+title: "Search Locations"
+openapi: "GET /v1/instagram/locations/search"
+description: "Places near a point: name, address, category and coordinates."
+---
+
+The places are in `items`. Their `pk` is `null`: the id that
+[Get Location](/api-reference/endpoint/instagram/get-location) and the location feeds take is `location.pk` of a post.
+
+<Note>
+  Each request costs **30 credits**. Failed requests are not charged.
+</Note>
