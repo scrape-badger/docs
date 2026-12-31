@@ -1,0 +1,12 @@
+---
+title: "Search Reels"
+openapi: "GET /v1/instagram/search/reels"
+description: "Reels that match a keyword."
+---
+
+The reels are under `reels_serp_modules[].clips[].media`, as Instagram sends them. Pass `next_cursor` back as `cursor` for the next page.
+The other searches are on [Search](/api-reference/endpoint/instagram/search).
+
+<Note>
+  Each request costs **8 credits**. Failed requests are not charged.
+</Note>

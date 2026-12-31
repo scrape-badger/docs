@@ -1,12 +1,13 @@
 ---
 title: "Search"
 api: "GET https://scrapebadger.com/v1/instagram/search/top"
-description: "Search Instagram users, hashtags, places, top posts, reels, music and autocomplete."
+description: "Search Instagram users, hashtags, top posts, reels, music and autocomplete."
 ---
 
-Search Instagram by keyword. Every search endpoint takes `query`.
+Search Instagram by keyword. Every search endpoint takes `query`. For places, use
+[Search Locations](/api-reference/endpoint/instagram/search-locations).
 
-**Credits:** 8 (`users`, `places`, `top`, `reels`, `music`) · 30 (`hashtags`) · 3 (`autocomplete`)
+**Credits:** 8 (`users`, `top`, `reels`, `music`) · 30 (`hashtags`) · 3 (`autocomplete`)
 
 ## Authorization
 
@@ -24,15 +25,6 @@ Search Instagram by keyword. Every search endpoint takes `query`.
   **`users` only** — how many accounts to return (1–100).
 </ParamField>
 
-<ParamField query="lat" type="number">
-  **`places` only, optional** — latitude to bias the ranking toward. Without
-  `lat`/`lng` the ranking is global.
-</ParamField>
-
-<ParamField query="lng" type="number">
-  **`places` only, optional** — longitude, paired with `lat`.
-</ParamField>
-
 <ParamField query="cursor" type="string">
   **`top` and `reels` only** — opaque next-page token: a previous response's
   `next_cursor`, passed back unchanged with the same `query`.
@@ -42,7 +34,6 @@ Search Instagram by keyword. Every search endpoint takes `query`.
 
 - `GET /v1/instagram/search/users` — matching accounts (`UserShort[]`). **8 credits.**
 - `GET /v1/instagram/search/hashtags` — matching hashtags (`Hashtag[]`). **30 credits.**
-- `GET /v1/instagram/search/places` — matching places. **8 credits.**
 - `GET /v1/instagram/search/top` — the posts Instagram's search shows for the keyword. **8 credits.**
 - `GET /v1/instagram/search/reels` — reels matching the keyword. **8 credits.**
 - `GET /v1/instagram/search/music` — matching audio tracks. **8 credits.**
@@ -51,9 +42,9 @@ Search Instagram by keyword. Every search endpoint takes `query`.
 ## Response
 
 <ResponseField name="items" type="object[]">
-  `users`, `hashtags`, `places` and `music` return typed results wrapped in
+  `users`, `hashtags` and `music` return typed results wrapped in
   `{ items, count, next_cursor, has_more }`. `autocomplete` returns
-  Instagram's suggestion payload.
+  Instagram's suggestions under `list[].keyword.name`.
 </ResponseField>
 
 <ResponseField name="media_grid" type="object">

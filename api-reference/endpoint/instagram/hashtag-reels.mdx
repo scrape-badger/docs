@@ -1,0 +1,12 @@
+---
+title: "Hashtag Reels"
+openapi: "GET /v1/instagram/hashtags/{tag}/reels"
+description: "Reels Instagram shows for a hashtag."
+---
+
+The reels are in `items`, with the fields of [Get Media](/api-reference/endpoint/instagram/get-media). They come in one page of up to
+`amount`. All posts are on [Hashtag Top](/api-reference/endpoint/instagram/hashtag-top).
+
+<Note>
+  Each request costs **12 credits**. Failed requests are not charged.
+</Note>

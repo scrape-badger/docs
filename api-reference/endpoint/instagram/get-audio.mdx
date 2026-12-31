@@ -4,9 +4,9 @@ api: "GET https://scrapebadger.com/v1/instagram/audio/{audio_id}"
 description: "Detail of an Instagram audio track: title, artist, duration and cover art."
 ---
 
-Fetch one audio track by its id. Take the track's `music_canonical_id` from
-`GET /v1/instagram/audio/trending` or `GET /v1/instagram/search/music`. To list the
-media that use the track, call `GET /v1/instagram/audio/{audio_id}/media`.
+Fetch one audio track by its `music_canonical_id`. A reel that uses the track has it under
+`clips_metadata.music_canonical_id`. [Audio Media](/api-reference/endpoint/instagram/media-using-an-audio-track)
+lists the reels of a track and takes another id, the `audio_cluster_id`.
 
 **Credits:** 8 per request
 

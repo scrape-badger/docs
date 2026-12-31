@@ -1,0 +1,12 @@
+---
+title: "Comment Replies"
+openapi: "GET /v1/instagram/media/{code}/comments/{comment_id}/replies"
+description: "Replies to a comment, paginated."
+---
+
+Take `comment_id` from the `pk` of a [comment](/api-reference/endpoint/instagram/media-comments). The replies are in
+`items`, with the same fields as comments. Pass `next_cursor` back as `cursor` for the next page.
+
+<Note>
+  Each request costs **12 credits**. Failed requests are not charged.
+</Note>

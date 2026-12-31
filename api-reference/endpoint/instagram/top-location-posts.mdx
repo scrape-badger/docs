@@ -1,0 +1,13 @@
+---
+title: "Location Top"
+openapi: "GET /v1/instagram/locations/{location_pk}/top"
+description: "Top posts tagged at a location, paginated."
+---
+
+Take `location_pk` from `location.pk` of a post. The posts are in `items`, with
+the fields of [Get Media](/api-reference/endpoint/instagram/get-media). Pass `next_cursor` back as `cursor` for the next page. The newest posts are on
+[Location Recent](/api-reference/endpoint/instagram/recent-location-posts).
+
+<Note>
+  Each request costs **12 credits**. Failed requests are not charged.
+</Note>

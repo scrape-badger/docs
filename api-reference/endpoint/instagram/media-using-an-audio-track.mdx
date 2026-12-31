@@ -1,0 +1,13 @@
+---
+title: "Audio Media"
+openapi: "GET /v1/instagram/audio/{audio_id}/media"
+description: "Reels that use an audio track, paginated."
+---
+
+`audio_id` is the `audio_cluster_id` of a track from
+[Trending Audio](/api-reference/endpoint/instagram/trending-audio) or [Search Music](/api-reference/endpoint/instagram/search-music). The reels are in
+`items`, with the fields of [Get Media](/api-reference/endpoint/instagram/get-media). Pass `next_cursor` back as `cursor` for the next page.
+
+<Note>
+  Each request costs **12 credits**. Failed requests are not charged.
+</Note>

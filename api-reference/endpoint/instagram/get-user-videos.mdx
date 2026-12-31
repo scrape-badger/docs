@@ -1,0 +1,12 @@
+---
+title: "User Videos"
+openapi: "GET /v1/instagram/users/{username}/videos"
+description: "Video posts from a user's feed, paginated."
+---
+
+The posts are in `items`, with the fields of [Get Media](/api-reference/endpoint/instagram/get-media). Pass `next_cursor` back as `cursor` for the next page. A page can hold a few
+more posts than `amount`. The reels tab is on [User Reels](/api-reference/endpoint/instagram/user-reels).
+
+<Note>
+  Each request costs **12 credits**. Failed requests are not charged.
+</Note>

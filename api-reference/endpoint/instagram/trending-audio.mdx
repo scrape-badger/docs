@@ -1,0 +1,12 @@
+---
+title: "Trending Audio"
+openapi: "GET /v1/instagram/audio/trending"
+description: "Audio tracks trending on Instagram now."
+---
+
+The tracks are in `items`. To list the reels that use one, pass its `audio_cluster_id` to
+[Audio Media](/api-reference/endpoint/instagram/media-using-an-audio-track).
+
+<Note>
+  Each request costs **8 credits**. Failed requests are not charged.
+</Note>
