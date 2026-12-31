@@ -200,7 +200,8 @@
               }
             }
           }
-        }
+        },
+        "x-availability": "active"
       }
     },
     "/v1/youtube/autocomplete": {
@@ -278,7 +279,8 @@
               }
             }
           }
-        }
+        },
+        "x-availability": "active"
       }
     },
     "/v1/youtube/videos/{video_id}": {
@@ -354,7 +356,8 @@
               }
             }
           }
-        }
+        },
+        "x-availability": "active"
       }
     },
     "/v1/youtube/videos/{video_id}/related": {
@@ -451,7 +454,8 @@
               }
             }
           }
-        }
+        },
+        "x-availability": "active"
       }
     },
     "/v1/youtube/videos/{video_id}/comments": {
@@ -558,7 +562,8 @@
               }
             }
           }
-        }
+        },
+        "x-availability": "active"
       }
     },
     "/v1/youtube/videos/{video_id}/comments/{comment_id}/replies": {
@@ -657,7 +662,8 @@
               }
             }
           }
-        }
+        },
+        "x-availability": "active"
       }
     },
     "/v1/youtube/videos/{video_id}/transcript": {
@@ -754,7 +760,8 @@
               }
             }
           }
-        }
+        },
+        "x-availability": "active"
       }
     },
     "/v1/youtube/videos/{video_id}/captions": {
@@ -833,7 +840,8 @@
               }
             }
           }
-        }
+        },
+        "x-availability": "active"
       }
     },
     "/v1/youtube/videos/{video_id}/streams": {
@@ -907,7 +915,8 @@
               }
             }
           }
-        }
+        },
+        "x-availability": "active"
       }
     },
     "/v1/youtube/videos/{video_id}/live_chat": {
@@ -1012,7 +1021,8 @@
               }
             }
           }
-        }
+        },
+        "x-availability": "active"
       }
     },
     "/v1/youtube/videos/batch": {
@@ -1058,7 +1068,8 @@
             }
           }
         },
-        "parameters": []
+        "parameters": [],
+        "x-availability": "active"
       }
     },
     "/v1/youtube/channels/{channel_id}": {
@@ -1134,7 +1145,8 @@
               }
             }
           }
-        }
+        },
+        "x-availability": "active"
       }
     },
     "/v1/youtube/channels/{channel_id}/videos": {
@@ -1231,7 +1243,8 @@
               }
             }
           }
-        }
+        },
+        "x-availability": "active"
       }
     },
     "/v1/youtube/channels/{channel_id}/shorts": {
@@ -1340,7 +1353,8 @@
               }
             }
           }
-        }
+        },
+        "x-availability": "active"
       }
     },
     "/v1/youtube/channels/{channel_id}/streams": {
@@ -1437,7 +1451,8 @@
               }
             }
           }
-        }
+        },
+        "x-availability": "active"
       }
     },
     "/v1/youtube/channels/{channel_id}/playlists": {
@@ -1534,7 +1549,8 @@
               }
             }
           }
-        }
+        },
+        "x-availability": "active"
       }
     },
     "/v1/youtube/channels/{channel_id}/community": {
@@ -1631,7 +1647,8 @@
               }
             }
           }
-        }
+        },
+        "x-availability": "active"
       }
     },
     "/v1/youtube/channels/{channel_id}/about": {
@@ -1710,7 +1727,8 @@
               }
             }
           }
-        }
+        },
+        "x-availability": "active"
       }
     },
     "/v1/youtube/channels/{channel_id}/subscriber_count": {
@@ -1789,7 +1807,8 @@
               }
             }
           }
-        }
+        },
+        "x-availability": "active"
       }
     },
     "/v1/youtube/channels/{channel_id}/search": {
@@ -1897,7 +1916,8 @@
               }
             }
           }
-        }
+        },
+        "x-availability": "active"
       }
     },
     "/v1/youtube/channels/resolve": {
@@ -1999,7 +2019,8 @@
               }
             }
           }
-        }
+        },
+        "x-availability": "active"
       }
     },
     "/v1/youtube/playlists/{playlist_id}": {
@@ -2078,7 +2099,8 @@
               }
             }
           }
-        }
+        },
+        "x-availability": "active"
       }
     },
     "/v1/youtube/playlists/{playlist_id}/items": {
@@ -2175,7 +2197,8 @@
               }
             }
           }
-        }
+        },
+        "x-availability": "active"
       }
     },
     "/v1/youtube/mixes/{playlist_id}": {
@@ -2254,7 +2277,8 @@
               }
             }
           }
-        }
+        },
+        "x-availability": "active"
       }
     },
     "/v1/youtube/trending": {
@@ -2334,7 +2358,8 @@
               }
             }
           }
-        }
+        },
+        "x-availability": "active"
       }
     },
     "/v1/youtube/trending/shorts": {
@@ -2412,7 +2437,8 @@
             },
             "description": "Token of the next page, from the previous answer."
           }
-        ]
+        ],
+        "x-availability": "active"
       }
     },
     "/v1/youtube/hashtags/{tag}": {
@@ -2509,7 +2535,8 @@
               }
             }
           }
-        }
+        },
+        "x-availability": "active"
       }
     },
     "/v1/youtube/shorts/{video_id}": {
@@ -2588,7 +2615,8 @@
               }
             }
           }
-        }
+        },
+        "x-availability": "active"
       }
     },
     "/v1/youtube/shorts/by_sound/{sound_id}": {
@@ -2685,7 +2713,8 @@
               }
             }
           }
-        }
+        },
+        "x-availability": "active"
       }
     },
     "/v1/youtube/posts/{post_id}": {
@@ -2764,7 +2793,8 @@
               }
             }
           }
-        }
+        },
+        "x-availability": "active"
       }
     },
     "/v1/youtube/posts/{post_id}/comments": {
@@ -2861,7 +2891,8 @@
               }
             }
           }
-        }
+        },
+        "x-availability": "active"
       }
     },
     "/v1/youtube/home": {
@@ -2939,7 +2970,8 @@
             },
             "description": "Token of the next page, from the previous answer."
           }
-        ]
+        ],
+        "x-availability": "active"
       }
     },
     "/v1/youtube/music/search": {
@@ -3038,7 +3070,8 @@
               }
             }
           }
-        }
+        },
+        "x-availability": "active"
       }
     },
     "/v1/youtube/oembed": {
@@ -3083,7 +3116,8 @@
               }
             }
           }
-        }
+        },
+        "x-availability": "active"
       }
     },
     "/v1/youtube/categories": {
@@ -3127,7 +3161,8 @@
               }
             }
           }
-        }
+        },
+        "x-availability": "active"
       }
     },
     "/v1/youtube/languages": {
@@ -3150,7 +3185,8 @@
             }
           }
         },
-        "parameters": []
+        "parameters": [],
+        "x-availability": "active"
       }
     },
     "/v1/youtube/regions": {
@@ -3173,7 +3209,8 @@
             }
           }
         },
-        "parameters": []
+        "parameters": [],
+        "x-availability": "active"
       }
     },
     "/v1/youtube/markets": {
@@ -3196,7 +3233,8 @@
             }
           }
         },
-        "parameters": []
+        "parameters": [],
+        "x-availability": "active"
       }
     }
   },
