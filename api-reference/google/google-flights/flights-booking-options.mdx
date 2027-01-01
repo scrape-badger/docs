@@ -5,9 +5,10 @@ openapi: "GET /v1/google/flights/booking_options"
 ---
 
 Pass a `selection_token` from a [Flights Search](/api-reference/google/google-flights/flights-search)
-offer — either a one-way offer, or a round-trip offer returned by the
+offer — a one-way or multi-city offer, or a round-trip offer returned by the
 `departure_token` step (i.e. with both legs selected). Prices include mandatory
-taxes and fees for the whole party, same as search results.
+taxes and fees for the whole party, same as search results. A call takes about
+10 seconds.
 
 An incomplete round-trip selection (outbound only, no return chosen yet)
 returns an empty `booking_options` list — follow that offer's `departure_token`
