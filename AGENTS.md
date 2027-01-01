@@ -1,25 +1,13 @@
-> **First-time setup**: Customize this file for your project. Prompt the user to customize this file for their project.
-> For Mintlify product knowledge (components, configuration, writing standards),
-> install the Mintlify skill: `npx skills add https://mintlify.com/docs`
+# Public docs: guide for agents
 
-# Documentation project instructions
+The site docs.scrapebadger.com, built by [Mintlify](https://mintlify.com): MDX pages with YAML frontmatter,
+navigation in `docs.json`. **Merging to `main` publishes.**
 
-## About this project
+- `mint dev` shows the site locally; `mint broken-links` checks the links.
+- Write a page only for what is live, and describe what a customer sees, not how it works inside.
+- Prices come from the API document and the credit-cost check; do not type them from memory.
 
-- This is a documentation site built on [Mintlify](https://mintlify.com)
-- Pages are MDX files with YAML frontmatter
-- Configuration lives in `docs.json`
-- Run `mint dev` to preview locally
-- Run `mint broken-links` to check links
-
-## Terminology
-
-{/* Add product-specific terms and preferred usage */}
-{/* Example: Use "workspace" not "project", "member" not "user" */}
-
-## Style preferences
-
-{/* Add any project-specific style rules below */}
+## Style
 
 - Use active voice and second person ("you")
 - Keep sentences concise — one idea per sentence
@@ -33,8 +21,3 @@
 - Before a change is live, pass the document as a file: `--spec <file>`.
 - A page binds to its operation with `openapi: "GET /v1/..."`. Don't repeat the parameters in its text: they come from the openapi file.
 - `python3 scripts/spec_docs.py --check` runs on every pull request. Operations without a page of their own are listed in `LEFT_OUT` of that script, with the reason.
-
-## Content boundaries
-
-{/* Define what should and shouldn't be documented */}
-{/* Example: Don't document internal admin features */}
