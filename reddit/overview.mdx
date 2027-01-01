@@ -142,13 +142,16 @@ Pass the `after` value as a query parameter to get the next page of results. The
 
 ### Search pagination
 
-Post, community, and user search return Reddit's current web search results in the order Reddit provides them. Community and user search support pagination beyond the first matches.
+Search results come back in the order Reddit provides them. Treat every search cursor as opaque: pass `pagination.after` unchanged with the same query, subreddit scope, sort, and time filter. Search pagination moves forward only; `pagination.before` is `null`. An invalid, expired, or mismatched cursor returns `422`; restart the search without `after`.
 
-Search cursors start with `rs1.`. Treat them as opaque: pass `pagination.after` unchanged with the same query, subreddit scope, sort, and time filter. They expire after 30 minutes. An invalid, expired, or mismatched cursor returns `422`; restart the search without `after`.
+**Post search** returns up to `limit` posts (at most 100) per request. Its cursor is usually a Reddit post id such as `t3_1xw22lw`.
 
-`limit` is the maximum number of results to return. Reddit's native page may contain fewer rows. Keep paginating while `pagination.after` is present, even when `count` is smaller than `limit`. Search pagination moves forward only; `pagination.before` is `null`.
+- The first 10 posts of a page are complete. The later ones have the title, text, author, score, comment count, date, flair, links, and thumbnail, but not `upvote_ratio`, media, or awards. Get those from [Get Post](/api-reference/endpoint/reddit/get-post).
+- A first page can come from Reddit's web search instead, for example for `nsfw:yes` queries. That page holds fewer posts, its cursor starts with `rs1.` and expires after 30 minutes, and its posts can carry `search_snippet`, the excerpt shown in search results. Otherwise `search_snippet` is `null`.
 
-Community search includes `weekly_visitors` and `weekly_contributions` when Reddit supplies them. These activity counters are separate from `subscribers`. Post search can include `search_snippet`, the excerpt shown in search results; `selftext` remains the full post body when available.
+**Community and user search** return Reddit's current web search results. Their cursors start with `rs1.` and expire after 30 minutes. `limit` is the maximum number of results; Reddit's native page may contain fewer rows. Community search includes `weekly_visitors` and `weekly_contributions` when Reddit supplies them. These activity counters are separate from `subscribers`.
+
+Keep paginating while `pagination.after` is present, even when `count` is smaller than `limit`.
 
 ### Search time filters
 

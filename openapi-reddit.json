@@ -20,7 +20,7 @@
     "/v1/reddit/search/posts": {
       "get": {
         "summary": "Search Reddit posts",
-        "description": "Search Reddit's current web UI globally or within one or more subreddits.\n\nPass pagination.after unchanged with the same query, scope, sort and time\nfilter. Search cursors expire after 30 minutes. Reddit's native page may\ncontain fewer rows than limit; continue while after is present.\n\nReddit reads only the first 256 UTF-8 bytes of a search query and ignores\nthe rest, so a longer query returns 422. Several subreddits are searched as\n(q) (subreddit:a OR subreddit:b ...), and that whole string counts toward\nthe limit: split long subreddit lists across requests.",
+        "description": "Search Reddit posts globally or within one or more subreddits: up to `limit`\nposts per request.\n\nPass pagination.after unchanged with the same query, scope, sort and time\nfilter. The first 10 posts of a page are complete; the later ones have no\nupvote_ratio, media or awards (Get Post has them). A page can hold fewer posts\nthan limit, for example for nsfw:yes queries; continue while after is present.\nCursors that start with rs1. expire after 30 minutes.\n\nReddit reads only the first 256 UTF-8 bytes of a search query and ignores\nthe rest, so a longer query returns 422. Several subreddits are searched as\n(q) (subreddit:a OR subreddit:b ...), and that whole string counts toward\nthe limit: split long subreddit lists across requests.",
         "operationId": "search_posts_v1_reddit_search_posts_get",
         "parameters": [
           {
