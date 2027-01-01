@@ -22,7 +22,7 @@ actually uses.
 ## No flights found
 
 When Google Flights has no itineraries for the route, dates and filters, the
-endpoint returns **HTTP 502** and the call is **not billed**. It does not return
+endpoint returns **HTTP 503** and the call is **not billed**. It does not return
 a 200 with empty `best_flights` / `other_flights`.
 
 ## Dates that cannot be searched
@@ -88,11 +88,19 @@ destination, `outbound_date` = first slice date, `return_date` = `null`, and
 
 Each offer is a **complete multi-city itinerary**: its `legs` array contains
 every selected segment across all slices, and its `price` is Google's total for
-the whole party across the entire itinerary (not just the first slice). Each
-fare option Google returns for that itinerary is a separate offer.
-`selection_token` / `booking_url` are the fully-selected `tfs` token and
-`/travel/flights/booking?tfs=...` link for the complete itinerary, and
-`booking_token` is the selected fare option's token.
+the whole party across the entire itinerary (not just the first slice). The
+offers differ in the **last slice**: each is another flight of it, together with
+Google's first option for every slice before it, or the cheapest one with
+`sort_by=price`. `selection_token` / `booking_url` are the fully-selected `tfs`
+token and `/travel/flights/booking?tfs=...` link for the complete itinerary. Use
+`selection_token` with [Booking Options](/api-reference/google/google-flights/flights-booking-options)
+for per-provider prices; no endpoint takes `booking_token`.
+
+Google answers multi-city searches much less reliably than one-way and
+round-trip ones, and refuses them for minutes at a time. Such a call returns
+**HTTP 503** after up to 20 seconds and is **not billed**: try again a few
+minutes later. Trips of two slices usually take 3 to 10 seconds, longer trips up
+to 20.
 
 `legs` requires `trip_type=multi_city`. Malformed JSON, fewer than 2 or more
 than 5 slices, missing/empty fields, or invalid `YYYY-MM-DD` dates return
