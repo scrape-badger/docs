@@ -4,29 +4,22 @@ openapi: "GET /v1/amazon/sellers/{seller_id}/products"
 description: "Products listed in a seller's storefront."
 ---
 
-## Path Parameters
+## Reading a large storefront
 
-<ParamField path="seller_id" type="string" required>
-  The Amazon seller ID whose storefront to list.
-</ParamField>
+Amazon shows at most 170 pages of one storefront, about 2,700 products, and some storefronts end sooner. To read more, split the storefront into price ranges and page through each one:
 
-## Query Parameters
+1. Request the first page of a range, for example `min_price=10&max_price=15`.
+2. Check whether Amazon shows the whole range. It does not when `total_pages` is `170`, or when `total_results` is more than `total_pages` times the products on a page. Split such a range into smaller ones.
+3. Request the next pages until `products` is empty or you reach `total_pages`.
+4. Remove duplicates by `asin`. Ranges can share a boundary price, and Amazon's order can change between requests.
 
-<ParamField query="domain" type="string" default="com">
-  Amazon marketplace TLD or code where the seller operates.
-
-  Examples: `com`, `co.uk`, `de`
-</ParamField>
-
-<ParamField query="page" type="integer" default={1}>
-  Page number for paginated storefront results. Starts at `1`.
-</ParamField>
+Amazon applies the price range, so a few products can show a price just outside it.
 
 ## Response
 
 <ResponseField name="seller_id" type="string">The seller ID whose storefront was listed.</ResponseField>
 <ResponseField name="domain" type="string">Marketplace domain.</ResponseField>
-<ResponseField name="results" type="array">
+<ResponseField name="products" type="array">
   Array of products in the seller storefront.
 
   <Expandable title="SearchResult object">
@@ -43,7 +36,7 @@ description: "Products listed in a seller's storefront."
   </Expandable>
 </ResponseField>
 <ResponseField name="pagination" type="object">
-  Pagination metadata with `current_page`, `total_pages`, `total_results`.
+  Pagination metadata with `current_page`, `total_pages` (at most `170`) and `total_results` (rounded by Amazon for large storefronts).
 </ResponseField>
 
 ### Example Response
@@ -52,7 +45,7 @@ description: "Products listed in a seller's storefront."
 {
   "seller_id": "A1B2C3D4E5F6G7",
   "domain": "com",
-  "results": [
+  "products": [
     {
       "position": 1,
       "asin": "B0CX23V2ZK",

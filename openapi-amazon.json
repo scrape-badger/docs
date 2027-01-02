@@ -1468,7 +1468,7 @@
       "get": {
         "operationId": "getAmazonSellerProducts",
         "summary": "Seller Products",
-        "description": "Products listed in a seller's storefront.",
+        "description": "Products listed in a seller's storefront, up to 170 pages. Read a larger storefront in price ranges.",
         "tags": [
           "Amazon Sellers"
         ],
@@ -1497,9 +1497,28 @@
             "schema": {
               "type": "integer",
               "default": 1,
-              "minimum": 1
+              "minimum": 1,
+              "maximum": 170
             },
-            "description": "Page number for paginated storefront results."
+            "description": "Page number. Amazon shows at most 170 pages of one storefront; a page past the end of a shorter one has no products and is not charged."
+          },
+          {
+            "name": "min_price",
+            "in": "query",
+            "schema": {
+              "type": "number",
+              "minimum": 0
+            },
+            "description": "Lowest price, to the cent, in the marketplace's local currency."
+          },
+          {
+            "name": "max_price",
+            "in": "query",
+            "schema": {
+              "type": "number",
+              "minimum": 0
+            },
+            "description": "Highest price, to the cent, in the marketplace's local currency."
           }
         ],
         "responses": {
@@ -1516,7 +1535,7 @@
                     "domain": {
                       "type": "string"
                     },
-                    "results": {
+                    "products": {
                       "type": "array",
                       "items": {
                         "$ref": "#/components/schemas/SearchResult"
@@ -1530,7 +1549,7 @@
                 "example": {
                   "seller_id": "A1B2C3D4E5F6G7",
                   "domain": "com",
-                  "results": [
+                  "products": [
                     {
                       "position": 1,
                       "asin": "B0CX23V2ZK",
