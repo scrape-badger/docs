@@ -1,0 +1,17 @@
+---
+title: "Get hotel"
+openapi: "GET /v1/kayak/hotels/{hotel_id}"
+description: "One hotel: address, coordinates, stars, phone, check-in times, policies, amenities, photos, and the landmarks, transport and airports around it."
+---
+
+Each request costs **5 credits**. An unknown hotel returns `404` and is not billed.
+
+`hotel_id` comes from [Search hotels](/api-reference/endpoint/kayak/search-hotels) or from a hotel in
+[Find places](/api-reference/endpoint/kayak/find-places).
+
+```bash
+curl -G "https://scrapebadger.com/v1/kayak/hotels/25341" \
+  -H "X-API-Key: YOUR_API_KEY"
+```
+
+Prices depend on the stay: read them with [Get hotel rates](/api-reference/endpoint/kayak/get-hotel-rates).

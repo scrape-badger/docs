@@ -1,0 +1,16 @@
+---
+title: "Find places"
+openapi: "GET /v1/kayak/places"
+description: "The airports, cities, regions, landmarks and hotels that match a text, with the codes the other endpoints take."
+---
+
+Each request costs **2 credits**. A text that matches nothing is free.
+
+```bash
+curl -G "https://scrapebadger.com/v1/kayak/places" \
+  -H "X-API-Key: YOUR_API_KEY" \
+  --data-urlencode "query=rome"
+```
+
+Use `airport_code` (`FCO`) or the city's code (`ROM`) in flight searches, and `place_id` (such as `city:25465`) in hotel and car
+searches. `type` keeps one kind of place.

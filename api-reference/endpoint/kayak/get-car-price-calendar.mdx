@@ -1,0 +1,16 @@
+---
+title: "Get car price calendar"
+openapi: "GET /v1/kayak/cars/calendar"
+description: "What a rental car costs on each day of the coming year in a place, with a low, medium or high mark."
+---
+
+Each request costs **5 credits**. A place with no prices is free.
+
+```bash
+curl -G "https://scrapebadger.com/v1/kayak/cars/calendar" \
+  -H "X-API-Key: YOUR_API_KEY" \
+  --data-urlencode "location=LAX"
+```
+
+`days` has the `date`, Kayak's average `price` for that day in the market's `currency`, and its `level`: `low`, `medium` or
+`high` beside the other days.

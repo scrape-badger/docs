@@ -1,0 +1,20 @@
+---
+title: "Get hotel rates"
+openapi: "GET /v1/kayak/hotels/{hotel_id}/rates"
+description: "Every rate Kayak has for one hotel and one stay, by provider and room, cheapest first."
+---
+
+Each request costs **5 credits**. A stay with no rates is free.
+
+```bash
+curl -G "https://scrapebadger.com/v1/kayak/hotels/25341/rates" \
+  -H "X-API-Key: YOUR_API_KEY" \
+  --data-urlencode "check_in=2027-04-10" \
+  --data-urlencode "check_out=2027-04-12"
+```
+
+## Response
+
+`lowest_price_per_night`, `lowest_total_price` and `rates`. Each rate has its `provider`, `room`, `beds`,
+`price_per_night` (before taxes), `total_price`, `freebies` and `booking_url`. `book_direct` marks the hotel's own site, and
+`sign_in_required` marks prices that Kayak shows only to its members.

@@ -1,0 +1,14 @@
+---
+title: "List markets"
+openapi: "GET /v1/kayak/markets"
+description: "The 59 country sites of Kayak that the market parameter takes, with their currency and language."
+---
+
+Each request costs **1 credit**.
+
+```bash
+curl -G "https://scrapebadger.com/v1/kayak/markets" \
+  -H "X-API-Key: YOUR_API_KEY"
+```
+
+Pass a `code` as `market` to any other endpoint. Prices then come in that site's `currency`, and texts in its `language`.

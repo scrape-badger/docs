@@ -44,7 +44,8 @@
       "openapi-leboncoin.json",
       "openapi-loopnet.json",
       "openapi-redfin.json",
-      "openapi-youtube.json"
+      "openapi-youtube.json",
+      "openapi-kayak.json"
     ],
     "baseUrl": "https://scrapebadger.com",
     "auth": {
@@ -2083,6 +2084,48 @@
             "pages": [
               "api-reference/endpoint/trustpilot/list-categories",
               "api-reference/endpoint/trustpilot/get-category-businesses"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Kayak",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "kayak/overview"
+            ]
+          },
+          {
+            "group": "Flights",
+            "pages": [
+              "api-reference/endpoint/kayak/search-flights",
+              "api-reference/endpoint/kayak/get-flight-price-calendar",
+              "api-reference/endpoint/kayak/explore-destinations"
+            ]
+          },
+          {
+            "group": "Hotels",
+            "pages": [
+              "api-reference/endpoint/kayak/search-hotels",
+              "api-reference/endpoint/kayak/get-hotel",
+              "api-reference/endpoint/kayak/get-hotel-rates",
+              "api-reference/endpoint/kayak/get-hotel-reviews"
+            ]
+          },
+          {
+            "group": "Rental cars",
+            "pages": [
+              "api-reference/endpoint/kayak/search-rental-cars",
+              "api-reference/endpoint/kayak/get-car-price-calendar"
+            ]
+          },
+          {
+            "group": "Places and markets",
+            "pages": [
+              "api-reference/endpoint/kayak/find-places",
+              "api-reference/endpoint/kayak/list-markets"
             ]
           }
         ]
