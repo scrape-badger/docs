@@ -1,0 +1,21 @@
+---
+title: "Get hotel calendar"
+openapi: "GET /v1/kayak/hotels/calendar"
+description: "Which days of the coming year are low, medium or high for hotels in a city, as Kayak rates them."
+---
+
+Each request costs **5 credits**. A city without a calendar is free.
+
+```bash
+curl -G "https://scrapebadger.com/v1/kayak/hotels/calendar" \
+  -H "X-API-Key: YOUR_API_KEY" \
+  --data-urlencode "destination=city:34151"
+```
+
+`days` has the `date` and its `level`: `low`, `medium` or `high` beside the city's other days. There are no prices here: take
+the days you want to [Search hotels](/api-reference/endpoint/kayak/search-hotels) for those.
+
+- Kayak rates only some days, usually 100 to 340 of the coming year. A day that is missing has no rating.
+- Each `market` has a calendar of its own, so the same city can have other days and levels there.
+- `destination` is a city: a `place_id` from [Find places](/api-reference/endpoint/kayak/find-places), or a name. Kayak has no
+  such calendar for a region, an airport or a landmark.

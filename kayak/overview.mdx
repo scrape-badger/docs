@@ -25,6 +25,7 @@ booking site, on all 59 of Kayak's country sites. You do not need a Kayak accoun
 | [Get flight price calendar](/api-reference/endpoint/kayak/get-flight-price-calendar) | `GET /v1/kayak/flights/calendar` | 5 credits |
 | [Explore destinations](/api-reference/endpoint/kayak/explore-destinations) | `GET /v1/kayak/flights/explore` | 5 credits |
 | [Search hotels](/api-reference/endpoint/kayak/search-hotels) | `GET /v1/kayak/hotels/search` | 10 credits |
+| [Get hotel calendar](/api-reference/endpoint/kayak/get-hotel-calendar) | `GET /v1/kayak/hotels/calendar` | 5 credits |
 | [Get hotel](/api-reference/endpoint/kayak/get-hotel) | `GET /v1/kayak/hotels/{hotel_id}` | 5 credits |
 | [Get hotel rates](/api-reference/endpoint/kayak/get-hotel-rates) | `GET /v1/kayak/hotels/{hotel_id}/rates` | 5 credits |
 | [Get hotel reviews](/api-reference/endpoint/kayak/get-hotel-reviews) | `GET /v1/kayak/hotels/{hotel_id}/reviews` | 5 credits |
@@ -108,6 +109,7 @@ Calendars, destinations, hotels, rates, reviews and places are single calls and 
 | --- | --- |
 | Flights | An airport code (`JFK`) or a city code (`NYC`) |
 | Hotels | A `place_id` such as `city:28501`, an airport code, or a name |
+| Hotel calendar | The `place_id` of a city, or its name |
 | Rental cars | An airport code, a `place_id`, or a name |
 
 For a name, the first match is taken. Use the `place_id` when a name fits several places: there are more than one Rome.

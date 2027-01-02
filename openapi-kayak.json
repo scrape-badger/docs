@@ -1805,6 +1805,65 @@
         },
         "x-availability": "active"
       }
+    },
+    "/v1/kayak/hotels/calendar": {
+      "get": {
+        "tags": [
+          "Kayak"
+        ],
+        "summary": "Get hotel calendar",
+        "description": "Which days of the coming year are low, medium or high for hotels in a city, as Kayak rates them. Levels only, no prices, and only for the days Kayak has rated: usually 100 to 340 of them, depending on the city and the market. 5 credits; empty results free.",
+        "operationId": "kayak_get_hotel_calendar",
+        "parameters": [
+          {
+            "name": "destination",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 100,
+              "description": "A city: a `place_id` of `/v1/kayak/places` such as `city:28501`, or a name such as `London`, for which the first match is taken. Kayak has no such calendar for a region, an airport or a landmark.",
+              "title": "Destination"
+            },
+            "description": "A city: a `place_id` of `/v1/kayak/places` such as `city:28501`, or a name such as `London`, for which the first match is taken. Kayak has no such calendar for a region, an airport or a landmark."
+          },
+          {
+            "name": "market",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "us",
+              "pattern": "^[A-Za-z]{2}$",
+              "description": "The country site to ask, as a two-letter code: each has a calendar of its own. All of them: `/v1/kayak/markets`.",
+              "title": "Market"
+            },
+            "description": "The country site to ask, as a two-letter code: each has a calendar of its own. All of them: `/v1/kayak/markets`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KayakHotelCalendar"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -5049,6 +5108,55 @@
             ],
             "description": "IANA time zone.",
             "title": "Timezone"
+          }
+        }
+      },
+      "KayakHotelCalendar": {
+        "type": "object",
+        "title": "KayakHotelCalendar",
+        "description": "Which days are low, medium or high for hotels in a city.",
+        "required": [
+          "market",
+          "destination",
+          "days"
+        ],
+        "properties": {
+          "market": {
+            "type": "string",
+            "description": "The country site asked.",
+            "title": "Market"
+          },
+          "destination": {
+            "$ref": "#/components/schemas/KayakPlaceRef",
+            "title": "Destination"
+          },
+          "days": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KayakHotelCalendarDay"
+            },
+            "description": "The days Kayak has rated, in order. A day that is missing has no rating.",
+            "title": "Days"
+          }
+        }
+      },
+      "KayakHotelCalendarDay": {
+        "type": "object",
+        "title": "KayakHotelCalendarDay",
+        "description": "How one day compares with the city's other days.",
+        "required": [
+          "date",
+          "level"
+        ],
+        "properties": {
+          "date": {
+            "type": "string",
+            "title": "Date"
+          },
+          "level": {
+            "type": "string",
+            "description": "low, medium or high.",
+            "title": "Level"
           }
         }
       }
