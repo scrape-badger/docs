@@ -1,0 +1,23 @@
+---
+title: "Get flight price calendar"
+openapi: "GET /v1/kayak/flights/calendar"
+description: "What a route costs on each day of the coming year, with a low, medium or high mark."
+---
+
+Each request costs **5 credits**. A route with no prices is free.
+
+Use it to find the cheap days, then ask for one of them in
+[Search flights](/api-reference/endpoint/kayak/search-flights).
+
+```bash
+curl -G "https://scrapebadger.com/v1/kayak/flights/calendar" \
+  -H "X-API-Key: YOUR_API_KEY" \
+  --data-urlencode "origin=NYC" \
+  --data-urlencode "destination=LON"
+```
+
+## Response
+
+`days`, each with its `date`, `price` in the market's `currency` and `level`: `low`, `medium` or `high` beside the other
+days. The price is Kayak's average for that day, so a search can find a cheaper flight. Days for which Kayak has no
+price are left out.

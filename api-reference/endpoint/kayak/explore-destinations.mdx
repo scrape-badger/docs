@@ -1,0 +1,20 @@
+---
+title: "Explore destinations"
+openapi: "GET /v1/kayak/flights/explore"
+description: "Everywhere you can fly from an airport and the lowest price Kayak knows for each place, cheapest first."
+---
+
+Each request costs **5 credits**. An empty list is free.
+
+```bash
+curl -G "https://scrapebadger.com/v1/kayak/flights/explore" \
+  -H "X-API-Key: YOUR_API_KEY" \
+  --data-urlencode "origin=NYC" \
+  --data-urlencode "max_price=400" \
+  --data-urlencode "nonstop=true"
+```
+
+## Response
+
+`destinations`, cheapest first, each with its airport, city and country, the lowest `price`, the dates of that trip, the
+airline and the stops. `total_results` counts all of them; `limit` sets how many are listed.

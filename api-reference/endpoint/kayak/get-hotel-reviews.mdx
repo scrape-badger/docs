@@ -1,0 +1,20 @@
+---
+title: "Get hotel reviews"
+openapi: "GET /v1/kayak/hotels/{hotel_id}/reviews"
+description: "Guest reviews of a hotel from several sites, 10 a page, and what they say together: pros, cons, topics and who travels there."
+---
+
+Each request costs **5 credits**. A page with no reviews is free.
+
+```bash
+curl -G "https://scrapebadger.com/v1/kayak/hotels/25341/reviews" \
+  -H "X-API-Key: YOUR_API_KEY" \
+  --data-urlencode "traveler_type=couples" \
+  --data-urlencode "page=1"
+```
+
+## Response
+
+`reviews`, 10 a page, each with its `score`, `date`, `author`, `positive` and `negative` text or plain `text`, and the
+`source` site. `has_more` says whether another page follows. On the first page, `summary` has the overall `score`, `pros`, `cons`, `topics` and
+`travelers`.

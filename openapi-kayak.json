@@ -1,0 +1,5046 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ScrapeBadger Kayak API",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://scrapebadger.com"
+    }
+  ],
+  "security": [
+    {
+      "ApiKeyAuth": []
+    }
+  ],
+  "paths": {
+    "/v1/kayak/cars/calendar": {
+      "get": {
+        "tags": [
+          "Kayak"
+        ],
+        "summary": "Get car price calendar",
+        "description": "What a rental car costs on each day of the coming year in a place, with a low, medium or high mark. 5 credits; empty results free.",
+        "operationId": "kayak_get_car_price_calendar",
+        "parameters": [
+          {
+            "name": "location",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 100,
+              "description": "An airport code, a `place_id` of `/v1/kayak/places` (airport or city), or a name.",
+              "title": "Location"
+            },
+            "description": "An airport code, a `place_id` of `/v1/kayak/places` (airport or city), or a name."
+          },
+          {
+            "name": "market",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "us",
+              "pattern": "^[A-Za-z]{2}$",
+              "description": "The country site to ask, as a two-letter code: it sets the currency and the language. All of them: `/v1/kayak/markets`.",
+              "title": "Market"
+            },
+            "description": "The country site to ask, as a two-letter code: it sets the currency and the language. All of them: `/v1/kayak/markets`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KayakCalendar"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/kayak/cars/search": {
+      "get": {
+        "tags": [
+          "Kayak"
+        ],
+        "summary": "Search rental cars",
+        "description": "Rental cars at an airport or in a city, with the price at every provider, the rental company, seats, bags, transmission, fuel policy, mileage and deposit, and the filter values of the whole search. 10 credits; empty results free.",
+        "operationId": "kayak_search_rental_cars",
+        "parameters": [
+          {
+            "name": "pick_up_location",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 100,
+              "description": "Where to pick the car up: an airport code such as LAX, a `place_id` of `/v1/kayak/places` (airport or city), or a name.",
+              "title": "Pick Up Location"
+            },
+            "description": "Where to pick the car up: an airport code such as LAX, a `place_id` of `/v1/kayak/places` (airport or city), or a name."
+          },
+          {
+            "name": "drop_off_location",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 100,
+              "description": "Where to return it, when elsewhere.",
+              "title": "Drop Off Location"
+            },
+            "description": "Where to return it, when elsewhere."
+          },
+          {
+            "name": "pick_up_date",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "description": "Day of the pick-up. As YYYY-MM-DD, at most a year ahead.",
+              "title": "Pick Up Date"
+            },
+            "description": "Day of the pick-up. As YYYY-MM-DD, at most a year ahead."
+          },
+          {
+            "name": "drop_off_date",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "description": "Day of the return. As YYYY-MM-DD, at most a year ahead.",
+              "title": "Drop Off Date"
+            },
+            "description": "Day of the return. As YYYY-MM-DD, at most a year ahead."
+          },
+          {
+            "name": "pick_up_time",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "12:00",
+              "pattern": "^([01]\\d|2[0-3]):(00|30)$",
+              "description": "Local time, on the hour or half hour.",
+              "title": "Pick Up Time"
+            },
+            "description": "Local time, on the hour or half hour."
+          },
+          {
+            "name": "drop_off_time",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "12:00",
+              "pattern": "^([01]\\d|2[0-3]):(00|30)$",
+              "description": "Local time, on the hour or half hour.",
+              "title": "Drop Off Time"
+            },
+            "description": "Local time, on the hour or half hour."
+          },
+          {
+            "name": "driver_age",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 18,
+              "maximum": 99,
+              "description": "The driver's age: young and old drivers pay more.",
+              "title": "Driver Age"
+            },
+            "description": "The driver's age: young and old drivers pay more."
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "recommended",
+              "enum": [
+                "recommended",
+                "price",
+                "distance",
+                "rating"
+              ],
+              "description": "Order of the results.",
+              "title": "Sort"
+            },
+            "description": "Order of the results."
+          },
+          {
+            "name": "car_classes",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Only these classes: ids from `filters.classes`, separated by commas, such as `small,suv`.",
+              "title": "Car Classes"
+            },
+            "description": "Only these classes: ids from `filters.classes`, separated by commas, such as `small,suv`."
+          },
+          {
+            "name": "agencies",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Only these rental companies: ids from `filters.agencies`, such as `avis,hertz`.",
+              "title": "Agencies"
+            },
+            "description": "Only these rental companies: ids from `filters.agencies`, such as `avis,hertz`."
+          },
+          {
+            "name": "transmission",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "automatic",
+                "manual"
+              ],
+              "description": "Only this transmission.",
+              "title": "Transmission"
+            },
+            "description": "Only this transmission."
+          },
+          {
+            "name": "fuel_types",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Only these: ids from `filters.fuel_types`, such as `Hybrid,Electric`.",
+              "title": "Fuel Types"
+            },
+            "description": "Only these: ids from `filters.fuel_types`, such as `Hybrid,Electric`."
+          },
+          {
+            "name": "payment_types",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Only these: ids from `filters.payment_types`, such as `POSTPAY`.",
+              "title": "Payment Types"
+            },
+            "description": "Only these: ids from `filters.payment_types`, such as `POSTPAY`."
+          },
+          {
+            "name": "providers",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Only offers of these providers: ids from `filters.providers`.",
+              "title": "Providers"
+            },
+            "description": "Only offers of these providers: ids from `filters.providers`."
+          },
+          {
+            "name": "free_cancellation",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "description": "Only offers with free cancellation.",
+              "title": "Free Cancellation"
+            },
+            "description": "Only offers with free cancellation."
+          },
+          {
+            "name": "min_price",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Lowest price, in the market's currency.",
+              "title": "Min Price"
+            },
+            "description": "Lowest price, in the market's currency."
+          },
+          {
+            "name": "max_price",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Highest price, in the market's currency.",
+              "title": "Max Price"
+            },
+            "description": "Highest price, in the market's currency."
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "minimum": 1,
+              "maximum": 200,
+              "description": "The page, from 1.",
+              "title": "Page"
+            },
+            "description": "The page, from 1."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 15,
+              "minimum": 1,
+              "maximum": 50,
+              "description": "Results on a page.",
+              "title": "Limit"
+            },
+            "description": "Results on a page."
+          },
+          {
+            "name": "max_offers",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 5,
+              "minimum": 1,
+              "maximum": 50,
+              "description": "How many offers to list for each result.",
+              "title": "Max Offers"
+            },
+            "description": "How many offers to list for each result."
+          },
+          {
+            "name": "max_wait",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 30,
+              "minimum": 5,
+              "maximum": 45,
+              "description": "Seconds to wait for Kayak to finish the search. A search nobody made lately takes 15 to 45 s. When the time runs out the answer holds what was found until then, with `complete: false`.",
+              "title": "Max Wait"
+            },
+            "description": "Seconds to wait for Kayak to finish the search. A search nobody made lately takes 15 to 45 s. When the time runs out the answer holds what was found until then, with `complete: false`."
+          },
+          {
+            "name": "market",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "us",
+              "pattern": "^[A-Za-z]{2}$",
+              "description": "The country site to ask, as a two-letter code: it sets the currency and the language. All of them: `/v1/kayak/markets`.",
+              "title": "Market"
+            },
+            "description": "The country site to ask, as a two-letter code: it sets the currency and the language. All of them: `/v1/kayak/markets`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KayakCarSearch"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/kayak/flights/calendar": {
+      "get": {
+        "tags": [
+          "Kayak"
+        ],
+        "summary": "Get flight price calendar",
+        "description": "What a route costs on each day of the coming year, as Kayak shows it in its date picker, with a low, medium or high mark. Use it to find the cheap days before a search. 5 credits; empty results free.",
+        "operationId": "kayak_get_flight_price_calendar",
+        "parameters": [
+          {
+            "name": "origin",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z]{3}$",
+              "description": "Airport or city code to leave from.",
+              "title": "Origin"
+            },
+            "description": "Airport or city code to leave from."
+          },
+          {
+            "name": "destination",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z]{3}$",
+              "description": "Airport or city code to fly to.",
+              "title": "Destination"
+            },
+            "description": "Airport or city code to fly to."
+          },
+          {
+            "name": "trip_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "round_trip",
+              "enum": [
+                "round_trip",
+                "one_way"
+              ],
+              "description": "Prices of a round trip or of one way.",
+              "title": "Trip Type"
+            },
+            "description": "Prices of a round trip or of one way."
+          },
+          {
+            "name": "market",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "us",
+              "pattern": "^[A-Za-z]{2}$",
+              "description": "The country site to ask, as a two-letter code: it sets the currency and the language. All of them: `/v1/kayak/markets`.",
+              "title": "Market"
+            },
+            "description": "The country site to ask, as a two-letter code: it sets the currency and the language. All of them: `/v1/kayak/markets`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KayakCalendar"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/kayak/flights/explore": {
+      "get": {
+        "tags": [
+          "Kayak"
+        ],
+        "summary": "Explore destinations",
+        "description": "Everywhere one can fly from an airport and the lowest price Kayak knows for each place, cheapest first, with its dates, airline and stops. 5 credits; empty results free.",
+        "operationId": "kayak_explore_destinations",
+        "parameters": [
+          {
+            "name": "origin",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z]{3}$",
+              "description": "Airport or city code to leave from.",
+              "title": "Origin"
+            },
+            "description": "Airport or city code to leave from."
+          },
+          {
+            "name": "departure_date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "description": "First day of the period to travel in; with `return_date`. As YYYY-MM-DD, at most a year ahead.",
+              "title": "Departure Date"
+            },
+            "description": "First day of the period to travel in; with `return_date`. As YYYY-MM-DD, at most a year ahead."
+          },
+          {
+            "name": "return_date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "description": "Last day of the period; with `departure_date`. As YYYY-MM-DD, at most a year ahead.",
+              "title": "Return Date"
+            },
+            "description": "Last day of the period; with `departure_date`. As YYYY-MM-DD, at most a year ahead."
+          },
+          {
+            "name": "min_days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60,
+              "description": "Shortest trip, in days.",
+              "title": "Min Days"
+            },
+            "description": "Shortest trip, in days."
+          },
+          {
+            "name": "max_days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60,
+              "description": "Longest trip, in days.",
+              "title": "Max Days"
+            },
+            "description": "Longest trip, in days."
+          },
+          {
+            "name": "max_price",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Highest price, in the market's currency.",
+              "title": "Max Price"
+            },
+            "description": "Highest price, in the market's currency."
+          },
+          {
+            "name": "nonstop",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "description": "Only nonstop flights.",
+              "title": "Nonstop"
+            },
+            "description": "Only nonstop flights."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 100,
+              "minimum": 1,
+              "maximum": 2000,
+              "description": "Destinations in the answer.",
+              "title": "Limit"
+            },
+            "description": "Destinations in the answer."
+          },
+          {
+            "name": "market",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "us",
+              "pattern": "^[A-Za-z]{2}$",
+              "description": "The country site to ask, as a two-letter code: it sets the currency and the language. All of them: `/v1/kayak/markets`.",
+              "title": "Market"
+            },
+            "description": "The country site to ask, as a two-letter code: it sets the currency and the language. All of them: `/v1/kayak/markets`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KayakExplore"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/kayak/flights/search": {
+      "get": {
+        "tags": [
+          "Kayak"
+        ],
+        "summary": "Search flights",
+        "description": "Flights for one way, a round trip or up to six legs, with every offer Kayak found: airline and agency prices, bags, change and cancellation terms, and the link to book. The answer also has the price trend, the cheapest, quickest and best price, and the filter values of the whole search. 10 credits; empty results free.\n\nGive `origin`, `destination` and `departure_date` (and `return_date`), or `legs` for a multi-city trip. Airport and city codes both work: `/v1/kayak/places` finds them.",
+        "operationId": "kayak_search_flights",
+        "parameters": [
+          {
+            "name": "origin",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z]{3}$",
+              "description": "Airport or city code to leave from, such as JFK or NYC. Required without `legs`.",
+              "title": "Origin"
+            },
+            "description": "Airport or city code to leave from, such as JFK or NYC. Required without `legs`."
+          },
+          {
+            "name": "destination",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z]{3}$",
+              "description": "Airport or city code to fly to. Required without `legs`.",
+              "title": "Destination"
+            },
+            "description": "Airport or city code to fly to. Required without `legs`."
+          },
+          {
+            "name": "departure_date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "description": "Day of the first flight. Required without `legs`. As YYYY-MM-DD, at most a year ahead.",
+              "title": "Departure Date"
+            },
+            "description": "Day of the first flight. Required without `legs`. As YYYY-MM-DD, at most a year ahead."
+          },
+          {
+            "name": "return_date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "description": "Day of the flight back; leave it out for one way. As YYYY-MM-DD, at most a year ahead.",
+              "title": "Return Date"
+            },
+            "description": "Day of the flight back; leave it out for one way. As YYYY-MM-DD, at most a year ahead."
+          },
+          {
+            "name": "legs",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "A multi-city trip of 2 to 6 flights instead of the four parameters above: `NYC-LON:2027-03-10,LON-PAR:2027-03-15`.",
+              "title": "Legs"
+            },
+            "description": "A multi-city trip of 2 to 6 flights instead of the four parameters above: `NYC-LON:2027-03-10,LON-PAR:2027-03-15`."
+          },
+          {
+            "name": "flexible_dates",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "exact",
+              "enum": [
+                "exact",
+                "plus_1",
+                "minus_1",
+                "plus_minus_1",
+                "plus_minus_2",
+                "plus_minus_3"
+              ],
+              "description": "Also search the days around.",
+              "title": "Flexible Dates"
+            },
+            "description": "Also search the days around."
+          },
+          {
+            "name": "nearby_origin_airports",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "description": "Also search airports near the origin.",
+              "title": "Nearby Origin Airports"
+            },
+            "description": "Also search airports near the origin."
+          },
+          {
+            "name": "nearby_destination_airports",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "description": "Also search airports near the destination.",
+              "title": "Nearby Destination Airports"
+            },
+            "description": "Also search airports near the destination."
+          },
+          {
+            "name": "cabin_class",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "economy",
+              "enum": [
+                "economy",
+                "premium_economy",
+                "business",
+                "first"
+              ],
+              "description": "Cabin.",
+              "title": "Cabin Class"
+            },
+            "description": "Cabin."
+          },
+          {
+            "name": "adults",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "minimum": 1,
+              "maximum": 9,
+              "description": "Travelers of 18 or older. At most 9 travelers in all.",
+              "title": "Adults"
+            },
+            "description": "Travelers of 18 or older. At most 9 travelers in all."
+          },
+          {
+            "name": "children_ages",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Ages (0 to 17) of the children with a seat of their own, separated by commas, such as `4,9`.",
+              "title": "Children Ages"
+            },
+            "description": "Ages (0 to 17) of the children with a seat of their own, separated by commas, such as `4,9`."
+          },
+          {
+            "name": "infants_on_lap",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 9,
+              "description": "Infants under 2 without a seat, at most one for each adult.",
+              "title": "Infants On Lap"
+            },
+            "description": "Infants under 2 without a seat, at most one for each adult."
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "best",
+              "enum": [
+                "best",
+                "price",
+                "price_desc",
+                "duration",
+                "duration_desc",
+                "departure_time",
+                "departure_time_desc",
+                "arrival_time",
+                "arrival_time_desc",
+                "return_departure_time",
+                "return_arrival_time",
+                "emissions"
+              ],
+              "description": "Order of the results.",
+              "title": "Sort"
+            },
+            "description": "Order of the results."
+          },
+          {
+            "name": "stops",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "any",
+              "enum": [
+                "any",
+                "nonstop",
+                "max_1",
+                "max_2"
+              ],
+              "description": "Most stops in each direction.",
+              "title": "Stops"
+            },
+            "description": "Most stops in each direction."
+          },
+          {
+            "name": "airlines",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Only these airlines, as IATA codes separated by commas: `BA,AA`.",
+              "title": "Airlines"
+            },
+            "description": "Only these airlines, as IATA codes separated by commas: `BA,AA`."
+          },
+          {
+            "name": "exclude_airlines",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Not these airlines: `FR,U2`. Not together with `airlines`.",
+              "title": "Exclude Airlines"
+            },
+            "description": "Not these airlines: `FR,U2`. Not together with `airlines`."
+          },
+          {
+            "name": "alliance",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "oneworld",
+                "skyteam",
+                "star_alliance"
+              ],
+              "description": "Only airlines of this alliance.",
+              "title": "Alliance"
+            },
+            "description": "Only airlines of this alliance."
+          },
+          {
+            "name": "providers",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Only offers of these providers: ids from `filters.providers`, separated by commas.",
+              "title": "Providers"
+            },
+            "description": "Only offers of these providers: ids from `filters.providers`, separated by commas."
+          },
+          {
+            "name": "min_price",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Lowest price, in the market's currency.",
+              "title": "Min Price"
+            },
+            "description": "Lowest price, in the market's currency."
+          },
+          {
+            "name": "max_price",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Highest price, in the market's currency.",
+              "title": "Max Price"
+            },
+            "description": "Highest price, in the market's currency."
+          },
+          {
+            "name": "max_duration_minutes",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 30,
+              "maximum": 6000,
+              "description": "Longest flight time of a direction, in minutes.",
+              "title": "Max Duration Minutes"
+            },
+            "description": "Longest flight time of a direction, in minutes."
+          },
+          {
+            "name": "carry_on_included",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "description": "Only fares with a carry-on bag.",
+              "title": "Carry On Included"
+            },
+            "description": "Only fares with a carry-on bag."
+          },
+          {
+            "name": "checked_bag_included",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "description": "Only fares with a checked bag.",
+              "title": "Checked Bag Included"
+            },
+            "description": "Only fares with a checked bag."
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "minimum": 1,
+              "maximum": 100,
+              "description": "The page, from 1.",
+              "title": "Page"
+            },
+            "description": "The page, from 1."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "minimum": 1,
+              "maximum": 50,
+              "description": "Results on a page.",
+              "title": "Limit"
+            },
+            "description": "Results on a page."
+          },
+          {
+            "name": "max_offers",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 5,
+              "minimum": 1,
+              "maximum": 50,
+              "description": "How many offers to list for each result.",
+              "title": "Max Offers"
+            },
+            "description": "How many offers to list for each result."
+          },
+          {
+            "name": "max_wait",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 30,
+              "minimum": 5,
+              "maximum": 45,
+              "description": "Seconds to wait for Kayak to finish the search. A search nobody made lately takes 15 to 45 s. When the time runs out the answer holds what was found until then, with `complete: false`.",
+              "title": "Max Wait"
+            },
+            "description": "Seconds to wait for Kayak to finish the search. A search nobody made lately takes 15 to 45 s. When the time runs out the answer holds what was found until then, with `complete: false`."
+          },
+          {
+            "name": "market",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "us",
+              "pattern": "^[A-Za-z]{2}$",
+              "description": "The country site to ask, as a two-letter code: it sets the currency and the language. All of them: `/v1/kayak/markets`.",
+              "title": "Market"
+            },
+            "description": "The country site to ask, as a two-letter code: it sets the currency and the language. All of them: `/v1/kayak/markets`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KayakFlightSearch"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/kayak/hotels/search": {
+      "get": {
+        "tags": [
+          "Kayak"
+        ],
+        "summary": "Search hotels",
+        "description": "Hotels, apartments and hostels in a city, region or country, or near an airport or landmark, for a stay: prices at every provider, guest score, photos, amenities and the filter values of the whole search. About 25 hotels a page. 10 credits; empty results free.",
+        "operationId": "kayak_search_hotels",
+        "parameters": [
+          {
+            "name": "destination",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 100,
+              "description": "Where: a `place_id` of `/v1/kayak/places` such as `city:28501`, an airport code, or a name such as `London`, for which the first match is taken.",
+              "title": "Destination"
+            },
+            "description": "Where: a `place_id` of `/v1/kayak/places` such as `city:28501`, an airport code, or a name such as `London`, for which the first match is taken."
+          },
+          {
+            "name": "check_in",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "description": "First night. As YYYY-MM-DD, at most a year ahead.",
+              "title": "Check In"
+            },
+            "description": "First night. As YYYY-MM-DD, at most a year ahead."
+          },
+          {
+            "name": "check_out",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "description": "Day of departure. As YYYY-MM-DD, at most a year ahead.",
+              "title": "Check Out"
+            },
+            "description": "Day of departure. As YYYY-MM-DD, at most a year ahead."
+          },
+          {
+            "name": "adults",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 2,
+              "minimum": 1,
+              "maximum": 16,
+              "description": "Adults in all rooms.",
+              "title": "Adults"
+            },
+            "description": "Adults in all rooms."
+          },
+          {
+            "name": "rooms",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "minimum": 1,
+              "maximum": 8,
+              "description": "Rooms.",
+              "title": "Rooms"
+            },
+            "description": "Rooms."
+          },
+          {
+            "name": "children_ages",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Ages of the children, separated by commas, such as `4,9`.",
+              "title": "Children Ages"
+            },
+            "description": "Ages of the children, separated by commas, such as `4,9`."
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "recommended",
+              "enum": [
+                "recommended",
+                "price",
+                "price_desc",
+                "rating",
+                "stars",
+                "distance"
+              ],
+              "description": "Order of the results.",
+              "title": "Sort"
+            },
+            "description": "Order of the results."
+          },
+          {
+            "name": "min_stars",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 5,
+              "description": "Fewest stars.",
+              "title": "Min Stars"
+            },
+            "description": "Fewest stars."
+          },
+          {
+            "name": "min_rating",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 6,
+              "maximum": 9,
+              "description": "Lowest guest score out of 10.",
+              "title": "Min Rating"
+            },
+            "description": "Lowest guest score out of 10."
+          },
+          {
+            "name": "min_price",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Lowest price, in the market's currency.",
+              "title": "Min Price"
+            },
+            "description": "Lowest price, in the market's currency."
+          },
+          {
+            "name": "max_price",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Highest price, in the market's currency.",
+              "title": "Max Price"
+            },
+            "description": "Highest price, in the market's currency."
+          },
+          {
+            "name": "free_cancellation",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "description": "Only offers with free cancellation.",
+              "title": "Free Cancellation"
+            },
+            "description": "Only offers with free cancellation."
+          },
+          {
+            "name": "free_breakfast",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "description": "Only offers with breakfast.",
+              "title": "Free Breakfast"
+            },
+            "description": "Only offers with breakfast."
+          },
+          {
+            "name": "free_parking",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "description": "Only hotels with free parking.",
+              "title": "Free Parking"
+            },
+            "description": "Only hotels with free parking."
+          },
+          {
+            "name": "pay_later",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "description": "Only offers paid at the hotel.",
+              "title": "Pay Later"
+            },
+            "description": "Only offers paid at the hotel."
+          },
+          {
+            "name": "amenities",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Only hotels with these amenities: ids from `filters.amenities`, separated by commas, such as `wifi,pool`.",
+              "title": "Amenities"
+            },
+            "description": "Only hotels with these amenities: ids from `filters.amenities`, separated by commas, such as `wifi,pool`."
+          },
+          {
+            "name": "property_types",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Only these types: ids from `filters.property_types`, such as `hotel,hostel`.",
+              "title": "Property Types"
+            },
+            "description": "Only these types: ids from `filters.property_types`, such as `hotel,hostel`."
+          },
+          {
+            "name": "neighborhoods",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Only these neighborhoods: ids from `filters.neighborhoods`.",
+              "title": "Neighborhoods"
+            },
+            "description": "Only these neighborhoods: ids from `filters.neighborhoods`."
+          },
+          {
+            "name": "providers",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Only offers of these providers: ids from `filters.providers`.",
+              "title": "Providers"
+            },
+            "description": "Only offers of these providers: ids from `filters.providers`."
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "minimum": 1,
+              "maximum": 200,
+              "description": "The page, from 1.",
+              "title": "Page"
+            },
+            "description": "The page, from 1."
+          },
+          {
+            "name": "max_offers",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 5,
+              "minimum": 1,
+              "maximum": 30,
+              "description": "How many offers to list for each result.",
+              "title": "Max Offers"
+            },
+            "description": "How many offers to list for each result."
+          },
+          {
+            "name": "max_wait",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 30,
+              "minimum": 5,
+              "maximum": 45,
+              "description": "Seconds to wait for Kayak to finish the search. A search nobody made lately takes 15 to 45 s. When the time runs out the answer holds what was found until then, with `complete: false`.",
+              "title": "Max Wait"
+            },
+            "description": "Seconds to wait for Kayak to finish the search. A search nobody made lately takes 15 to 45 s. When the time runs out the answer holds what was found until then, with `complete: false`."
+          },
+          {
+            "name": "market",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "us",
+              "pattern": "^[A-Za-z]{2}$",
+              "description": "The country site to ask, as a two-letter code: it sets the currency and the language. All of them: `/v1/kayak/markets`.",
+              "title": "Market"
+            },
+            "description": "The country site to ask, as a two-letter code: it sets the currency and the language. All of them: `/v1/kayak/markets`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KayakHotelSearch"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/kayak/hotels/{hotel_id}": {
+      "get": {
+        "tags": [
+          "Kayak"
+        ],
+        "summary": "Get hotel",
+        "description": "One hotel: address, coordinates, stars, phone, check-in times, policies, all amenities, photos, and the landmarks, transport and airports around it. 5 credits.",
+        "operationId": "kayak_get_hotel",
+        "parameters": [
+          {
+            "name": "hotel_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "description": "The hotel's id, `hotel_id` of a hotel search, such as 25341.",
+              "title": "Hotel Id"
+            },
+            "description": "The hotel's id, `hotel_id` of a hotel search, such as 25341."
+          },
+          {
+            "name": "market",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "us",
+              "pattern": "^[A-Za-z]{2}$",
+              "description": "The country site to ask, as a two-letter code: it sets the currency and the language. All of them: `/v1/kayak/markets`.",
+              "title": "Market"
+            },
+            "description": "The country site to ask, as a two-letter code: it sets the currency and the language. All of them: `/v1/kayak/markets`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KayakHotelDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/kayak/hotels/{hotel_id}/rates": {
+      "get": {
+        "tags": [
+          "Kayak"
+        ],
+        "summary": "Get hotel rates",
+        "description": "Every rate Kayak has for one hotel and one stay, by provider and room, cheapest first. `sign_in_required` marks prices that Kayak shows to its members only. 5 credits; empty results free.",
+        "operationId": "kayak_get_hotel_rates",
+        "parameters": [
+          {
+            "name": "hotel_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "description": "The hotel's id, `hotel_id` of a hotel search, such as 25341.",
+              "title": "Hotel Id"
+            },
+            "description": "The hotel's id, `hotel_id` of a hotel search, such as 25341."
+          },
+          {
+            "name": "check_in",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "description": "First night. As YYYY-MM-DD, at most a year ahead.",
+              "title": "Check In"
+            },
+            "description": "First night. As YYYY-MM-DD, at most a year ahead."
+          },
+          {
+            "name": "check_out",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "description": "Day of departure. As YYYY-MM-DD, at most a year ahead.",
+              "title": "Check Out"
+            },
+            "description": "Day of departure. As YYYY-MM-DD, at most a year ahead."
+          },
+          {
+            "name": "adults",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 2,
+              "minimum": 1,
+              "maximum": 16,
+              "description": "Adults in all rooms.",
+              "title": "Adults"
+            },
+            "description": "Adults in all rooms."
+          },
+          {
+            "name": "rooms",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "minimum": 1,
+              "maximum": 8,
+              "description": "Rooms.",
+              "title": "Rooms"
+            },
+            "description": "Rooms."
+          },
+          {
+            "name": "children_ages",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Ages of the children, separated by commas, such as `4,9`.",
+              "title": "Children Ages"
+            },
+            "description": "Ages of the children, separated by commas, such as `4,9`."
+          },
+          {
+            "name": "market",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "us",
+              "pattern": "^[A-Za-z]{2}$",
+              "description": "The country site to ask, as a two-letter code: it sets the currency and the language. All of them: `/v1/kayak/markets`.",
+              "title": "Market"
+            },
+            "description": "The country site to ask, as a two-letter code: it sets the currency and the language. All of them: `/v1/kayak/markets`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KayakHotelRates"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/kayak/hotels/{hotel_id}/reviews": {
+      "get": {
+        "tags": [
+          "Kayak"
+        ],
+        "summary": "Get hotel reviews",
+        "description": "Guest reviews of a hotel from several sites, 10 a page, with the text, score and source. The first page also has what the reviews say together: pros, cons, topics and who travels there. 5 credits; empty results free.",
+        "operationId": "kayak_get_hotel_reviews",
+        "parameters": [
+          {
+            "name": "hotel_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "description": "The hotel's id, `hotel_id` of a hotel search, such as 25341.",
+              "title": "Hotel Id"
+            },
+            "description": "The hotel's id, `hotel_id` of a hotel search, such as 25341."
+          },
+          {
+            "name": "traveler_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "couples",
+                "families",
+                "friends",
+                "solo",
+                "business"
+              ],
+              "description": "Only reviews by these travelers.",
+              "title": "Traveler Type"
+            },
+            "description": "Only reviews by these travelers."
+          },
+          {
+            "name": "min_score",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 10,
+              "description": "Lowest score out of 10.",
+              "title": "Min Score"
+            },
+            "description": "Lowest score out of 10."
+          },
+          {
+            "name": "max_score",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 10,
+              "minimum": 0,
+              "maximum": 10,
+              "description": "Highest score out of 10.",
+              "title": "Max Score"
+            },
+            "description": "Highest score out of 10."
+          },
+          {
+            "name": "months",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Only stays in these months, as numbers separated by commas: `6,7,8`.",
+              "title": "Months"
+            },
+            "description": "Only stays in these months, as numbers separated by commas: `6,7,8`."
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 100,
+              "description": "Only reviews with this text.",
+              "title": "Query"
+            },
+            "description": "Only reviews with this text."
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "minimum": 1,
+              "maximum": 1000,
+              "description": "The page, from 1.",
+              "title": "Page"
+            },
+            "description": "The page, from 1."
+          },
+          {
+            "name": "market",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "us",
+              "pattern": "^[A-Za-z]{2}$",
+              "description": "The country site to ask, as a two-letter code: it sets the currency and the language. All of them: `/v1/kayak/markets`.",
+              "title": "Market"
+            },
+            "description": "The country site to ask, as a two-letter code: it sets the currency and the language. All of them: `/v1/kayak/markets`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KayakHotelReviews"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/kayak/markets": {
+      "get": {
+        "tags": [
+          "Kayak"
+        ],
+        "summary": "List markets",
+        "description": "The 59 country sites of Kayak that the `market` parameter takes, with their currency and language. 1 credit.",
+        "operationId": "kayak_list_markets",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KayakMarkets"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/kayak/places": {
+      "get": {
+        "tags": [
+          "Kayak"
+        ],
+        "summary": "Find places",
+        "description": "The airports, cities, regions, landmarks and hotels that match a text, with their codes: `airport_code` for flights, `place_id` for hotels and cars. 2 credits; empty results free.",
+        "operationId": "kayak_find_places",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "description": "A place's name or an airport code.",
+              "title": "Query"
+            },
+            "description": "A place's name or an airport code."
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "any",
+              "enum": [
+                "any",
+                "airport",
+                "city"
+              ],
+              "description": "Only airports, or only cities.",
+              "title": "Type"
+            },
+            "description": "Only airports, or only cities."
+          },
+          {
+            "name": "market",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "us",
+              "pattern": "^[A-Za-z]{2}$",
+              "description": "The country site to ask, as a two-letter code: it sets the currency and the language. All of them: `/v1/kayak/markets`.",
+              "title": "Market"
+            },
+            "description": "The country site to ask, as a two-letter code: it sets the currency and the language. All of them: `/v1/kayak/markets`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KayakPlaces"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key"
+      }
+    },
+    "schemas": {
+      "KayakCalendar": {
+        "type": "object",
+        "title": "KayakCalendar",
+        "description": "A price calendar.",
+        "required": [
+          "market",
+          "currency",
+          "days"
+        ],
+        "properties": {
+          "market": {
+            "type": "string",
+            "description": "The country site asked.",
+            "title": "Market"
+          },
+          "currency": {
+            "type": "string",
+            "description": "The currency of every price, as ISO 4217.",
+            "title": "Currency"
+          },
+          "days": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KayakCalendarDay"
+            },
+            "title": "Days"
+          }
+        }
+      },
+      "KayakCalendarDay": {
+        "type": "object",
+        "title": "KayakCalendarDay",
+        "description": "One day's average price.",
+        "required": [
+          "date",
+          "price",
+          "level"
+        ],
+        "properties": {
+          "date": {
+            "type": "string",
+            "title": "Date"
+          },
+          "price": {
+            "type": "number",
+            "title": "Price"
+          },
+          "level": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Low, medium or high beside the other days.",
+            "title": "Level"
+          }
+        }
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "KayakCarSearch": {
+        "type": "object",
+        "title": "KayakCarSearch",
+        "description": "One page of a car search.",
+        "required": [
+          "market",
+          "currency",
+          "pick_up",
+          "drop_off",
+          "pick_up_at",
+          "drop_off_at",
+          "days",
+          "complete",
+          "total_results",
+          "filtered_results",
+          "page",
+          "limit",
+          "cars",
+          "filters",
+          "url"
+        ],
+        "properties": {
+          "market": {
+            "type": "string",
+            "description": "The country site asked.",
+            "title": "Market"
+          },
+          "currency": {
+            "type": "string",
+            "description": "The currency of every price, as ISO 4217.",
+            "title": "Currency"
+          },
+          "pick_up": {
+            "$ref": "#/components/schemas/KayakPlaceRef",
+            "title": "Pick Up"
+          },
+          "drop_off": {
+            "$ref": "#/components/schemas/KayakPlaceRef",
+            "title": "Drop Off"
+          },
+          "pick_up_at": {
+            "type": "string",
+            "title": "Pick Up At"
+          },
+          "drop_off_at": {
+            "type": "string",
+            "title": "Drop Off At"
+          },
+          "days": {
+            "type": "integer",
+            "description": "Days of the rental.",
+            "title": "Days"
+          },
+          "complete": {
+            "type": "boolean",
+            "title": "Complete"
+          },
+          "total_results": {
+            "type": "integer",
+            "description": "Results of the search before filters.",
+            "title": "Total Results"
+          },
+          "filtered_results": {
+            "type": "integer",
+            "description": "Results left by the filters.",
+            "title": "Filtered Results"
+          },
+          "page": {
+            "type": "integer",
+            "description": "The page, from 1.",
+            "title": "Page"
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit"
+          },
+          "cars": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KayakCar"
+            },
+            "title": "Cars"
+          },
+          "filters": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/KayakCarFilters"
+              }
+            ],
+            "description": "The values each filter can take in this search, with how many results have them and the lowest price.",
+            "title": "Filters"
+          },
+          "url": {
+            "type": "string",
+            "description": "The same page on Kayak.",
+            "title": "Url"
+          }
+        }
+      },
+      "KayakPlaceRef": {
+        "type": "object",
+        "title": "KayakPlaceRef",
+        "description": "The place a search was made for.",
+        "required": [
+          "place_id",
+          "name"
+        ],
+        "properties": {
+          "place_id": {
+            "type": "string",
+            "title": "Place Id"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          }
+        }
+      },
+      "KayakCar": {
+        "type": "object",
+        "title": "KayakCar",
+        "description": "One car of one rental company.",
+        "required": [
+          "id",
+          "name",
+          "class",
+          "class_code",
+          "sipp_code",
+          "price_per_day",
+          "total_price",
+          "currency",
+          "agency",
+          "seats",
+          "bags",
+          "doors",
+          "transmission",
+          "air_conditioning",
+          "fuel_type",
+          "image_url",
+          "pick_up",
+          "drop_off",
+          "offers_count",
+          "offers"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "class": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Class"
+          },
+          "class_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Class Code"
+          },
+          "sipp_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The rental class as an ACRISS code.",
+            "title": "Sipp Code"
+          },
+          "price_per_day": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Price Per Day"
+          },
+          "total_price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total Price"
+          },
+          "currency": {
+            "type": "string",
+            "description": "The currency of every price, as ISO 4217.",
+            "title": "Currency"
+          },
+          "agency": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/KayakNamedCode"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agency"
+          },
+          "seats": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seats"
+          },
+          "bags": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bags"
+          },
+          "doors": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Doors"
+          },
+          "transmission": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Transmission"
+          },
+          "air_conditioning": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Air Conditioning"
+          },
+          "fuel_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fuel Type"
+          },
+          "image_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image Url"
+          },
+          "pick_up": {
+            "$ref": "#/components/schemas/KayakCarLocation",
+            "title": "Pick Up"
+          },
+          "drop_off": {
+            "$ref": "#/components/schemas/KayakCarLocation",
+            "title": "Drop Off"
+          },
+          "offers_count": {
+            "type": "integer",
+            "description": "How many offers there are in all.",
+            "title": "Offers Count"
+          },
+          "offers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KayakCarOffer"
+            },
+            "description": "Where to book it, cheapest first, as many as `max_offers`.",
+            "title": "Offers"
+          }
+        }
+      },
+      "KayakNamedCode": {
+        "type": "object",
+        "title": "KayakNamedCode",
+        "description": "A code of Kayak's with its name in the site's language.",
+        "required": [
+          "code",
+          "name"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
+        }
+      },
+      "KayakCarLocation": {
+        "type": "object",
+        "title": "KayakCarLocation",
+        "description": "Where a car is picked up or dropped off.",
+        "required": [
+          "name",
+          "address",
+          "city",
+          "airport_code",
+          "latitude",
+          "longitude",
+          "distance",
+          "rating"
+        ],
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "address": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Address"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "City"
+          },
+          "airport_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Airport Code"
+          },
+          "latitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latitude"
+          },
+          "longitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Longitude"
+          },
+          "distance": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Distance as the site writes it.",
+            "title": "Distance"
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/KayakRating"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The desk's score out of 10.",
+            "title": "Rating"
+          }
+        }
+      },
+      "KayakRating": {
+        "type": "object",
+        "title": "KayakRating",
+        "description": "A guest score out of 10.",
+        "required": [
+          "score",
+          "label",
+          "review_count"
+        ],
+        "properties": {
+          "score": {
+            "type": "number",
+            "title": "Score"
+          },
+          "label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label"
+          },
+          "review_count": {
+            "type": "integer",
+            "title": "Review Count"
+          }
+        }
+      },
+      "KayakCarOffer": {
+        "type": "object",
+        "title": "KayakCarOffer",
+        "description": "One place to book a car.",
+        "required": [
+          "provider",
+          "provider_code",
+          "price_per_day",
+          "total_price",
+          "payment_type",
+          "free_cancellation",
+          "cancellation",
+          "mileage",
+          "fuel_policy",
+          "deposit",
+          "booking_url"
+        ],
+        "properties": {
+          "provider": {
+            "type": "string",
+            "title": "Provider"
+          },
+          "provider_code": {
+            "type": "string",
+            "title": "Provider Code"
+          },
+          "price_per_day": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Price Per Day"
+          },
+          "total_price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total Price"
+          },
+          "payment_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Payment Type"
+          },
+          "free_cancellation": {
+            "type": "boolean",
+            "title": "Free Cancellation"
+          },
+          "cancellation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cancellation"
+          },
+          "mileage": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mileage"
+          },
+          "fuel_policy": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fuel Policy"
+          },
+          "deposit": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The deposit asked at the desk.",
+            "title": "Deposit"
+          },
+          "booking_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Booking Url"
+          }
+        }
+      },
+      "KayakCarFilters": {
+        "type": "object",
+        "title": "KayakCarFilters",
+        "description": "The values found in the whole search.",
+        "required": [
+          "classes",
+          "agencies",
+          "transmissions",
+          "fuel_types",
+          "payment_types",
+          "providers"
+        ],
+        "properties": {
+          "classes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KayakFilterOption"
+            },
+            "title": "Classes"
+          },
+          "agencies": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KayakFilterOption"
+            },
+            "title": "Agencies"
+          },
+          "transmissions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KayakFilterOption"
+            },
+            "title": "Transmissions"
+          },
+          "fuel_types": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KayakFilterOption"
+            },
+            "title": "Fuel Types"
+          },
+          "payment_types": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KayakFilterOption"
+            },
+            "title": "Payment Types"
+          },
+          "providers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KayakFilterOption"
+            },
+            "title": "Providers"
+          }
+        }
+      },
+      "KayakFilterOption": {
+        "type": "object",
+        "title": "KayakFilterOption",
+        "description": "One value a filter can take in this search.",
+        "required": [
+          "id",
+          "name",
+          "count",
+          "price"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          },
+          "price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Price"
+          }
+        }
+      },
+      "KayakExplore": {
+        "type": "object",
+        "title": "KayakExplore",
+        "description": "Where one can fly from an airport, and for how much.",
+        "required": [
+          "market",
+          "currency",
+          "origin",
+          "total_results",
+          "destinations"
+        ],
+        "properties": {
+          "market": {
+            "type": "string",
+            "description": "The country site asked.",
+            "title": "Market"
+          },
+          "currency": {
+            "type": "string",
+            "description": "The currency of every price, as ISO 4217.",
+            "title": "Currency"
+          },
+          "origin": {
+            "type": "string",
+            "title": "Origin"
+          },
+          "total_results": {
+            "type": "integer",
+            "description": "Results of the search before filters.",
+            "title": "Total Results"
+          },
+          "destinations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KayakExploreDestination"
+            },
+            "title": "Destinations"
+          }
+        }
+      },
+      "KayakExploreDestination": {
+        "type": "object",
+        "title": "KayakExploreDestination",
+        "description": "One place to fly to.",
+        "required": [
+          "airport",
+          "city",
+          "city_id",
+          "country",
+          "country_code",
+          "latitude",
+          "longitude",
+          "price",
+          "origin_airport",
+          "departure_date",
+          "return_date",
+          "days",
+          "airline",
+          "stops",
+          "max_duration_minutes",
+          "url"
+        ],
+        "properties": {
+          "airport": {
+            "type": "string",
+            "title": "Airport"
+          },
+          "city": {
+            "type": "string",
+            "title": "City"
+          },
+          "city_id": {
+            "type": "string",
+            "title": "City Id"
+          },
+          "country": {
+            "type": "string",
+            "title": "Country"
+          },
+          "country_code": {
+            "type": "string",
+            "title": "Country Code"
+          },
+          "latitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latitude"
+          },
+          "longitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Longitude"
+          },
+          "price": {
+            "type": "number",
+            "title": "Price"
+          },
+          "origin_airport": {
+            "type": "string",
+            "title": "Origin Airport"
+          },
+          "departure_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Departure Date"
+          },
+          "return_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Return Date"
+          },
+          "days": {
+            "type": "integer",
+            "description": "Days of the trip.",
+            "title": "Days"
+          },
+          "airline": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/KayakAirline"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Airline"
+          },
+          "stops": {
+            "type": "integer",
+            "title": "Stops"
+          },
+          "max_duration_minutes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Duration Minutes"
+          },
+          "url": {
+            "type": "string",
+            "description": "The same page on Kayak.",
+            "title": "Url"
+          }
+        }
+      },
+      "KayakAirline": {
+        "type": "object",
+        "title": "KayakAirline",
+        "description": "One airline.",
+        "required": [
+          "code",
+          "name",
+          "logo_url"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "logo_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Logo Url"
+          }
+        }
+      },
+      "KayakFlightSearch": {
+        "type": "object",
+        "title": "KayakFlightSearch",
+        "description": "One page of a flight search.",
+        "required": [
+          "market",
+          "currency",
+          "trip_type",
+          "legs",
+          "passengers",
+          "price_basis",
+          "price_trend",
+          "complete",
+          "total_results",
+          "filtered_results",
+          "page",
+          "limit",
+          "price_summary",
+          "flights",
+          "filters",
+          "url"
+        ],
+        "properties": {
+          "market": {
+            "type": "string",
+            "description": "The country site asked.",
+            "title": "Market"
+          },
+          "currency": {
+            "type": "string",
+            "description": "The currency of every price, as ISO 4217.",
+            "title": "Currency"
+          },
+          "trip_type": {
+            "type": "string",
+            "title": "Trip Type"
+          },
+          "legs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KayakSearchedLeg"
+            },
+            "description": "The directions of the trip, in order.",
+            "title": "Legs"
+          },
+          "passengers": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/KayakPassengers"
+              }
+            ],
+            "description": "The travelers Kayak searched for.",
+            "title": "Passengers"
+          },
+          "price_basis": {
+            "type": "string",
+            "description": "What `price` counts: `per_person`, or `total` for all travelers, which Kayak uses when a lap infant travels.",
+            "title": "Price Basis"
+          },
+          "price_trend": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Kayak's advice: buy, wait or undecided; null without one.",
+            "title": "Price Trend"
+          },
+          "complete": {
+            "type": "boolean",
+            "description": "False when Kayak was still adding flights at the time limit (`max_wait`).",
+            "title": "Complete"
+          },
+          "total_results": {
+            "type": "integer",
+            "description": "Results of the search before filters.",
+            "title": "Total Results"
+          },
+          "filtered_results": {
+            "type": "integer",
+            "description": "Results left by the filters.",
+            "title": "Filtered Results"
+          },
+          "page": {
+            "type": "integer",
+            "description": "The page, from 1.",
+            "title": "Page"
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit"
+          },
+          "price_summary": {
+            "$ref": "#/components/schemas/KayakPriceSummary",
+            "title": "Price Summary"
+          },
+          "flights": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KayakFlight"
+            },
+            "title": "Flights"
+          },
+          "filters": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/KayakFlightFilters"
+              }
+            ],
+            "description": "The values each filter can take in this search, with how many results have them and the lowest price.",
+            "title": "Filters"
+          },
+          "url": {
+            "type": "string",
+            "description": "The same page on Kayak.",
+            "title": "Url"
+          }
+        }
+      },
+      "KayakSearchedLeg": {
+        "type": "object",
+        "title": "KayakSearchedLeg",
+        "description": "One leg as it was searched.",
+        "required": [
+          "origin",
+          "destination",
+          "date"
+        ],
+        "properties": {
+          "origin": {
+            "type": "string",
+            "title": "Origin"
+          },
+          "destination": {
+            "type": "string",
+            "title": "Destination"
+          },
+          "date": {
+            "type": "string",
+            "title": "Date"
+          }
+        }
+      },
+      "KayakPassengers": {
+        "type": "object",
+        "title": "KayakPassengers",
+        "description": "The travelers of a search.",
+        "required": [
+          "adults",
+          "children_ages",
+          "infants_on_lap"
+        ],
+        "properties": {
+          "adults": {
+            "type": "integer",
+            "title": "Adults"
+          },
+          "children_ages": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "title": "Children Ages"
+          },
+          "infants_on_lap": {
+            "type": "integer",
+            "title": "Infants On Lap"
+          }
+        }
+      },
+      "KayakPriceSummary": {
+        "type": "object",
+        "title": "KayakPriceSummary",
+        "description": "The price of the cheapest, quickest and best flight of the whole search, counted as `price_basis` says.",
+        "required": [
+          "cheapest",
+          "quickest",
+          "best"
+        ],
+        "properties": {
+          "cheapest": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cheapest"
+          },
+          "quickest": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quickest"
+          },
+          "best": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Best"
+          }
+        }
+      },
+      "KayakFlight": {
+        "type": "object",
+        "title": "KayakFlight",
+        "description": "One itinerary.",
+        "required": [
+          "id",
+          "price",
+          "total_price",
+          "currency",
+          "is_best",
+          "is_cheapest",
+          "duration_minutes",
+          "self_transfer",
+          "legs",
+          "offers_count",
+          "offers",
+          "url"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "price": {
+            "type": "number",
+            "description": "Price of the best offer, counted as `price_basis` of the search says.",
+            "title": "Price"
+          },
+          "total_price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Price for all travelers.",
+            "title": "Total Price"
+          },
+          "currency": {
+            "type": "string",
+            "description": "The currency of every price, as ISO 4217.",
+            "title": "Currency"
+          },
+          "is_best": {
+            "type": "boolean",
+            "title": "Is Best"
+          },
+          "is_cheapest": {
+            "type": "boolean",
+            "title": "Is Cheapest"
+          },
+          "duration_minutes": {
+            "type": "integer",
+            "title": "Duration Minutes"
+          },
+          "self_transfer": {
+            "type": "boolean",
+            "description": "Connecting flights are on separate bookings, so baggage has to be checked in again.",
+            "title": "Self Transfer"
+          },
+          "legs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KayakFlightLeg"
+            },
+            "description": "The directions of the trip, in order.",
+            "title": "Legs"
+          },
+          "offers_count": {
+            "type": "integer",
+            "description": "How many offers there are in all.",
+            "title": "Offers Count"
+          },
+          "offers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KayakFlightOffer"
+            },
+            "description": "Where to book it, cheapest first, as many as `max_offers`.",
+            "title": "Offers"
+          },
+          "url": {
+            "type": "string",
+            "description": "The same page on Kayak.",
+            "title": "Url"
+          }
+        }
+      },
+      "KayakFlightLeg": {
+        "type": "object",
+        "title": "KayakFlightLeg",
+        "description": "One direction of the trip.",
+        "required": [
+          "departure_airport",
+          "arrival_airport",
+          "departure_time",
+          "arrival_time",
+          "duration_minutes",
+          "stops",
+          "segments"
+        ],
+        "properties": {
+          "departure_airport": {
+            "$ref": "#/components/schemas/KayakAirport",
+            "title": "Departure Airport"
+          },
+          "arrival_airport": {
+            "$ref": "#/components/schemas/KayakAirport",
+            "title": "Arrival Airport"
+          },
+          "departure_time": {
+            "type": "string",
+            "description": "Local time of the airport, without an offset.",
+            "title": "Departure Time"
+          },
+          "arrival_time": {
+            "type": "string",
+            "description": "Local time of the airport, without an offset.",
+            "title": "Arrival Time"
+          },
+          "duration_minutes": {
+            "type": "integer",
+            "title": "Duration Minutes"
+          },
+          "stops": {
+            "type": "integer",
+            "title": "Stops"
+          },
+          "segments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KayakFlightSegment"
+            },
+            "title": "Segments"
+          }
+        }
+      },
+      "KayakAirport": {
+        "type": "object",
+        "title": "KayakAirport",
+        "description": "One airport of a flight.",
+        "required": [
+          "code",
+          "name",
+          "city"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "City"
+          }
+        }
+      },
+      "KayakFlightSegment": {
+        "type": "object",
+        "title": "KayakFlightSegment",
+        "description": "One flight without a stop.",
+        "required": [
+          "airline",
+          "flight_number",
+          "operated_by",
+          "departure_airport",
+          "arrival_airport",
+          "departure_time",
+          "arrival_time",
+          "duration_minutes",
+          "aircraft",
+          "overnight",
+          "layover_minutes"
+        ],
+        "properties": {
+          "airline": {
+            "$ref": "#/components/schemas/KayakAirline",
+            "title": "Airline"
+          },
+          "flight_number": {
+            "type": "string",
+            "title": "Flight Number"
+          },
+          "operated_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Operated By"
+          },
+          "departure_airport": {
+            "$ref": "#/components/schemas/KayakAirport",
+            "title": "Departure Airport"
+          },
+          "arrival_airport": {
+            "$ref": "#/components/schemas/KayakAirport",
+            "title": "Arrival Airport"
+          },
+          "departure_time": {
+            "type": "string",
+            "description": "Local time of the airport, without an offset.",
+            "title": "Departure Time"
+          },
+          "arrival_time": {
+            "type": "string",
+            "description": "Local time of the airport, without an offset.",
+            "title": "Arrival Time"
+          },
+          "duration_minutes": {
+            "type": "integer",
+            "title": "Duration Minutes"
+          },
+          "aircraft": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Aircraft"
+          },
+          "overnight": {
+            "type": "boolean",
+            "title": "Overnight"
+          },
+          "layover_minutes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The wait before the next segment, null on the last one.",
+            "title": "Layover Minutes"
+          }
+        }
+      },
+      "KayakFlightOffer": {
+        "type": "object",
+        "title": "KayakFlightOffer",
+        "description": "One place to book a flight.",
+        "required": [
+          "provider",
+          "provider_code",
+          "price",
+          "total_price",
+          "cabin",
+          "carry_on_bag",
+          "checked_bag",
+          "changes",
+          "free_cancellation",
+          "book_direct",
+          "seats_remaining",
+          "separate_tickets",
+          "booking_url"
+        ],
+        "properties": {
+          "provider": {
+            "type": "string",
+            "title": "Provider"
+          },
+          "provider_code": {
+            "type": "string",
+            "title": "Provider Code"
+          },
+          "price": {
+            "type": "number",
+            "title": "Price"
+          },
+          "total_price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Price for all travelers.",
+            "title": "Total Price"
+          },
+          "cabin": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cabin"
+          },
+          "carry_on_bag": {
+            "$ref": "#/components/schemas/KayakBagAllowance",
+            "title": "Carry On Bag"
+          },
+          "checked_bag": {
+            "$ref": "#/components/schemas/KayakBagAllowance",
+            "title": "Checked Bag"
+          },
+          "changes": {
+            "type": "string",
+            "description": "Included, fee, not_allowed or unknown.",
+            "title": "Changes"
+          },
+          "free_cancellation": {
+            "type": "boolean",
+            "title": "Free Cancellation"
+          },
+          "book_direct": {
+            "type": "boolean",
+            "description": "The provider is the airline or the hotel itself.",
+            "title": "Book Direct"
+          },
+          "seats_remaining": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seats Remaining"
+          },
+          "separate_tickets": {
+            "type": "boolean",
+            "description": "The offer is several tickets.",
+            "title": "Separate Tickets"
+          },
+          "booking_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Booking Url"
+          }
+        }
+      },
+      "KayakBagAllowance": {
+        "type": "object",
+        "title": "KayakBagAllowance",
+        "description": "Says whether a bag is in the price.",
+        "required": [
+          "status",
+          "price"
+        ],
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "Included, fee, not_allowed or unknown.",
+            "title": "Status"
+          },
+          "price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The fee for the first bag, null without one.",
+            "title": "Price"
+          }
+        }
+      },
+      "KayakFlightFilters": {
+        "type": "object",
+        "title": "KayakFlightFilters",
+        "description": "The values found in the whole search.",
+        "required": [
+          "stops",
+          "airlines",
+          "alliances",
+          "providers"
+        ],
+        "properties": {
+          "stops": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KayakFilterOption"
+            },
+            "title": "Stops"
+          },
+          "airlines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KayakFilterOption"
+            },
+            "title": "Airlines"
+          },
+          "alliances": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KayakFilterOption"
+            },
+            "title": "Alliances"
+          },
+          "providers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KayakFilterOption"
+            },
+            "title": "Providers"
+          }
+        }
+      },
+      "KayakHotelSearch": {
+        "type": "object",
+        "title": "KayakHotelSearch",
+        "description": "One page of a hotel search.",
+        "required": [
+          "market",
+          "currency",
+          "destination",
+          "check_in",
+          "check_out",
+          "nights",
+          "complete",
+          "total_results",
+          "filtered_results",
+          "page",
+          "hotels",
+          "filters",
+          "url"
+        ],
+        "properties": {
+          "market": {
+            "type": "string",
+            "description": "The country site asked.",
+            "title": "Market"
+          },
+          "currency": {
+            "type": "string",
+            "description": "The currency of every price, as ISO 4217.",
+            "title": "Currency"
+          },
+          "destination": {
+            "$ref": "#/components/schemas/KayakPlaceRef",
+            "title": "Destination"
+          },
+          "check_in": {
+            "type": "string",
+            "title": "Check In"
+          },
+          "check_out": {
+            "type": "string",
+            "title": "Check Out"
+          },
+          "nights": {
+            "type": "integer",
+            "description": "Nights of the stay.",
+            "title": "Nights"
+          },
+          "complete": {
+            "type": "boolean",
+            "title": "Complete"
+          },
+          "total_results": {
+            "type": "integer",
+            "description": "Results of the search before filters.",
+            "title": "Total Results"
+          },
+          "filtered_results": {
+            "type": "integer",
+            "description": "Results left by the filters.",
+            "title": "Filtered Results"
+          },
+          "page": {
+            "type": "integer",
+            "description": "The page, from 1.",
+            "title": "Page"
+          },
+          "hotels": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KayakHotel"
+            },
+            "title": "Hotels"
+          },
+          "filters": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/KayakHotelFilters"
+              }
+            ],
+            "description": "The values each filter can take in this search, with how many results have them and the lowest price.",
+            "title": "Filters"
+          },
+          "url": {
+            "type": "string",
+            "description": "The same page on Kayak.",
+            "title": "Url"
+          }
+        }
+      },
+      "KayakHotel": {
+        "type": "object",
+        "title": "KayakHotel",
+        "description": "One property of a search.",
+        "required": [
+          "hotel_id",
+          "name",
+          "property_type",
+          "stars",
+          "rating",
+          "price_per_night",
+          "total_price",
+          "highest_price_per_night",
+          "savings_percent",
+          "currency",
+          "latitude",
+          "longitude",
+          "city",
+          "neighborhood",
+          "distance",
+          "brand",
+          "phone",
+          "website_url",
+          "description",
+          "amenities",
+          "images",
+          "offers_count",
+          "offers",
+          "url"
+        ],
+        "properties": {
+          "hotel_id": {
+            "type": "integer",
+            "title": "Hotel Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "property_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Property Type"
+          },
+          "stars": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stars"
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/KayakRating"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rating"
+          },
+          "price_per_night": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Price of a night, before taxes.",
+            "title": "Price Per Night"
+          },
+          "total_price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Price of the whole stay, with taxes and fees.",
+            "title": "Total Price"
+          },
+          "highest_price_per_night": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The highest price Kayak has seen for this hotel, null when it has none.",
+            "title": "Highest Price Per Night"
+          },
+          "savings_percent": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "How far Kayak says the price is below the usual one, null when it is not.",
+            "title": "Savings Percent"
+          },
+          "currency": {
+            "type": "string",
+            "description": "The currency of every price, as ISO 4217.",
+            "title": "Currency"
+          },
+          "latitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latitude"
+          },
+          "longitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Longitude"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "City"
+          },
+          "neighborhood": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Neighborhood"
+          },
+          "distance": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Distance as the site writes it.",
+            "title": "Distance"
+          },
+          "brand": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Brand"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          },
+          "website_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Website Url"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "amenities": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KayakNamedCode"
+            },
+            "title": "Amenities"
+          },
+          "images": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "Images"
+          },
+          "offers_count": {
+            "type": "integer",
+            "description": "How many offers there are in all.",
+            "title": "Offers Count"
+          },
+          "offers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KayakHotelOffer"
+            },
+            "description": "Where to book it, cheapest first, as many as `max_offers`.",
+            "title": "Offers"
+          },
+          "url": {
+            "type": "string",
+            "description": "The same page on Kayak.",
+            "title": "Url"
+          }
+        }
+      },
+      "KayakHotelOffer": {
+        "type": "object",
+        "title": "KayakHotelOffer",
+        "description": "One place to book a hotel.",
+        "required": [
+          "provider",
+          "provider_code",
+          "price_per_night",
+          "total_price",
+          "freebies",
+          "book_direct",
+          "sign_in_required",
+          "booking_url"
+        ],
+        "properties": {
+          "provider": {
+            "type": "string",
+            "title": "Provider"
+          },
+          "provider_code": {
+            "type": "string",
+            "title": "Provider Code"
+          },
+          "price_per_night": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Price of a night, before taxes.",
+            "title": "Price Per Night"
+          },
+          "total_price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Price of the whole stay, with taxes and fees.",
+            "title": "Total Price"
+          },
+          "freebies": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KayakNamedCode"
+            },
+            "title": "Freebies"
+          },
+          "book_direct": {
+            "type": "boolean",
+            "description": "The provider is the airline or the hotel itself.",
+            "title": "Book Direct"
+          },
+          "sign_in_required": {
+            "type": "boolean",
+            "description": "SignInRequired: Kayak shows this price to its members only.",
+            "title": "Sign In Required"
+          },
+          "booking_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Booking Url"
+          }
+        }
+      },
+      "KayakHotelFilters": {
+        "type": "object",
+        "title": "KayakHotelFilters",
+        "description": "The values found in the whole search.",
+        "required": [
+          "stars",
+          "property_types",
+          "freebies",
+          "amenities",
+          "neighborhoods",
+          "providers"
+        ],
+        "properties": {
+          "stars": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KayakFilterOption"
+            },
+            "title": "Stars"
+          },
+          "property_types": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KayakFilterOption"
+            },
+            "title": "Property Types"
+          },
+          "freebies": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KayakFilterOption"
+            },
+            "title": "Freebies"
+          },
+          "amenities": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KayakFilterOption"
+            },
+            "title": "Amenities"
+          },
+          "neighborhoods": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KayakFilterOption"
+            },
+            "title": "Neighborhoods"
+          },
+          "providers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KayakFilterOption"
+            },
+            "title": "Providers"
+          }
+        }
+      },
+      "KayakHotelDetails": {
+        "type": "object",
+        "title": "KayakHotelDetails",
+        "description": "One hotel.",
+        "required": [
+          "market",
+          "hotel_id",
+          "name",
+          "local_name",
+          "property_type",
+          "stars",
+          "address",
+          "city",
+          "neighborhood",
+          "country_code",
+          "latitude",
+          "longitude",
+          "phone",
+          "check_in_time",
+          "check_out_time",
+          "description",
+          "policies",
+          "top_amenities",
+          "amenity_groups",
+          "photos",
+          "top_landmarks",
+          "nearby_landmarks",
+          "nearby_transport",
+          "airports"
+        ],
+        "properties": {
+          "market": {
+            "type": "string",
+            "description": "The country site asked.",
+            "title": "Market"
+          },
+          "hotel_id": {
+            "type": "integer",
+            "title": "Hotel Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "local_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Local Name"
+          },
+          "property_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Property Type"
+          },
+          "stars": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stars"
+          },
+          "address": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Address"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "City"
+          },
+          "neighborhood": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Neighborhood"
+          },
+          "country_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Country Code"
+          },
+          "latitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latitude"
+          },
+          "longitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Longitude"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          },
+          "check_in_time": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Check In Time"
+          },
+          "check_out_time": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Check Out Time"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "policies": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KayakPolicy"
+            },
+            "title": "Policies"
+          },
+          "top_amenities": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KayakNamedCode"
+            },
+            "title": "Top Amenities"
+          },
+          "amenity_groups": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KayakAmenityGroup"
+            },
+            "title": "Amenity Groups"
+          },
+          "photos": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KayakPhoto"
+            },
+            "title": "Photos"
+          },
+          "top_landmarks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KayakNearbyPlace"
+            },
+            "title": "Top Landmarks"
+          },
+          "nearby_landmarks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KayakNearbyPlace"
+            },
+            "title": "Nearby Landmarks"
+          },
+          "nearby_transport": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KayakNearbyPlace"
+            },
+            "title": "Nearby Transport"
+          },
+          "airports": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KayakNearbyPlace"
+            },
+            "title": "Airports"
+          }
+        }
+      },
+      "KayakPolicy": {
+        "type": "object",
+        "title": "KayakPolicy",
+        "description": "One rule of a hotel.",
+        "required": [
+          "code",
+          "name",
+          "text"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          }
+        }
+      },
+      "KayakAmenityGroup": {
+        "type": "object",
+        "title": "KayakAmenityGroup",
+        "description": "The amenities of one kind.",
+        "required": [
+          "code",
+          "name",
+          "amenities"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "amenities": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KayakNamedCode"
+            },
+            "title": "Amenities"
+          }
+        }
+      },
+      "KayakPhoto": {
+        "type": "object",
+        "title": "KayakPhoto",
+        "description": "One picture of a hotel.",
+        "required": [
+          "url",
+          "category",
+          "attribution"
+        ],
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "The same page on Kayak.",
+            "title": "Url"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category"
+          },
+          "attribution": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Attribution"
+          }
+        }
+      },
+      "KayakNearbyPlace": {
+        "type": "object",
+        "title": "KayakNearbyPlace",
+        "description": "A place close to a hotel.",
+        "required": [
+          "name",
+          "type",
+          "latitude",
+          "longitude",
+          "distance"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Type"
+          },
+          "latitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latitude"
+          },
+          "longitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Longitude"
+          },
+          "distance": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Distance as the site writes it.",
+            "title": "Distance"
+          }
+        }
+      },
+      "KayakHotelRates": {
+        "type": "object",
+        "title": "KayakHotelRates",
+        "description": "Every rate of one hotel for one stay, cheapest first.",
+        "required": [
+          "market",
+          "currency",
+          "hotel_id",
+          "check_in",
+          "check_out",
+          "adults",
+          "rooms",
+          "lowest_price_per_night",
+          "lowest_total_price",
+          "rates"
+        ],
+        "properties": {
+          "market": {
+            "type": "string",
+            "description": "The country site asked.",
+            "title": "Market"
+          },
+          "currency": {
+            "type": "string",
+            "description": "The currency of every price, as ISO 4217.",
+            "title": "Currency"
+          },
+          "hotel_id": {
+            "type": "integer",
+            "title": "Hotel Id"
+          },
+          "check_in": {
+            "type": "string",
+            "title": "Check In"
+          },
+          "check_out": {
+            "type": "string",
+            "title": "Check Out"
+          },
+          "adults": {
+            "type": "integer",
+            "title": "Adults"
+          },
+          "rooms": {
+            "type": "integer",
+            "title": "Rooms"
+          },
+          "lowest_price_per_night": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lowest Price Per Night"
+          },
+          "lowest_total_price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lowest Total Price"
+          },
+          "rates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KayakRate"
+            },
+            "title": "Rates"
+          }
+        }
+      },
+      "KayakRate": {
+        "type": "object",
+        "title": "KayakRate",
+        "description": "One room at one provider.",
+        "required": [
+          "provider",
+          "provider_code",
+          "price_per_night",
+          "total_price",
+          "freebies",
+          "book_direct",
+          "sign_in_required",
+          "booking_url",
+          "room",
+          "beds"
+        ],
+        "properties": {
+          "provider": {
+            "type": "string",
+            "title": "Provider"
+          },
+          "provider_code": {
+            "type": "string",
+            "title": "Provider Code"
+          },
+          "price_per_night": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Price of a night, before taxes.",
+            "title": "Price Per Night"
+          },
+          "total_price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total Price"
+          },
+          "freebies": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KayakNamedCode"
+            },
+            "title": "Freebies"
+          },
+          "book_direct": {
+            "type": "boolean",
+            "description": "The provider is the airline or the hotel itself.",
+            "title": "Book Direct"
+          },
+          "sign_in_required": {
+            "type": "boolean",
+            "description": "SignInRequired: Kayak shows this price to its members only.",
+            "title": "Sign In Required"
+          },
+          "booking_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Booking Url"
+          },
+          "room": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Room"
+          },
+          "beds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KayakBed"
+            },
+            "title": "Beds"
+          }
+        }
+      },
+      "KayakBed": {
+        "type": "object",
+        "title": "KayakBed",
+        "description": "Counts one kind of bed.",
+        "required": [
+          "type",
+          "count"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          }
+        }
+      },
+      "KayakHotelReviews": {
+        "type": "object",
+        "title": "KayakHotelReviews",
+        "description": "One page of a hotel's reviews, newest first.",
+        "required": [
+          "market",
+          "hotel_id",
+          "total_results",
+          "page",
+          "has_more",
+          "summary",
+          "reviews"
+        ],
+        "properties": {
+          "market": {
+            "type": "string",
+            "description": "The country site asked.",
+            "title": "Market"
+          },
+          "hotel_id": {
+            "type": "integer",
+            "title": "Hotel Id"
+          },
+          "total_results": {
+            "type": "integer",
+            "description": "Results of the search before filters.",
+            "title": "Total Results"
+          },
+          "page": {
+            "type": "integer",
+            "description": "The page, from 1.",
+            "title": "Page"
+          },
+          "has_more": {
+            "type": "boolean",
+            "description": "There is a next page.",
+            "title": "Has More"
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/KayakReviewSummary"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Comes with the first page.",
+            "title": "Summary"
+          },
+          "reviews": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KayakReview"
+            },
+            "title": "Reviews"
+          }
+        }
+      },
+      "KayakReviewSummary": {
+        "type": "object",
+        "title": "KayakReviewSummary",
+        "description": "What the reviews of a hotel say together.",
+        "required": [
+          "score",
+          "total_reviews",
+          "travelers",
+          "pros",
+          "cons",
+          "topics"
+        ],
+        "properties": {
+          "score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score"
+          },
+          "total_reviews": {
+            "type": "integer",
+            "title": "Total Reviews"
+          },
+          "travelers": {
+            "$ref": "#/components/schemas/KayakTravelerCounts",
+            "title": "Travelers"
+          },
+          "pros": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KayakCountedText"
+            },
+            "title": "Pros"
+          },
+          "cons": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KayakCountedText"
+            },
+            "title": "Cons"
+          },
+          "topics": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KayakCountedText"
+            },
+            "title": "Topics"
+          }
+        }
+      },
+      "KayakTravelerCounts": {
+        "type": "object",
+        "title": "KayakTravelerCounts",
+        "description": "How many reviews each kind of traveler wrote.",
+        "required": [
+          "couples",
+          "families",
+          "friends",
+          "solo",
+          "business"
+        ],
+        "properties": {
+          "couples": {
+            "type": "integer",
+            "title": "Couples"
+          },
+          "families": {
+            "type": "integer",
+            "title": "Families"
+          },
+          "friends": {
+            "type": "integer",
+            "title": "Friends"
+          },
+          "solo": {
+            "type": "integer",
+            "title": "Solo"
+          },
+          "business": {
+            "type": "integer",
+            "title": "Business"
+          }
+        }
+      },
+      "KayakCountedText": {
+        "type": "object",
+        "title": "KayakCountedText",
+        "description": "A text with how many reviews say so.",
+        "required": [
+          "text",
+          "count"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          }
+        }
+      },
+      "KayakReview": {
+        "type": "object",
+        "title": "KayakReview",
+        "description": "One guest review. Score is out of 10.",
+        "required": [
+          "id",
+          "score",
+          "label",
+          "author",
+          "date",
+          "positive",
+          "negative",
+          "text",
+          "source"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score"
+          },
+          "label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label"
+          },
+          "author": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Author"
+          },
+          "date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date"
+          },
+          "positive": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Positive"
+          },
+          "negative": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Negative"
+          },
+          "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Text"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source"
+          }
+        }
+      },
+      "KayakMarkets": {
+        "type": "object",
+        "title": "KayakMarkets",
+        "description": "Lists the country sites.",
+        "required": [
+          "markets"
+        ],
+        "properties": {
+          "markets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KayakMarket"
+            },
+            "title": "Markets"
+          }
+        }
+      },
+      "KayakMarket": {
+        "type": "object",
+        "title": "KayakMarket",
+        "description": "Market is one of Kayak's country sites.",
+        "required": [
+          "code",
+          "name",
+          "currency",
+          "language",
+          "domain"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "The value of the market parameter.",
+            "title": "Code"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "currency": {
+            "type": "string",
+            "description": "The currency of every price, as ISO 4217.",
+            "title": "Currency"
+          },
+          "language": {
+            "type": "string",
+            "title": "Language"
+          },
+          "domain": {
+            "type": "string",
+            "title": "Domain"
+          }
+        }
+      },
+      "KayakPlaces": {
+        "type": "object",
+        "title": "KayakPlaces",
+        "description": "What a text matches.",
+        "required": [
+          "query",
+          "places"
+        ],
+        "properties": {
+          "query": {
+            "type": "string",
+            "title": "Query"
+          },
+          "places": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KayakPlace"
+            },
+            "title": "Places"
+          }
+        }
+      },
+      "KayakPlace": {
+        "type": "object",
+        "title": "KayakPlace",
+        "description": "An airport, a city, a hotel or another place of Kayak's.",
+        "required": [
+          "place_id",
+          "type",
+          "name",
+          "display_name",
+          "airport_code",
+          "city_id",
+          "city",
+          "region",
+          "country",
+          "country_code",
+          "latitude",
+          "longitude",
+          "timezone"
+        ],
+        "properties": {
+          "place_id": {
+            "type": "string",
+            "description": "PlaceID names the place in the hotel and car searches, such as city:28501.",
+            "title": "Place Id"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "display_name": {
+            "type": "string",
+            "title": "Display Name"
+          },
+          "airport_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Airport Code"
+          },
+          "city_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "City Id"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "City"
+          },
+          "region": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Region"
+          },
+          "country": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Country"
+          },
+          "country_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Country Code"
+          },
+          "latitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latitude"
+          },
+          "longitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Longitude"
+          },
+          "timezone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "IANA time zone.",
+            "title": "Timezone"
+          }
+        }
+      }
+    }
+  }
+}

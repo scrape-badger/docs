@@ -1,0 +1,135 @@
+---
+title: "Kayak API"
+description: "Kayak flight, hotel and rental car searches with the price at every provider, price calendars, destinations to explore, hotel details, rates and reviews, as JSON."
+---
+
+import AsyncRequests from "/snippets/async-requests.mdx";
+
+Search Kayak with your ScrapeBadger key: flights, hotels and rental cars with the price at every airline, agency and
+booking site, on all 59 of Kayak's country sites. You do not need a Kayak account or a Kayak API key.
+
+<Info>
+  All endpoints are `GET`, live under `https://scrapebadger.com/v1/kayak/*` and authenticate with the `X-API-Key`
+  header. Keys restricted to particular APIs need the `kayak` scope.
+</Info>
+
+## Credit costs
+
+| Endpoint | Path | Credits |
+| --- | --- | --- |
+| [Search flights](/api-reference/endpoint/kayak/search-flights) | `GET /v1/kayak/flights/search` | 10 credits |
+| [Get flight price calendar](/api-reference/endpoint/kayak/get-flight-price-calendar) | `GET /v1/kayak/flights/calendar` | 5 credits |
+| [Explore destinations](/api-reference/endpoint/kayak/explore-destinations) | `GET /v1/kayak/flights/explore` | 5 credits |
+| [Search hotels](/api-reference/endpoint/kayak/search-hotels) | `GET /v1/kayak/hotels/search` | 10 credits |
+| [Get hotel](/api-reference/endpoint/kayak/get-hotel) | `GET /v1/kayak/hotels/{hotel_id}` | 5 credits |
+| [Get hotel rates](/api-reference/endpoint/kayak/get-hotel-rates) | `GET /v1/kayak/hotels/{hotel_id}/rates` | 5 credits |
+| [Get hotel reviews](/api-reference/endpoint/kayak/get-hotel-reviews) | `GET /v1/kayak/hotels/{hotel_id}/reviews` | 5 credits |
+| [Search rental cars](/api-reference/endpoint/kayak/search-rental-cars) | `GET /v1/kayak/cars/search` | 10 credits |
+| [Get car price calendar](/api-reference/endpoint/kayak/get-car-price-calendar) | `GET /v1/kayak/cars/calendar` | 5 credits |
+| [Find places](/api-reference/endpoint/kayak/find-places) | `GET /v1/kayak/places` | 2 credits |
+| [List markets](/api-reference/endpoint/kayak/list-markets) | `GET /v1/kayak/markets` | 1 credit |
+| A search or list with no results | | 0 credits |
+
+Invalid input (`422`), an unknown place or hotel (`404`) and temporary failures (`503`) are not billed. Read
+`X-Credits-Used` for the charge on a response, and the [pricing page](https://scrapebadger.com/pricing) for the current
+price of credits.
+
+## Quickstart
+
+<CodeGroup>
+
+```bash cURL
+curl -G "https://scrapebadger.com/v1/kayak/flights/search" \
+  -H "X-API-Key: YOUR_API_KEY" \
+  --data-urlencode "origin=NYC" \
+  --data-urlencode "destination=LON" \
+  --data-urlencode "departure_date=2027-04-10" \
+  --data-urlencode "return_date=2027-04-17"
+```
+
+```python Python
+import os
+import httpx
+
+headers = {"X-API-Key": os.environ["SCRAPEBADGER_API_KEY"]}
+base = "https://scrapebadger.com/v1/kayak"
+
+search = httpx.get(
+    f"{base}/hotels/search",
+    headers=headers,
+    params={"destination": "city:28501", "check_in": "2027-04-10", "check_out": "2027-04-12", "sort": "price"},
+    timeout=120,
+)
+search.raise_for_status()
+for hotel in search.json()["hotels"]:
+    print(hotel["name"], hotel["total_price"], hotel["currency"], [o["provider"] for o in hotel["offers"]])
+```
+
+```javascript Node.js
+const headers = { "X-API-Key": process.env.SCRAPEBADGER_API_KEY };
+const base = "https://scrapebadger.com/v1/kayak";
+
+const params = new URLSearchParams({ pick_up_location: "LAX", pick_up_date: "2027-04-10", drop_off_date: "2027-04-13" });
+const res = await fetch(`${base}/cars/search?${params}`, { headers });
+if (!res.ok) throw new Error(`HTTP ${res.status}`);
+const { cars } = await res.json();
+console.log(cars.map((c) => [c.name, c.agency, c.total_price]));
+```
+
+</CodeGroup>
+
+## Markets, currency and language
+
+Every endpoint except [List markets](/api-reference/endpoint/kayak/list-markets) takes `market`, the country site
+to ask: `us` (the default), `gb`, `de` and 56 more. `uk` works as `gb`. The market sets the currency of the prices and the language of the texts. The response repeats both `market` and `currency`.
+
+Prices differ between country sites, as they do on Kayak itself, because other providers sell there.
+
+## How long a search takes
+
+Kayak collects prices from many providers while you wait. A search that nobody made lately can take 15 to 45 seconds; one
+that Kayak remembers takes a few. Set your client's timeout to at least 60 seconds.
+
+- `max_wait` (5 to 45 seconds, 30 by default) is how long to wait for Kayak to finish.
+- `complete: true` means Kayak had finished. With `complete: false` the time ran out, and the response holds what was
+  found until then. Send the same request again to get the rest, or set a longer `max_wait`.
+
+Calendars, destinations, hotels, rates, reviews and places are single calls and usually take a few seconds.
+
+## Places
+
+[Find places](/api-reference/endpoint/kayak/find-places) turns a text into the codes that searches take:
+
+| Search | Takes |
+| --- | --- |
+| Flights | An airport code (`JFK`) or a city code (`NYC`) |
+| Hotels | A `place_id` such as `city:28501`, an airport code, or a name |
+| Rental cars | An airport code, a `place_id`, or a name |
+
+For a name, the first match is taken. Use the `place_id` when a name fits several places: there are more than one Rome.
+
+## Filters
+
+Each search returns `filters`: every airline, amenity, property type, agency or provider in the whole search, with its
+id, how many results have it and the lowest price. Pass those ids to the matching parameter, separated by commas, such as
+`filters.airlines` to `airlines` or `filters.classes` to `car_classes`.
+`total_results` counts the whole search and `filtered_results` what the filters leave.
+
+## Errors
+
+| Status | Meaning |
+| --- | --- |
+| `403` | The key does not include the `kayak` scope. |
+| `404 not_found` | Kayak does not know this place or hotel. Not billed. |
+| `422` | Invalid input, such as a date in the past or an unknown market. Not billed. |
+| `503 source_unavailable` | Kayak did not answer in time. Not billed; retry the request. |
+
+`detail` in the error body explains the problem.
+
+## Run this asynchronously
+
+<AsyncRequests />
+
+---
+
+*ScrapeBadger is an independent tool and is not affiliated with, endorsed by, or sponsored by Kayak. "Kayak" is a trademark of its respective owner, used here only to describe the site this API reads.*

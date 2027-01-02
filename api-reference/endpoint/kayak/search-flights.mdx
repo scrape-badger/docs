@@ -1,0 +1,42 @@
+---
+title: "Search flights"
+openapi: "GET /v1/kayak/flights/search"
+description: "Flights on Kayak for one way, a round trip or up to six legs, with the price at every airline and agency, bags, change and cancellation terms, and the booking link."
+---
+
+Each request costs **10 credits**. A search with no flights is free.
+
+Give `origin`, `destination` and `departure_date`, and `return_date` for a round trip. For a multi-city trip give `legs`
+instead. Airport codes (`JFK`) and city codes (`NYC`) both work; [Find places](/api-reference/endpoint/kayak/find-places)
+looks them up.
+
+```bash
+curl -G "https://scrapebadger.com/v1/kayak/flights/search" \
+  -H "X-API-Key: YOUR_API_KEY" \
+  --data-urlencode "origin=NYC" \
+  --data-urlencode "destination=LON" \
+  --data-urlencode "departure_date=2027-04-10" \
+  --data-urlencode "return_date=2027-04-17" \
+  --data-urlencode "stops=nonstop" \
+  --data-urlencode "sort=price"
+```
+
+A multi-city trip:
+
+```bash
+curl -G "https://scrapebadger.com/v1/kayak/flights/search" \
+  -H "X-API-Key: YOUR_API_KEY" \
+  --data-urlencode "legs=NYC-LON:2027-04-10,LON-PAR:2027-04-15,PAR-NYC:2027-04-20"
+```
+
+## Response
+
+`flights`, a page of `limit` results. Each has its `price`, `total_price` for all travelers, `is_best` and
+`is_cheapest`, the `legs` with every segment, and `offers`: the providers that sell it, cheapest first, with
+`cabin`, `carry_on_bag`, `checked_bag`, `changes`, `free_cancellation` and `booking_url`. `offers_count` is how many
+there are; `max_offers` sets how many are listed.
+
+Next to them: `price_trend`, `price_summary` (`cheapest`, `quickest`, `best`), `total_results`, `filtered_results` and
+`filters`, the airlines, alliances and providers of the whole search with the ids that the filters take.
+
+`complete` says whether Kayak had finished. See [How long a search takes](/kayak/overview#how-long-a-search-takes).
